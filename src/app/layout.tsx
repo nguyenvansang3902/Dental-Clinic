@@ -8,6 +8,7 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
 import "@fontsource/noto-sans-sc/400.css";
 import "./globals.css";
+import "./workspace.css";
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NODE_ENV === "development"
