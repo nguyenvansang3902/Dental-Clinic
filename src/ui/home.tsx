@@ -44,7 +44,17 @@ export default function Home() {
               <h1>
                 {h("line1")}
                 <br />
-                <span>{h("line2")}</span>
+                <span>
+                  {h("line2")}
+                  <svg
+                    className="smile"
+                    viewBox="0 0 144 16"
+                    aria-hidden="true"
+                    fill="none"
+                  >
+                    <path d="M2 3Q68 20 142 2Q78 26 2 3Z" fill="currentColor" />
+                  </svg>
+                </span>
               </h1>
               <p className="lead">{h("lead")}</p>
               {actions}

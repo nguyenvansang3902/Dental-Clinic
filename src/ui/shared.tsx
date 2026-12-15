@@ -67,7 +67,8 @@ export function LanguageChoice({
         aria-label={
           (change ? t("booking.contact") : t("language")) +
           " · " +
-          labels[selected].lang
+          labels[selected].lang +
+          (change ? "" : " · " + labels[selected].short)
         }
         className={change ? "field language" : "language"}
       >
@@ -95,7 +96,7 @@ export function LanguageChoice({
                   {selected === l && <Check />}
                 </button>
               ) : (
-                <Link
+                <a
                   className="choice"
                   aria-current={selected === l}
                   href={"/" + l + path.slice(3)}
@@ -103,7 +104,7 @@ export function LanguageChoice({
                 >
                   {label(l)}
                   {selected === l && <Check />}
-                </Link>
+                </a>
               )}
             </Menu.Item>
           ))}

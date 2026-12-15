@@ -343,7 +343,7 @@ svg {
 }
 .portrait img {
   object-fit: cover;
-  object-position: 49% 65%;
+  object-position: 49% 36%;
 }
 .tag {
   color: var(--color-deep);
@@ -373,7 +373,23 @@ svg {
   letter-spacing: -0.048em;
 }
 .intro h1 span {
+  position: relative;
   color: var(--color-deep);
+}
+.smile {
+  position: absolute;
+  width: 36%;
+  color: var(--color-aqua);
+  bottom: -0.22em;
+  right: 7%;
+  pointer-events: none;
+}
+.trio .action {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  min-height: 60px;
+  font-size: 1.0625rem;
+  font-weight: 400;
 }
 .lead {
   margin-block: 24px;
@@ -621,8 +637,12 @@ footer .ice {
     font-size: clamp(1.875rem, 9.6vw, 2.6rem);
     margin-top: 10px;
   }
+  .portrait img {
+    object-position: 49% 61%;
+  }
   .lead {
-    margin: 12px auto;
+    margin: 20px auto 12px;
+    text-wrap: balance;
   }
   .intro .hours {
     margin-top: 16px;

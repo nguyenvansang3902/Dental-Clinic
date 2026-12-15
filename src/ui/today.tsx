@@ -39,7 +39,7 @@ export default function Today({ empty }: { empty: boolean }) {
         </span>
       </div>
       <div className="schedule">
-        <strong>{"14:30"}</strong>
+        <strong>{sample.second}</strong>
         <div>
           {a("second")}
           <p className="hint">{a("other")}</p>
@@ -213,7 +213,7 @@ export default function Today({ empty }: { empty: boolean }) {
                   <section className="panel stack" id="message">
                     <div className="between">
                       <h2>{a("unread")}</h2>
-                      <time>{"08:35"}</time>
+                      <time>{sample.received}</time>
                     </div>
                     <p>{a("message")}</p>
                     <Popup

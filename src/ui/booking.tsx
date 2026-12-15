@@ -40,11 +40,11 @@ function Slots({
   pick: (time: string, index: number) => void;
 }) {
   const b = useTranslations("booking");
-  const [busy, setBusy] = useState(true);
+  const [readyIndex, setReadyIndex] = useState(-1);
   useEffect(() => {
-    const clock = setTimeout(() => setBusy(false), 220);
+    const clock = setTimeout(() => setReadyIndex(index), 220);
     return () => clearTimeout(clock);
-  }, []);
+  }, [index]);
   const week = index < 4 ? 0 : 4;
   return (
     <>
@@ -77,7 +77,7 @@ function Slots({
         })}
       </h2>
       <div aria-live="polite" className="actions">
-        {busy ? (
+        {readyIndex !== index ? (
           <p>{b("loading")}</p>
         ) : sampleSlots[index].length ? (
           sampleSlots[index].map((time) => (
@@ -234,6 +234,10 @@ export default function Booking({ initial }: { initial: number }) {
                         type="radio"
                         id={i === 0 ? "need" : undefined}
                         name="need"
+                        required
+                        aria-describedby={
+                          errors.includes("need") ? "need-error" : undefined
+                        }
                         checked={need === i}
                         onChange={() => {
                           setNeed(i);
@@ -246,7 +250,7 @@ export default function Booking({ initial }: { initial: number }) {
                   ))}
                 </fieldset>
                 {errors.length > 0 && (
-                  <p className="error" role="alert">
+                  <p className="error" id="need-error" role="alert">
                     {b("needMissing")}
                   </p>
                 )}
@@ -274,7 +278,6 @@ export default function Booking({ initial }: { initial: number }) {
                   </select>
                 </label>
                 <Slots
-                  key={index}
                   index={index}
                   select={setIndex}
                   pick={(s, i) => {
@@ -376,6 +379,10 @@ export default function Booking({ initial }: { initial: number }) {
                         <label className="tick">
                           <input
                             id={k}
+                            aria-invalid={errors.includes(k)}
+                            aria-describedby={
+                              errors.includes(k) ? "consent-error" : undefined
+                            }
                             type="checkbox"
                             required={k === "processing"}
                             checked={consent[k]}
@@ -387,7 +394,7 @@ export default function Booking({ initial }: { initial: number }) {
                           {b(k)}
                         </label>
                         {k === "processing" && errors.length > 0 && (
-                          <p className="error" role="alert">
+                          <p className="error" id="consent-error" role="alert">
                             {b("consentError")}
                           </p>
                         )}
