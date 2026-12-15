@@ -1,6 +1,6 @@
 # Vươn Tầm Smile · Thiết kế GĐ1
 
-**15/12/2026 · Bản 0.4 để xem xét.** Đã duyệt bảng màu Ocean Fresh Healthcare và chọn B · Human-centered Boutique. Bác sĩ **Văn Thành Lâm** là bác sĩ chính kiêm chủ phòng khám. Chờ duyệt thiết kế chi tiết, luồng và hồ sơ GĐ1.
+**15/12/2026 · Bản 0.4 đã duyệt.** Đã duyệt bảng màu Ocean Fresh Healthcare và chọn B · Human-centered Boutique. Bác sĩ **Văn Thành Lâm** là bác sĩ chính kiêm chủ phòng khám. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch.
 
 [Mở bản bấm thử trên máy](../BAM-THU-GD1.html) · [Design System](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-315) · [Bộ thành phần](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-316) · [Những việc cần chốt](CAN_DIEN.md)
 
@@ -90,13 +90,13 @@ Trang [02 / Vươn Tầm Smile · B](https://www.figma.com/design/OXxbeZMTjqNlSx
 
 ## Kiểm tra và việc còn lại
 
-- [x] Đã chọn B và duyệt màu tại mốc 0.2. Đã đồng bộ hai đặc tả, tên phòng khám, chủ phòng khám, quốc kỳ và ghi nhận Docker tùy chọn. Bản 0.4 đang chờ duyệt.
+- [x] Đã chọn B và duyệt màu tại mốc 0.2. Đã đồng bộ hai đặc tả, tên phòng khám, chủ phòng khám, quốc kỳ và ghi nhận Docker tùy chọn. Bản 0.4 đã duyệt.
 - [x] Đã kiểm 54 lớp chữ trên bảng quy chuẩn, có kiểu chữ và không phát hiện tràn. Đã kiểm bố cục nguồn ba ngôn ngữ gồm câu dài và chữ Trung. Bản bấm thử có 35 trạng thái ở mỗi cỡ, gồm một số bước phụ ngoài các bảng Figma. Không phát hiện tràn ngang trong khung hay vùng bấm liên kết và nhãn dưới 44 × 44 px trong các mẫu đã kiểm.
 - [x] Xác định thứ tự focus dự kiến từ đầu trang đến bộ chọn ngôn ngữ, điều hướng, nội dung và hành động theo thứ tự đọc. Trong biểu mẫu đi từ tiêu đề bước đến trường, trợ giúp, đồng ý và nút tiếp tục. Khi lỗi, đưa focus tới lỗi đầu tiên. Đóng menu trả focus về nút mở. Chat đi từ danh sách tới hội thoại, ô soạn và gửi. Vòng focus tối trên nền sáng có khoảng đệm để tách khỏi nền nút.
 - [x] Đã kiểm [ô đã chọn](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-415) ở tỷ lệ 100% trong Chrome. Biến thể Chọn = Có có dấu tích trắng trên nền Deep Cyan và kích thước 44 × 44 px. Giữ nguyên thành phần gốc.
 - [x] Nối nguyên mẫu trên trang 03 và kiểm trong Present theo bảng phía trên. Có kiểm nhánh lỗi, đường từ chat tới đặt lịch và từ Hôm nay đến hộp chat.
 - [ ] Chưa liên kết toàn bộ các khung nhập với thành phần gốc. Đây là phần kỹ thuật còn mở. Không sửa các trang đã duyệt.
-- [ ] Duyệt thiết kế cuối, [luồng](LUONG.md), [ERD](ERD.md), [máy trạng thái](TRANG_THAI_LICH.md), các quyết định còn mở và [nội dung cần hỏi chuyên môn](PHAP_LY_CAN_HOI.md). Chưa nghiệm thu.
+- [x] Đã duyệt thiết kế cuối, [luồng](LUONG.md), [ERD](ERD.md), [máy trạng thái](TRANG_THAI_LICH.md). Tiếp tục theo dõi các quyết định còn mở và [nội dung cần hỏi chuyên môn](PHAP_LY_CAN_HOI.md).
 - [ ] Từ GĐ2 mới đối chiếu ảnh website, thử bàn phím, trình đọc màn hình, axe và ghi sai lệch. Kết quả màu ở trên chỉ áp dụng cho các cặp đã đo.
 
 ## Nguồn và lịch sử

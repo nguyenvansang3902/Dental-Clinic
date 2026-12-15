@@ -18,7 +18,7 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 
 ## Mốc đã duyệt ngày 15/12/2026
 - Tên hiển thị **Vươn Tầm Smile**. Bác sĩ chính kiêm chủ phòng khám là **Văn Thành Lâm**. Người giao việc cung cấp hai thông tin này để dùng cho dự án. Tên pháp lý, phạm vi hành nghề, ảnh và giấy phép vẫn chờ đối chiếu.
-- Đã duyệt bảng màu **Ocean Fresh Healthcare** và chọn **B · Human-centered Boutique** tại GĐ1. Giữ bố cục gần gũi với khách lần đầu, khung ảnh lệch viền Aqua, nội dung dễ đọc và hai lối Đặt lịch, Chat tư vấn. Không cần chọn lại A/B/C. Thiết kế hoàn chỉnh và nghiệm thu GĐ1 là hai mốc còn chờ.
+- Đã duyệt bảng màu **Ocean Fresh Healthcare** và chọn **B · Human-centered Boutique** tại GĐ1. Giữ bố cục gần gũi với khách lần đầu, khung ảnh lệch viền Aqua, nội dung dễ đọc và hai lối Đặt lịch, Chat tư vấn. Không cần chọn lại A/B/C. Ngày 15/12/2026 người giao việc đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch. Các câu hỏi vận hành còn mở tiếp tục theo dõi riêng.
 
 
 - Phòng khám nha khoa nhỏ. **Bác sĩ chủ phòng khám** (bác sĩ chính) và **một chị bác sĩ phụ**: làm ca nhẹ, phụ tá ca lớn, kiêm trực chat và xếp lịch. Không có lễ tân, không có người trực 24/7.
@@ -151,7 +151,7 @@ Máy không thể tự bảo đảm dịch đúng tuyệt đối, nên bảo đ�
 | `text` / `muted` | `#12232E` / `#4A606C` | Chữ |
 | success / warning / danger | `#18794E` / `#8A5A00` / `#B3261E` | Trạng thái |
 
-- GĐ1 đã duyệt Ocean Fresh Healthcare, chọn hướng B tại [360](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-283) và [1280](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524). Giữ hình ảnh trong trẻo, tránh thiên xanh lá, bỏ đỏ đất và nền navy đậm. Không dùng Aqua hoặc Ocean làm chữ thường trên trắng. Nút Deep Cyan chữ trắng có tương phản 5,36:1. Kiểm từng cặp màu và trạng thái, màu báo trạng thái đi kèm nhãn. Các bước khám phá và chọn concept ở mục 10.1 đã thực hiện, tiếp tục từ bước 4. Không thay đổi quy tắc nghiệp vụ hay các mốc duyệt.
+- GĐ1 đã duyệt Ocean Fresh Healthcare, chọn hướng B tại [360](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-283) và [1280](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524). Giữ hình ảnh trong trẻo, tránh thiên xanh lá, bỏ đỏ đất và nền navy đậm. Không dùng Aqua hoặc Ocean làm chữ thường trên trắng. Nút Deep Cyan chữ trắng có tương phản 5,36:1. Kiểm từng cặp màu và trạng thái, màu báo trạng thái đi kèm nhãn. Đã nghiệm thu thiết kế GĐ1 ở mục 10.1. Không thay đổi quy tắc nghiệp vụ hay các mốc duyệt.
 - Phông: **Be Vietnam Pro** (vi, en), **Noto Sans SC** (zh), tự host, chỉ tải phần cần.
 - Lưới 8px, bo góc 12-16px cho thành phần cần bo (không bắt mọi khối đều là card), bóng rất nhẹ, khoảng trắng rộng. Một bộ icon nét đồng nhất. Hiệu ứng ngắn (150-250ms), tôn trọng `prefers-reduced-motion`.
 - **Ảnh thật** của phòng khám và bác sĩ. Khi chưa có: khung giữ chỗ có nhãn, hoặc hình minh họa trung tính; không dùng ảnh người lạ giả làm bác sĩ hay bệnh nhân.
