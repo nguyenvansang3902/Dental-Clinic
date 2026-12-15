@@ -1,6 +1,6 @@
 # Một yêu cầu đặt lịch đi đến đâu?
 
-GĐ1 · v0.1 · Bản đề xuất để duyệt. Sơ đồ là bản đọc nhanh. Bảng bên dưới là nơi quy định chuyển trạng thái trong hồ sơ này. Các nhánh chi tiết chưa chốt được ghi ở cuối.
+GĐ1 · v0.1 · Đã nghiệm thu máy trạng thái ở GĐ1. Sơ đồ là bản đọc nhanh. Bảng bên dưới là nơi quy định chuyển trạng thái trong hồ sơ này. Các nhánh chi tiết chưa chốt được ghi ở cuối.
 
 ```mermaid
 stateDiagram-v2

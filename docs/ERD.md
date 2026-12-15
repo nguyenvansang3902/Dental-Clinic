@@ -1,6 +1,6 @@
-# Sơ đồ dữ liệu cần duyệt
+# Sơ đồ dữ liệu đã nghiệm thu GĐ1
 
-GĐ1 · v0.1 · 15/12/2026 · Thiết kế logic cho MySQL 8, InnoDB, utf8mb4 và Prisma. Chưa tạo cơ sở dữ liệu.
+GĐ1 · v0.1 · 15/12/2026 · Thiết kế logic cho MySQL 8, InnoDB, utf8mb4 và Prisma. GĐ2 đã áp dụng [migration đầu tiên](../prisma/migrations/202612150001_init/migration.sql) trên cơ sở dữ liệu mẫu.
 
 **Cách đọc** — Một lịch là một yêu cầu có mã riêng. Nhiều ô nhỏ cùng giữ người và ghế cho lịch đó. Lịch sử giữ lại thay đổi kể cả khi các ô được nhả. Ba hình dưới chia cùng một mô hình theo công việc. Tên lặp lại chỉ cùng một bảng. Một đầu có chân quạ cho phép nhiều bản ghi, vòng tròn cho phép thiếu, vạch đôi chỉ đúng một. PK là khóa chính, FK là liên kết, UK là giá trị duy nhất. Các trường liệt kê là phần cần duyệt, chưa phải lược đồ triển khai.
 
@@ -193,4 +193,4 @@ erDiagram
 - Giá nguyên VND, theo cố định/từ/khoảng, có đơn vị, gói, ghi chú, bảo hành nếu có. price_history lưu trước/sau, người đổi, thời điểm. Hoàn tác tạo bản ghi mới. Trang, khối, dịch vụ và giá đều phải qua lọc hiển thị. Yêu cầu báo giá gắn liên hệ và dòng giá, đề xuất dùng hội thoại có nhãn chờ báo giá, không đưa con số ra ngoài.
 - users có OWNER hoặc ASSOCIATE. staff tách nghiệp vụ xếp lịch khỏi tài khoản. audit_logs chỉ thêm sự kiện tối thiểu, không lưu nguyên nội dung nhạy cảm. settings gồm cấu hình phòng khám, trạng thái trực và giới hạn vận hành, không chứa khóa. Đối chiếu lịch sử lịch và tin nhắn để tính yêu cầu, tỷ lệ xác nhận/đến/vắng, thời gian phản hồi và nguồn có đồng ý. Cần chốt mẫu số trước báo cáo.
 
-Đủ 22 bảng chính mục 14. Ba bảng bổ sung đề xuất cho quan hệ người thực hiện, liên kết bí mật và chống gửi lặp là service_staff, appointment_links và booking_requests. Chưa tạo migration, chưa kiểm đồng thời.
+Đủ 22 bảng chính mục 14. Ba bảng bổ sung cho quan hệ người thực hiện, liên kết bí mật và chống gửi lặp là service_staff, appointment_links và booking_requests. Đã tạo 25 bảng theo [lược đồ Prisma](../prisma/schema.prisma), kiểm hai chỉ mục chống trùng ở GĐ2. GĐ4 sẽ kiểm giao dịch và cạnh tranh đồng thời.

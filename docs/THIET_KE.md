@@ -1,4 +1,6 @@
-# Vươn Tầm Smile · Thiết kế GĐ1
+# Vươn Tầm Smile · Thiết kế và đối chiếu giao diện
+
+[Ba màn hình GĐ2](../XEM-GD2.html) · [Kết quả kiểm thử](KIEM_TRA_GD2.md) · [Đối chiếu GĐ2](#đối-chiếu-gđ2)
 
 **15/12/2026 · Bản 0.4 đã duyệt.** Đã duyệt bảng màu Ocean Fresh Healthcare và chọn B · Human-centered Boutique. Bác sĩ **Văn Thành Lâm** là bác sĩ chính kiêm chủ phòng khám. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch.
 
@@ -97,7 +99,8 @@ Trang [02 / Vươn Tầm Smile · B](https://www.figma.com/design/OXxbeZMTjqNlSx
 - [x] Nối nguyên mẫu trên trang 03 và kiểm trong Present theo bảng phía trên. Có kiểm nhánh lỗi, đường từ chat tới đặt lịch và từ Hôm nay đến hộp chat.
 - [ ] Chưa liên kết toàn bộ các khung nhập với thành phần gốc. Đây là phần kỹ thuật còn mở. Không sửa các trang đã duyệt.
 - [x] Đã duyệt thiết kế cuối, [luồng](LUONG.md), [ERD](ERD.md), [máy trạng thái](TRANG_THAI_LICH.md). Tiếp tục theo dõi các quyết định còn mở và [nội dung cần hỏi chuyên môn](PHAP_LY_CAN_HOI.md).
-- [ ] Từ GĐ2 mới đối chiếu ảnh website, thử bàn phím, trình đọc màn hình, axe và ghi sai lệch. Kết quả màu ở trên chỉ áp dụng cho các cặp đã đo.
+- [x] Đã đối chiếu ảnh GĐ2, thử bàn phím và chạy axe trong phạm vi ghi bên dưới.
+- [ ] Chưa thử trình đọc màn hình và thiết bị thật.
 
 ## Nguồn và lịch sử
 
@@ -114,3 +117,25 @@ Ngày 15/12/2026, Firecrawl đọc phần điều hướng, tiêu đề và nút
 | [Nha khoa Paris](https://nhakhoaparis.vn/) | Có đặt lịch hẹn, nhóm dịch vụ và bảng giá | Giữ lối đặt rõ, tránh danh mục dài ở đầu trang |
 
 Chưa xác minh các bước sau đăng nhập hay hiệu quả thực tế của các trang tham khảo. Không sao chép chữ, giao diện, hình hoặc thương hiệu. Biểu tượng răng dùng [Health Icons](https://healthicons.org/) qua [Iconify](https://github.com/iconify/icon-sets/blob/master/json/healthicons.json), xem [giấy phép](LICENSE-HealthIcons.txt). Biểu tượng thao tác nét đơn từ Simple Design System trên Figma và [Feather](https://github.com/feathericons/feather) cho lịch, menu, kèm [giấy phép](LICENSE-Feather.txt).
+
+## Đối chiếu GĐ2
+
+**15/12/2026 · Bản chạy thử 0.2.0 · Chờ người giao việc nghiệm thu.** Đã dùng phương pháp Hybrid Development theo mục 10.1 của đặc tả. Giữ nguyên tệp Figma đã duyệt. Đối chiếu với các bảng GĐ1 đã xem trong Chrome, khung nguồn và tài liệu giữ trong dự án. Lần đọc mới bằng Figma MCP báo nguyên văn “You've reached the Figma MCP tool call limit on the Starter plan.” Chưa trích xuất lại từng lớp từ Figma trong GĐ2.
+
+Mỗi liên kết “Đạt” dẫn đến ảnh thực tế chụp trong Chromium, biểu thị kết quả tự kiểm theo ý đồ bố cục. Các cột là chiều rộng CSS. Người giao việc quyết định nghiệm thu.
+
+| Bảng Figma | 360 px | 768 px | 1280 px |
+|---|---|---|---|
+| [Trang chủ](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=17-315) | [Đạt](gd2/trang-chu-360.png) · Ảnh trước lời mời, cờ và mã VI, ba nút cố định | [Đạt](gd2/trang-chu-768.png) · Hai cột, tên ngôn ngữ đầy đủ, menu gọn | [Đạt](gd2/trang-chu-1280.png) · Ảnh lệch viền, điều hướng ngang, Đặt lịch và Chat cạnh nhau |
+| [Đặt lịch](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=18-315) | [Đạt](gd2/dat-lich-360.png) · Một cột, bước và lựa chọn rõ, cảnh báo dưới khối chính | [Đạt](gd2/dat-lich-768.png) · Khối phụ dưới phần chọn nhu cầu | [Đạt](gd2/dat-lich-1280.png) · Cảnh báo và chat bên phải, thanh tiến trình đủ 4 bước |
+| [Hôm nay](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=22-315) | [Đạt](gd2/hom-nay-360.png) · 4 số đếm chia 2 hàng, xác nhận ưu tiên | [Đạt](gd2/hom-nay-768.png) · 4 số trên một hàng, lịch dưới việc ưu tiên | [Đạt](gd2/hom-nay-1280.png) · Việc và lịch tách hai cột, phân biệt xác nhận và báo khách |
+
+Ảnh 360 toàn trang dùng cửa sổ cao bằng nội dung để thanh cố định nằm cuối ảnh, không che chữ giữa trang. Xem khung ban đầu 360 × 800 của [Trang chủ](gd2/trang-chu-man-hinh.png), [Đặt lịch](gd2/dat-lich-man-hinh.png) và [Hôm nay](gd2/hom-nay-man-hinh.png). Xem thêm [bộ chọn cờ](gd2/ngon-ngu.png), [ngày đã kín](gd2/het-gio.png), [lỗi tại ô nhập](gd2/loi-nhap.png), [ba ô đồng ý](gd2/dong-y.png), [biên nhận](gd2/bien-nhan.png), [cần báo khách](gd2/bao-khach.png) và [lịch trống](gd2/lich-trong.png).
+
+### Khác biệt có chủ đích để duyệt cùng GĐ2
+
+- **Trang chủ** dùng Deep Cyan ở dòng hai, thêm nét cười SVG Aqua nhỏ, cân dòng tiếng Việt và đổi điểm cắt hình theo tỷ lệ cửa sổ. Giữ răng nét đơn, ảnh bàn chải, viền Aqua lệch hai góc, trật tự các khối và hai lối hành động. Câu hỏi dùng dấu cộng xoay khi mở. Menu bệnh nhân không có trạng thái thử nghiệm.
+- **Đặt lịch** dùng nút chọn tròn kèm dấu kiểm, các lựa chọn có cả hàng để bấm. Thêm nút điền dữ liệu giả để thử nhanh, ngày trống và ngày đã kín trong hai tuần mẫu. Nút Đặt lịch cố định khi đang điền đưa về đầu bước hiện tại. Không gửi dữ liệu thật.
+- **Hôm nay** ưu tiên nút xác nhận toàn chiều rộng trên điện thoại, tách thao tác báo khách. Trạng thái trực có trong trình đơn riêng của bác sĩ. Minh họa lịch trống bằng địa chỉ riêng. Không thêm quyền hay đổi luồng nghiệp vụ.
+- **Dùng chung** khai báo màu và khoảng cách trong [CSS và Tailwind](../src/app/globals.css), [bố cục mẫu](../src/app/workspace.css), [quản trị](../src/app/quan-tri/admin.css). Màu chữ chính dùng tên ink. Tự phục vụ Be Vietnam Pro, Noto Sans SC và cờ SVG. Biểu tượng thao tác [Lucide](LICENSE-Lucide.txt). Nút, menu và hộp thoại Radix được định kiểu riêng. Hiệu ứng 180 ms, tắt khi giảm chuyển động. Độ rộng 640, 768, 960 và 1140 px điều chỉnh cột và điều hướng giữa các mẫu.
+- **Đã sửa** tên truy cập của lựa chọn ngôn ngữ trên điện thoại, giữ tiêu điểm sau khi đổi ngày và liên kết báo lỗi với trường nhập. [Kết quả và giới hạn kiểm](KIEM_TRA_GD2.md) ghi rõ phạm vi. Không có đề xuất thay đổi lớn về thương hiệu, bố cục chính hoặc nghiệp vụ.
