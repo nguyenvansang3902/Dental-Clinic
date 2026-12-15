@@ -1,5 +1,9 @@
 # AGENTS.md: Website phòng khám nha khoa
 
+## Mốc đã duyệt ngày 15/12/2026
+- Tên hiển thị **Vươn Tầm Smile**. Bác sĩ chính kiêm chủ phòng khám là **Văn Thành Lâm**. Người giao việc cung cấp hai thông tin này để dùng cho dự án. Tên pháp lý, phạm vi hành nghề, ảnh và giấy phép vẫn chờ đối chiếu.
+- Đã duyệt bảng màu **Ocean Fresh Healthcare** và chọn **B · Human-centered Boutique** tại GĐ1. Giữ bố cục gần gũi với khách lần đầu, khung ảnh lệch viền Aqua, nội dung dễ đọc và hai lối Đặt lịch, Chat tư vấn. Không cần chọn lại A/B/C. Thiết kế hoàn chỉnh và nghiệm thu GĐ1 là hai mốc còn chờ.
+
 ## Mục tiêu
 Website cho một phòng khám nha khoa nhỏ (bác sĩ chủ và một bác sĩ phụ kiêm trực chat): giới thiệu, bảng giá, **đặt lịch** và **chat tư vấn** (quan trọng nhất), trang quản trị, 3 ngôn ngữ vi / en / zh-CN.
 
@@ -43,6 +47,7 @@ Lệnh: `dev`, `build`, `check`, `test:e2e`, `db:migrate`, `db:seed`, `db:backup
 - Không tick sẵn ô đồng ý; không để máy tự trả lời câu hỏi y khoa.
 
 ## Quy tắc thiết kế và sử dụng Figma (bắt buộc)
+- Theo mục 10 đã cập nhật. Aqua Blue #20B8D0 chủ đạo, Ocean Blue #009FC4 bổ trợ, nền trắng #FFFFFF và xanh băng #EAF8FC. Đặt lịch nền Deep Cyan #00758B chữ trắng. Chat tư vấn nền trắng, chữ và viền Deep Cyan. Không dùng đỏ đất hay mảng navy đậm. Giữ chữ trung tính và màu trạng thái theo mục 10. Dùng chữ tối trên Aqua.
 - GĐ1 áp dụng **Design-first Development**: sử dụng Plugin Figma tạo 3 concept thực sự khác nhau, rồi hoàn thiện concept người giao việc chọn theo mục 10.1. GĐ1 chỉ làm thiết kế và tài liệu, chưa lập trình ứng dụng.
 - File đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi; bản Figma đã duyệt là nguồn chuẩn về giao diện. Nếu có mâu thuẫn, báo rõ và xin duyệt cách xử lý; không tự bỏ yêu cầu nghiệp vụ để khớp thiết kế.
 - Không dùng nguyên giao diện mặc định Radix/shadcn; dùng thư viện làm nền tảng chức năng và accessibility, tùy biến bằng Design System đã duyệt. Không tự đổi công nghệ, bảng màu, font chữ đã chốt.

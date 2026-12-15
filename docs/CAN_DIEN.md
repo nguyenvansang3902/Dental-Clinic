@@ -1,6 +1,6 @@
 # Những việc cần chốt
 
-**Bây giờ cần xem bảng màu và chọn hướng.** Xem [ba phương án Ocean Fresh](THIET_KE.md). Có thể duyệt bảng màu riêng hoặc ghi cùng lựa chọn A, B hay C. Chọn hướng chưa tự động duyệt màu. Có thể ghi thêm chi tiết muốn kết hợp. Các câu dưới đây để chốt dần, không cần gửi dữ liệu của bệnh nhân, bí mật hay mật khẩu.
+**Đã xác nhận** — Vươn Tầm Smile, bác sĩ chính kiêm chủ phòng khám Văn Thành Lâm, bảng màu Ocean Fresh Healthcare và concept B. Cần duyệt thiết kế chi tiết, luồng và các đề xuất dưới đây. Không gửi hồ sơ bệnh nhân, khóa hay mật khẩu.
 
 ## Câu hỏi về cách phòng khám làm việc
 
@@ -17,9 +17,9 @@
 
 ## Thông tin và tài nguyên còn thiếu
 
-- [CẦN ĐIỀN: tên pháp lý, tên hiển thị, địa chỉ, số giấy phép hoạt động, thời gian hoạt động, phạm vi chuyên môn được phê duyệt]. Chặn phát hành khi thiếu. “Nha khoa” và biểu tượng răng chỉ là ký hiệu tạm.
+- [CẦN ĐIỀN: tên pháp lý trên giấy phép, địa chỉ, số giấy phép hoạt động, thời gian hoạt động, phạm vi chuyên môn được phê duyệt]. Chặn phát hành khi thiếu. Biểu tượng răng chỉ là ký hiệu tạm.
 - [CẦN ĐIỀN: số gọi, email, bản đồ, chỉ đường, giờ mở cửa hôm nay, ca từng người, ngày nghỉ và số ghế]. Không gán giờ mở cửa, lịch trống hay trạng thái trực giả.
-- [CẦN ĐIỀN: tên, vai trò, bằng cấp, chứng chỉ, phạm vi, triết lý và thông tin giới thiệu đã xác minh của từng bác sĩ].
+- [CẦN ĐIỀN: tên bác sĩ phụ, bằng cấp, chứng chỉ, phạm vi, triết lý và thông tin giới thiệu đã xác minh của từng bác sĩ].
 - [CẦN ĐIỀN: logo nếu có, ảnh bác sĩ, phòng khám, ghế, thiết bị và tài liệu về quyền sử dụng]. Khối ca trước/sau và đánh giá mặc định tắt, không cần gửi ảnh người bệnh.
 - [CẦN ĐIỀN: dịch vụ được phép, nhóm, người thực hiện/phụ, số phút khám và dọn, chế độ đặt trực tiếp/tư vấn trước, phạm vi ẩn]. Danh mục mục 5 chỉ là mẫu.
 - [CẦN ĐIỀN: gói, vật liệu, VND, đơn vị, loại giá, ngày áp dụng, ghi chú, bảo hành và mức công khai]. Xác nhận cách nhận yêu cầu báo giá. Chế độ yêu cầu không ngăn lấy giá tuyệt đối và có thể làm khách ngại đặt.

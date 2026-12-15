@@ -16,6 +16,11 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 
 ## 1. Bối cảnh và mục tiêu
 
+## Mốc đã duyệt ngày 15/12/2026
+- Tên hiển thị **Vươn Tầm Smile**. Bác sĩ chính kiêm chủ phòng khám là **Văn Thành Lâm**. Người giao việc cung cấp hai thông tin này để dùng cho dự án. Tên pháp lý, phạm vi hành nghề, ảnh và giấy phép vẫn chờ đối chiếu.
+- Đã duyệt bảng màu **Ocean Fresh Healthcare** và chọn **B · Human-centered Boutique** tại GĐ1. Giữ bố cục gần gũi với khách lần đầu, khung ảnh lệch viền Aqua, nội dung dễ đọc và hai lối Đặt lịch, Chat tư vấn. Không cần chọn lại A/B/C. Thiết kế hoàn chỉnh và nghiệm thu GĐ1 là hai mốc còn chờ.
+
+
 - Phòng khám nha khoa nhỏ. **Bác sĩ chủ phòng khám** (bác sĩ chính) và **một chị bác sĩ phụ**: làm ca nhẹ, phụ tá ca lớn, kiêm trực chat và xếp lịch. Không có lễ tân, không có người trực 24/7.
 - Phòng khám chưa có website. Website phục vụ marketing: (1) tạo niềm tin, (2) cho khách xem dịch vụ, giá, (3) **tư vấn và đặt lịch** (quan trọng nhất), (4) giảm việc tay cho hai người vận hành.
 - Chỉ số cần đo được trong trang quản trị: số yêu cầu đặt lịch, tỉ lệ xác nhận, tỉ lệ đến khám, tỉ lệ vắng, thời gian phản hồi chat, nguồn khách (UTM).
@@ -135,14 +140,15 @@ Máy không thể tự bảo đảm dịch đúng tuyệt đối, nên bảo đ�
 
 | Token | Màu | Dùng cho |
 |---|---|---|
-| `navy` | `#0B2E4A` | Tiêu đề, chân trang (hình ảnh người bác sĩ) |
-| `primary` | `#0A6E85` | Nút, liên kết (xanh y tế) |
-| `mint` | `#DDF4EF` | Nền khối nhẹ (nha khoa, sạch) |
-| `accent` | `#B8442B` | **Chỉ** nút hành động chính "Đặt lịch" |
-| `surface` | `#F7FBFC` | Nền trang |
+| `aqua` | `#20B8D0` | Aqua Blue chủ đạo, viền ảnh, dải màu và điểm nhấn. Chữ trên Aqua dùng text |
+| `ocean` | `#009FC4` | Ocean Blue bổ trợ, nét nhận diện và phân cách |
+| `surface` | `#FFFFFF` | Nền chính, chữ trên nút Đặt lịch |
+| `ice` | `#EAF8FC` | Nền xanh băng cho lời mời, khối thông tin và chân trang |
+| `deep` | `#00758B` | Deep Cyan cho nền Đặt lịch, liên kết, chữ và viền Chat tư vấn |
 | `text` / `muted` | `#12232E` / `#4A606C` | Chữ |
 | success / warning / danger | `#18794E` / `#8A5A00` / `#B3261E` | Trạng thái |
 
+- GĐ1 đã duyệt Ocean Fresh Healthcare, chọn hướng B tại [360](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-283) và [1280](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524). Giữ hình ảnh trong trẻo, tránh thiên xanh lá, bỏ đỏ đất và nền navy đậm. Không dùng Aqua hoặc Ocean làm chữ thường trên trắng. Nút Deep Cyan chữ trắng có tương phản 5,36:1. Kiểm từng cặp màu và trạng thái, màu báo trạng thái đi kèm nhãn. Các bước khám phá và chọn concept ở mục 10.1 đã thực hiện, tiếp tục từ bước 4. Không thay đổi quy tắc nghiệp vụ hay các mốc duyệt.
 - Phông: **Be Vietnam Pro** (vi, en), **Noto Sans SC** (zh), tự host, chỉ tải phần cần.
 - Lưới 8px, bo góc 12-16px cho thành phần cần bo (không bắt mọi khối đều là card), bóng rất nhẹ, khoảng trắng rộng. Một bộ icon nét đồng nhất. Hiệu ứng ngắn (150-250ms), tôn trọng `prefers-reduced-motion`.
 - **Ảnh thật** của phòng khám và bác sĩ. Khi chưa có: khung giữ chỗ có nhãn, hoặc hình minh họa trung tính; không dùng ảnh người lạ giả làm bác sĩ hay bệnh nhân.
