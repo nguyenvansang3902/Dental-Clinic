@@ -194,3 +194,11 @@ erDiagram
 - users có OWNER hoặc ASSOCIATE. staff tách nghiệp vụ xếp lịch khỏi tài khoản. audit_logs chỉ thêm sự kiện tối thiểu, không lưu nguyên nội dung nhạy cảm. settings gồm cấu hình phòng khám, trạng thái trực và giới hạn vận hành, không chứa khóa. Đối chiếu lịch sử lịch và tin nhắn để tính yêu cầu, tỷ lệ xác nhận/đến/vắng, thời gian phản hồi và nguồn có đồng ý. Cần chốt mẫu số trước báo cáo.
 
 Đủ 22 bảng chính mục 14. Ba bảng bổ sung cho quan hệ người thực hiện, liên kết bí mật và chống gửi lặp là service_staff, appointment_links và booking_requests. Đã tạo 25 bảng theo [lược đồ Prisma](../prisma/schema.prisma), kiểm hai chỉ mục chống trùng ở GĐ2. GĐ4 sẽ kiểm giao dịch và cạnh tranh đồng thời.
+
+## Bổ sung GĐ3 · Xác thực
+
+[Migration 202612150002_identity](../prisma/migrations/202612150002_identity/migration.sql) bổ sung hai bảng, nâng tổng số bảng nghiệp vụ và hệ thống từ 25 lên 27. Giữ quan hệ đã duyệt của lịch hẹn.
+
+- Mỗi user có nhiều login_challenges dùng cho bước sau mật khẩu. Chỉ lưu mã băm có khóa, phiên bản xác thực, hạn và thời điểm đã dùng. Khóa TOTP khi thiết lập được mã hóa và xóa khỏi lần thử khi hoàn tất.
+- Mỗi user có nhiều recovery_codes chỉ lưu HMAC và thời điểm đã dùng. Xác thực thiết bị mới bằng mã khôi phục sẽ thay bộ mã sau khi hoàn thành.
+- users thêm trạng thái khóa tạm, lần TOTP gần nhất, phiên bản xác thực, mốc hết hạn mật khẩu tạm và chỉ mục duy nhất cho tài khoản chủ đầu tiên. sessions thêm thời điểm tạo, lần hoạt động cuối và mã thiết bị đã băm. audit_logs dùng quyền chỉ đọc và thêm cho ứng dụng.

@@ -1,6 +1,6 @@
 # Vươn Tầm Smile · Thiết kế và đối chiếu giao diện
 
-[Ba màn hình GĐ2](../XEM-GD2.html) · [Kết quả kiểm thử](KIEM_TRA_GD2.md) · [Đối chiếu GĐ2](#đối-chiếu-gđ2)
+[Truy cập quản trị GĐ3](../XEM-GD3.html) · [Ba màn hình GĐ2](../XEM-GD2.html) · [Kết quả kiểm thử](KIEM_TRA_GD2.md) · [Đối chiếu GĐ2](#đối-chiếu-gđ2)
 
 **15/12/2026 · Bản 0.4 đã duyệt.** Đã duyệt bảng màu Ocean Fresh Healthcare và chọn B · Human-centered Boutique. Bác sĩ **Văn Thành Lâm** là bác sĩ chính kiêm chủ phòng khám. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch.
 
@@ -139,3 +139,23 @@ Mỗi liên kết “Đạt” dẫn đến ảnh thực tế chụp trong Chrom
 - **Hôm nay** ưu tiên nút xác nhận toàn chiều rộng trên điện thoại, tách thao tác báo khách. Trạng thái trực có trong trình đơn riêng của bác sĩ. Minh họa lịch trống bằng địa chỉ riêng. Không thêm quyền hay đổi luồng nghiệp vụ.
 - **Dùng chung** khai báo màu và khoảng cách trong [CSS và Tailwind](../src/app/globals.css), [bố cục mẫu](../src/app/workspace.css), [quản trị](../src/app/quan-tri/admin.css). Màu chữ chính dùng tên ink. Tự phục vụ Be Vietnam Pro, Noto Sans SC và cờ SVG. Biểu tượng thao tác [Lucide](LICENSE-Lucide.txt). Nút, menu và hộp thoại Radix được định kiểu riêng. Hiệu ứng 180 ms, tắt khi giảm chuyển động. Độ rộng 640, 768, 960 và 1140 px điều chỉnh cột và điều hướng giữa các mẫu.
 - **Đã sửa** tên truy cập của lựa chọn ngôn ngữ trên điện thoại, giữ tiêu điểm sau khi đổi ngày và liên kết báo lỗi với trường nhập. [Kết quả và giới hạn kiểm](KIEM_TRA_GD2.md) ghi rõ phạm vi. Không có đề xuất thay đổi lớn về thương hiệu, bố cục chính hoặc nghiệp vụ.
+
+## Đối chiếu GĐ3
+
+**15/12/2026 · Bản 0.3.0 · Chờ nghiệm thu.** Bốn màn hình mới kế thừa [hệ thống thiết kế](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-315) và [bảng Hôm nay](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=22-315). Không có khung GĐ1 riêng cho bốn màn hình này. Phát triển trực tiếp bằng mã nguồn, không thay bố cục trang khách hoặc ghi đè thiết kế Figma. [Bộ ảnh tương tác](../XEM-GD3.html) dùng người dùng thử hoàn toàn giả. Bảng tài khoản và nhật ký là ảnh phần đầu trang.
+
+| Màn hình | Điện thoại | Máy tính bảng | Máy tính |
+|---|---|---|---|
+| Đăng nhập | [360 px](gd3/dang-nhap-360.png) | [768 px](gd3/dang-nhap-768.png) | [1280 px](gd3/dang-nhap-1280.png) |
+| Bảo mật | [360 px](gd3/bao-mat-360.png) | [768 px](gd3/bao-mat-768.png) | [1280 px](gd3/bao-mat-1280.png) |
+| Tài khoản | [360 px](gd3/tai-khoan-360.png) | [768 px](gd3/tai-khoan-768.png) | [1280 px](gd3/tai-khoan-1280.png) |
+| Nhật ký | [360 px](gd3/nhat-ky-360.png) | [768 px](gd3/nhat-ky-768.png) | [1280 px](gd3/nhat-ky-1280.png) |
+
+- Giữ ảnh bàn chải, khung Aqua lệch hai góc, nền Ice, đường cong SVG gợi nụ cười và nút Deep Cyan. Điện thoại dùng dải ảnh ngắn ở bước đầu, nhường chỗ cho mã xác thực ở bước sau. Nội dung tiếng Việt, phông Be Vietnam Pro. Thông tin đăng nhập không xuất hiện trong điều hướng khách.
+- Hôm nay có đường vào Tài khoản của tôi và Đăng xuất. Phần Bảo mật dùng danh sách thiết bị và hoạt động dễ quét. Chủ phòng khám có thêm Tài khoản và Nhật ký. Nút thêm bác sĩ phụ đặt trước danh sách để dễ tìm. Thao tác nhạy cảm cần nhập mật khẩu và mã mới. Dùng Radix cho hộp xác nhận, cho phép đóng bằng bàn phím.
+- [Playwright và axe](KIEM_TRA_GD3.md) đã chạy trên Chromium. Không phát hiện tràn ngang hoặc lỗi nghiêm trọng theo bộ thử tại ba độ rộng trên. Chưa kiểm trình đọc màn hình, điện thoại vật lý và trình duyệt khác.
+- Tạo phiên Figma MCP được nhưng lệnh đọc bảng 22:315 vẫn bị giới hạn. Thông báo nguyên văn dưới đây. Không nâng gói, không đổi quyền chia sẻ.
+
+```text
+You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: https://www.figma.com/files/team/1711805323509675412/all-projects?upgrade=mcp_rate_limit_paywall Use the whoami tool for more plan details. Learn more: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/
+```

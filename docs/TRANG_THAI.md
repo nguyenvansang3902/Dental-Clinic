@@ -1,3 +1,24 @@
+# Vươn Tầm Smile · GĐ3 chờ nghiệm thu
+
+**15/12/2026 · Người giao việc đã nghiệm thu GĐ2 và yêu cầu bắt đầu GĐ3.** Mốc `gd2-xong` tại `4fc5bc6`. Phần triển khai và tự kiểm GĐ3 đã xong trên máy phát triển. Chưa có mốc `gd3-xong` và chưa bắt đầu GĐ4.
+
+[Xem 12 ảnh GĐ3](../XEM-GD3.html) · [Đăng nhập](http://127.0.0.1:3105/quan-tri/dang-nhap) · [Hướng dẫn Windows](../README.md) · [Đối chiếu giao diện](THIET_KE.md#đối-chiếu-gđ3) · [Kết quả thực chạy](KIEM_TRA_GD3.md)
+
+## GĐ3 đã làm
+
+- Tách tài khoản MySQL xác thực khỏi tài khoản đọc mẫu và tài khoản migration. Có kho vts_checks riêng cho kiểm thử tự động. Các thay đổi dữ liệu chỉ bổ sung cấu trúc cần thiết. Không xóa dữ liệu cũ. Không tạo tài khoản chủ hoặc mật khẩu mặc định trên vts_demo.
+- Đăng nhập hai bước cho cả hai vai trò, bắt buộc liên kết ứng dụng xác thực. Có mã khôi phục dùng một lần, khóa tạm, quản lý phiên, đổi mật khẩu, quản lý tài khoản bác sĩ phụ và cảnh báo hoạt động. Chủ tạo tài khoản đầu tiên qua `create-owner` hoặc tệp Windows. Không có đăng ký công khai.
+- Kiểm quyền phía máy chủ ở cả trang và thao tác quản trị. Phần chủ gồm tài khoản, nhật ký chỉ thêm và xác minh lại thao tác nhạy cảm. Bác sĩ phụ chỉ có quyền nghiệp vụ được giao và bảo mật của mình. Màn Hôm nay vẫn là bản minh họa trong dev, nay phải đăng nhập.
+- Kiểm mã nguồn đạt 29/29, Playwright đạt 26/26, không phát hiện lỗi axe serious/critical trong các trạng thái đã quét. Build và kiểm bản build đạt. Không phát hiện lỗ hổng từ npm audit trong lần chạy. Kiểm dữ liệu và quyền ứng dụng đạt. Đã sửa và kiểm lại lỗi tên trường mã khôi phục.
+- Figma MCP vẫn giới hạn gói Starter. Không chỉnh tệp đã duyệt. Bốn màn hình mới do mã nguồn dựng theo Concept B và Ocean Fresh Healthcare. Có ảnh ở 360, 768, 1280 px.
+
+## Giới hạn và bước tiếp
+
+- Xem [các mặc định, giới hạn và việc chưa kiểm](HAN_CHE.md), [đối chiếu bảo mật](BAO_MAT_KIEM_TRA.md), [sự cố](SU_CO.md). Chưa kiểm điện thoại thật, lệnh tạo chủ trong môi trường thật, khôi phục dữ liệu hoặc triển khai công khai. Không dùng dữ liệu bệnh nhân.
+- Đợi người giao việc duyệt GĐ3. GĐ4 về đặt lịch chỉ triển khai sau nghiệm thu và có lệnh mới. Các câu hỏi vận hành ở [CAN_DIEN.md](CAN_DIEN.md) vẫn còn hiệu lực.
+
+---
+
 # Vươn Tầm Smile · GĐ2 đã nghiệm thu
 
 **15/12/2026 · Người giao việc đã nghiệm thu GĐ2 và yêu cầu bắt đầu GĐ3.**
@@ -12,7 +33,7 @@
 - Đã kiểm tra bằng Chromium, tự chỉnh khoảng cách và cắt ảnh, hỗ trợ bàn phím, cờ cạnh chữ, ba đồng ý độc lập, phân biệt xác nhận với đã báo khách. Đã lưu [đối chiếu Figma và khác biệt](THIET_KE.md#đối-chiếu-gđ2). Figma MCP vẫn báo giới hạn Starter, không sửa file đã duyệt.
 - [Đầu ra thật](KIEM_TRA_GD2.md) gồm check đạt 4 bài, Playwright 16 bài đạt, sáu lượt thử lại bàn phím đều đạt, axe không phát hiện lỗi serious/critical ở trạng thái đã quét, build và kiểm tra bản build đạt. Đã kiểm Admin trả 404 ở bản build. Chưa kiểm thiết bị và trình đọc màn hình thật. [Giới hạn](HAN_CHE.md) · [Bảo mật](BAO_MAT_KIEM_TRA.md) · [Việc cần chốt](CAN_DIEN.md).
 
-## Bước tiếp theo
+## Bước tiếp theo tại thời điểm giao GĐ2
 
 Ghi nhận nghiệm thu GĐ2, gồm giao diện và các tinh chỉnh đã báo cáo, tại mốc `gd2-xong`. Tiếp theo là GĐ3 gồm đăng nhập, TOTP, phân quyền và nhật ký. Không phát hành công khai.
 
