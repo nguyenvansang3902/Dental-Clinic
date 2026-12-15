@@ -1,0 +1,52 @@
+import { PrismaMariaDb } from "@prisma/adapter-mariadb";
+import { PrismaClient, type Prisma } from "../generated/prisma/client";
+export type Tx = Prisma.TransactionClient;
+const local = () =>
+  process.env.VTS_ENV === "local" && process.env.NODE_ENV !== "production";
+export const testing = () => local() && process.env.VTS_TEST === "1";
+export function authEnabled() {
+  if (local()) return true;
+  return (
+    process.env.VTS_ENV === "production" &&
+    process.env.NODE_ENV === "production" &&
+    Boolean(process.env.AUTH_DATABASE_URL) &&
+    /^https:\/\/[a-z0-9.-]+$/.test(process.env.AUTH_ORIGIN ?? "")
+  );
+}
+export function origin() {
+  if (!authEnabled()) throw Error("Not configured");
+  return local()
+    ? "http://127.0.0.1:" + (testing() ? "3107" : "3105")
+    : process.env.AUTH_ORIGIN!;
+}
+function create() {
+  if (!authEnabled()) throw Error("Not configured");
+  const qa = testing();
+  const password = qa ? process.env.CHECK_PASSWORD : process.env.AUTH_PASSWORD;
+  if (local() && !/^[a-f0-9]{64}$/.test(password ?? ""))
+    throw Error("Missing local configuration");
+  const options = local()
+    ? {
+        host: "127.0.0.1",
+        port: 33169,
+        user: qa ? "vts_check_id" : "vts_identity",
+        password,
+        database: qa ? "vts_checks" : "vts_demo",
+        cachingRsaPublicKey: "mysql-public.pem",
+        timezone: "Z",
+        connectionLimit: 6,
+      }
+    : process.env.AUTH_DATABASE_URL!;
+  return new PrismaClient({ adapter: new PrismaMariaDb(options) });
+}
+const pool = globalThis as typeof globalThis & { vtsIdentity?: PrismaClient };
+export function db() {
+  return (pool.vtsIdentity ??= create());
+}
+export async function disconnect() {await pool.vtsIdentity?.$disconnect()}
+export function atomic<T>(fn: (tx: Tx) => Promise<T>) {
+  return db().$transaction(fn, {
+    isolationLevel: "ReadCommitted",
+    timeout: 12000,
+  });
+}
