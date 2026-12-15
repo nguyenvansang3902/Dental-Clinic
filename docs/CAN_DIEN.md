@@ -1,6 +1,6 @@
 # Những việc cần chốt
 
-**Bây giờ chỉ cần chọn một hướng.** Xem [ba phương án](THIET_KE.md) rồi trả lời CHỌN CONCEPT A, CHỌN CONCEPT B hoặc CHỌN CONCEPT C. Có thể ghi thêm chi tiết muốn kết hợp. Các câu dưới đây để chốt dần, không cần gửi dữ liệu của bệnh nhân, bí mật hay mật khẩu.
+**Bây giờ cần xem bảng màu và chọn hướng.** Xem [ba phương án Ocean Fresh](THIET_KE.md). Có thể duyệt bảng màu riêng hoặc ghi cùng lựa chọn A, B hay C. Chọn hướng chưa tự động duyệt màu. Có thể ghi thêm chi tiết muốn kết hợp. Các câu dưới đây để chốt dần, không cần gửi dữ liệu của bệnh nhân, bí mật hay mật khẩu.
 
 ## Câu hỏi về cách phòng khám làm việc
 

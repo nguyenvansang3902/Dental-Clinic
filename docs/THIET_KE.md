@@ -1,40 +1,76 @@
-# Chọn hướng trang chủ
+# Ocean Fresh Healthcare
 
-GĐ1 · Khám phá v0.1 · 15/12/2026 · [Mở tệp Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT) · Chưa chọn concept, chưa duyệt thiết kế.
+GĐ1 · Bản thử v0.2 · 15/12/2026 · [Mở Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-213)
 
-**Đề xuất B** vì người chưa biết cần khám gì có thể bắt đầu từ điều mình lo, xem trước quy trình và chi phí hoặc hỏi bác sĩ. Nút đặt lịch vẫn ngay bên cạnh. Điểm cần cân nhắc là hướng này phụ thuộc chất lượng ảnh thật và có thể làm tăng số tin nhắn khi cả hai người đang điều trị. Vì thế cần hiện đúng trạng thái trực và để khách đặt lịch trực tiếp.
+**Chờ bạn duyệt bảng màu và chọn một hướng.** Trong ba bản thử này, mình nghiêng về **B** vì phần mở đầu hỏi đúng điều khách ngại nói khi đi khám. Khách có thể hỏi bác sĩ, xem chi phí hoặc đặt lịch ngay. Nếu muốn màu Aqua nổi bật nhất và khách quen tìm nhu cầu nhanh hơn, hãy xem C.
 
 ## Xem ba hướng cạnh nhau
 
-[Mở bảng điện thoại trên Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-859) · [Mở bảng máy tính trên Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-1543)
+[Mở bản điện thoại trong Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-213) · [Mở bản máy tính trong Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-446)
 
-![A, B, C trên điện thoại](figma/ABC-360.png)
+![Ba phương án Ocean Fresh trên điện thoại](figma/Ocean-Fresh-360.png)
 
-![A, B, C trên máy tính](figma/ABC-1280.png)
+![Ba phương án Ocean Fresh trên máy tính](figma/Ocean-Fresh-1280.png)
 
-| Hướng | Điện thoại | Máy tính | Khác biệt chính |
+| Hướng | Điện thoại | Máy tính | Điều nên nhìn thử |
 |---|---|---|---|
-| A · Editorial Healthcare | [360 · 2:864](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-864) | [1280 · 2:1548](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-1548) | Bắt đầu bằng câu chuyện bác sĩ, chữ nghiêng, nền xanh đậm, ảnh chân dung đặt lệch |
-| B · Human-centered Boutique | [360 · 2:1082](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-1082) | [1280 · 2:1723](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-1723) | Ảnh phòng khám lên trước, câu hỏi về nỗi lo, hai lối xem quy trình và chi phí |
-| C · Swiss Clinical | [360 · 2:1303](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-1303) | [1280 · 2:2014](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-2014) | Dải hành động, danh mục phân hàng đánh số, ảnh phụ ở cuối |
+| A · Editorial Healthcare | [360 · 11:225](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-225) | [1280 · 11:458](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-458) | Khoảng trắng, lời mời của bác sĩ và dải nước đón sáng. Bạn có tìm được hồ sơ bác sĩ sau khi đọc lời mở đầu? |
+| B · Human-centered Boutique | [360 · 11:283](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-283) | [1280 · 11:524](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524) | Nền xanh băng, khung ảnh lệch viền Aqua. Nếu còn lo về chi phí, bạn có thấy lối hỏi trước hoặc xem bảng giá? |
+| C · Swiss Clinical | [360 · 11:344](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-344) | [1280 · 11:590](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-590) | Dải Aqua lớn trên cùng và danh mục đánh số. Hãy thử tìm lối đặt lịch khi chưa biết cần khám gì. |
 
-Trong Figma, mở một liên kết trên và dùng Shift + 2 sau khi chọn khung để phóng vừa vùng chọn. Thử tìm chỗ bấm khi muốn hỏi trước, đặt lịch hoặc xem hôm nay có mở cửa. Đây là phần đầu trang tĩnh, chưa bấm qua bước kế tiếp được. Màu cam đất dành riêng cho Đặt lịch. “Nha khoa” là nhãn loại hình, hình răng và khung ảnh có nhãn chỉ để giữ chỗ.
+Mở đường dẫn đến từng khung rồi phóng to để xem chữ và nút. Đây là sáu khung đầu trang tĩnh. Nút chưa chuyển màn. “Nha khoa” là nhãn tạm, giờ mở cửa còn chờ điền. Bản cũ vẫn có ở [điện thoại](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-859) và [máy tính](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-1543).
 
-## So sánh để quyết định
+## So sánh trước khi chọn
 
 | Tiêu chí | A | B | C |
 |---|---|---|---|
-| Bản sắc | Dễ gắn với giọng kể bác sĩ | Gần gũi qua không gian và câu hỏi | Ngắn, rõ như bảng tra cứu |
-| Tin cậy | Cần chân dung, hồ sơ thật | Giải đáp nỗi lo trước khi hỏi thông tin | Quy trình chọn nhu cầu dễ đoán, ít chất cá nhân |
-| Tìm Đặt lịch và Chat | Cạnh nhau trên nền đậm | Cạnh câu hỏi, thêm Đặt lịch trên thanh đầu máy tính | Cùng dải với giờ khám, tách khỏi danh mục |
-| Điện thoại | Thông điệp trước, giờ ở thấp | Câu ngắn, ảnh chiếm phần đầu | Giờ ở trên, chọn theo từng dòng |
-| Tiếp cận | Tương phản cao, cần kiểm độ dễ đọc của chữ nghiêng | Hợp đoạn ngắn, tránh căn giữa đoạn dài | Dễ đọc lướt, cần kiểm dòng dài khi dịch |
-| Vận hành | Có thể dẫn về hồ sơ bác sĩ | Câu hỏi sẵn giảm hỏi lặp, cần báo bận | Phân luồng trực tiếp, ít bước tra cứu |
-| Mở rộng | Phù hợp bài viết chuyên môn | Hợp nội dung chuẩn bị trước khám | Hợp danh sách giá và màn quản trị |
+| Bản sắc | Giọng kể của bác sĩ và ảnh nước toàn chiều ngang | Ảnh đồ dùng quen thuộc và câu hỏi gần gũi | Nhịp chữ lớn, khối màu gọn, danh mục dễ quét |
+| Tạo tin cậy | Người đọc tìm hiểu bác sĩ từ lời mời | Trực tiếp gợi chuyện sợ đau và chi phí | Cho thấy rõ giờ và đường chọn nhu cầu |
+| Đặt lịch và chat | Cặp nút bên phải lời mở đầu | Ngay sau lời mời hỏi trước | Bên cạnh tiêu đề trên dải Aqua |
+| Điện thoại | Giờ nằm thấp hơn, nhường chỗ cho lời mở đầu | Ảnh và câu hỏi căn giữa, tiếp theo là chi phí và quy trình | Thấy giờ và các lựa chọn sớm nhất |
+| Tiếp cận | Cần thử đọc dòng nghiêng với người lớn tuổi | Giữ đoạn căn giữa ngắn, thử khi tăng cỡ chữ | Chữ tối trên Aqua, các dòng có số, nhãn và mũi tên |
+| Vận hành | Hướng khách tìm hiểu trước | Có thể tăng lượng chat, cần hiện rõ khi bận | Phân luồng bằng nhu cầu trước khi hỏi |
+| Mở rộng | Hợp hồ sơ bác sĩ và bài viết | Hợp thông tin cho người khám lần đầu | Hợp bảng giá và lịch quản trị |
 
-Đây là nhận định thiết kế, chưa có thử nghiệm với khách. Không tự chọn hướng hoặc phối hợp thay người duyệt.
+Nhận định thiết kế chưa được thử với người dùng. Chưa tự phối các hướng. Trên điện thoại cả ba cùng giữ thanh Gọi, Chat, Đặt lịch. Trên máy tính, Đặt lịch là nút đặc, Chat tư vấn nền trắng viền Deep Cyan. Không đổi luồng, quyền hạn hay quy tắc đặt lịch.
 
-## Căn cứ và giới hạn
+## Màu đang thử trong sáu khung
+
+| Màu | Mã | Cách dùng |
+|---|---|---|
+| Aqua Blue | #20B8D0 | Chủ đạo ở dải ảnh A, viền ảnh B, vùng chọn nhu cầu C |
+| Ocean Blue | #009FC4 | Nét nhận diện, dải màu phụ, đường phân cách |
+| Trắng | #FFFFFF | Nền chính và chữ trên nút Đặt lịch |
+| Xanh băng | #EAF8FC | Nền nhẹ cho lời mời và thông tin phụ |
+| Deep Cyan | #00758B | Nút Đặt lịch, chữ liên kết và viền chat |
+
+Giữ màu chữ trung tính #12232E và #4A606C từ đặc tả để đảm bảo khả năng đọc. Không có nền navy đậm hay nút đỏ đất trong bộ mới. Ảnh minh họa có màu tự nhiên. Các màu trạng thái nghiệp vụ không thuộc lần thử này.
+
+## Kết quả kiểm tra
+
+Đối chiếu [độ tương phản chữ theo W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) và [tương phản hình ảnh chức năng](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). Tính từ mã màu sRGB đọc lại trên Figma, so ngưỡng trước khi làm tròn. Cả bảy cặp chữ và nền trên hai bảng vượt 4,5:1 cho chữ thường.
+
+| Chữ | Nền | Tỷ lệ |
+|---|---|---|
+| Trắng | Deep Cyan, nút Đặt lịch | **5,36:1** |
+| Deep Cyan | Trắng | 5,36:1 |
+| Deep Cyan | Xanh băng | 4,93:1 |
+| #12232E | Aqua Blue | 6,76:1 |
+| #12232E | Trắng | 16,08:1 |
+| #12232E | Xanh băng | 14,81:1 |
+| #4A606C | Xanh băng | 6,08:1 |
+
+- Aqua và Ocean trên trắng lần lượt chỉ đạt 2,38:1 và 3,11:1 nên không dùng làm chữ thường trên trắng. Nút đặt lịch ở C trên máy tính có viền trắng 2 px để phân biệt nền xanh.
+- Hai bảng Figma có 57 và 74 lớp chữ, đều dùng Be Vietnam Pro. Sáu nút đặt lịch có kích thước 144 × 48 px ở điện thoại hoặc 168 × 56 px ở máy tính. Sau khi chỉnh viền, kiểm tra phần tử trong Auto Layout không thấy tràn khung. Đã nhìn lại hai ảnh kết xuất.
+- Đây là kiểm tra tĩnh bằng tiếng Việt. Chưa kiểm thao tác bàn phím, focus, trình đọc màn hình, axe, bản dịch và mọi trạng thái tương tác. Chưa kết luận toàn bộ website đạt WCAG AA.
+
+## Phạm vi và nguồn hình ảnh
+
+Bộ [mẫu thử tách riêng](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-159) dùng Auto Layout, không thay thế thành phần cũ, biến, Design System hay hai file đặc tả. Các mẫu giữ Be Vietnam Pro, chữ thân từ 16 px, khoảng cách theo lưới, màn nhỏ một cột và thanh hành động cao 80 px. Bản máy tính tổ chức nội dung theo từng hướng. Lề và khung ảnh sẽ được hoàn thiện theo hướng được chọn. Mốc 768 px, Noto Sans SC và thử chữ dài theo kế hoạch GĐ1 sau khi chọn.
+
+Ba ảnh trên [Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-697) chỉ minh họa cho thử nghiệm màu, không phải ảnh phòng khám. Ảnh A của [Tomi Saputra](https://unsplash.com/photos/rippling-turquoise-water-surface-with-sunlight-reflections-rLGN3WLGTKU), ảnh B của [The Humble Co.](https://unsplash.com/photos/blue-and-white-toothbrush-in-clear-glass-jar-cADflhZzgyo) và ảnh C của [Elena Giglia](https://unsplash.com/photos/turquoise-water-with-rippling-sunlight-jdwwGGTCe74) theo [giấy phép Unsplash](https://unsplash.com/license). Khi có ảnh thật cần kiểm quyền và bố cục lại. Chưa đổi quyền chia sẻ Figma.
+
+## Tham khảo luồng từ mốc v0.1
 
 Ngày 15/12/2026, Firecrawl đọc phần điều hướng, tiêu đề và nút của ba trang công khai, bật lọc dữ liệu cá nhân. Cả ba trả HTTP 200, mỗi trang dùng 5 tín dụng trong hạn mức sẵn có. Không gửi biểu mẫu hay đặt thử.
 
@@ -44,24 +80,11 @@ Ngày 15/12/2026, Firecrawl đọc phần điều hướng, tiêu đề và nút
 | [Nha khoa Kim](https://nhakhoakim.com/) | Có các nhóm bác sĩ, dịch vụ, bảng giá, kiến thức | Giữ các mục dễ tìm, đặt giá gần dịch vụ liên quan |
 | [Nha khoa Paris](https://nhakhoaparis.vn/) | Có đặt lịch hẹn, nhóm dịch vụ và bảng giá | Giữ lối đặt rõ, tránh danh mục dài ở đầu trang |
 
-Chưa xác minh các bước sau đăng nhập hay hiệu quả thực tế của các trang tham khảo. Không sao chép chữ, giao diện, hình hoặc thương hiệu. Khung giữ chỗ dùng [Health Icons](https://healthicons.org/) qua [Iconify](https://github.com/iconify/icon-sets/blob/master/json/healthicons.json), xem [giấy phép](LICENSE-HealthIcons.txt). Biểu tượng thao tác nét đơn từ Simple Design System trên Figma và [Feather](https://github.com/feathericons/feather) cho lịch, menu, kèm [giấy phép](LICENSE-Feather.txt).
+Chưa xác minh các bước sau đăng nhập hay hiệu quả thực tế của các trang tham khảo. Không sao chép chữ, giao diện, hình hoặc thương hiệu. Biểu tượng răng dùng [Health Icons](https://healthicons.org/) qua [Iconify](https://github.com/iconify/icon-sets/blob/master/json/healthicons.json), xem [giấy phép](LICENSE-HealthIcons.txt). Biểu tượng thao tác nét đơn từ Simple Design System trên Figma và [Feather](https://github.com/feathericons/feather) cho lịch, menu, kèm [giấy phép](LICENSE-Feather.txt).
 
-## Nền tảng chung của bản thử
+## Khi duyệt bảng màu và chọn hướng trong GĐ1
 
-- Màu theo mục 10. Navy #0B2E4A, primary #0A6E85, mint #DDF4EF, accent #B8442B, surface #F7FBFC, text #12232E, muted #4A606C. Thành công #18794E, cảnh báo #8A5A00, nguy hiểm #B3261E phải đi cùng chữ hoặc biểu tượng.
-- Be Vietnam Pro cho vi/en, Noto Sans SC cho zh-CN, tự lưu phông lúc triển khai. Chữ thân 16–20 px, nhãn phụ 14 px, tiêu đề chính 34–38 px trên điện thoại và 56–64 px trên máy tính. Lưới 8 px, bo 12–16 px. Giữ bóng rất nhẹ nếu cần. Chuyển động 150–250 ms, tôn trọng giảm chuyển động.
-- [Thành phần thử · 2:297](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-297) gồm nút Đặt lịch thường/gọn, Chat tư vấn trên nền sáng/tối, tên tạm, đầu trang nhỏ và thanh liên hệ. Dựng bằng Auto Layout. Chưa chốt hệ thống biến hay bộ biến thể hoàn chỉnh.
-- 360 px dùng một cột, lề 16 px, dưới cùng dành 80 px cho Gọi, Chat, Đặt lịch. 1280 px lề 64 px, hai vùng nội dung và thanh điều hướng. Dự kiến 768 px lề 32 px, thu menu, ưu tiên một cột khi chữ dài. Thanh cố định, vùng an toàn và bàn phím ảo cần kiểm ở bước sau.
-- Thứ tự bàn phím dự kiến đi từ bỏ qua điều hướng, đầu trang và ngôn ngữ đến hành động theo thứ tự đọc, nội dung, liên hệ. Hộp chat phải có nút đóng, trả focus. Tránh thanh nổi che vị trí focus.
-
-## Bằng chứng và phần chưa duyệt
-
-- Đã xuất hai bảng PNG từ Figma, xem lại sau khi thay biểu tượng lịch và menu. Sáu khung 360 × 800 và 1280 × 800. Kiểm tra 48 lớp chữ trên bảng nhỏ và 65 lớp trên bảng lớn đều dùng Be Vietnam Pro. Không phát hiện phần tử trong luồng Auto Layout vượt biên cha. Đây là kiểm tra bố cục mẫu tiếng Việt.
-- Tỷ lệ tương phản tính từ mã màu theo độ chói tương đối sRGB. Chữ surface trên accent đạt 5,17/1 và trên primary đạt 5,63/1. Navy trên surface đạt 13,40/1, primary trên mint đạt 5,10/1. Nút chính cao 48 hoặc 56 px. Đã thêm viền surface 2 px cho nút Đặt lịch trên nền navy của A (2:1578) vì hai nền chỉ đạt 2,59/1. Viền so với navy đạt 13,40/1. Chưa kết luận đạt WCAG 2.2 AA.
-- Chưa xác minh chính người giao việc đã mở được file. Không đổi quyền chia sẻ. Chưa có phiên bản duyệt hay ngoại lệ. Chưa có prototype hoặc tài khoản demo.
-
-## Sau khi chọn một hướng trong GĐ1
-
+- [ ] Sau khi người giao việc duyệt bảng màu, cập nhật hai file đặc tả và Design System. Ghi lại mốc duyệt. Chọn hướng và nghiệm thu là các quyết định riêng.
 - [ ] Chốt hệ thống thiết kế, biến, kiểu chữ và các thành phần chỉnh sửa được. Kiểm lại vùng chạm tối thiểu 44 px và tương phản cả khi focus.
 - [ ] Hoàn thiện Trang chủ, tối đa bốn bước Đặt lịch và biên nhận chờ, Hôm nay ở 360, 768, 1280 px.
 - [ ] Nối thử luồng đặt, chat khách, hộp chat bác sĩ và tạo lịch trong chat. Thể hiện tải, rỗng, lỗi, thành công, hết chỗ, chờ xác nhận và ba trạng thái trực.
