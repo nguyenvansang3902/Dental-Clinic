@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 const config: NextConfig = {
+  ...(process.env.VTS_TEST === "1" && process.env.NODE_ENV === "development"
+    ? {
+        distDir: ".next-checks",
+        typescript: { tsconfigPath: "tsconfig.checks.json" },
+      }
+    : {}),
+  serverExternalPackages: ["argon2", "@prisma/adapter-mariadb"],
   agentRules: false,
   experimental: { agentUpgrade: false },
   devIndicators: false,

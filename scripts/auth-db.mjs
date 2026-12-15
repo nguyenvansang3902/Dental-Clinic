@@ -1,0 +1,80 @@
+import { readFileSync, appendFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import { parse } from "dotenv";
+const env = parse(readFileSync(".env"));
+if (
+  process.env.NODE_ENV === "production" ||
+  env.VTS_ENV !== "local" ||
+  !/^mysql:\/\/vts_migrate:[a-f0-9]{64}@127\.0\.0\.1:33169\/vts_demo$/.test(
+    env.MIGRATION_URL,
+  )
+)
+  throw Error("Chỉ dùng cho Docker cục bộ của dự án.");
+function getKey(key) {
+  if (!Object.hasOwn(env, key)) {
+    env[key] = randomBytes(32).toString("hex");
+    appendFileSync(".env", "\n" + key + "=" + env[key] + "\n");
+  }
+  if (!/^[0-9a-f]{64}$/.test(env[key]))
+    throw Error("Kiểm tra cấu hình quyền nội bộ");
+  return env[key];
+}
+function runSql(sql) {
+  const result = spawnSync(
+    "docker",
+    [
+      "compose",
+      "exec",
+      "-T",
+      "mysql",
+      "sh",
+      "-c",
+      'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root',
+    ],
+    { input: sql, env: { ...process.env, ...env } },
+  );
+  if (result.status !== 0)
+    throw Error(
+      "Không thiết lập được quyền MySQL. Kiểm tra container của dự án.",
+    );
+}
+const testPass = getKey("CHECK_MIGRATOR");
+const main = getKey("AUTH_PASSWORD"),
+  qa = getKey("CHECK_PASSWORD");
+getKey("CHECK_ENC_V1");
+getKey("CHECK_MAC_V1");
+runSql(`CREATE DATABASE IF NOT EXISTS vts_checks CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE USER IF NOT EXISTS 'vts_checks_migrate'@'%' IDENTIFIED BY '${testPass}';
+GRANT ALL PRIVILEGES ON vts_checks.* TO 'vts_checks_migrate'@'%';`);
+const result = spawnSync(
+  process.execPath,
+  ["node_modules/prisma/build/index.js", "migrate", "deploy"],
+  {
+    env: {
+      ...process.env,
+      MIGRATION_URL:
+        "mysql://vts_checks_migrate:" +
+        testPass +
+        "@127.0.0.1:33169/vts_checks",
+    },
+    stdio: "inherit",
+  },
+);
+if (result.status !== 0)
+  throw Error("Chưa áp dụng được thay đổi vào kho kiểm thử.");
+for (const [name, user, password] of [
+  ["vts_demo", "vts_identity", main],
+  ["vts_checks", "vts_check_id", qa],
+]) {
+  const account = "'" + user + "'@'%'";
+  runSql(`CREATE USER IF NOT EXISTS ${account} IDENTIFIED BY '${password}';
+ GRANT SELECT,INSERT,UPDATE (failed,locked_until,invite_until,auth_version,password_hash,totp_enc,totp_step,active) ON ${name}.users TO ${account};
+ GRANT SELECT,INSERT,UPDATE (last_utc,revoked_utc) ON ${name}.sessions TO ${account};
+ GRANT SELECT,INSERT,UPDATE (used_utc,setup_enc) ON ${name}.login_challenges TO ${account};
+ GRANT SELECT,INSERT,UPDATE (used_utc) ON ${name}.recovery_codes TO ${account};
+ GRANT SELECT,INSERT ON ${name}.audit_logs TO ${account};`);
+}
+console.log(
+  "Đã cấp quyền xác thực tách biệt cho vts_demo và vts_checks. Nhật ký chỉ đọc và thêm.",
+);

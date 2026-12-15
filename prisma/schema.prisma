@@ -82,6 +82,14 @@ model User {
   role               Role
   password_hash      String
   totp_enc           Bytes?
+  totp_step          Int                @default(-1)
+  failed             Int                @default(0)
+  locked_until       DateTime?
+  invite_until       DateTime?
+  auth_version       Int                @default(0)
+  owner_key          String?            @unique @db.VarChar(16)
+  challenges         LoginChallenge[]
+  recovery           RecoveryCode[]
   active             Boolean            @default(false)
   created_utc        DateTime           @default(now())
   staff_profile      Staff?
@@ -347,10 +355,37 @@ model Session {
   conversation    Conversation? @relation(fields: [conversation_id], references: [id], onDelete: Restrict)
   token_hash      String        @unique @db.Char(64)
   scope           SessionScope
+  device_hash     String?       @db.Char(64)
+  created_utc     DateTime      @default(now())
+  last_utc        DateTime      @default(now())
   expires_utc     DateTime
   revoked_utc     DateTime?
 
+  @@index([user_id, scope, revoked_utc])
   @@map("sessions")
+}
+
+model LoginChallenge {
+  token_hash  String    @id @db.Char(64)
+  user_id     String    @db.Char(36)
+  user        User      @relation(fields: [user_id], references: [id], onDelete: Restrict)
+  version     Int
+  setup_enc   Bytes?
+  expires_utc DateTime
+  used_utc    DateTime?
+
+  @@index([user_id, expires_utc])
+  @@map("login_challenges")
+}
+
+model RecoveryCode {
+  code_hash String    @id @db.Char(64)
+  user_id   String    @db.Char(36)
+  user      User      @relation(fields: [user_id], references: [id], onDelete: Restrict)
+  used_utc  DateTime?
+
+  @@index([user_id, used_utc])
+  @@map("recovery_codes")
 }
 
 model PriceItem {
