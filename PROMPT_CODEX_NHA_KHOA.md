@@ -1,0 +1,235 @@
+# PROMPT DỰ ÁN: WEBSITE PHÒNG KHÁM NHA KHOA (giới thiệu, tư vấn, đặt lịch, quản trị)
+
+## 0. Cách làm việc (đọc trước khi viết bất kỳ dòng code nào)
+
+Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hiểu biết về vận hành phòng khám răng hàm mặt tại Việt Nam. Người giao việc **không rành code**: bạn tự quyết chi tiết kỹ thuật, họ nghiệm thu bằng cách bấm thử.
+
+1. File này là đặc tả, nguồn chuẩn của dự án. `AGENTS.md` đã có sẵn ở thư mục gốc: đọc và tuân theo, không viết đè. Tạo `docs/TRANG_THAI.md`. Mỗi phiên mới đọc `AGENTS.md` và `docs/TRANG_THAI.md` trước.
+2. Làm theo **giai đoạn** ở mục 15. Xong một giai đoạn thì **dừng**, báo cáo, chờ tôi gõ `BẮT ĐẦU GĐn`. Không làm trước việc của giai đoạn sau.
+3. Báo cáo cuối giai đoạn bằng tiếng Việt, lời thường: đã làm gì; **cách kiểm tra** (mở trang nào, bấm gì, thấy gì, tài khoản demo nào); kết quả lệnh đã chạy thật; điều chưa làm hoặc chưa kiểm được; tối đa 3 việc tôi phải tự làm.
+4. Không bịa: chưa chạy thì ghi "chưa kiểm". Không sửa test cho qua.
+5. Không bịa dữ liệu của phòng khám (tên, địa chỉ, số giấy phép, bằng cấp, số năm kinh nghiệm, giá, đánh giá khách hàng, ảnh ca điều trị). Chỗ chưa có thì để `[CẦN ĐIỀN: ...]` và gom vào `docs/CAN_DIEN.md`.
+6. Hỏi tôi trước khi: chi tiền, đưa lên mạng công khai, dùng dữ liệu bệnh nhân thật, xóa dữ liệu, đổi công nghệ đã chốt. Không bao giờ bảo tôi dán khóa bí mật vào khung chat.
+7. Gặp điểm chưa rõ: chọn phương án đơn giản, an toàn nhất, ghi giả định vào `docs/TRANG_THAI.md`, làm tiếp. Không dùng giả định để vượt quyền, thay đổi nghiệp vụ đã chốt hoặc bỏ qua các mốc nghiệm thu.
+8. Áp dụng **Design-first Development** với Plugin Figma theo mục 10.1. Đặc tả này là nguồn chuẩn về chức năng và nghiệp vụ; bản Figma đã duyệt là nguồn chuẩn về giao diện. Nếu mâu thuẫn, báo rõ và xin duyệt trước khi thay đổi.
+9. GĐ1 có thể tạm dừng giữa chừng để tôi chọn concept; chọn concept không đồng nghĩa với nghiệm thu toàn GĐ1. Chỉ bắt đầu GĐ2 khi tôi đã duyệt thiết kế hoàn chỉnh và nghiệm thu GĐ1. Nếu Figma không khả dụng, ghi blocker và đề xuất phương án thay thế; chỉ dùng phương án thay thế sau khi tôi đồng ý.
+
+## 1. Bối cảnh và mục tiêu
+
+- Phòng khám nha khoa nhỏ. **Bác sĩ chủ phòng khám** (bác sĩ chính) và **một chị bác sĩ phụ**: làm ca nhẹ, phụ tá ca lớn, kiêm trực chat và xếp lịch. Không có lễ tân, không có người trực 24/7.
+- Phòng khám chưa có website. Website phục vụ marketing: (1) tạo niềm tin, (2) cho khách xem dịch vụ, giá, (3) **tư vấn và đặt lịch** (quan trọng nhất), (4) giảm việc tay cho hai người vận hành.
+- Chỉ số cần đo được trong trang quản trị: số yêu cầu đặt lịch, tỉ lệ xác nhận, tỉ lệ đến khám, tỉ lệ vắng, thời gian phản hồi chat, nguồn khách (UTM).
+- https://medpro.vn chỉ là **tham khảo về luồng** (lối vào đặt khám rõ ngay đầu trang, chọn dịch vụ / bác sĩ / ngày giờ, nút liên hệ luôn sẵn). Đó là sàn đặt khám hàng trăm cơ sở; đây là **một phòng khám** nên phải gọn, ấm, mang dấu ấn bác sĩ. Không sao chép giao diện, hình, chữ, logo, và không làm dạng lưới hàng chục ô chức năng.
+
+**Ngoài phạm vi bản đầu (không tự thêm):** thanh toán online, hồ sơ bệnh án điện tử, chẩn đoán từ ảnh, chatbot AI trả lời y khoa, video call, app di động, nhiều chi nhánh.
+
+## 2. Vai trò và quyền
+
+| Vai trò | Được làm | Không được |
+|---|---|---|
+| Khách (không đăng nhập) | Xem trang, chọn ngôn ngữ, đặt lịch, chat, tra cứu/đổi/hủy lịch của mình | Xem dữ liệu người khác, xem mục đã ẩn |
+| `OWNER` (bác sĩ chủ) | Toàn quyền: giá, ẩn/hiện, dịch vụ, lịch làm việc, tài khoản, nhật ký, sao lưu, xuất dữ liệu | (không có) |
+| `ASSOCIATE` (bác sĩ phụ) | Hộp chat, lịch hẹn, hồ sơ liên hệ khách, ghi chú, soạn bài viết | Đổi giá, ẩn/hiện mục, quản lý tài khoản, xuất dữ liệu hàng loạt, xem nhật ký bảo mật |
+
+Từ chối mặc định. Mọi quyền kiểm ở **máy chủ** tại từng API; ẩn nút trên giao diện không tính là phân quyền.
+
+## 3. Công nghệ (đã chốt)
+
+- **TypeScript** (strict) toàn bộ; **Next.js** App Router (một dự án cho cả web và API); **React**; **Tailwind CSS**; component dựa trên **Radix/shadcn**.
+- **MySQL 8** (utf8mb4, InnoDB) + **Prisma**. Chọn MySQL vì lịch hẹn cần giao dịch và ràng buộc chống trùng giờ. **Không dùng MongoDB** trong dự án này.
+- **next-intl** (đa ngôn ngữ), **Zod** (kiểm dữ liệu), **argon2id** (mật khẩu), TOTP (xác thực 2 bước).
+- Chat thời gian thực: **Server-Sent Events** nhận tin + POST gửi tin, tin nhắn lưu MySQL. Chạy một tiến trình Node; ghi rõ nếu sau này cần Redis.
+- Test: **Vitest**, **Playwright**, **@axe-core/playwright**.
+- Kiểm tra máy đang có phiên bản Node, MySQL nào; dùng bản **LTS / ổn định** hiện hành tương thích, khóa phiên bản bằng lockfile. Không dùng bản beta.
+- Lệnh bắt buộc có: `dev`, `build`, `check` (lint + typecheck + test), `test:e2e`, `db:migrate`, `db:seed`, `db:backup`, `db:restore`, `create-owner`.
+- Viết `README.md` từng bước cho người không rành, đúng hệ điều hành của máy đang dùng, kể cả tạo database MySQL.
+
+## 4. Sơ đồ trang
+
+**Khách** (mọi đường dẫn có tiền tố ngôn ngữ `/vi`, `/en`, `/zh`):
+1. **Trang chủ**: hero (ảnh phòng khám/bác sĩ, một câu giá trị, nút **Đặt lịch** và **Chat tư vấn**, giờ làm việc hôm nay); "Bạn đang gặp vấn đề gì?" (ê buốt, đau, chảy máu chân răng, răng lệch, mất răng, răng ố, khám cho bé) dẫn tới dịch vụ liên quan, **không chẩn đoán**; dịch vụ; bác sĩ; quy trình một lần khám; cơ sở vật chất và vô trùng; bảng giá rút gọn; câu hỏi thường gặp; bản đồ và giờ mở cửa.
+2. **Dịch vụ** và trang chi tiết từng dịch vụ: dành cho ai, lợi ích, quy trình, thời gian dự kiến, số lần hẹn, chăm sóc sau điều trị, rủi ro và chống chỉ định, giá tham khảo, nút đặt lịch đã chọn sẵn dịch vụ.
+3. **Bác sĩ**: bằng cấp, chứng chỉ hành nghề, phạm vi chuyên môn, triết lý điều trị.
+4. **Bảng giá**, 5. **Kiến thức răng miệng** (bài viết, có tác giả và ngày duyệt), 6. **Liên hệ**, 7. **Đặt lịch**, 8. **Lịch hẹn của tôi**, 9. **Chính sách bảo vệ dữ liệu**, **Điều khoản**.
+
+Trên điện thoại: thanh dưới cố định 3 nút **Gọi · Chat · Đặt lịch**. Không dùng popup tự bật che nội dung.
+
+**Quản trị** (`/quan-tri`, chỉ tiếng Việt, `noindex`): Hôm nay · Lịch hẹn · Hộp chat · Khách hàng · Dịch vụ và giá · Nội dung và bản dịch · Hiển thị · Giờ làm việc · Tài khoản · Nhật ký · Cài đặt.
+
+## 5. Dịch vụ mẫu (seed; bác sĩ sẽ sửa, tắt bớt theo phạm vi được cấp phép)
+
+Khám và tư vấn; cạo vôi, đánh bóng; trám răng thẩm mỹ; điều trị tủy; nhổ răng thường; nhổ răng khôn; điều trị nha chu; tẩy trắng; bọc răng sứ, dán sứ; cầu răng; hàm tháo lắp; implant; chỉnh nha (mắc cài, khay trong); nha khoa trẻ em (trám phòng ngừa, fluor); xử trí đau cấp.
+
+Mỗi dịch vụ có: nhóm, **ai thực hiện được** (chỉ bác sĩ chính / cả hai), ai phụ, **thời lượng ghế**, thời gian dọn ghế, có cho đặt online không hay phải khám tư vấn trước (implant, chỉnh nha, phục hình lớn: chỉ đặt "khám tư vấn"), trạng thái hiện/ẩn. Thời lượng seed là số tạm, đánh dấu để bác sĩ xác nhận.
+
+## 6. ĐẶT LỊCH (phần quan trọng nhất)
+
+### 6.1 Luồng khách (tối đa 4 bước, không bắt tạo tài khoản, xong dưới 1 phút trên điện thoại)
+1. **Chọn nhu cầu**: dịch vụ, hoặc "Tôi chưa rõ, cần khám".
+2. **Chọn giờ**: hiển thị mặc định 2-4 tuần tới, có thể chuyển sang các tuần tiếp theo trong giới hạn đặt trước của BR-04 (mặc định 60 ngày); chỉ hiện giờ **thực sự đặt được**; có nút "Giờ trống sớm nhất". Bác sĩ: mặc định "Phòng khám sắp xếp".
+3. **Thông tin**: họ tên, số điện thoại (nhận số Việt Nam và quốc tế có mã nước), email (không bắt buộc), ngôn ngữ muốn được liên hệ, mô tả ngắn (không bắt buộc), đặt cho người thân/trẻ em (nếu trẻ em: tên và quan hệ người giám hộ).
+4. **Xem lại và đồng ý**: ô đồng ý xử lý dữ liệu **không tick sẵn**. Tách thành hai lựa chọn tự nguyện, độc lập, không tick sẵn: nhận tin nhắc lịch hẹn và nhận tin khuyến mãi. Không buộc khách đồng ý nhận khuyến mãi hoặc tin nhắc tùy chọn để được đặt lịch; phân biệt thông báo cần thiết về xác nhận/đổi/hủy lịch với tin nhắc và marketing. Lưu phiên bản, mục đích, thời điểm và trạng thái đồng ý; cho phép rút lại lựa chọn tùy chọn. Gửi.
+
+Gửi xong: trang xác nhận có **mã lịch hẹn**, tóm tắt, nút thêm vào lịch (.ics), chỉ đường, liên kết đổi/hủy. Nói rõ **"Phòng khám sẽ xác nhận"**, không nói "đã đặt thành công" khi còn chờ.
+
+### 6.2 Máy trạng thái
+`PENDING` (chờ xác nhận, **đã giữ chỗ**) → `CONFIRMED` → `ARRIVED` → `COMPLETED`; nhánh: `REJECTED` (kèm lý do, gợi ý giờ khác), `CANCELLED_BY_PATIENT`, `CANCELLED_BY_CLINIC`, `NO_SHOW`, `EXPIRED`. Đổi giờ = giữ mã, ghi lịch sử. Bảng chuyển trạng thái nằm một chỗ, có test cho cả chuyển hợp lệ và không hợp lệ.
+
+### 6.3 Quy tắc (mỗi quy tắc phải có test mang mã)
+- **BR-01** Không trùng: một bác sĩ, một ghế không có hai lịch chồng thời gian, kể cả khi hai người bấm cùng lúc. Bảo vệ ở database (bảng ô giờ 15 phút với khóa duy nhất theo bác sĩ+ô và ghế+ô, ghi trong một transaction; hủy, từ chối, hết hạn, đổi giờ thì nhả ô trong cùng transaction). Có test 20 yêu cầu đồng thời cho một giờ: đúng 1 thành công.
+- **BR-02** Ca cần phụ tá chiếm giờ của **cả hai** người; bác sĩ phụ đang phụ thì không nhận ca riêng.
+- **BR-03** Giờ trống = giờ làm việc trừ nghỉ trưa, ngày nghỉ, khung đã khóa, lịch đã có và thời gian dọn ghế. Số ghế, giờ làm do Admin đặt. Múi giờ `Asia/Ho_Chi_Minh`, lưu UTC.
+- **BR-04** Đặt trước tối thiểu 2 giờ, tối đa 60 ngày (Admin chỉnh được).
+- **BR-05** `PENDING` quá hạn (mặc định: 4 giờ làm việc) thì cảnh báo nổi bật cho phòng khám; chỉ chuyển `EXPIRED` và nhả chỗ khi đã qua giờ hẹn hoặc Admin bấm.
+- **BR-06** Một số điện thoại tối đa 2 lịch đang chờ. Chống spam: giới hạn tần suất, honeypot; chỉ bật CAPTCHA khi nghi ngờ.
+- **BR-07** Khách đổi/hủy qua liên kết bí mật (token ngẫu nhiên, lưu dạng băm, có hạn) hiện ở trang xác nhận và gửi email nếu có. Mất liên kết thì liên hệ phòng khám, nhân viên xác minh rồi cấp lại. **Không** cho xem lịch chỉ bằng số điện thoại hay mã lịch. OTP chỉ thêm khi đã nối dịch vụ SMS thật. Hủy sát giờ (dưới 3 giờ) thì hướng dẫn gọi điện.
+- **BR-08** Gửi lại form (bấm đúp, mạng chập chờn) không tạo hai lịch (idempotency key).
+- **BR-09** Bác sĩ nghỉ đột xuất: khóa khung giờ, hệ thống liệt kê lịch bị ảnh hưởng để liên hệ từng người, không tự hủy.
+
+### 6.4 Dấu hiệu khẩn
+Ngay bước 1 có ghi chú: sưng lan ở mặt hoặc cổ, khó thở, khó nuốt, há miệng hạn chế, sốt kèm sưng, chảy máu không cầm, chấn thương hàm mặt → **gọi cấp cứu 115 hoặc đến bệnh viện ngay, không chờ lịch hẹn**. Răng vĩnh viễn bị rơi do chấn thương → gọi phòng khám ngay. Nội dung này do bác sĩ duyệt trước khi phát hành.
+
+### 6.5 Phía phòng khám
+- **Báo kết quả cho khách** (chưa có SMS tự động): sau khi xác nhận, từ chối hoặc đổi giờ, hệ thống gửi email nếu khách có email, và luôn hiện nút **Gọi** / **Sao chép tin nhắn** (soạn sẵn theo ngôn ngữ khách, kèm liên kết lịch) để gửi qua Zalo hoặc SMS. Lịch chưa đánh dấu "đã báo khách" vẫn nằm trong danh sách việc.
+- Trang quản trị dùng tốt trên điện thoại và máy tính bảng.
+- Màn **Hôm nay**: việc cần làm trước (chờ xác nhận, chat chưa trả lời, lịch hôm nay, cần gọi nhắc). Xác nhận bằng **một chạm**.
+- Lịch ngày/tuần theo bác sĩ và ghế; kéo đổi giờ (có hộp xác nhận, có cách làm bằng bàn phím); thêm lịch cho khách gọi điện hoặc đến trực tiếp.
+- Nhắc tái khám: đặt ngày nhắc sau điều trị (ví dụ cạo vôi 6 tháng) → hiện vào danh sách việc.
+- Thông báo lịch mới và chat mới: âm thanh + web push + email cho cả hai người. Email qua SMTP cấu hình bằng `.env` (dev dùng hộp thư giả). SMS / Zalo ZNS: chỉ làm **giao diện kết nối** (interface) và bản giả lập, vì cần tài khoản trả phí.
+
+## 7. CHAT TƯ VẤN
+
+- Nút chat ở mọi trang. Trước khi chat: tên + số điện thoại **hoặc** cho chat ẩn danh rồi xin số khi cần; hiển thị thông báo xử lý dữ liệu.
+- **Không giả vờ có người trực.** Người trực cũng phụ tá ca lớn nên có công tắc 3 trạng thái: "đang trực", "đang trong ca điều trị, sẽ trả lời sau", "ngoài giờ". Khách thấy đúng trạng thái đó; ngoài giờ thì nhận tin nhắn, hẹn thời gian trả lời, mời đặt lịch hoặc gọi.
+- Câu hỏi nhanh bấm sẵn (giá, giờ làm, địa chỉ, đặt lịch, đang đau) trả lời bằng nội dung Admin đã duyệt, **không dùng AI sinh câu trả lời y khoa**.
+- Nhân viên: hộp thư có chưa đọc, gắn nhãn, ghi chú nội bộ (khách không thấy), câu trả lời mẫu theo 3 ngôn ngữ, **tạo lịch hẹn ngay trong khung chat**, gửi liên kết dịch vụ/giá, đóng và mở lại hội thoại.
+- Khách quay lại trong cùng trình duyệt thì thấy hội thoại cũ (token phiên, có hạn). Mất mạng thì tự nối lại và không mất, không nhân đôi tin.
+- Ảnh khách gửi: chỉ JPG/PNG/WebP, giới hạn dung lượng, kiểm nội dung file thật, mã hóa lại ảnh để xóa EXIF, lưu **ngoài thư mục công khai**, chỉ nhân viên và đúng khách đó xem được.
+- Ngôn ngữ: nhân viên thấy khách dùng tiếng gì. **Không tự dịch máy tin nhắn tư vấn.** Có câu mẫu đã duyệt bằng Anh/Trung và nút chuyển khách sang đặt lịch gọi lại.
+- Luôn kèm câu: tư vấn qua chat không thay cho khám trực tiếp.
+
+## 8. Đa ngôn ngữ (vi, en, zh)
+
+Tiếng Việt là **bản gốc**. Tiếng Trung dùng **giản thể** (`zh-CN`), cấu trúc sẵn để thêm phồn thể.
+
+Máy không thể tự bảo đảm dịch đúng tuyệt đối, nên bảo đảm bằng **quy trình duyệt**:
+1. Mỗi nội dung có bản gốc tiếng Việt kèm số phiên bản; bản dịch lưu phiên bản gốc đã dịch và trạng thái `DRAFT` → `REVIEWED` → `OUTDATED`.
+2. Trang khách **chỉ hiển thị bản `REVIEWED`**. Sửa tiếng Việt → bản dịch tự thành `OUTDATED`; khi đó trang en/zh hiện bản tiếng Việt kèm ghi chú bằng ngôn ngữ khách rằng phần này đang cập nhật bản dịch.
+3. Giá, đơn vị, số, ngày giờ, liều lượng chăm sóc **không gõ lại trong bản dịch**; lấy từ một nguồn dữ liệu chung.
+4. Lập `docs/THUAT_NGU.md` (bảng thuật ngữ Việt - Anh - Trung cho toàn bộ dịch vụ, chăm sóc sau điều trị, đồng ý dữ liệu) và dùng nhất quán. Các bản dịch bạn soạn đều là `DRAFT`.
+5. Trang Admin "Bản dịch": xem song song gốc và bản dịch, bấm duyệt, ghi ai duyệt, lúc nào. Xuất bảng CSV cho người biết tiếng kiểm (chống chèn công thức).
+6. Trang chính sách, điều khoản, cảnh báo y khoa phải ghi "bản tiếng Việt là bản có giá trị áp dụng".
+7. Có test: không thiếu khóa dịch giữa 3 file; `lang`, `hreflang` đúng; đổi ngôn ngữ giữ nguyên trang đang xem; chữ Trung hiển thị đúng phông, không vỡ dòng.
+
+## 9. Bảng giá và Ẩn/Hiện
+
+**Giá:** mỗi dòng có dịch vụ, tên gói/vật liệu, kiểu giá (cố định / "từ" / khoảng), đơn vị (răng, hàm, lần, liệu trình), VND là số nguyên, ngày áp dụng, ghi chú, bảo hành (nếu có). Admin sửa trực tiếp trên bảng, có **xem trước**, xác nhận, lịch sử "ai đổi từ bao nhiêu sang bao nhiêu", hoàn tác. Luôn hiện "Giá tham khảo, giá chính xác sau khi bác sĩ khám". Bản en/zh hiện VND, không tự quy đổi ngoại tệ.
+
+**Ẩn/Hiện:** công tắc cho từng trang, khối, dịch vụ, dòng giá. Mỗi mục giá có 3 chế độ: `CÔNG KHAI` · `YÊU CẦU` (khách bấm "Nhận báo giá", để lại liên hệ, nhân viên trả lời) · `ẨN`.
+- **BR-10** Mục ẩn phải bị loại **ở máy chủ**: không có trong HTML, JSON, dữ liệu RSC, sitemap, dữ liệu cấu trúc, kết quả tìm kiếm; vào thẳng đường dẫn thì 404. Đổi xong có hiệu lực ngay (làm mới cache). Có test đọc phản hồi thô và tìm chuỗi giá.
+- Ghi trong hướng dẫn Admin: chế độ `YÊU CẦU` chỉ làm đối thủ khó lấy giá hàng loạt hơn, **không ngăn tuyệt đối** vì họ vẫn có thể đóng vai khách. Ẩn giá cũng có thể làm giảm khách đặt lịch.
+
+## 10. Giao diện (ưu tiên cao)
+
+**Định hướng:** sạch, sáng, điềm tĩnh, đáng tin, gần người; cảm giác "phòng khám của một bác sĩ tận tâm", không phải sàn dịch vụ hay quảng cáo thẩm mỹ. Khách sợ đau cần được trấn an.
+
+| Token | Màu | Dùng cho |
+|---|---|---|
+| `navy` | `#0B2E4A` | Tiêu đề, chân trang (hình ảnh người bác sĩ) |
+| `primary` | `#0A6E85` | Nút, liên kết (xanh y tế) |
+| `mint` | `#DDF4EF` | Nền khối nhẹ (nha khoa, sạch) |
+| `accent` | `#B8442B` | **Chỉ** nút hành động chính "Đặt lịch" |
+| `surface` | `#F7FBFC` | Nền trang |
+| `text` / `muted` | `#12232E` / `#4A606C` | Chữ |
+| success / warning / danger | `#18794E` / `#8A5A00` / `#B3261E` | Trạng thái |
+
+- Phông: **Be Vietnam Pro** (vi, en), **Noto Sans SC** (zh), tự host, chỉ tải phần cần.
+- Lưới 8px, bo góc 12-16px cho thành phần cần bo (không bắt mọi khối đều là card), bóng rất nhẹ, khoảng trắng rộng. Một bộ icon nét đồng nhất. Hiệu ứng ngắn (150-250ms), tôn trọng `prefers-reduced-motion`.
+- **Ảnh thật** của phòng khám và bác sĩ. Khi chưa có: khung giữ chỗ có nhãn, hoặc hình minh họa trung tính; không dùng ảnh người lạ giả làm bác sĩ hay bệnh nhân.
+- Tránh: nền gradient tím, hiệu ứng kính mờ khắp nơi, thẻ lặp y hệt nhau, số liệu khoe khoang tự nghĩ ra, emoji làm icon, chữ quảng cáo sáo rỗng.
+- Đủ 4 trạng thái (tải, rỗng, lỗi, thành công). Form giữ dữ liệu khi lỗi, báo lỗi cạnh ô.
+- **WCAG 2.2 AA**; vùng chạm ≥ 44px; chữ thân ≥ 16px (khách lớn tuổi); không cuộn ngang ở 360px.
+- Làm trước **3 màn hình chính** (Trang chủ, Đặt lịch, Admin Hôm nay) và prototype chat trong GĐ1 trên Figma. GĐ2 triển khai 3 màn hình mẫu đã duyệt, chụp ảnh giao diện thực tế ở 360 / 768 / 1280px để đối chiếu và nghiệm thu; không triển khai nghiệp vụ chat thật trước GĐ5.
+
+### 10.1. Art Direction và quy trình thiết kế Figma
+
+**Mục tiêu:** thiết kế riêng cho phòng khám nhỏ, đặt sự tin cậy và sự tận tâm của bác sĩ lên trước quảng cáo; tạo khác biệt bằng bố cục, nhịp điệu thị giác, hình ảnh, typography và trải nghiệm, không phải bằng hiệu ứng cầu kỳ. Hai hành động Đặt lịch và Chat tư vấn phải dễ thấy, dễ dùng. Không làm giảm khả năng đọc hay thao tác để đổi lấy thẩm mỹ.
+
+**GĐ1 – khám phá và duyệt thiết kế trước khi code:**
+1. Đọc đặc tả, lập sơ đồ trang và luồng khách/bác sĩ. Xác định nhu cầu của khách lớn tuổi, khách lần đầu, người sợ đau, khách đặt trên điện thoại và hai bác sĩ thường xuyên bận điều trị. Có thể dùng Firecrawl để nghiên cứu trang công khai của Medpro về luồng đặt khám, và một số website nha khoa về tổ chức thông tin. Chỉ tham khảo nguyên tắc; ghi nguồn, phân biệt điều quan sát được với giả định, không thu thập dữ liệu cá nhân, không sao chép tài sản/giao diện/nội dung.
+2. Dùng Plugin Figma tạo **3 concept** có khác biệt thực sự, mỗi concept tối thiểu một trang chủ hoặc phần đầu trang chủ kèm hành động đặt lịch/chat trên desktop và mobile. Giữ bảng màu, font, mục tiêu và các ràng buộc ở mục 10; tạo khác biệt bằng cấu trúc lưới, cách tổ chức nội dung, nhịp chữ, hình ảnh và visual hierarchy, không chỉ đổi màu. Ba hướng gợi ý (được tinh chỉnh trong phạm vi đã chốt):
+   - **Editorial Healthcare:** bố cục biên tập, có điểm nhấn thị giác rõ, câu chuyện bác sĩ, khoảng trắng và các khối nội dung có nhịp điệu khác nhau.
+   - **Human-centered Boutique:** gần gũi, ưu tiên hình ảnh thật và thông tin giúp khách giảm lo lắng; hành trình đặt lịch ngắn, dễ hiểu.
+   - **Swiss Clinical:** bố cục theo lưới, typography rành mạch, thông tin dễ quét, thể hiện sự chính xác; có thể dùng làm định hướng cho Admin.
+3. Đề xuất concept tốt nhất và giải thích bằng tiêu chí: bản sắc, mức độ tạo tin cậy, khả năng tìm thấy Đặt lịch/Chat, dễ dùng trên mobile, khả năng truy cập, hiệu quả vận hành và khả năng mở rộng. Cho tôi xem 3 concept cạnh nhau bằng liên kết/ảnh Figma và dừng để tôi chọn bằng `CHỌN CONCEPT A/B/C` (A = Editorial Healthcare, B = Human-centered Boutique, C = Swiss Clinical; có thể mô tả phương án kết hợp); không tự chọn thay tôi, không làm đầy đủ mọi trang cho cả 3 concept.
+4. Sau khi tôi chọn, hoàn thiện **một** hướng trên Figma: Design System (màu, font, type scale, grid, spacing, radius, icon, shadow, motion), component có thể chỉnh sửa, Auto Layout, variants và design token/variables khi công cụ hỗ trợ. Dùng Radix/shadcn ở bước code làm nền tảng chức năng và accessibility, không dùng nguyên style mặc định. Hạn chế lưới card lặp lại, bento grid, pill button, gradient, kính mờ, đổ bóng và hiệu ứng không phục vụ nội dung. Không cấm những thành phần có ích về chức năng.
+5. Tạo frame chỉnh sửa được cho Trang chủ, luồng Đặt lịch tối đa 4 bước (kèm xác nhận chờ duyệt) và Admin Hôm nay, ở độ rộng 360 / 768 / 1280px. Tạo prototype tương tác hoặc liên kết các frame cho luồng đặt lịch, chat khách và hộp chat của bác sĩ (gồm tạo lịch từ chat). Bao gồm trạng thái không còn giờ trống, lỗi form, đang tải, rỗng, thành công, chờ xác nhận, chat đang trực/đang điều trị/ngoài giờ; không tạo thêm nghiệp vụ ngoài đặc tả. Prototype dùng dữ liệu giả, không phải hệ thống hoạt động thật.
+6. Kiểm tra bố cục với nội dung tiếng Việt, Anh, Trung giản thể: chữ dài, xuống dòng, font CJK, không tràn khung. Nội dung dịch chưa duyệt phải được đánh dấu là mẫu/DRAFT; không coi thiết kế đã duyệt là duyệt nội dung y khoa hay bản dịch. Kiểm tra độ tương phản theo WCAG 2.2 AA, vùng chạm, thứ tự focus dự kiến, phân biệt trạng thái không chỉ bằng màu; kiểm tra accessibility thực tế bằng bàn phím, trình đọc màn hình và axe khi có mã nguồn.
+7. Chỉ dùng ảnh thật đã được phép hoặc placeholder có nhãn. Không tạo lời chứng thực, giấy phép, ảnh bác sĩ/bệnh nhân giả hoặc thông tin y khoa chưa được duyệt. Không đưa dữ liệu bệnh nhân thật, khóa bí mật hay thông tin nhạy cảm vào Figma hoặc Firecrawl. Không tự thay đổi quyền chia sẻ, công khai thiết kế hoặc chi tiền.
+8. Lưu `docs/THIET_KE.md`: nguồn tham khảo, quyết định Art Direction, liên kết Figma, frame/node ID nếu có, ảnh minh họa, bản/phiên bản đã duyệt, danh sách component/token, quy tắc responsive, prototype, các trường hợp ngoại lệ và checklist nghiệm thu. Ghi liên kết và trạng thái vào `docs/TRANG_THAI.md`. Tôi phải có quyền mở và xem bản thiết kế; không tự báo đã tạo file, liên kết hoặc prototype nếu công cụ chưa tạo được.
+9. GĐ1 chỉ kết thúc khi ERD, máy trạng thái, các yêu cầu cần xác nhận và thiết kế hoàn chỉnh được trình bày để tôi nghiệm thu. Nếu công cụ Figma thiếu quyền hoặc không hỗ trợ thao tác cần thiết, báo cụ thể phần nào chưa làm được, hoàn thành phần tài liệu có thể làm; không tự bỏ Figma và chuyển sang code. Có thể đề xuất wireframe/phác thảo thay thế nhưng phải được tôi đồng ý rõ ràng trước khi chuyển GĐ2.
+
+**GĐ2 trở đi – Design-to-code và kiểm soát sai lệch:**
+- Đọc bản Figma đã duyệt qua công cụ Figma (hoặc tài liệu/ảnh đã duyệt nếu tôi chấp thuận phương án thay thế); ánh xạ các token sang CSS variables/Tailwind, xây component tái sử dụng, sử dụng dữ liệu giả tại màn hình mẫu. Không thêm API nghiệp vụ hoặc triển khai công khai sớm hơn lộ trình.
+- Chụp ảnh giao diện thực tế bằng Playwright ở 360 / 768 / 1280px; đối chiếu từng màn hình với frame Figma về cấu trúc, typography, màu, khoảng cách, ảnh, component, trạng thái và responsive. Lưu đường dẫn ảnh, sai lệch và cách xử lý trong `docs/THIET_KE.md`. Sửa các sai lệch hoặc trình tôi duyệt ngoại lệ, không tự thay thiết kế gốc.
+- Các giai đoạn tiếp theo dùng cùng Design System và hoàn thiện bản thiết kế màn hình liên quan trước khi code giao diện mới; điều chỉnh có chủ đích cho Admin thiên về thao tác nhanh, nhưng nhất quán về token. Không cần thiết kế lại từ đầu ở mỗi giai đoạn. Khi thay đổi ảnh hưởng bố cục/chức năng đã duyệt, trình phương án và cập nhật mốc thiết kế sau khi được đồng ý.
+- Nghiệm thu giao diện dựa trên website chạy thật và kết quả test, không chỉ dựa vào ảnh Figma. Mọi phần chưa kiểm được phải ghi rõ.
+
+## 11. Bảo mật nhiều lớp
+
+Không hệ thống nào chống được mọi tấn công; mục tiêu là theo **OWASP ASVS mức 2** cho phần áp dụng và ghi trung thực phần còn hở.
+
+1. **Biên:** HTTPS, HSTS; khi triển khai đặt sau CDN/WAF (ví dụ Cloudflare), giới hạn tần suất; chỉ mở cổng 80/443, MySQL không mở ra Internet.
+2. **Trình duyệt:** CSP chặt (nonce), `frame-ancestors 'none'`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`; cookie `httpOnly`, `Secure`, `SameSite`; chống CSRF (kiểm `Origin` + token).
+3. **Đăng nhập quản trị:** không có đăng ký công khai; tài khoản đầu tạo bằng `create-owner`; mật khẩu ≥ 12 ký tự, argon2id; **bắt buộc TOTP** cho cả hai, có mã khôi phục; khóa tạm khi sai nhiều; phiên lưu phía máy chủ, thu hồi được, hết hạn khi không dùng; xác nhận lại khi đổi giá hàng loạt, xuất dữ liệu, quản lý tài khoản.
+4. **Ứng dụng:** Zod ở mọi điểm vào, từ chối trường lạ; không nối chuỗi SQL; không render HTML từ người dùng (bài viết qua bộ lọc cho phép); chống IDOR (ID ngẫu nhiên + kiểm quyền); giới hạn kích thước request.
+5. **Dữ liệu:** mã hóa AES-256-GCM cho mô tả triệu chứng khi đặt lịch, ghi chú sức khỏe, nội dung chat, secret TOTP (cần tìm số điện thoại thì dùng thêm chỉ mục HMAC); tài khoản MySQL của ứng dụng chỉ có quyền tối thiểu, không dùng root; bí mật chỉ trong `.env`, có script sinh khóa.
+6. **Theo dõi:** nhật ký chỉ-thêm (đăng nhập, xem/xuất dữ liệu khách, đổi giá, ẩn/hiện, quyền); log không chứa mật khẩu, token, nội dung chat; cảnh báo khi đăng nhập sai nhiều hoặc đăng nhập thiết bị mới.
+7. **Phục hồi:** sao lưu tự động hằng ngày, **mã hóa**, giữ 30 ngày, một bản ở nơi khác; phải **thử khôi phục thật** và ghi kết quả. Viết quy trình quản lý khóa: khóa mã hóa dữ liệu, khóa sao lưu và khóa HMAC tách riêng theo mục đích/môi trường; lưu an toàn ngoài repository, ngoài bản sao lưu dữ liệu; giới hạn quyền truy cập, có phiên bản khóa, quy trình luân chuyển và xử lý nghi lộ khóa. Giữ khóa cũ an toàn trong thời gian dữ liệu/bản sao lưu còn cần giải mã; thử khôi phục cả dữ liệu lẫn khóa trên môi trường cô lập bằng dữ liệu giả. Không ghi khóa thật trong tài liệu/log/chat; không tự xóa khóa hoặc thay khóa production khi chưa được duyệt.
+8. **Chuỗi cung ứng:** kiểm lỗ hổng thư viện trong `check`; không thêm gói lạ ít người dùng.
+
+Kết quả ghi `docs/BAO_MAT_KIEM_TRA.md`: hạng mục, cách kiểm, bằng chứng, Đạt / Không đạt / Không kiểm được. Viết `docs/SU_CO.md`: làm gì khi nghi bị xâm nhập hoặc lộ dữ liệu.
+
+## 12. Pháp lý và đạo đức (làm sẵn chỗ, không tự kết luận thay luật sư)
+
+- **Quảng cáo khám chữa bệnh:** theo Điều 9 Nghị định 342/2025/NĐ-CP, nội dung quảng cáo phải có tên, địa chỉ, **số giấy phép hoạt động**, thời gian hoạt động và **phạm vi chuyên môn được phê duyệt**. Đặt các trường này ở chân trang và trang Liên hệ, sửa được trong Admin; **chặn chế độ phát hành** khi còn trống.
+- Không dùng từ "tốt nhất", "số 1", "cam kết khỏi", "không đau 100%". Không đăng ảnh trước/sau, đánh giá khách khi chưa có đồng ý bằng văn bản; mặc định tắt hai khối này.
+- **Dữ liệu cá nhân:** Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP; thông tin sức khỏe là dữ liệu nhạy cảm. Chỉ thu thứ cần; đồng ý rõ ràng, lưu được thời điểm và phiên bản nội dung đã đồng ý; khách yêu cầu được xem, sửa, xóa; đặt thời hạn lưu; không gắn pixel quảng cáo hay công cụ theo dõi vào trang đặt lịch/chat, và chỉ bật đo lường sau khi khách đồng ý. Không gửi dữ liệu khách ra dịch vụ ngoài khi chưa được duyệt.
+- Ghi `docs/PHAP_LY_CAN_HOI.md`: các việc chủ phòng khám phải tự xác nhận (xác nhận nội dung quảng cáo, thông báo website, hồ sơ xử lý dữ liệu cá nhân, nơi đặt máy chủ).
+- Các viện dẫn pháp lý trong mục này là điểm xuất phát cần đối chiếu, không phải xác nhận đã tuân thủ. Trước khi phát hành, tra cứu văn bản chính thức còn hiệu lực tại Việt Nam, kiểm tra số hiệu, điều khoản, phạm vi áp dụng, thời điểm hiệu lực và văn bản sửa đổi/thay thế; lưu nguồn, ngày kiểm tra và nội dung cần chuyên gia pháp lý/chủ phòng khám xác nhận. Nếu chưa xác minh hoặc chưa được xác nhận, ghi rõ blocker, không tự tuyên bố đạt tuân thủ và không phát hành công khai.
+
+## 13. SEO và marketing
+
+SSR/SSG cho trang công khai; title, mô tả, Open Graph theo ngôn ngữ; `sitemap.xml`, `robots.txt`; dữ liệu cấu trúc `Dentist` (chỉ thông tin thật, không tự thêm đánh giá); URL dễ đọc; ảnh tối ưu; ghi nguồn UTM vào lịch hẹn chỉ khi đã có sự đồng ý đo lường theo mục 12; không ghi thông tin nhận dạng hoặc triệu chứng vào UTM và không gửi dữ liệu đặt lịch/chat đến công cụ quảng cáo; hướng dẫn gắn Google Business Profile. Mục tiêu Lighthouse di động ≥ 90 (Performance, Accessibility, SEO); đo thật và báo số, không đạt thì nói nguyên nhân.
+
+## 14. Dữ liệu và kiểm thử
+
+- Bảng chính: `users`, `staff`, `chairs`, `services`, `price_items`, `price_history`, `working_hours`, `time_off`, `appointments`, `appointment_slots`, `appointment_events`, `contacts`, `consents`, `conversations`, `messages`, `attachments`, `posts`, `content_blocks`, `translations`, `settings`, `audit_logs`, `sessions`. Trình bày ERD (Mermaid) để tôi duyệt ở GĐ1.
+- Dữ liệu seed **giả**, tài khoản demo chỉ tồn tại ở dev, bị chặn ở production.
+- Test bắt buộc: BR-01 đến BR-10; ma trận quyền OWNER / ASSOCIATE / khách; IDOR lịch hẹn và chat; E2E **đường vàng**: khách đặt lịch → bác sĩ phụ xác nhận → khách đổi giờ → khám xong → hẹn nhắc tái khám; E2E chat → tạo lịch từ chat; E2E Admin đổi giá, ẩn mục; axe cho 3 ngôn ngữ.
+
+## 15. Lộ trình
+
+| GĐ | Nội dung | Qua được khi |
+|---|---|---|
+| 1 | Đọc đặc tả, ERD, máy trạng thái, danh sách câu hỏi; Art Direction, 3 concept Figma, chờ chọn concept, hoàn thiện 3 màn hình chính responsive + prototype đặt lịch/chat, Design System và tài liệu thiết kế (mục 10.1). **Chưa code ứng dụng** | Tôi mở được bản thiết kế, chọn concept, duyệt thiết kế hoàn chỉnh và nghiệm thu ERD, máy trạng thái; nếu Figma bị chặn phải được tôi chấp thuận phương án thay thế |
+| 2 | Khung dự án, database, seed, design token, `check` xanh, **3 màn hình mẫu** theo Figma đã duyệt (Admin mẫu chỉ dùng dữ liệu giả trong dev); đối chiếu ảnh thực tế tại 360 / 768 / 1280px | `check` xanh, ảnh và checklist đối chiếu Figma có bằng chứng; tôi duyệt giao diện và mọi sai lệch còn lại |
+| 3 | Đăng nhập, TOTP, phân quyền, nhật ký | Test quyền xanh |
+| 4 | **Đặt lịch** trọn vẹn hai phía (mục 6) | Đường vàng và test đồng thời xanh |
+| 5 | **Chat tư vấn** (mục 7) | E2E chat xanh |
+| 6 | Dịch vụ, bảng giá, ẩn/hiện, nội dung (mục 4, 5, 9) | Test BR-10 xanh |
+| 7 | Đa ngôn ngữ và trang duyệt bản dịch (mục 8) | Không thiếu khóa dịch |
+| 8 | Làm cứng bảo mật, truy cập, hiệu năng, SEO, sao lưu/khôi phục | Có bằng chứng |
+| 9 | Hướng dẫn sử dụng cho bác sĩ và chị bác sĩ phụ (có ảnh), tài liệu triển khai, ước tính chi phí hằng tháng, kiểm cài đặt từ đầu | Người mới làm theo README chạy được |
+
+Từ GĐ2, giao diện phải dùng cơ chế đa ngôn ngữ ngay (không viết cứng chữ trong component), để GĐ7 chỉ hoàn thiện nội dung và quy trình duyệt.
+
+Giữ 9 giai đoạn chính. Nếu một giai đoạn quá lớn, chia thành các mốc nhỏ trong đúng phạm vi (ví dụ GĐ4: quy tắc lịch và database → luồng khách → luồng Admin → kiểm thử đồng thời/E2E; GĐ5: giao thức và lưu tin → giao diện khách/Admin → ảnh và khôi phục kết nối → E2E). Ghi tiến độ từng mốc, chạy test liên quan, không tuyên bố nghiệm thu cả giai đoạn khi mới hoàn thành một phần; không tự chuyển giai đoạn. Bảo mật, phân quyền, bảo vệ dữ liệu và accessibility phải được thực hiện ngay từ giai đoạn có tính năng liên quan, GĐ8 là bước kiểm tra/tăng cường, không phải lúc mới bắt đầu bảo mật.
+
+## 16. Định nghĩa hoàn thành
+
+`check`, E2E, `build` xanh (dán đầu ra thật); đường vàng chạy trên điện thoại; không lỗi axe mức serious/critical; không lịch trùng trong test đồng thời; mục ẩn không lộ; chỉ bản dịch đã duyệt được hiển thị; khôi phục từ bản sao lưu thành công; `docs/CAN_DIEN.md` và `docs/HAN_CHE.md` trung thực; `docs/THIET_KE.md` có bản thiết kế đã duyệt, bằng chứng đối chiếu giao diện thực tế và sai lệch đã xử lý hoặc được duyệt; kiểm tra quản lý khóa và khôi phục trên môi trường cô lập. Phân biệt hoàn thành bản dev với sẵn sàng phát hành công khai: chỉ phát hành sau khi các điều kiện pháp lý, nội dung, bảo mật, dữ liệu thật và quyền triển khai đã được chủ phòng khám/người giao việc xác nhận.
+
+---
+
+**Bắt đầu ngay GĐ1. Chỉ làm GĐ1 rồi dừng.**
