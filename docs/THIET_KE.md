@@ -57,7 +57,7 @@ Chưa xác minh các bước sau đăng nhập hay hiệu quả thực tế củ
 ## Bằng chứng và phần chưa duyệt
 
 - Đã xuất hai bảng PNG từ Figma, xem lại sau khi thay biểu tượng lịch và menu. Sáu khung 360 × 800 và 1280 × 800. Kiểm tra 48 lớp chữ trên bảng nhỏ và 65 lớp trên bảng lớn đều dùng Be Vietnam Pro. Không phát hiện phần tử trong luồng Auto Layout vượt biên cha. Đây là kiểm tra bố cục mẫu tiếng Việt.
-- Tỷ lệ tương phản tính từ mã màu theo độ chói tương đối sRGB. Chữ surface trên accent đạt 5,17/1 và trên primary đạt 5,63/1. Navy trên surface đạt 13,40/1, primary trên mint đạt 5,10/1. Nút chính cao 48 hoặc 56 px. Cần viền phân cách khi nút accent trên navy cần nhận diện theo đường biên vì hai nền chỉ đạt 2,59/1. Chưa kết luận đạt WCAG 2.2 AA.
+- Tỷ lệ tương phản tính từ mã màu theo độ chói tương đối sRGB. Chữ surface trên accent đạt 5,17/1 và trên primary đạt 5,63/1. Navy trên surface đạt 13,40/1, primary trên mint đạt 5,10/1. Nút chính cao 48 hoặc 56 px. Đã thêm viền surface 2 px cho nút Đặt lịch trên nền navy của A (2:1578) vì hai nền chỉ đạt 2,59/1. Viền so với navy đạt 13,40/1. Chưa kết luận đạt WCAG 2.2 AA.
 - Chưa xác minh chính người giao việc đã mở được file. Không đổi quyền chia sẻ. Chưa có phiên bản duyệt hay ngoại lệ. Chưa có prototype hoặc tài khoản demo.
 
 ## Sau khi chọn một hướng trong GĐ1
