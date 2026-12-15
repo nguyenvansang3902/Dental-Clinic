@@ -1,8 +1,34 @@
 # Vươn Tầm Smile · Thiết kế GĐ1
 
-**15/12/2026 · Bản 0.3 để xem xét.** Đã duyệt bảng màu Ocean Fresh Healthcare và chọn B · Human-centered Boutique. Bác sĩ **Văn Thành Lâm** là bác sĩ chính kiêm chủ phòng khám. Chờ duyệt thiết kế chi tiết, luồng và hồ sơ GĐ1.
+**15/12/2026 · Bản 0.4 để xem xét.** Đã duyệt bảng màu Ocean Fresh Healthcare và chọn B · Human-centered Boutique. Bác sĩ **Văn Thành Lâm** là bác sĩ chính kiêm chủ phòng khám. Chờ duyệt thiết kế chi tiết, luồng và hồ sơ GĐ1.
 
 [Mở bản bấm thử trên máy](../BAM-THU-GD1.html) · [Design System](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-315) · [Bộ thành phần](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-316) · [Những việc cần chốt](CAN_DIEN.md)
+
+## Bấm thử ngay trong Figma
+
+[Mở Trang chủ trong Present](https://www.figma.com/proto/OXxbeZMTjqNlSxsVceDUnT/Nha-khoa-%C2%B7-G%C4%901-%C2%B7-Ba-h%C6%B0%E1%BB%9Bng-trang-ch%E1%BB%A7?node-id=33-2158&scaling=min-zoom&content-scaling=fixed&page-id=29%3A362&starting-point-node-id=33%3A2158&show-proto-sidebar=1) · [Xem các khung trên trang 03](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=33-2158)
+
+Trong trình phát, chọn mục ở cột **Flows** hoặc mở một trong các liên kết sau. Cuộn dọc để tìm nút ở phần dưới của khung. Khi chuyển sang một khung mới, Figma có thể đưa về đầu màn hình, kể cả khi đã bỏ chọn Reset scroll position. Dùng Restart để thử lại từ đầu.
+
+| Điểm vào | Thao tác đã bấm trong Present | Kết quả quan sát |
+|---|---|---|
+| [Trang chủ](https://www.figma.com/proto/OXxbeZMTjqNlSxsVceDUnT/Nha-khoa-%C2%B7-G%C4%901-%C2%B7-Ba-h%C6%B0%E1%BB%9Bng-trang-ch%E1%BB%A7?node-id=33-2158&scaling=min-zoom&content-scaling=fixed&page-id=29%3A362&starting-point-node-id=33%3A2158&show-proto-sidebar=1) | Cuộn thử để thấy thanh thao tác ở đáy. Bấm cờ VI, chọn English, dùng cờ EN để chuyển sang 简体中文 rồi trở về Tiếng Việt. Chọn Chat hoặc Đặt lịch. | Cờ đi kèm tên. Hai bản dịch có nhãn DRAFT. Chat và Đặt lịch mở luồng tiếng Việt. |
+| [Đặt lịch](https://www.figma.com/proto/OXxbeZMTjqNlSxsVceDUnT/Nha-khoa-%C2%B7-G%C4%901-%C2%B7-Ba-h%C6%B0%E1%BB%9Bng-trang-ch%E1%BB%A7?node-id=29-366&scaling=min-zoom&content-scaling=fixed&page-id=29%3A362&starting-point-node-id=29%3A366&show-proto-sidebar=1) | Chọn Tôi chưa rõ, cần khám → 09:00 → Xem lại. Thử gửi khi chưa đồng ý, chọn ô bắt buộc rồi gửi lại. | Thiếu đồng ý sẽ có lời nhắc. Khi đủ điều kiện, mã mẫu VTS–M01 ở trạng thái chờ xác nhận. Hai ô nhận tin vẫn trống. |
+| [Chat khách](https://www.figma.com/proto/OXxbeZMTjqNlSxsVceDUnT/Nha-khoa-%C2%B7-G%C4%901-%C2%B7-Ba-h%C6%B0%E1%BB%9Bng-trang-ch%E1%BB%A7?node-id=33-1059&scaling=min-zoom&content-scaling=fixed&page-id=29%3A362&starting-point-node-id=33%3A1059&show-proto-sidebar=1) | Bấm mũi tên gửi câu hỏi mẫu, chờ 2,2 giây rồi bấm Đặt lịch ngay dưới phản hồi. | Hiện Đã gửi, sau đó hiện phản hồi mẫu và chuyển được tới bước chọn nhu cầu. Thời gian chuyển cảnh chỉ dùng trong bản thử. |
+| [Hộp chat bác sĩ](https://www.figma.com/proto/OXxbeZMTjqNlSxsVceDUnT/Nha-khoa-%C2%B7-G%C4%901-%C2%B7-Ba-h%C6%B0%E1%BB%9Bng-trang-ch%E1%BB%A7?node-id=33-1317&scaling=min-zoom&content-scaling=fixed&page-id=29%3A362&starting-point-node-id=33%3A1317&show-proto-sidebar=1) | Chọn Tạo lịch từ chat. Thử bấm Tạo yêu cầu khi chưa có đồng ý, rồi ghi nhận đồng ý và bấm lại. | Lần đầu chưa chuyển màn hình. Lần sau thấy VTS–M02, 10:30, chờ xác nhận và chưa báo khách. |
+| [Hôm nay](https://www.figma.com/proto/OXxbeZMTjqNlSxsVceDUnT/Nha-khoa-%C2%B7-G%C4%901-%C2%B7-Ba-h%C6%B0%E1%BB%9Bng-trang-ch%E1%BB%A7?node-id=33-1658&scaling=min-zoom&content-scaling=fixed&page-id=29%3A362&starting-point-node-id=33%3A1658&show-proto-sidebar=1) | Bấm Xác nhận → Đã báo khách → Mở hộp chat. | Sau khi xác nhận vẫn còn việc báo khách. Chỉ sau thao tác thứ hai mới hiện đã báo. Hộp chat mở đúng hội thoại mẫu. |
+
+Thiết kế chi tiết trên các trang 01 và 02 giữ nguyên. Trang **03 / Bấm thử · Vươn Tầm Smile** (29:362) dùng 21 khung sao chép ở chiều rộng 360 px, có năm điểm bắt đầu. Trang chủ dùng khung xem 360 × 640, vùng cuộn cao 563 px và thanh thao tác cao 77 px. Cả năm đường chính đã được kiểm tra trong Present trên Chrome. Bản thử chỉ chuyển giữa khung dữ liệu giả. Các hành động ngoài đường minh họa như gọi điện, tải tệp và gửi tin ra ngoài chưa hoạt động.
+
+| Nhóm | Mã khung theo thứ tự kiểm tra |
+|---|---|
+| Trang chủ và ngôn ngữ | 33:2158 → 33:2425 → 33:2491 (English) hoặc 33:2553 (简体中文) |
+| Đặt lịch | 29:366 → 29:472 → 29:587 → 29:717 → 29:826 → 29:937. Nhánh thiếu đồng ý đi từ 29:717 qua 33:2046 rồi về 29:826 |
+| Chat khách | 33:1059 → 33:1142 → 33:1225 → 29:366 |
+| Hộp chat bác sĩ | 33:1317 → 33:1400 → 33:1488 → 33:1583 |
+| Hôm nay | 33:1658 → 33:1783 → 33:1912 → 33:1317 |
+
+**Phạm vi kiểm tra.** Bảng thiết kế tĩnh có đủ ba kích thước. Bản tương tác trên Figma tập trung vào điện thoại. Bản tại máy cho phép thử thêm ở 768 và 1280 px, bật tắt từng lựa chọn nhận tin và xem các nhánh phụ. Các lịch của khách và bác sĩ là hai ví dụ độc lập.
 
 ## Xem các màn hình trong Figma
 
@@ -18,9 +44,9 @@ Mỗi bảng đặt ba cỡ 360, 768 và 1280 px cạnh nhau, theo thứ tự t�
 | [06 · Ngoại lệ](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=20-315) | Đang tải, hết chỗ, lỗi thông tin, người giám hộ, thiếu đồng ý | 20:315 | 15 |
 | [07 · Hộp chat bác sĩ](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=23-315) | Hội thoại, lập lịch trước và sau khi có đồng ý, đã tạo yêu cầu, đóng hội thoại | 23:315 | 15 |
 
-**Giới hạn trên Figma.** Đã nhập 7 bảng gồm 90 mẫu dưới dạng các lớp có thể chỉnh sửa. Đã mở xem trang chủ và phóng to bảng ngôn ngữ trong Chrome. Các khung nhập riêng chưa liên kết với thành phần gốc của thư viện. Công cụ chỉnh sửa Figma MCP báo hết hạn mức Starter và Chrome chỉ có quyền khách. Chưa nối và kiểm thử tương tác trong chế độ Present, chưa kiểm lại từng lớp sau khi nhập. Bản bấm thử tại máy chỉ hỗ trợ xem luồng. Chưa có ngoại lệ được duyệt.
+**Đối chiếu thư viện.** 7 bảng gồm 90 mẫu nhập dưới dạng lớp chỉnh sửa được. Đã kiểm trực quan cặp nút Đặt lịch và Chat tư vấn, ba cờ có nhãn, chữ và dấu chọn trong Present. Các lớp nhập dạng Link, Container, Text vẫn là lớp riêng. Chưa thay toàn bộ bằng bản liên kết với thành phần gốc. Ví dụ, ô chọn gốc có vùng 44 × 44 px, còn mẫu đồng ý đặt lịch dùng cả hàng nhãn làm vùng bấm. Việc thay cơ học có thể thay đổi bố cục và vùng chạm. Giữ nguyên các trang nguồn theo yêu cầu. Chưa kiểm toàn bộ liên kết biến và kiểu chữ trên từng lớp.
 
-## Bấm thử trong ba phút
+## Bấm thử trên máy ở ba kích thước
 
 1. Chọn **Ngôn ngữ** hoặc bấm cờ trên đầu trang. Kiểm tra cờ kèm tên, trạng thái đang chọn và tiêu đề bản dịch. Chuyển giữa 360, 768 và 1280 để so sánh.
 2. Chọn **Đặt lịch → Tôi chưa rõ, cần khám → 09:00 → Xem lại**. Thử gửi khi thiếu đồng ý rồi chọn ô bắt buộc và gửi lại. Hai ô nhắc lịch và khuyến mãi độc lập, có thể bỏ trống. Kết quả là phòng khám đã nhận yêu cầu và sẽ xác nhận. Biên nhận nằm sau bước bốn.
@@ -64,10 +90,12 @@ Trang [02 / Vươn Tầm Smile · B](https://www.figma.com/design/OXxbeZMTjqNlSx
 
 ## Kiểm tra và việc còn lại
 
-- [x] Đã chọn B và duyệt màu tại mốc 0.2. Đã đồng bộ hai đặc tả, tên phòng khám, chủ phòng khám, quốc kỳ và ghi nhận Docker tùy chọn. Bản 0.3 đang chờ duyệt.
+- [x] Đã chọn B và duyệt màu tại mốc 0.2. Đã đồng bộ hai đặc tả, tên phòng khám, chủ phòng khám, quốc kỳ và ghi nhận Docker tùy chọn. Bản 0.4 đang chờ duyệt.
 - [x] Đã kiểm 54 lớp chữ trên bảng quy chuẩn, có kiểu chữ và không phát hiện tràn. Đã kiểm bố cục nguồn ba ngôn ngữ gồm câu dài và chữ Trung. Bản bấm thử có 35 trạng thái ở mỗi cỡ, gồm một số bước phụ ngoài các bảng Figma. Không phát hiện tràn ngang trong khung hay vùng bấm liên kết và nhãn dưới 44 × 44 px trong các mẫu đã kiểm.
 - [x] Xác định thứ tự focus dự kiến từ đầu trang đến bộ chọn ngôn ngữ, điều hướng, nội dung và hành động theo thứ tự đọc. Trong biểu mẫu đi từ tiêu đề bước đến trường, trợ giúp, đồng ý và nút tiếp tục. Khi lỗi, đưa focus tới lỗi đầu tiên. Đóng menu trả focus về nút mở. Chat đi từ danh sách tới hội thoại, ô soạn và gửi. Vòng focus tối trên nền sáng có khoảng đệm để tách khỏi nền nút.
-- [ ] Nối các luồng trên Figma, kiểm lại các khung nhập với thư viện. Ở thành phần [ô đã chọn](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-415), dấu tích chưa rõ trên ảnh xuất của bộ quy chuẩn. Cần kiểm tra và sửa để luôn có dấu tích ngoài màu nền. Các khung đặt lịch và bản bấm thử đã có dấu chọn.
+- [x] Đã kiểm [ô đã chọn](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-415) ở tỷ lệ 100% trong Chrome. Biến thể Chọn = Có có dấu tích trắng trên nền Deep Cyan và kích thước 44 × 44 px. Giữ nguyên thành phần gốc.
+- [x] Nối nguyên mẫu trên trang 03 và kiểm trong Present theo bảng phía trên. Có kiểm nhánh lỗi, đường từ chat tới đặt lịch và từ Hôm nay đến hộp chat.
+- [ ] Chưa liên kết toàn bộ các khung nhập với thành phần gốc. Đây là phần kỹ thuật còn mở. Không sửa các trang đã duyệt.
 - [ ] Duyệt thiết kế cuối, [luồng](LUONG.md), [ERD](ERD.md), [máy trạng thái](TRANG_THAI_LICH.md), các quyết định còn mở và [nội dung cần hỏi chuyên môn](PHAP_LY_CAN_HOI.md). Chưa nghiệm thu.
 - [ ] Từ GĐ2 mới đối chiếu ảnh website, thử bàn phím, trình đọc màn hình, axe và ghi sai lệch. Kết quả màu ở trên chỉ áp dụng cho các cặp đã đo.
 
