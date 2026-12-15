@@ -10,6 +10,7 @@
 - Giai đoạn khảo sát dùng Firecrawl đọc ba trang công khai. Đã lưu [bản 0.1](THIET_KE-v0.1.md) và [ba phương án Ocean Fresh 0.2](THIET_KE-v0.2.md). Phát triển tiếp một hướng B.
 - Figma có 35 biến, 14 kiểu chữ, 4 nhóm biến thể, 25 thành phần gốc và 7 bảng ở 360, 768 và 1280 px. Đã xác nhận chỉnh sửa được trong Chrome sau đăng nhập. Ô đã chọn 16:415 hiển thị rõ dấu tích trắng ở tỷ lệ 100%. Chưa thay đổi quyền chia sẻ.
 - Đã thêm trang 03 / Bấm thử · Vươn Tầm Smile (29:362) từ bản sao. Giữ nguyên các trang 01 và 02. Đã bấm thử trong Present cả 5 điểm bắt đầu gồm Trang chủ kèm bộ chọn quốc kỳ, Đặt lịch, Chat khách, Hộp chat bác sĩ và Hôm nay. Có 21 khung ở 360 px. [Bảng kết quả và mã khung](THIET_KE.md) ghi từng đường kiểm. Có thể phải cuộn lại khi chuyển sang khung mới.
+- Đã thu gọn thanh công cụ của bản xem thử tại máy vào **Tùy chọn xem**, tách phần khách và bác sĩ. Các trường hợp đặc biệt nằm trong mục **Xem các tình huống khác**. Giữ nguyên 105 mẫu, menu phòng khám và tệp Figma. Kiểm tra cửa sổ rộng 360, 375, 768, 1024, 1280, 1465 px, kể cả khi thanh cuộn dọc chiếm chỗ. Không phát hiện tràn ngang.
 - Đã thử chuyển khung trên máy cho đặt lịch, chat khách, xác nhận và báo khách, lập yêu cầu từ hộp chat, ba ngôn ngữ và các lựa chọn đồng ý độc lập. Kiểm tra này áp dụng cho bản minh họa. Không có tài khoản thử hay dữ liệu bệnh nhân thật.
 - Đã chuẩn bị [sơ đồ trang và luồng](LUONG.md), [ERD](ERD.md), [máy trạng thái lịch](TRANG_THAI_LICH.md), [câu hỏi](CAN_DIEN.md) và [nội dung cần hỏi pháp lý](PHAP_LY_CAN_HOI.md). Hồ sơ xem nhanh có năm sơ đồ.
 

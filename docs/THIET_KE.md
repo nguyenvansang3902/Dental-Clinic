@@ -48,11 +48,11 @@ Mỗi bảng đặt ba cỡ 360, 768 và 1280 px cạnh nhau, theo thứ tự t�
 
 ## Bấm thử trên máy ở ba kích thước
 
-1. Chọn **Ngôn ngữ** hoặc bấm cờ trên đầu trang. Kiểm tra cờ kèm tên, trạng thái đang chọn và tiêu đề bản dịch. Chuyển giữa 360, 768 và 1280 để so sánh.
+1. Bấm cờ trên đầu trang để đổi ngôn ngữ. Bản xem thử tự chọn kích thước theo cửa sổ. Mở **Tùy chọn xem** nếu muốn chuyển giữa điện thoại (360 px), máy tính bảng (768 px) và máy tính (1280 px).
 2. Chọn **Đặt lịch → Tôi chưa rõ, cần khám → 09:00 → Xem lại**. Thử gửi khi thiếu đồng ý rồi chọn ô bắt buộc và gửi lại. Hai ô nhắc lịch và khuyến mãi độc lập, có thể bỏ trống. Kết quả là phòng khám đã nhận yêu cầu và sẽ xác nhận. Biên nhận nằm sau bước bốn.
-3. Trong **Chat khách**, gửi câu mẫu, xem phản hồi mẫu rồi chuyển sang đặt lịch. Mở **Hộp chat → Tạo lịch từ chat**, ghi nhận đồng ý rồi tạo yêu cầu chờ. Ở **Hôm nay**, xác nhận rồi đánh dấu đã báo khách. Hai thao tác này độc lập.
+3. Bấm **Chat tư vấn**, gửi câu mẫu, xem phản hồi mẫu rồi chuyển sang đặt lịch. Trong **Tùy chọn xem**, ở mục **Dành cho bác sĩ**, mở **Hộp chat → Tạo lịch từ chat**, ghi nhận đồng ý rồi tạo yêu cầu chờ. Ở **Lịch hôm nay**, xác nhận rồi đánh dấu đã báo khách. Hai thao tác này độc lập.
 
-Các nút trên thanh điều hướng cho phép xem trực tiếp lỗi, rỗng, hết giờ, đang tải và trạng thái trực. Bản mẫu dùng dữ liệu giả, không nhập, lưu, gửi tin hay giữ chỗ thật. Các khung mô phỏng độc lập, chưa đồng bộ dữ liệu giữa hai vai trò.
+Để xem khi bác sĩ đang điều trị, ngoài giờ, đang tìm chỗ, hết chỗ, sai thông tin hoặc chưa có lịch, mở **Tùy chọn xem → Xem các tình huống khác**. Các lối tắt này chỉ dùng trong bản xem thử tại máy. Khách thấy tình trạng tương ứng khi đặt lịch hoặc chat. Bản mẫu dùng dữ liệu giả, không nhập, lưu, gửi tin hay giữ chỗ thật. Các khung mô phỏng độc lập, chưa đồng bộ dữ liệu giữa hai vai trò.
 
 ## Bố cục của hướng B
 
