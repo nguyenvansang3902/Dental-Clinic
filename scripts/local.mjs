@@ -43,6 +43,7 @@ function compose(args, sql) {
     throw Error("Kiểm tra Docker Desktop và cấu hình máy phát triển.");
 }
 compose(["up", "-d", "--wait", "mysql"]);
+compose(["cp", "mysql:/var/lib/mysql/public_key.pem", "./mysql-public.pem"]);
 compose(
   [
     "exec",

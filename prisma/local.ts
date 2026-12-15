@@ -22,6 +22,7 @@ export function demoClient(write = false) {
       user,
       password,
       database: "vts_demo",
+      cachingRsaPublicKey: "mysql-public.pem",
       connectionLimit: 3,
       timezone: "Z",
     }),
