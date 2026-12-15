@@ -1,0 +1,132 @@
+.admin-head .bar {
+  border-bottom: 1px solid var(--line);
+}
+.admin-head .bar nav {
+  gap: 26px;
+}
+.admin-head .bar nav a {
+  color: var(--color-deep);
+}
+.admin-head .demo {
+  padding-block: 10px;
+}
+.admin-head .tabs {
+  display: none;
+}
+.admin .columns {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.admin .columns > .stack {
+  gap: 24px;
+}
+.metrics {
+  gap: 16px;
+  margin-block: 20px 24px;
+}
+.metrics div {
+  padding: 12px 16px;
+  border-left: 4px solid var(--color-aqua);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.metrics dd {
+  font-size: 1.875rem;
+  line-height: 1.32;
+  font-weight: 600;
+}
+.metrics dt {
+  font-size: 0.96rem;
+}
+.badge {
+  font-weight: 500;
+  color: var(--color-deep);
+  background: var(--color-ice);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.admin .alert-box strong {
+  color: var(--color-warning);
+}
+.admin .alert-box.success strong {
+  color: var(--color-success);
+}
+.admin .alert-box p {
+  color: var(--color-ink);
+  margin-top: 4px;
+}
+.admin .divider p {
+  margin-top: 6px;
+}
+.schedule {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+}
+.schedule span {
+  font-size: 0.9rem;
+}
+.admin .empty {
+  align-items: center;
+  text-align: center;
+  padding-block: 56px;
+}
+.empty svg {
+  height: 32px;
+  width: 32px;
+  color: var(--color-deep);
+}
+[role="menuitemradio"] {
+  cursor: pointer;
+  gap: 8px;
+}
+@media (max-width: 1139px) {
+  .admin-head .tabs {
+    display: flex;
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .admin-head .tabs a[aria-current] {
+    border-bottom: 3px solid var(--color-deep);
+  }
+}
+@media (max-width: 959px) {
+  .admin .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .admin .columns > .stack {
+    gap: 16px;
+  }
+  .metrics {
+    gap: 8px;
+  }
+}
+@media (max-width: 639px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    margin-block: 16px;
+  }
+  .metrics div {
+    padding: 8px 12px;
+  }
+  .metrics dd {
+    font-size: 1.625rem;
+  }
+  .schedule {
+    gap: 8px;
+  }
+  .admin .actions {
+    gap: 12px;
+  }
+  .admin-head .duty {
+    gap: 4px;
+    font-size: 0.94rem;
+  }
+}
