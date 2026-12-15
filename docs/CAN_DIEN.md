@@ -1,0 +1,28 @@
+# Những việc cần chốt
+
+**Bây giờ chỉ cần chọn một hướng.** Xem [ba phương án](THIET_KE.md) rồi trả lời CHỌN CONCEPT A, CHỌN CONCEPT B hoặc CHỌN CONCEPT C. Có thể ghi thêm chi tiết muốn kết hợp. Các câu dưới đây để chốt dần, không cần gửi dữ liệu của bệnh nhân, bí mật hay mật khẩu.
+
+## Câu hỏi về cách phòng khám làm việc
+
+| Câu hỏi | Cách xử lý đang đề xuất để duyệt |
+|---|---|
+| Có bao nhiêu ghế, ca làm và nghỉ thế nào? Ca nào cần cả hai bác sĩ và cần phụ đến lúc nào? | Chưa mở giờ thật. Giữ cả hai người hết thời gian dọn với ca cần phụ, làm tròn lên ô 15 phút. |
+| Khi khách đổi một lịch đã xác nhận, bác sĩ có cần duyệt lại? | Giữ mã, giữ trạng thái và báo lại giờ mới. Nếu yêu cầu duyệt lại cần thêm nhánh trở về chờ. |
+| Nhân viên có được nhập khách đến ngay trong giới hạn hai giờ? | Chưa tự cho ngoại lệ. Quy tắc tối thiểu 2 giờ đang xung đột với nhu cầu tiếp nhận trực tiếp, cần chốt cách nhập. |
+| Khi nào đánh dấu vắng, ai được kết thúc lịch chờ, khi nào nhả chỗ nếu xong sớm? | Nhân viên đánh dấu vắng sau mốc đã thống nhất, không tự kết luận. Lịch chờ do người có quyền xử lý lịch đánh dấu hết hạn hoặc hệ thống xử lý sau giờ hẹn. Giữ ô đến hết thời gian phân bổ cho ca vắng hoặc xong sớm. |
+| Nếu phòng khám không nhận khi còn chờ thì dùng từ chối hay hủy? | Đề xuất từ chối kèm lý do và giờ thay thế. Đã xác nhận thì dùng hủy từ phòng khám. Hủy sát giờ do khách gọi cần quy trình xác minh. |
+| Có cho hỏi ẩn danh và hẹn lúc nào phản hồi ngoài giờ? | Cho hỏi ẩn danh, xin số khi cần, chỉ hẹn theo thời gian phòng khám cung cấp. Chờ chốt thời hạn phiên, liên kết riêng và cách xác minh khi mất liên kết. |
+| Ai duyệt nội dung, bản dịch và mẫu trả lời? | Bác sĩ phụ soạn, chủ duyệt hoặc nhờ người biết tiếng kiểm. Mọi bản dịch mới đều DRAFT. |
+| Tính tỷ lệ xác nhận, đến, vắng trên nhóm lịch nào? | Tách số yêu cầu theo thời điểm gửi và số đến/vắng theo giờ hẹn. Chốt mẫu số, lịch bị hủy và cách tính thời gian phản hồi ngoài ca trước khi đo. |
+
+## Thông tin và tài nguyên còn thiếu
+
+- [CẦN ĐIỀN: tên pháp lý, tên hiển thị, địa chỉ, số giấy phép hoạt động, thời gian hoạt động, phạm vi chuyên môn được phê duyệt]. Chặn phát hành khi thiếu. “Nha khoa” và biểu tượng răng chỉ là ký hiệu tạm.
+- [CẦN ĐIỀN: số gọi, email, bản đồ, chỉ đường, giờ mở cửa hôm nay, ca từng người, ngày nghỉ và số ghế]. Không gán giờ mở cửa, lịch trống hay trạng thái trực giả.
+- [CẦN ĐIỀN: tên, vai trò, bằng cấp, chứng chỉ, phạm vi, triết lý và thông tin giới thiệu đã xác minh của từng bác sĩ].
+- [CẦN ĐIỀN: logo nếu có, ảnh bác sĩ, phòng khám, ghế, thiết bị và tài liệu về quyền sử dụng]. Khối ca trước/sau và đánh giá mặc định tắt, không cần gửi ảnh người bệnh.
+- [CẦN ĐIỀN: dịch vụ được phép, nhóm, người thực hiện/phụ, số phút khám và dọn, chế độ đặt trực tiếp/tư vấn trước, phạm vi ẩn]. Danh mục mục 5 chỉ là mẫu.
+- [CẦN ĐIỀN: gói, vật liệu, VND, đơn vị, loại giá, ngày áp dụng, ghi chú, bảo hành và mức công khai]. Xác nhận cách nhận yêu cầu báo giá. Chế độ yêu cầu không ngăn lấy giá tuyệt đối và có thể làm khách ngại đặt.
+- [CẦN ĐIỀN: nội dung dịch vụ, quy trình, vô trùng, cảnh báo khẩn mục 6.4, chăm sóc, chống chỉ định, bài viết, câu hỏi và mẫu tư vấn đã được duyệt].
+- [CẦN ĐIỀN: người trực, thời gian phản hồi, lịch nhắc, mẫu thông báo và quy trình xác minh người giám hộ]. Xác nhận mặc định đặt từ 2 giờ đến 60 ngày, cảnh báo chờ 4 giờ làm việc, tối đa hai lịch chờ mỗi số, gọi khi hủy dưới 3 giờ.
+- [CẦN ĐIỀN: chính sách, điều khoản, phiên bản và mục đích đồng ý, thời hạn lưu từng loại dữ liệu, đầu mối tiếp nhận yêu cầu, nội dung ba ngôn ngữ đã duyệt]. Xem [các việc pháp lý cần hỏi](PHAP_LY_CAN_HOI.md).
