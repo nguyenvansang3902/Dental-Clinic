@@ -4,6 +4,14 @@
 *.pem
 *.key
 *.sql
+!prisma/migrations/*/migration.sql
+src/generated/
+*.tsbuildinfo
+playwright-report/
+test-results/
+coverage/
+.env.local
+*.dump
 *.sql.gz
 node_modules/
 .next/

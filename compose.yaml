@@ -1,0 +1,20 @@
+name: vts-gd2
+services:
+  mysql:
+    image: mysql:8.4.11
+    ports: ["127.0.0.1:33169:3306"]
+    environment:
+      MYSQL_DATABASE: vts_demo
+      MYSQL_USER: vts_migrate
+      MYSQL_PASSWORD: ${MIGRATE_PASSWORD:?Run npm run db:setup}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run npm run db:setup}
+    command: ["--character-set-server=utf8mb4","--collation-server=utf8mb4_0900_ai_ci","--default-time-zone=+00:00","--default-storage-engine=InnoDB"]
+    volumes:
+      - vts-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL","MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u vts_migrate -D vts_demo -e 'SELECT 1'"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+volumes:
+  vts-data:

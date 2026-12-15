@@ -1,0 +1,458 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  OWNER
+  ASSOCIATE
+}
+
+enum Duty {
+  LEAD
+  ASSIST
+}
+
+enum Locale {
+  vi
+  en
+  zh
+}
+
+enum BookingMode {
+  DIRECT
+  CONSULT_ONLY
+  OFFLINE
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  ARRIVED
+  COMPLETED
+  REJECTED
+  CANCELLED_BY_PATIENT
+  CANCELLED_BY_CLINIC
+  NO_SHOW
+  EXPIRED
+}
+
+enum ConsentPurpose {
+  PROCESS
+  REMINDER
+  MARKETING
+  ANALYTICS
+}
+
+enum Visibility {
+  PUBLIC
+  REQUEST
+  HIDDEN
+}
+
+enum PriceType {
+  FIXED
+  FROM
+  RANGE
+}
+
+enum TranslationState {
+  DRAFT
+  REVIEWED
+  OUTDATED
+}
+
+enum Audience {
+  PATIENT
+  INTERNAL
+}
+
+enum SessionScope {
+  ADMIN
+  CHAT
+}
+
+model User {
+  id                 String             @id @default(uuid()) @db.Char(36)
+  handle             String             @unique @db.VarChar(80)
+  role               Role
+  password_hash      String
+  totp_enc           Bytes?
+  active             Boolean            @default(false)
+  created_utc        DateTime           @default(now())
+  staff_profile      Staff?
+  appointment_events AppointmentEvent[]
+  messages           Message[]
+  sessions           Session[]
+  price_history      PriceHistory[]
+  posts              Post[]
+  translations       Translation[]
+  settings           Setting[]
+  audit_logs         AuditLog[]
+
+  @@map("users")
+}
+
+model Staff {
+  id                String            @id @default(uuid()) @db.Char(36)
+  user_id           String?           @db.Char(36)
+  user              User?             @relation(fields: [user_id], references: [id], onDelete: Restrict)
+  code              String            @unique
+  display_name      String
+  active            Boolean           @default(false)
+  service_staff     ServiceStaff[]
+  working_hours     WorkingHours[]
+  time_off          TimeOff[]
+  appointments      Appointment[]
+  appointment_slots AppointmentSlot[]
+  content_blocks    ContentBlock[]
+
+  @@unique([user_id])
+  @@map("staff")
+}
+
+model Chair {
+  id                String            @id @default(uuid()) @db.Char(36)
+  code              String            @unique
+  active            Boolean           @default(false)
+  time_off          TimeOff[]
+  appointment_slots AppointmentSlot[]
+
+  @@map("chairs")
+}
+
+model Service {
+  id              String         @id @default(uuid()) @db.Char(36)
+  slug            String         @unique
+  name_vi         String
+  service_group   String
+  chair_minutes   Int
+  cleanup_minutes Int
+  booking_mode    BookingMode
+  needs_assistant Boolean
+  visible         Boolean        @default(false)
+  sample          Boolean        @default(true)
+  service_staff   ServiceStaff[]
+  appointments    Appointment[]
+  price_items     PriceItem[]
+  content_blocks  ContentBlock[]
+
+  @@map("services")
+}
+
+model ServiceStaff {
+  id         String  @id @default(uuid()) @db.Char(36)
+  staff_id   String  @db.Char(36)
+  staff      Staff   @relation(fields: [staff_id], references: [id], onDelete: Restrict)
+  service_id String  @db.Char(36)
+  service    Service @relation(fields: [service_id], references: [id], onDelete: Restrict)
+  duty       Duty
+
+  @@unique([service_id, staff_id, duty])
+  @@map("service_staff")
+}
+
+model WorkingHours {
+  id          String  @id @default(uuid()) @db.Char(36)
+  staff_id    String? @db.Char(36)
+  staff       Staff?  @relation(fields: [staff_id], references: [id], onDelete: Restrict)
+  weekday     Int
+  from_minute Int
+  to_minute   Int
+
+  @@map("working_hours")
+}
+
+model TimeOff {
+  id        String   @id @default(uuid()) @db.Char(36)
+  staff_id  String?  @db.Char(36)
+  staff     Staff?   @relation(fields: [staff_id], references: [id], onDelete: Restrict)
+  chair_id  String?  @db.Char(36)
+  chair     Chair?   @relation(fields: [chair_id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  start_utc DateTime
+  end_utc   DateTime
+
+  @@map("time_off")
+}
+
+model Contact {
+  id               String         @id @default(uuid()) @db.Char(36)
+  phone_hmac       String         @unique @db.Char(64)
+  name_enc         Bytes
+  phone_enc        Bytes
+  email_enc        Bytes?
+  preferred_locale Locale         @default(vi)
+  appointments     Appointment[]
+  consents         Consent[]
+  conversations    Conversation[]
+
+  @@map("contacts")
+}
+
+model Appointment {
+  id                   String             @id @default(uuid()) @db.Char(36)
+  code                 String             @unique
+  contact_id           String             @db.Char(36)
+  contact              Contact            @relation(fields: [contact_id], references: [id], onDelete: Restrict)
+  service_id           String             @db.Char(36)
+  service              Service            @relation(fields: [service_id], references: [id], onDelete: Restrict)
+  lead_staff_id        String             @db.Char(36)
+  lead_staff           Staff              @relation(fields: [lead_staff_id], references: [id], onDelete: Restrict)
+  conversation_id      String?            @db.Char(36)
+  conversation         Conversation?      @relation(fields: [conversation_id], references: [id], onDelete: Restrict)
+  status               AppointmentStatus  @default(PENDING)
+  start_utc            DateTime
+  end_utc              DateTime
+  blocked_until_utc    DateTime
+  warn_at_utc          DateTime
+  source               String
+  locale               Locale
+  snapshot             Json
+  patient_guardian_enc Bytes?
+  symptoms_enc         Bytes?
+  recall_due_utc       DateTime?
+  created_utc          DateTime           @default(now())
+  appointment_slots    AppointmentSlot[]
+  appointment_events   AppointmentEvent[]
+  appointment_links    AppointmentLink[]
+  booking_requests     BookingRequest[]
+  consents             Consent[]
+
+  @@index([contact_id, status])
+  @@index([status, start_utc])
+  @@map("appointments")
+}
+
+model AppointmentSlot {
+  id             String      @id @default(uuid()) @db.Char(36)
+  appointment_id String      @db.Char(36)
+  appointment    Appointment @relation(fields: [appointment_id], references: [id], onDelete: Restrict)
+  staff_id       String      @db.Char(36)
+  staff          Staff       @relation(fields: [staff_id], references: [id], onDelete: Restrict)
+  chair_id       String?     @db.Char(36)
+  chair          Chair?      @relation(fields: [chair_id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  slot_utc       DateTime
+  duty           Duty
+
+  @@unique([staff_id, slot_utc])
+  @@unique([chair_id, slot_utc])
+  @@map("appointment_slots")
+}
+
+model AppointmentEvent {
+  id             String      @id @default(uuid()) @db.Char(36)
+  appointment_id String      @db.Char(36)
+  appointment    Appointment @relation(fields: [appointment_id], references: [id], onDelete: Restrict)
+  actor_id       String?     @db.Char(36)
+  actor          User?       @relation(fields: [actor_id], references: [id], onDelete: Restrict)
+  event_type     String
+  change_enc     Bytes?
+  created_utc    DateTime    @default(now())
+  notified_utc   DateTime?
+
+  @@map("appointment_events")
+}
+
+model AppointmentLink {
+  id             String      @id @default(uuid()) @db.Char(36)
+  appointment_id String      @db.Char(36)
+  appointment    Appointment @relation(fields: [appointment_id], references: [id], onDelete: Restrict)
+  token_hash     String      @unique @db.Char(64)
+  expires_utc    DateTime
+  revoked_utc    DateTime?
+
+  @@map("appointment_links")
+}
+
+model BookingRequest {
+  id             String       @id @default(uuid()) @db.Char(36)
+  appointment_id String?      @db.Char(36)
+  appointment    Appointment? @relation(fields: [appointment_id], references: [id], onDelete: Restrict)
+  scope          String
+  key_hash       String       @db.Char(64)
+  body_hmac      String       @db.Char(64)
+  created_utc    DateTime     @default(now())
+
+  @@unique([scope, key_hash])
+  @@map("booking_requests")
+}
+
+model Consent {
+  id             String         @id @default(uuid()) @db.Char(36)
+  contact_id     String         @db.Char(36)
+  contact        Contact        @relation(fields: [contact_id], references: [id], onDelete: Restrict)
+  appointment_id String?        @db.Char(36)
+  appointment    Appointment?   @relation(fields: [appointment_id], references: [id], onDelete: Restrict)
+  purpose        ConsentPurpose
+  policy_version String
+  decision       Boolean
+  recorded_utc   DateTime       @default(now())
+
+  @@map("consents")
+}
+
+model Conversation {
+  id              String        @id @default(uuid()) @db.Char(36)
+  contact_id      String?       @db.Char(36)
+  contact         Contact?      @relation(fields: [contact_id], references: [id], onDelete: Restrict)
+  locale          Locale
+  label           String?
+  closed_utc      DateTime?
+  last_read_utc   DateTime?
+  first_reply_utc DateTime?
+  created_utc     DateTime      @default(now())
+  appointments    Appointment[]
+  messages        Message[]
+  sessions        Session[]
+
+  @@map("conversations")
+}
+
+model Message {
+  id                String       @id @default(uuid()) @db.Char(36)
+  conversation_id   String       @db.Char(36)
+  conversation      Conversation @relation(fields: [conversation_id], references: [id], onDelete: Restrict)
+  sender_id         String?      @db.Char(36)
+  sender            User?        @relation(fields: [sender_id], references: [id], onDelete: Restrict)
+  client_message_id String
+  audience          Audience
+  body_enc          Bytes        @db.MediumBlob
+  created_utc       DateTime     @default(now())
+  attachments       Attachment[]
+
+  @@unique([conversation_id, client_message_id])
+  @@map("messages")
+}
+
+model Attachment {
+  id          String  @id @default(uuid()) @db.Char(36)
+  message_id  String  @db.Char(36)
+  message     Message @relation(fields: [message_id], references: [id], onDelete: Restrict)
+  storage_key String  @unique
+  mime        String
+  size        Int
+
+  @@map("attachments")
+}
+
+model Session {
+  id              String        @id @default(uuid()) @db.Char(36)
+  user_id         String?       @db.Char(36)
+  user            User?         @relation(fields: [user_id], references: [id], onDelete: Restrict)
+  conversation_id String?       @db.Char(36)
+  conversation    Conversation? @relation(fields: [conversation_id], references: [id], onDelete: Restrict)
+  token_hash      String        @unique @db.Char(64)
+  scope           SessionScope
+  expires_utc     DateTime
+  revoked_utc     DateTime?
+
+  @@map("sessions")
+}
+
+model PriceItem {
+  id             String         @id @default(uuid()) @db.Char(36)
+  service_id     String         @db.Char(36)
+  service        Service        @relation(fields: [service_id], references: [id], onDelete: Restrict)
+  name           String
+  mode           Visibility     @default(HIDDEN)
+  unit           String
+  price_type     PriceType
+  min_vnd        BigInt
+  max_vnd        BigInt?
+  valid_from     DateTime       @db.Date
+  warranty       String?
+  price_history  PriceHistory[]
+  content_blocks ContentBlock[]
+
+  @@map("price_items")
+}
+
+model PriceHistory {
+  id            String    @id @default(uuid()) @db.Char(36)
+  price_item_id String    @db.Char(36)
+  price_item    PriceItem @relation(fields: [price_item_id], references: [id], onDelete: Restrict)
+  actor_id      String    @db.Char(36)
+  actor         User      @relation(fields: [actor_id], references: [id], onDelete: Restrict)
+  before_value  Json
+  after_value   Json
+  created_utc   DateTime  @default(now())
+
+  @@map("price_history")
+}
+
+model Post {
+  id             String         @id @default(uuid()) @db.Char(36)
+  author_id      String         @db.Char(36)
+  author         User           @relation(fields: [author_id], references: [id], onDelete: Restrict)
+  slug           String         @unique
+  reviewed_utc   DateTime?
+  visible        Boolean        @default(false)
+  content_blocks ContentBlock[]
+
+  @@map("posts")
+}
+
+model ContentBlock {
+  id            String        @id @default(uuid()) @db.Char(36)
+  post_id       String?       @db.Char(36)
+  post          Post?         @relation(fields: [post_id], references: [id], onDelete: Restrict)
+  staff_id      String?       @db.Char(36)
+  staff         Staff?        @relation(fields: [staff_id], references: [id], onDelete: Restrict)
+  service_id    String?       @db.Char(36)
+  service       Service?      @relation(fields: [service_id], references: [id], onDelete: Restrict)
+  price_item_id String?       @db.Char(36)
+  price_item    PriceItem?    @relation(fields: [price_item_id], references: [id], onDelete: Restrict)
+  page_key      String
+  block_key     String
+  vi_version    Int           @default(1)
+  vi_source     String        @db.Text
+  visible       Boolean       @default(false)
+  translations  Translation[]
+
+  @@unique([page_key, block_key])
+  @@map("content_blocks")
+}
+
+model Translation {
+  id              String           @id @default(uuid()) @db.Char(36)
+  block_id        String           @db.Char(36)
+  block           ContentBlock     @relation(fields: [block_id], references: [id], onDelete: Restrict)
+  locale          Locale
+  source_version  Int
+  status          TranslationState @default(DRAFT)
+  reviewer_id     String?          @db.Char(36)
+  reviewer        User?            @relation(fields: [reviewer_id], references: [id], onDelete: Restrict)
+  reviewed_utc    DateTime?
+  translated_text String           @db.Text
+
+  @@unique([block_id, locale, source_version])
+  @@map("translations")
+}
+
+model Setting {
+  id          String   @id @default(uuid()) @db.Char(36)
+  name        String   @unique
+  value       Json
+  actor_id    String?  @db.Char(36)
+  actor       User?    @relation(fields: [actor_id], references: [id], onDelete: Restrict)
+  updated_utc DateTime @updatedAt
+
+  @@map("settings")
+}
+
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Char(36)
+  actor_id      String?  @db.Char(36)
+  actor         User?    @relation(fields: [actor_id], references: [id], onDelete: Restrict)
+  action        String
+  resource_type String
+  resource_id   String?
+  created_utc   DateTime @default(now())
+
+  @@index([created_utc])
+  @@map("audit_logs")
+}
