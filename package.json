@@ -24,7 +24,8 @@
     "create-owner": "tsx scripts/create-owner.ts",
     "test:server": "node scripts/test-server.mjs",
     "postinstall": "prisma generate",
-    "test:build": "node scripts/production-smoke.mjs"
+    "test:build": "node scripts/production-smoke.mjs",
+    "db:identity": "tsx scripts/verify-identity.ts"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",

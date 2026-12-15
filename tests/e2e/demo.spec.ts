@@ -8,9 +8,10 @@ const locales = ["vi", "en", "zh"] as const;
 const language = { vi: "vi", en: "en", zh: "zh-CN" };
 const flags = { vi: "vn", en: "gb", zh: "cn" };
 import { mkdir } from "node:fs/promises";
-const path = "docs/gd2";
+import { loginSample } from "./fixture";
+const path = "docs/gd3";
 async function detail(page: Page, id: string) {
-  if (process.env.VTS_CAPTURE !== "yes") return;
+  if (process.env.VTS_CAPTURE_GD2 !== "yes") return;
   await mkdir(path, { recursive: true });
   await page.evaluate(() => window.scrollTo(0, 0));
   const screen = page.viewportSize()!;
@@ -72,6 +73,7 @@ for (const [name, route] of routes)
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.setViewportSize({ width, height: width === 360 ? 800 : 960 });
+      if (route === "/quan-tri") await loginSample(page.request);
       const r = await page.goto(route);
       expect(r?.status()).toBe(200);
       expect(r?.headers()["content-security-policy"]).toContain(
@@ -81,7 +83,7 @@ for (const [name, route] of routes)
       await layout(page);
       await audit(page);
       expect(errors).toEqual([]);
-      if (process.env.VTS_CAPTURE === "yes") {
+      if (process.env.VTS_CAPTURE_GD2 === "yes") {
         await mkdir(path, { recursive: true });
         if (width === 360) {
           await page.screenshot({ path: path + "/" + name + "-man-hinh.png" });
@@ -101,6 +103,7 @@ for (const [name, route] of routes)
   }
 test("Co giãn ở các khoảng giữa và phóng chữ", async ({ page }) => {
   for (const [, route] of routes) {
+    if (route === "/quan-tri") await loginSample(page.request);
     await page.goto(route);
     await ready(page);
     for (const width of [320, 390, 640, 760, 960, 1140, 1440]) {
@@ -225,6 +228,7 @@ test("Điện thoại • đặt mẫu, lỗi cạnh ô, quay lại và đồng 
 });
 test("Hôm nay • xác nhận và báo khách là hai việc riêng", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
+  await loginSample(page.request);
   await page.goto("/quan-tri");
   await ready(page);
   await page.getByRole("button", { name: "Xác nhận", exact: true }).click();
