@@ -16,7 +16,10 @@ export function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "connect-src 'self'" + (dev ? " ws://127.0.0.1:"+(process.env.VTS_TEST==='1'?'3107':'3105') : ""),
+    "connect-src 'self'" +
+      (dev
+        ? " ws://127.0.0.1:" + (process.env.VTS_TEST === "1" ? "3107" : "3105")
+        : ""),
   ].join("; ");
   const headers = new Headers(request.headers);
   headers.set("x-path-locale", request.nextUrl.pathname.split("/")[1]);

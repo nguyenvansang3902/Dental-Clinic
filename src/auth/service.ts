@@ -5,6 +5,7 @@ import {
   idle,
   life,
   permits,
+  mayApplySensitiveChange,
   type ErrorName,
   type Command,
   type View,
@@ -295,6 +296,11 @@ async function manage(
   const step = verifiedStep(open(u.id, u.totp_enc), c.code);
   if (step === null) return wrong(tx, u);
   if (step <= u.totp_step) return fail("repeat");
+  if (
+    c.action !== "password" &&
+    !mayApplySensitiveChange(u.role, "accounts", step > u.totp_step)
+  )
+    return fail("denied");
   await tx.user.update({
     where: { id: u.id },
     data: { totp_step: step, failed: 0 },
@@ -410,7 +416,7 @@ export async function dashboard(raw: string, view: View) {
               active: true,
               invite_until: true,
             },
-            orderBy: { created_utc: "asc" },
+            orderBy: { created_utc: "desc" },
           })
         : [];
     if (view === "accounts") await record(tx, user.id, "ACCOUNTS_VIEW");

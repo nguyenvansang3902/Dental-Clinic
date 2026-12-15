@@ -43,7 +43,9 @@ const pool = globalThis as typeof globalThis & { vtsIdentity?: PrismaClient };
 export function db() {
   return (pool.vtsIdentity ??= create());
 }
-export async function disconnect() {await pool.vtsIdentity?.$disconnect()}
+export async function disconnect() {
+  await pool.vtsIdentity?.$disconnect();
+}
 export function atomic<T>(fn: (tx: Tx) => Promise<T>) {
   return db().$transaction(fn, {
     isolationLevel: "ReadCommitted",

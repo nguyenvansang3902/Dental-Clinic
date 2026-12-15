@@ -38,7 +38,13 @@ export function permits(role: string | null, action: string) {
       (role === "OWNER" || (role === "ASSOCIATE" && staff.has(p))),
   );
 }
-export const needsProof = new Set<Permission>(["accounts", "prices", "export"]);
+export function mayApplySensitiveChange(
+  role: string | null,
+  action: "accounts" | "prices" | "export",
+  verified: boolean,
+) {
+  return verified && permits(role, action);
+}
 export const idle = 30 * 60_000,
   life = 12 * 60 * 60_000,
   challenge = 5 * 60_000,
