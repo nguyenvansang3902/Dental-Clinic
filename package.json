@@ -22,7 +22,8 @@
     "db:backup": "node scripts/pending.mjs backup",
     "db:restore": "node scripts/pending.mjs restore",
     "create-owner": "node scripts/pending.mjs owner",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test:build": "node scripts/production-smoke.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",

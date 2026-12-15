@@ -1,0 +1,101 @@
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { setTimeout as delay } from "node:timers/promises";
+import assert from "node:assert/strict";
+import { chromium } from "@playwright/test";
+const base = "http://127.0.0.1:3106";
+const server = spawn(
+  process.execPath,
+  ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "3106"],
+  {
+    stdio: "inherit",
+    windowsHide: true,
+    env: { ...process.env, NODE_ENV: "production" },
+  },
+);
+let browser;
+try {
+  for (let n = 0; n < 60; n++) {
+    await delay(300);
+    if (server.exitCode !== null)
+      throw Error("Không mở được bản kiểm tra ở cổng 3106");
+    if (
+      await fetch(base + "/vi").then(
+        (r) => r.ok,
+        () => false,
+      )
+    )
+      break;
+  }
+  browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text().slice(0, 140));
+  });
+  await page.addInitScript(() => {
+    window.vtsPerf = { lcp: 0, cls: 0 };
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) window.vtsPerf.lcp = e.startTime;
+    }).observe({ type: "largest-contentful-paint", buffered: true });
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries())
+        if (!e.hadRecentInput) window.vtsPerf.cls += e.value;
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  const r = await page.goto(base + "/vi", { waitUntil: "networkidle" });
+  assert.equal(r.status(), 200);
+  const csp = r.headers()["content-security-policy"];
+  assert(
+    csp.includes("frame-ancestors 'none'") &&
+      csp.includes("'nonce-") &&
+      !csp.includes("unsafe-eval"),
+  );
+  await page.evaluate(() =>
+    Promise.all([...document.images].map((i) => i.decode())),
+  );
+  await page
+    .waitForFunction(() => window.vtsPerf.lcp > 0, null, { timeout: 3000 })
+    .catch(() => {});
+  const perf = await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.decode()));
+    const resources = performance.getEntriesByType("resource");
+    return {
+      ...window.vtsPerf,
+      KB: Math.round(resources.reduce((n, r) => n + r.transferSize, 0) / 1024),
+      external: resources.filter(
+        (r) => new URL(r.name).origin !== location.origin,
+      ).length,
+    };
+  });
+  console.log("Trang chủ • 360px • localhost", perf);
+  assert.equal(perf.external, 0);
+  await page.locator(".quick a").click();
+  await page.waitForURL("**/vi/dat-lich");
+  await page.getByRole("radio").first().check();
+  await page.getByRole("button", { name: "Chọn giờ", exact: true }).click();
+  await page
+    .getByRole("heading", { name: "Chọn giờ khám" })
+    .waitFor({ timeout: 5000 });
+  assert.deepEqual(errors, []);
+  const admin = await fetch(base + "/quan-tri");
+  const html = await admin.text();
+  console.log(
+    "Admin HTTP",
+    admin.status,
+    "• chứa lịch mẫu",
+    html.includes("VTS-M01"),
+  );
+  assert(!html.includes("VTS-M01") && !html.includes("Ưu tiên xác nhận"));
+  assert.equal(admin.status, 404);
+  console.log("Đạt • CSP, trang chủ, đặt lịch mẫu, chặn Admin ở bản build");
+} finally {
+  await browser?.close();
+  if (server.exitCode === null) {
+    const done = once(server, "exit");
+    server.kill();
+    await done;
+  }
+}
