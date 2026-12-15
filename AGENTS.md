@@ -4,6 +4,9 @@
 - Tên hiển thị **Vươn Tầm Smile**. Bác sĩ chính kiêm chủ phòng khám là **Văn Thành Lâm**. Người giao việc cung cấp hai thông tin này để dùng cho dự án. Tên pháp lý, phạm vi hành nghề, ảnh và giấy phép vẫn chờ đối chiếu.
 - Đã duyệt bảng màu **Ocean Fresh Healthcare** và chọn **B · Human-centered Boutique** tại GĐ1. Giữ bố cục gần gũi với khách lần đầu, khung ảnh lệch viền Aqua, nội dung dễ đọc và hai lối Đặt lịch, Chat tư vấn. Không cần chọn lại A/B/C. Thiết kế hoàn chỉnh và nghiệm thu GĐ1 là hai mốc còn chờ.
 
+- Bộ chọn ngôn ngữ luôn ghép quốc kỳ với nhãn chữ. Dùng cờ Việt Nam cho Tiếng Việt, cờ Vương quốc Anh cho English, cờ Trung Quốc cho 简体中文. Nút gọn vẫn có VI, EN hoặc 中文. Giữ tên đầy đủ trong danh sách, hỗ trợ bàn phím, tên truy cập và trạng thái đang chọn. Cờ là hình trang trí, không quyết định ngôn ngữ, quốc tịch hay cách tính giá.
+- Có thể dùng Docker trên máy phát triển từ GĐ2 nếu hữu ích, chẳng hạn cho MySQL 8 và hộp thư giả. Không bắt buộc Docker, không đổi công nghệ hay tự phát hành dịch vụ ra Internet.
+
 ## Mục tiêu
 Website cho một phòng khám nha khoa nhỏ (bác sĩ chủ và một bác sĩ phụ kiêm trực chat): giới thiệu, bảng giá, **đặt lịch** và **chat tư vấn** (quan trọng nhất), trang quản trị, 3 ngôn ngữ vi / en / zh-CN.
 

@@ -45,6 +45,7 @@ Từ chối mặc định. Mọi quyền kiểm ở **máy chủ** tại từng 
 - **next-intl** (đa ngôn ngữ), **Zod** (kiểm dữ liệu), **argon2id** (mật khẩu), TOTP (xác thực 2 bước).
 - Chat thời gian thực: **Server-Sent Events** nhận tin + POST gửi tin, tin nhắn lưu MySQL. Chạy một tiến trình Node; ghi rõ nếu sau này cần Redis.
 - Test: **Vitest**, **Playwright**, **@axe-core/playwright**.
+- Có thể dùng Docker trên máy phát triển từ GĐ2 nếu hữu ích, chẳng hạn cho MySQL 8 và hộp thư giả. Không bắt buộc Docker, không đổi công nghệ hay tự phát hành dịch vụ ra Internet.
 - Kiểm tra máy đang có phiên bản Node, MySQL nào; dùng bản **LTS / ổn định** hiện hành tương thích, khóa phiên bản bằng lockfile. Không dùng bản beta.
 - Lệnh bắt buộc có: `dev`, `build`, `check` (lint + typecheck + test), `test:e2e`, `db:migrate`, `db:seed`, `db:backup`, `db:restore`, `create-owner`.
 - Viết `README.md` từng bước cho người không rành, đúng hệ điều hành của máy đang dùng, kể cả tạo database MySQL.
@@ -114,6 +115,8 @@ Ngay bước 1 có ghi chú: sưng lan ở mặt hoặc cổ, khó thở, khó n
 - Luôn kèm câu: tư vấn qua chat không thay cho khám trực tiếp.
 
 ## 8. Đa ngôn ngữ (vi, en, zh)
+
+- Bộ chọn ngôn ngữ luôn ghép quốc kỳ với nhãn chữ. Dùng cờ Việt Nam cho Tiếng Việt, cờ Vương quốc Anh cho English, cờ Trung Quốc cho 简体中文. Nút gọn vẫn có VI, EN hoặc 中文. Giữ tên đầy đủ trong danh sách, hỗ trợ bàn phím, tên truy cập và trạng thái đang chọn. Cờ là hình trang trí, không quyết định ngôn ngữ, quốc tịch hay cách tính giá.
 
 Tiếng Việt là **bản gốc**. Tiếng Trung dùng **giản thể** (`zh-CN`), cấu trúc sẵn để thêm phồn thể.
 
