@@ -15,6 +15,7 @@ coverage/
 *.sql.gz
 node_modules/
 .next/
+next-env.d.ts
 backups/
 private/
 *.log

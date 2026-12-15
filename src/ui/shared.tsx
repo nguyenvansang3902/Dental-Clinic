@@ -1,0 +1,262 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import * as Menu from "@radix-ui/react-dropdown-menu";
+import * as Dialog from "@radix-ui/react-dialog";
+import {
+  Menu as Bars,
+  ChevronDown,
+  Check,
+  CalendarDays,
+  MessageCircle,
+  Phone,
+  X,
+  Clock3,
+} from "lucide-react";
+import { flags, language, labels, locales, type Locale } from "@/i18n/locales";
+
+export function Logo() {
+  const t = useTranslations();
+  return (
+    <Link className="logo" href={"/" + useLocale()}>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 40 40"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M25 11C19 8 15 2 9 4C2 6 3 14 5 20L10 34Q12 39 15 34C19 28 21 28 25 34Q28 39 30 34L35 19C40 3 28 0 20 7" />
+      </svg>
+      {t("brand")}
+    </Link>
+  );
+}
+export function LanguageChoice({
+  selected,
+  change,
+}: {
+  selected: Locale;
+  change?: (l: Locale) => void;
+}) {
+  const t = useTranslations();
+  const path = usePathname();
+  function label(l: Locale, compact = false) {
+    return (
+      <span lang={language[l]} className="flag">
+        <Image
+          unoptimized
+          src={"/" + flags[l] + ".svg"}
+          alt=""
+          width={24}
+          height={18}
+        />
+        <span className={compact ? "wide" : ""}>{labels[l].lang}</span>
+        {compact && <span className="small">{labels[l].short}</span>}
+      </span>
+    );
+  }
+  return (
+    <Menu.Root modal={false}>
+      <Menu.Trigger
+        aria-label={
+          (change ? t("booking.contact") : t("language")) +
+          " · " +
+          labels[selected].lang
+        }
+        className={change ? "field language" : "language"}
+      >
+        {label(selected, !change)}
+        <ChevronDown size={16} />
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content
+          className="sheet"
+          align="end"
+          sideOffset={6}
+          collisionPadding={12}
+          lang="vi"
+        >
+          <Menu.Label>{t("language")}</Menu.Label>
+          {locales.map((l) => (
+            <Menu.Item key={l} asChild>
+              {change ? (
+                <button
+                  className="choice"
+                  onClick={() => change(l)}
+                  aria-current={selected === l}
+                >
+                  {label(l)}
+                  {selected === l && <Check />}
+                </button>
+              ) : (
+                <Link
+                  className="choice"
+                  aria-current={selected === l}
+                  href={"/" + l + path.slice(3)}
+                  hrefLang={language[l]}
+                >
+                  {label(l)}
+                  {selected === l && <Check />}
+                </Link>
+              )}
+            </Menu.Item>
+          ))}
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+export function Popup({
+  title,
+  body,
+  children,
+  icon,
+  className = "action",
+}: {
+  title: string;
+  body: string;
+  children?: React.ReactNode;
+  icon?: React.ReactNode;
+  className?: string;
+}) {
+  const t = useTranslations();
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger className={className}>
+        {icon}
+        {title}
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="veil" />
+        <Dialog.Content lang="vi" className="popup stack">
+          <Dialog.Title>{title}</Dialog.Title>
+          <Dialog.Description>{body}</Dialog.Description>
+          {children}
+          <Dialog.Close aria-label={t("close")} className="icon dismiss">
+            <X />
+          </Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+export function Header() {
+  const t = useTranslations(),
+    l = useLocale() as Locale;
+  const [open, set] = useState(false);
+  const links = Object.keys(t.raw("links")).map((k) => (
+    <Link key={k} href={"/" + l + "#" + k} onClick={() => set(false)}>
+      {t("links." + k)}
+    </Link>
+  ));
+  const mine = <Popup title={t("mine")} body={t("pop.mine")} />;
+  return (
+    <header className="mast">
+      <a href="#main" className="skip">
+        {t("skip")}
+      </a>
+      <div className="wrap bar">
+        <Logo />
+        <nav aria-label={t("nav")}>{links}</nav>
+        <div className="tools">
+          <LanguageChoice selected={l} />
+          <div className="mine">{mine}</div>
+          <Dialog.Root open={open} onOpenChange={set}>
+            <Dialog.Trigger className="icon burger" aria-label={t("open")}>
+              <Bars />
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="veil" />
+              <Dialog.Content
+                aria-describedby={undefined}
+                lang="vi"
+                className="popup mobile-links"
+              >
+                <Dialog.Title>{t("brand")}</Dialog.Title>
+                {links}
+                {mine}
+                <Dialog.Close className="icon dismiss" aria-label={t("close")}>
+                  <X />
+                </Dialog.Close>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </div>
+      </div>
+    </header>
+  );
+}
+export function Hours() {
+  const t = useTranslations();
+  return (
+    <p className="hours">
+      <Clock3 size={19} />
+      {t("today")}
+      <span>{t("pending", { field: t("hours") })}</span>
+    </p>
+  );
+}
+export function Book({ quick = false }: { quick?: boolean }) {
+  const t = useTranslations(),
+    locale = useLocale(),
+    path = usePathname();
+  return (
+    <Link
+      className="btn primary"
+      href={
+        quick && path.endsWith("/dat-lich")
+          ? "#main"
+          : "/" + locale + "/dat-lich"
+      }
+    >
+      <CalendarDays />
+      {t("book")}
+    </Link>
+  );
+}
+export function Chat({
+  quick = false,
+  label,
+  className,
+}: {
+  quick?: boolean;
+  label?: string;
+  className?: string;
+}) {
+  const t = useTranslations();
+  return (
+    <Popup
+      className={className ?? (quick ? "action" : "btn")}
+      icon={<MessageCircle />}
+      title={label || t(quick ? "shortChat" : "chat")}
+      body={t("pop.chat")}
+    >
+      <p className="hint">{t("disclaimer")}</p>
+    </Popup>
+  );
+}
+export function QuickNav() {
+  const t = useTranslations();
+  return (
+    <nav className="quick" aria-label={t("tools")}>
+      <Popup icon={<Phone />} title={t("phone")} body={t("pop.phone")} />
+      <Chat quick />
+      <Book quick />
+    </nav>
+  );
+}
+export function Demo() {
+  const t = useTranslations();
+  return (
+    <p className="wrap demo">
+      <strong>{t("demo")}</strong>
+      {t("noSend")}
+    </p>
+  );
+}
