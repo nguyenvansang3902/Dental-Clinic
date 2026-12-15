@@ -120,7 +120,7 @@ Chưa xác minh các bước sau đăng nhập hay hiệu quả thực tế củ
 
 ## Đối chiếu GĐ2
 
-**15/12/2026 · Bản chạy thử 0.2.0 · Chờ người giao việc nghiệm thu.** Đã dùng phương pháp Hybrid Development theo mục 10.1 của đặc tả. Giữ nguyên tệp Figma đã duyệt. Đối chiếu với các bảng GĐ1 đã xem trong Chrome, khung nguồn và tài liệu giữ trong dự án. Lần đọc mới bằng Figma MCP báo nguyên văn “You've reached the Figma MCP tool call limit on the Starter plan.” Chưa trích xuất lại từng lớp từ Figma trong GĐ2.
+**15/12/2026 · Bản chạy thử 0.2.0 · Người giao việc đã nghiệm thu GĐ2.** Đã dùng phương pháp Hybrid Development theo mục 10.1 của đặc tả. Giữ nguyên tệp Figma đã duyệt. Đối chiếu với các bảng GĐ1 đã xem trong Chrome, khung nguồn và tài liệu giữ trong dự án. Lần đọc mới bằng Figma MCP báo nguyên văn “You've reached the Figma MCP tool call limit on the Starter plan.” Chưa trích xuất lại từng lớp từ Figma trong GĐ2.
 
 Mỗi liên kết “Đạt” dẫn đến ảnh thực tế chụp trong Chromium, biểu thị kết quả tự kiểm theo ý đồ bố cục. Các cột là chiều rộng CSS. Người giao việc quyết định nghiệm thu.
 
@@ -132,7 +132,7 @@ Mỗi liên kết “Đạt” dẫn đến ảnh thực tế chụp trong Chrom
 
 Ảnh 360 toàn trang dùng cửa sổ cao bằng nội dung để thanh cố định nằm cuối ảnh, không che chữ giữa trang. Xem khung ban đầu 360 × 800 của [Trang chủ](gd2/trang-chu-man-hinh.png), [Đặt lịch](gd2/dat-lich-man-hinh.png) và [Hôm nay](gd2/hom-nay-man-hinh.png). Xem thêm [bộ chọn cờ](gd2/ngon-ngu.png), [ngày đã kín](gd2/het-gio.png), [lỗi tại ô nhập](gd2/loi-nhap.png), [ba ô đồng ý](gd2/dong-y.png), [biên nhận](gd2/bien-nhan.png), [cần báo khách](gd2/bao-khach.png) và [lịch trống](gd2/lich-trong.png).
 
-### Khác biệt có chủ đích để duyệt cùng GĐ2
+### Khác biệt đã nghiệm thu cùng GĐ2
 
 - **Trang chủ** dùng Deep Cyan ở dòng hai, thêm nét cười SVG Aqua nhỏ, cân dòng tiếng Việt và đổi điểm cắt hình theo tỷ lệ cửa sổ. Giữ răng nét đơn, ảnh bàn chải, viền Aqua lệch hai góc, trật tự các khối và hai lối hành động. Câu hỏi dùng dấu cộng xoay khi mở. Menu bệnh nhân không có trạng thái thử nghiệm.
 - **Đặt lịch** dùng nút chọn tròn kèm dấu kiểm, các lựa chọn có cả hàng để bấm. Thêm nút điền dữ liệu giả để thử nhanh, ngày trống và ngày đã kín trong hai tuần mẫu. Nút Đặt lịch cố định khi đang điền đưa về đầu bước hiện tại. Không gửi dữ liệu thật.

@@ -1,6 +1,6 @@
-# Vươn Tầm Smile · GĐ2 chờ nghiệm thu
+# Vươn Tầm Smile · GĐ2 đã nghiệm thu
 
-**15/12/2026 · Đã hoàn thành bản chạy thử GĐ2. Chưa nghiệm thu thay người giao việc. Chưa bắt đầu GĐ3.**
+**15/12/2026 · Người giao việc đã nghiệm thu GĐ2 và yêu cầu bắt đầu GĐ3.**
 
 [Mở bản xem và 9 ảnh](../XEM-GD2.html) · [Trang chủ](http://127.0.0.1:3105/vi) · [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [Mở lại trên Windows](../README.md)
 
@@ -14,7 +14,7 @@
 
 ## Bước tiếp theo
 
-Chờ người giao việc bấm thử, duyệt giao diện và khác biệt GĐ2. Chỉ gắn mốc `gd2-xong` khi đã nghiệm thu. Chỉ triển khai đăng nhập, TOTP, phân quyền và nhật ký sau lệnh bắt đầu GĐ3. Không phát hành công khai.
+Ghi nhận nghiệm thu GĐ2, gồm giao diện và các tinh chỉnh đã báo cáo, tại mốc `gd2-xong`. Tiếp theo là GĐ3 gồm đăng nhập, TOTP, phân quyền và nhật ký. Không phát hành công khai.
 
 ---
 

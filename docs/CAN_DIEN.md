@@ -1,6 +1,6 @@
 # Những việc cần chốt
 
-**Đã xác nhận** — Vươn Tầm Smile, bác sĩ chính kiêm chủ phòng khám Văn Thành Lâm, bảng màu Ocean Fresh Healthcare và concept B. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch. Ba màn hình chạy thử GĐ2 cùng các chỉnh sửa nhỏ chờ duyệt. Các đề xuất vận hành dưới đây vẫn cần xác nhận. Không gửi hồ sơ bệnh nhân, khóa hay mật khẩu.
+**Đã xác nhận** — Vươn Tầm Smile, bác sĩ chính kiêm chủ phòng khám Văn Thành Lâm, bảng màu Ocean Fresh Healthcare và concept B. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch. Đã nghiệm thu ba màn hình chạy thử GĐ2 cùng các chỉnh sửa nhỏ. Các đề xuất vận hành dưới đây vẫn cần xác nhận. Không gửi hồ sơ bệnh nhân, khóa hay mật khẩu.
 
 ## Câu hỏi về cách phòng khám làm việc
 
