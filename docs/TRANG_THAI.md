@@ -1,26 +1,24 @@
-# Trạng thái dự án nha khoa
+# Vươn Tầm Smile · Trạng thái GĐ1
 
-15/12/2026 · GĐ1 · Ocean Fresh Healthcare v0.2 · **Chờ duyệt bảng màu và chọn A/B/C. Chưa nghiệm thu.**
+**15/12/2026 · Bản 0.3 · Đã duyệt màu Ocean Fresh Healthcare và chọn B. Chưa nghiệm thu GĐ1.**
 
-## Bản đang xem
+[Mở hồ sơ](../XEM-GD1.html) · [Bấm thử](../BAM-THU-GD1.html) · [Trang chủ Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=17-315) · [Quốc kỳ và ngôn ngữ](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=19-315) · [Design System](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-315) · [Chỉ mục 7 bảng, nguồn và checklist](THIET_KE.md)
 
-- [Ba hướng trên điện thoại](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-213) và [máy tính](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-446) được dựng riêng, cùng tệp Figma. [Mở hồ sơ tại máy](../XEM-GD1.html) hoặc xem [đánh giá và kết quả kiểm](THIET_KE.md). Đề xuất B. C dùng mảng Aqua rõ nhất. Chưa xác nhận người giao việc mở được Figma.
-- Chỉ thay đổi hướng trình bày. Giữ yêu cầu nghiệp vụ. Hình minh họa có nguồn trong tài liệu, không đại diện phòng khám. Giữ hai màu chữ trung tính theo đặc tả. Bảy cặp màu chữ và nền trên hai bảng đều đạt ngưỡng chữ thường 4,5:1, riêng nút Đặt lịch 5,36:1. Đã xem lại ảnh Figma, kiểm phông và tràn bố cục tĩnh. Chưa kiểm truy cập toàn diện.
-- Chưa cập nhật Design System, AGENTS.md (bản sao AGENTS_NK.md) hay PROMPT_CODEX_NHA_KHOA.md. Chờ người giao việc duyệt rõ ràng bảng màu rồi cập nhật. Việc chọn concept độc lập với duyệt màu và nghiệm thu GĐ1.
+## Đã làm
 
-## Hồ sơ từ v0.1
+- Đã đọc toàn bộ hai tệp gốc. Cập nhật AGENTS_NK.md và PROMPT_CODEX_NHA_KHOA.md trong Downloads cùng các bản trong dự án. Bản quy tắc trong dự án có tên AGENTS.md. Đã ghi tên phòng khám Vươn Tầm Smile, bác sĩ chính kiêm chủ phòng khám Văn Thành Lâm, quốc kỳ đi cùng ngôn ngữ, Docker tùy chọn và quyết định chọn hướng B.
+- Giai đoạn khảo sát dùng Firecrawl đọc ba trang công khai. Đã lưu [bản 0.1](THIET_KE-v0.1.md) và [ba phương án Ocean Fresh 0.2](THIET_KE-v0.2.md). Phát triển tiếp một hướng B.
+- Figma có 35 biến, 14 kiểu chữ, 4 nhóm biến thể, 25 thành phần gốc và 7 bảng ở 360, 768 và 1280 px. Đã mở tệp qua Chrome, xem được trang chủ cùng menu ba ngôn ngữ kèm cờ. Chưa thay đổi quyền chia sẻ.
+- Đã thử chuyển khung trên máy cho đặt lịch, chat khách, xác nhận và báo khách, lập yêu cầu từ hộp chat, ba ngôn ngữ và các lựa chọn đồng ý độc lập. Kiểm tra này áp dụng cho bản minh họa. Không có tài khoản thử hay dữ liệu bệnh nhân thật.
+- Đã chuẩn bị [sơ đồ trang và luồng](LUONG.md), [ERD](ERD.md), [máy trạng thái lịch](TRANG_THAI_LICH.md), [câu hỏi](CAN_DIEN.md) và [nội dung cần hỏi pháp lý](PHAP_LY_CAN_HOI.md). Hồ sơ xem nhanh có năm sơ đồ.
 
-- Đọc toàn bộ hai tệp gốc từ Downloads. Thư mục dự án ban đầu trống. Giữ nguyên đặc tả và đặt bản sao AGENTS_NK.md thành AGENTS.md trong thư mục gốc NhaKhoa. Đã so khớp SHA-256 hai cặp tệp.
-- [Sơ đồ trang và luồng](LUONG.md), [ERD](ERD.md), [máy trạng thái lịch và tình huống kiểm](TRANG_THAI_LICH.md), [câu hỏi](CAN_DIEN.md), [việc pháp lý cần hỏi](PHAP_LY_CAN_HOI.md) đang chờ duyệt. Năm sơ đồ Mermaid đã kết xuất.
-- Firecrawl đọc ba trang công khai. [Figma](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT) đã có hai bảng [360](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-859) và [1280](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=2-1543), mỗi bảng ba khung đầu trang A/B/C. [Bản cũ](THIET_KE-v0.1.md) có nguồn, ảnh, mã khung, đánh giá và checklist. Đề xuất B, chưa có quyết định của người giao việc. Chưa xác minh người giao việc mở được file.
-- Mở [hồ sơ xem nhanh](../XEM-GD1.html) bằng trình duyệt để đọc ảnh và sơ đồ tại máy. Tài liệu tĩnh, chưa có website hay tài khoản thử.
+## Đang dở và bước tiếp theo
 
-## Đang chờ và bước tiếp theo
+1. Công cụ chỉnh sửa Figma MCP hết hạn mức Starter. Trình duyệt đang xem với quyền khách. Khi có quyền chỉnh sửa tại trình duyệt hoặc hạn mức công cụ, nối luồng đặt lịch, chat khách và hộp chat bác sĩ trong Figma, đối chiếu với thành phần gốc và kiểm dấu tích ô đã chọn 16:415. Các khung nhập hiện là lớp rời. Chưa kiểm đầy đủ chế độ Present. Bản bấm thử chỉ hỗ trợ xem, chưa được duyệt thay thế.
+2. Chờ người giao việc xem, duyệt thiết kế hoàn chỉnh, ERD, máy trạng thái và các điểm cần xác nhận. Chưa có ngoại lệ được duyệt. Chưa gắn thẻ hoàn thành. Chỉ chuyển giai đoạn sau nghiệm thu và lệnh BẮT ĐẦU GĐ2.
 
-Sau khi chốt bảng màu và chọn concept mới hoàn thiện một hướng. Cần bộ thành phần và biến, ba màn hình chính ở 360/768/1280, prototype đặt lịch, chat hai phía, trạng thái rỗng/lỗi/chờ và kiểm ba ngôn ngữ. Cập nhật phiên bản và liên kết rồi trình duyệt ERD, trạng thái, thiết kế và các quyết định còn mở. Không gắn tag gd1-xong hoặc chuyển GĐ2 khi chưa nghiệm thu. Sau nghiệm thu vẫn cần lệnh BẮT ĐẦU GĐ2.
+## Giả định và giới hạn
 
-Giả định chưa xác nhận gồm hỏi ẩn danh, giữ nguyên trạng thái khi đổi giờ, giữ cả hai người qua dọn ghế, cách xử lý vắng/kết thúc sớm và lịch đặt tại chỗ dưới 2 giờ. Chưa có tên, ảnh, giá, giờ hay nội dung y khoa đã duyệt. Chưa có ngoại lệ.
-
-## Giới hạn kiểm tra
-
-Node v24.21.0 có trên máy. Chưa tìm thấy mysql trong PATH hay dịch vụ Windows có tên MySQL, chưa kiểm cài đặt khác. Chưa chạy check, build, E2E, axe, đồng thời, sao lưu hay khôi phục vì chưa đến giai đoạn ứng dụng. Chưa kết luận tuân thủ pháp lý, chưa phát hành hay đổi quyền chia sẻ.
+- Dùng cờ Vương quốc Anh cho English. Bản tiếng Anh và Trung giản thể vẫn là mẫu DRAFT. Còn thiếu ảnh, nhận diện chính thức, giờ, giá, hồ sơ pháp lý, nội dung y khoa và bản dịch đã duyệt.
+- Giả định đang đợi quyết định gồm hỏi ẩn danh, giữ trạng thái khi đổi giờ, giữ cả hai người qua dọn ghế, vắng hoặc kết thúc sớm, tiếp nhận tại chỗ dưới hai giờ. Chi tiết ở [danh sách cần chốt](CAN_DIEN.md).
+- Đã kiểm tra phiên bản Node v24.21.0 và Docker CLI 29.9.2. Không khởi động Docker, không thay cấu hình. Chưa thấy MySQL trong PATH hoặc tên dịch vụ Windows. GĐ1 chỉ gồm thiết kế và tài liệu. Chưa chạy check, build, E2E ứng dụng, axe, kiểm đồng thời, sao lưu hay khôi phục. Chưa phát hành.
