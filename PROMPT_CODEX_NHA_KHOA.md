@@ -11,7 +11,7 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 5. Không bịa dữ liệu của phòng khám (tên, địa chỉ, số giấy phép, bằng cấp, số năm kinh nghiệm, giá, đánh giá khách hàng, ảnh ca điều trị). Chỗ chưa có thì để `[CẦN ĐIỀN: ...]` và gom vào `docs/CAN_DIEN.md`.
 6. Hỏi tôi trước khi: chi tiền, đưa lên mạng công khai, dùng dữ liệu bệnh nhân thật, xóa dữ liệu, đổi công nghệ đã chốt. Không bao giờ bảo tôi dán khóa bí mật vào khung chat.
 7. Gặp điểm chưa rõ: chọn phương án đơn giản, an toàn nhất, ghi giả định vào `docs/TRANG_THAI.md`, làm tiếp. Không dùng giả định để vượt quyền, thay đổi nghiệp vụ đã chốt hoặc bỏ qua các mốc nghiệm thu.
-8. Áp dụng **Design-first Development** với Plugin Figma theo mục 10.1. Đặc tả này là nguồn chuẩn về chức năng và nghiệp vụ; bản Figma đã duyệt là nguồn chuẩn về giao diện. Nếu mâu thuẫn, báo rõ và xin duyệt trước khi thay đổi.
+8. GĐ1 dùng Design-first Development với Plugin Figma. Từ GĐ2 áp dụng Hybrid Development theo mục 10.1. Đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi. Figma đã duyệt là nền tảng tham khảo cho giao diện.
 9. GĐ1 có thể tạm dừng giữa chừng để tôi chọn concept; chọn concept không đồng nghĩa với nghiệm thu toàn GĐ1. Chỉ bắt đầu GĐ2 khi tôi đã duyệt thiết kế hoàn chỉnh và nghiệm thu GĐ1. Nếu Figma không khả dụng, ghi blocker và đề xuất phương án thay thế; chỉ dùng phương án thay thế sau khi tôi đồng ý.
 
 ## 1. Bối cảnh và mục tiêu
@@ -178,11 +178,15 @@ Máy không thể tự bảo đảm dịch đúng tuyệt đối, nên bảo đ�
 8. Lưu `docs/THIET_KE.md`: nguồn tham khảo, quyết định Art Direction, liên kết Figma, frame/node ID nếu có, ảnh minh họa, bản/phiên bản đã duyệt, danh sách component/token, quy tắc responsive, prototype, các trường hợp ngoại lệ và checklist nghiệm thu. Ghi liên kết và trạng thái vào `docs/TRANG_THAI.md`. Tôi phải có quyền mở và xem bản thiết kế; không tự báo đã tạo file, liên kết hoặc prototype nếu công cụ chưa tạo được.
 9. GĐ1 chỉ kết thúc khi ERD, máy trạng thái, các yêu cầu cần xác nhận và thiết kế hoàn chỉnh được trình bày để tôi nghiệm thu. Nếu công cụ Figma thiếu quyền hoặc không hỗ trợ thao tác cần thiết, báo cụ thể phần nào chưa làm được, hoàn thành phần tài liệu có thể làm; không tự bỏ Figma và chuyển sang code. Có thể đề xuất wireframe/phác thảo thay thế nhưng phải được tôi đồng ý rõ ràng trước khi chuyển GĐ2.
 
-**GĐ2 trở đi – Design-to-code và kiểm soát sai lệch:**
-- Đọc bản Figma đã duyệt qua công cụ Figma (hoặc tài liệu/ảnh đã duyệt nếu tôi chấp thuận phương án thay thế); ánh xạ các token sang CSS variables/Tailwind, xây component tái sử dụng, sử dụng dữ liệu giả tại màn hình mẫu. Không thêm API nghiệp vụ hoặc triển khai công khai sớm hơn lộ trình.
-- Chụp ảnh giao diện thực tế bằng Playwright ở 360 / 768 / 1280px; đối chiếu từng màn hình với frame Figma về cấu trúc, typography, màu, khoảng cách, ảnh, component, trạng thái và responsive. Lưu đường dẫn ảnh, sai lệch và cách xử lý trong `docs/THIET_KE.md`. Sửa các sai lệch hoặc trình tôi duyệt ngoại lệ, không tự thay thiết kế gốc.
-- Các giai đoạn tiếp theo dùng cùng Design System và hoàn thiện bản thiết kế màn hình liên quan trước khi code giao diện mới; điều chỉnh có chủ đích cho Admin thiên về thao tác nhanh, nhưng nhất quán về token. Không cần thiết kế lại từ đầu ở mỗi giai đoạn. Khi thay đổi ảnh hưởng bố cục/chức năng đã duyệt, trình phương án và cập nhật mốc thiết kế sau khi được đồng ý.
-- Nghiệm thu giao diện dựa trên website chạy thật và kết quả test, không chỉ dựa vào ảnh Figma. Mọi phần chưa kiểm được phải ghi rõ.
+**Từ GĐ2 đến hết dự án · Hybrid Development**
+
+- Dùng Figma đã duyệt làm nền tảng tham khảo về ý đồ, bố cục chính và luồng. Kết hợp thiết kế trong Figma với sáng tạo trực tiếp bằng mã nguồn. Giữ **B · Human-centered Boutique**, **Ocean Fresh Healthcare**, nhận diện **Vươn Tầm Smile**, bộ phông đã chốt và hai hành động chính Đặt lịch, Chat tư vấn. Ưu tiên trải nghiệm của người ít dùng công nghệ.
+- Phát huy khả năng thiết kế và lập trình giao diện của GPT-6.3 Astra khi có sẵn. Không phụ thuộc vào tên mô hình, khả năng xuất mã hay hạn mức Figma. Khi công cụ bị giới hạn, ghi rõ phần chưa đối chiếu được, dùng khung đã xem, ảnh và tài liệu đã duyệt, tiếp tục tinh chỉnh trên trình duyệt. Không tự sửa bản Figma đã duyệt.
+- Chủ động xử lý các chi tiết nhỏ như tỷ lệ chữ, độ đậm, ngắt dòng, phân cấp thị giác, khoảng trắng, cách căn chỉnh, cắt ảnh có quyền sử dụng, nét SVG, phản hồi khi rê chuột, chạm, lấy nét và chuyển trạng thái. Dùng CSS, SVG và chuyển động ngắn có mục đích, tôn trọng tùy chọn giảm chuyển động. Tùy biến Radix/shadcn theo hệ thống thiết kế. Tránh giao diện mặc định, mẫu phổ thông, thẻ lặp và cảm giác lắp ghép.
+- Tự quyết và ghi lý do các cải tiến thẩm mỹ nhỏ. Trình phương án, tác động và chờ người giao việc duyệt **trước** thay đổi lớn về bố cục, bản sắc, điều hướng chính, chức năng hay luồng nghiệp vụ. Đặc tả tiếp tục ràng buộc phạm vi, nghiệp vụ, bảo mật, dữ liệu cá nhân, đa ngôn ngữ, hiệu năng và WCAG 2.2 AA.
+- Ánh xạ token thành CSS variables/Tailwind và thành phần dùng lại. Đánh giá trực tiếp bản chạy thật trên trình duyệt, chụp bằng Playwright ở 360, 768 và 1280 px. Kiểm tra cả độ rộng trung gian, chữ dài, bàn phím, vùng chạm, trạng thái, lỗi tràn, chuyển động và hiệu năng. Tự tìm, sửa và kiểm tra lại điểm chưa đạt. Đối chiếu ý đồ với Figma, lưu ảnh, khác biệt có chủ đích, kết quả kiểm và phần chờ duyệt ở `docs/THIET_KE.md`. Nghiệm thu dựa trên trải nghiệm thực tế và kết quả kiểm thử.
+- GĐ2 chỉ dùng dữ liệu giả trong các màn hình mẫu. Không thêm API nghiệp vụ hay triển khai công khai sớm. Trang quản trị mẫu chỉ có trong dev. Từ các giai đoạn sau, tiếp tục hoàn thiện thiết kế trên Figma và trình duyệt theo cùng nguyên tắc, ưu tiên tốc độ thao tác của bác sĩ.
+- Phân biệt lỗi phải sửa với tinh chỉnh thẩm mỹ có chủ đích. Không bắt buộc khớp từng điểm ảnh. Báo rõ phần chưa kiểm được. Giữ nguyên các mốc nghiệm thu và yêu cầu xin duyệt thay đổi lớn.
 
 ## 11. Bảo mật nhiều lớp
 
@@ -222,7 +226,7 @@ SSR/SSG cho trang công khai; title, mô tả, Open Graph theo ngôn ngữ; `sit
 | GĐ | Nội dung | Qua được khi |
 |---|---|---|
 | 1 | Đọc đặc tả, ERD, máy trạng thái, danh sách câu hỏi; Art Direction, 3 concept Figma, chờ chọn concept, hoàn thiện 3 màn hình chính responsive + prototype đặt lịch/chat, Design System và tài liệu thiết kế (mục 10.1). **Chưa code ứng dụng** | Tôi mở được bản thiết kế, chọn concept, duyệt thiết kế hoàn chỉnh và nghiệm thu ERD, máy trạng thái; nếu Figma bị chặn phải được tôi chấp thuận phương án thay thế |
-| 2 | Khung dự án, database, seed, design token, `check` xanh, **3 màn hình mẫu** theo Figma đã duyệt (Admin mẫu chỉ dùng dữ liệu giả trong dev); đối chiếu ảnh thực tế tại 360 / 768 / 1280px | `check` xanh, ảnh và checklist đối chiếu Figma có bằng chứng; tôi duyệt giao diện và mọi sai lệch còn lại |
+| 2 | Khung dự án, database, seed, design token, `check` xanh, **3 màn hình mẫu** theo Hybrid Development dựa trên Figma đã duyệt (Admin mẫu chỉ dùng dữ liệu giả trong dev); đối chiếu ảnh thực tế tại 360 / 768 / 1280px | `check` xanh, ảnh và checklist đối chiếu Figma có bằng chứng; tôi nghiệm thu giao diện thực tế và duyệt thay đổi lớn nếu có. Tinh chỉnh nhỏ được tự quyết và ghi lại |
 | 3 | Đăng nhập, TOTP, phân quyền, nhật ký | Test quyền xanh |
 | 4 | **Đặt lịch** trọn vẹn hai phía (mục 6) | Đường vàng và test đồng thời xanh |
 | 5 | **Chat tư vấn** (mục 7) | E2E chat xanh |
@@ -237,8 +241,8 @@ Giữ 9 giai đoạn chính. Nếu một giai đoạn quá lớn, chia thành c�
 
 ## 16. Định nghĩa hoàn thành
 
-`check`, E2E, `build` xanh (dán đầu ra thật); đường vàng chạy trên điện thoại; không lỗi axe mức serious/critical; không lịch trùng trong test đồng thời; mục ẩn không lộ; chỉ bản dịch đã duyệt được hiển thị; khôi phục từ bản sao lưu thành công; `docs/CAN_DIEN.md` và `docs/HAN_CHE.md` trung thực; `docs/THIET_KE.md` có bản thiết kế đã duyệt, bằng chứng đối chiếu giao diện thực tế và sai lệch đã xử lý hoặc được duyệt; kiểm tra quản lý khóa và khôi phục trên môi trường cô lập. Phân biệt hoàn thành bản dev với sẵn sàng phát hành công khai: chỉ phát hành sau khi các điều kiện pháp lý, nội dung, bảo mật, dữ liệu thật và quyền triển khai đã được chủ phòng khám/người giao việc xác nhận.
+`check`, E2E, `build` xanh (dán đầu ra thật); đường vàng chạy trên điện thoại; không lỗi axe mức serious/critical; không lịch trùng trong test đồng thời; mục ẩn không lộ; chỉ bản dịch đã duyệt được hiển thị; khôi phục từ bản sao lưu thành công; `docs/CAN_DIEN.md` và `docs/HAN_CHE.md` trung thực; `docs/THIET_KE.md` có bản thiết kế đã duyệt, bằng chứng đối chiếu giao diện thực tế và các khác biệt đã phân loại theo mục 10.1, xử lý hoặc được duyệt theo thẩm quyền; kiểm tra quản lý khóa và khôi phục trên môi trường cô lập. Phân biệt hoàn thành bản dev với sẵn sàng phát hành công khai: chỉ phát hành sau khi các điều kiện pháp lý, nội dung, bảo mật, dữ liệu thật và quyền triển khai đã được chủ phòng khám/người giao việc xác nhận.
 
 ---
 
-**Bắt đầu ngay GĐ1. Chỉ làm GĐ1 rồi dừng.**
+**Thực hiện theo lệnh giai đoạn mới nhất của người giao việc và các mốc ở mục 0, 15.**

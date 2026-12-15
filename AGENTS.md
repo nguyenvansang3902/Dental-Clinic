@@ -52,13 +52,20 @@ Lệnh: `dev`, `build`, `check`, `test:e2e`, `db:migrate`, `db:seed`, `db:backup
 ## Quy tắc thiết kế và sử dụng Figma (bắt buộc)
 - Theo mục 10 đã cập nhật. Aqua Blue #20B8D0 chủ đạo, Ocean Blue #009FC4 bổ trợ, nền trắng #FFFFFF và xanh băng #EAF8FC. Đặt lịch nền Deep Cyan #00758B chữ trắng. Chat tư vấn nền trắng, chữ và viền Deep Cyan. Không dùng đỏ đất hay mảng navy đậm. Giữ chữ trung tính và màu trạng thái theo mục 10. Dùng chữ tối trên Aqua.
 - GĐ1 áp dụng **Design-first Development**: sử dụng Plugin Figma tạo 3 concept thực sự khác nhau, rồi hoàn thiện concept người giao việc chọn theo mục 10.1. GĐ1 chỉ làm thiết kế và tài liệu, chưa lập trình ứng dụng.
-- File đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi; bản Figma đã duyệt là nguồn chuẩn về giao diện. Nếu có mâu thuẫn, báo rõ và xin duyệt cách xử lý; không tự bỏ yêu cầu nghiệp vụ để khớp thiết kế.
+- Đặc tả giữ vai trò nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi. Xử lý thay đổi giao diện theo mục 10.1.
 - Không dùng nguyên giao diện mặc định Radix/shadcn; dùng thư viện làm nền tảng chức năng và accessibility, tùy biến bằng Design System đã duyệt. Không tự đổi công nghệ, bảng màu, font chữ đã chốt.
 - Không sao chép Medpro, không dùng template AI đại trà. Ưu tiên bản sắc phòng khám, khả năng đọc, thao tác đặt lịch/chat và hiệu quả vận hành, không trang trí vì hình thức.
 - Ghi `docs/THIET_KE.md`: liên kết Figma, frame/node ID nếu có, concept, phiên bản/mốc duyệt, token, component, quy tắc responsive, các thay đổi đã duyệt. Cập nhật trạng thái thiết kế vào `docs/TRANG_THAI.md`.
 - Nếu thiếu quyền hoặc công cụ Figma không thực hiện được yêu cầu, báo rõ, làm tiếp phần tài liệu/ERD/phác thảo trong GĐ1 và ghi phần Figma chưa đạt. Không giả lập liên kết, không tự coi phác thảo thay thế là bản Figma. Không chuyển GĐ2 khi chưa có thiết kế được duyệt, trừ khi người giao việc đồng ý rõ ràng với phương án thay thế.
-- Từ GĐ2, đọc frame đã duyệt bằng công cụ Figma khi có quyền; đối chiếu ảnh chụp website thực tế với bản thiết kế ở các kích thước quy định; ghi sai lệch, sửa hoặc xin duyệt ngoại lệ. Các màn hình bổ sung ở giai đoạn sau phải theo cùng Design System.
 - Không đưa dữ liệu bệnh nhân thật, thông tin bí mật, ảnh bệnh nhân chưa được phép lên Figma/Firecrawl hoặc công cụ ngoài. Chỉ sử dụng dữ liệu mẫu giả và tài nguyên có quyền sử dụng. Không tự công khai hoặc thay đổi quyền chia sẻ file Figma; hỏi trước nếu phải trả phí.
+
+**Từ GĐ2 đến hết dự án · Hybrid Development**
+
+- Dùng Figma đã duyệt làm nền tảng tham khảo về ý đồ, bố cục chính và luồng. Kết hợp thiết kế trong Figma với sáng tạo trực tiếp bằng mã nguồn. Giữ **B · Human-centered Boutique**, **Ocean Fresh Healthcare**, nhận diện **Vươn Tầm Smile**, bộ phông đã chốt và hai hành động chính Đặt lịch, Chat tư vấn. Ưu tiên trải nghiệm của người ít dùng công nghệ.
+- Phát huy khả năng thiết kế và lập trình giao diện của GPT-6.3 Astra khi có sẵn. Không phụ thuộc vào tên mô hình, khả năng xuất mã hay hạn mức Figma. Khi công cụ bị giới hạn, ghi rõ phần chưa đối chiếu được, dùng khung đã xem, ảnh và tài liệu đã duyệt, tiếp tục tinh chỉnh trên trình duyệt. Không tự sửa bản Figma đã duyệt.
+- Chủ động xử lý các chi tiết nhỏ như tỷ lệ chữ, độ đậm, ngắt dòng, phân cấp thị giác, khoảng trắng, cách căn chỉnh, cắt ảnh có quyền sử dụng, nét SVG, phản hồi khi rê chuột, chạm, lấy nét và chuyển trạng thái. Dùng CSS, SVG và chuyển động ngắn có mục đích, tôn trọng tùy chọn giảm chuyển động. Tùy biến Radix/shadcn theo hệ thống thiết kế. Tránh giao diện mặc định, mẫu phổ thông, thẻ lặp và cảm giác lắp ghép.
+- Tự quyết và ghi lý do các cải tiến thẩm mỹ nhỏ. Trình phương án, tác động và chờ người giao việc duyệt **trước** thay đổi lớn về bố cục, bản sắc, điều hướng chính, chức năng hay luồng nghiệp vụ. Đặc tả tiếp tục ràng buộc phạm vi, nghiệp vụ, bảo mật, dữ liệu cá nhân, đa ngôn ngữ, hiệu năng và WCAG 2.2 AA.
+- Ánh xạ token thành CSS variables/Tailwind và thành phần dùng lại. Đánh giá trực tiếp bản chạy thật trên trình duyệt, chụp bằng Playwright ở 360, 768 và 1280 px. Kiểm tra cả độ rộng trung gian, chữ dài, bàn phím, vùng chạm, trạng thái, lỗi tràn, chuyển động và hiệu năng. Tự tìm, sửa và kiểm tra lại điểm chưa đạt. Đối chiếu ý đồ với Figma, lưu ảnh, khác biệt có chủ đích, kết quả kiểm và phần chờ duyệt ở `docs/THIET_KE.md`. Nghiệm thu dựa trên trải nghiệm thực tế và kết quả kiểm thử.
 
 ## Trước khi báo xong
 1. Chạy `check` (từ GĐ2) và xem kết quả thật.
