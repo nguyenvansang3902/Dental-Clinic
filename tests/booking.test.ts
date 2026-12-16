@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect, vi } from "vitest";
 import {
   canChange,
   allowed,
@@ -82,4 +82,24 @@ test("BR-06 / BR-07 · số tương đương, không tra bằng mã, số hoặc
     { token: "a".repeat(64), id: crypto.randomUUID() },
   ])
     expect(command.safeParse({ action: "view", ...key }).success).toBe(false);
+});
+test("Hai lần mở lịch đồng thời trong trình duyệt mới dùng chung một lần khởi tạo CSRF", async () => {
+  const { request } = await import("../src/ui/api-calendar");
+  let starts = 0;
+  vi.stubGlobal("fetch", async (url: string) => {
+    if (url === "/api/quan-tri") {
+      starts++;
+      return Response.json({ csrf: "test" });
+    }
+    return Response.json({ days: [] });
+  });
+  try {
+    const data = { action: "slots" as const, service: crypto.randomUUID() };
+    await Promise.all([request(data), request(data)]);
+    expect(starts).toBe(1);
+    await request(data);
+    expect(starts).toBe(2);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
