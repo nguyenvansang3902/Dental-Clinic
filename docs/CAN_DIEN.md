@@ -4,6 +4,8 @@
 
 ## Câu hỏi về cách phòng khám làm việc
 
+Đã chốt ngày 16/12/2026 rằng bác sĩ Văn Thành Lâm trực tiếp khám tư vấn cho khách đặt qua web. Cả hai bác sĩ có thể trực chat khi kết nối hộp thư ở GĐ5. Trước khi phát hành cần xác nhận mã phân công bác sĩ chính trên dữ liệu chính thức, giờ làm, ảnh được phép dùng, duyệt [tám chủ đề và hướng dẫn khẩn](KIEM_TRA_GD4.md#nguồn-cho-bác-sĩ-đối-chiếu) cùng các bản dịch. Ghi người duyệt, ngày và phiên bản sau khi có xác nhận.
+
 | Câu hỏi | Cách xử lý đang đề xuất để duyệt |
 |---|---|
 | Có bao nhiêu ghế, ca làm và nghỉ thế nào? Ca nào cần cả hai bác sĩ và cần phụ đến lúc nào? | Chưa mở giờ thật. Giữ cả hai người hết thời gian dọn với ca cần phụ, làm tròn lên ô 15 phút. |

@@ -1,5 +1,8 @@
 # Phạm vi GĐ4 · 16/12/2026
 
+- Sau đợt nâng cấp, nút Chat tư vấn mở trình soạn câu hỏi thử, chưa có hội thoại hai chiều. Nội dung chỉ ở bộ nhớ trang, nếu chọn đưa vào lịch thì máy chủ chỉ nhận cùng yêu cầu đặt lịch đã đồng ý. Tải lại trang sẽ mất phần đang soạn. Không dùng dữ liệu thật. Cẩm nang đang chờ bác sĩ duyệt.
+- Mã `LAB-A` là phân công bác sĩ chính tại hai kho thử. Nếu người này không hoạt động hoặc không thể làm dịch vụ, không chuyển khách sang bác sĩ phụ. Trước khi vận hành phải đối chiếu nhân sự và cấu hình thực tế. Không tự đổi bác sĩ của các lịch đã có.
+
 - Lịch hai bên dùng MySQL trong chế độ phát triển, chỉ dùng dữ liệu giả. Mở trang đặt lịch thông thường sẽ lưu thông tin khi bấm gửi. Không lưu khi chỉ mở danh sách giờ. Các đường dẫn mẫu GĐ2 tách riêng. Bản build local khóa API đặt lịch và quản trị.
 - Giả định tạm dùng theo [danh sách cần điền](CAN_DIEN.md). Hai ghế, hai nhân sự, thứ hai đến thứ bảy 08:00–12:00 và 13:30–17:30. Buổi mẫu 30 hoặc 45 phút cộng 15 phút dọn, nhu cầu thứ ba dùng cả hai người. Đây là kịch bản kiểm thử. Không khẳng định thông tin hoạt động hay chỉ định chuyên môn của Vươn Tầm Smile.
 - Cả nhân viên và khách áp dụng khoảng đặt 2 giờ đến 60 ngày. Đổi giờ giữ mã, người phụ trách và trạng thái. Khi tự hủy dưới 3 giờ cần liên hệ phòng khám. Tạm cho đánh dấu vắng từ giờ bắt đầu. Ca xong sớm và vắng giữ đủ ô. Cảnh báo tính theo giờ làm chung và ngày khóa cả phòng. Phiên bản hiện tại kiểm hết hạn khi có yêu cầu tiếp theo. Không có tác vụ định kỳ độc lập. Khóa giờ tự hết tác dụng sau giờ kết thúc. Chưa có thao tác mở khóa sớm hay đổi hàng loạt lịch bị ảnh hưởng.

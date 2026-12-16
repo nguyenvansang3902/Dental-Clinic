@@ -2,7 +2,13 @@
 
 Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ3, mốc `gd3-xong` tại `9a8c9ae`, và yêu cầu tiếp tục GĐ4. Đã triển khai và kiểm tra trên máy phát triển. Chưa nghiệm thu GĐ4. Chưa có tag `gd4-xong`. Chưa triển khai GĐ5.
 
-[Thử đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [24 ảnh](../XEM-GD4.html) · [Cách thử](../README.md) · [Kết quả](KIEM_TRA_GD4.md) · [Thiết kế](THIET_KE.md#đối-chiếu-gđ4)
+[Cẩm nang](http://127.0.0.1:3105/vi#kien-thuc) · [Thử đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [36 ảnh](../XEM-GD4.html) · [Cách thử](../README.md) · [Kết quả](KIEM_TRA_GD4.md) · [Thiết kế](THIET_KE.md#đối-chiếu-gđ4)
+
+## Bản nâng cấp theo góp ý ngày 16/12/2026
+
+- Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Chưa kết nối chat trực tiếp, cả hai bác sĩ sẽ được trực ở GĐ5.
+- Chỉ nhận lịch khách theo giờ bác sĩ Văn Thành Lâm, kể cả khi khách cố gửi mã người khác. Giữ lịch cũ, quyền phân công nội bộ và điều kiện ca cần phụ tá. Mốc `b0521e7` chờ tải đúng khoảng ngày trước khi cho kéo lịch.
+- Đạt 39 bài kiểm tra mã, 35 bài trình duyệt, thử 20 yêu cầu đồng thời, build và thử bản build. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Tiếp theo chờ người giao việc bấm thử GĐ4. Chưa chuyển giai đoạn.
 
 ## Tiến độ GĐ4
 
@@ -25,7 +31,7 @@ Ngày 16/12/2026 đã bổ sung [Stop.cmd](../Stop.cmd). Tệp kiểm tra đư�
 
 - Chờ người giao việc bấm thử và quyết định nghiệm thu GĐ4. GĐ5 chỉ làm sau khi nghiệm thu và có lệnh. Không phát hành công khai.
 - Giả định giữ mã, trạng thái và bác sĩ khi đổi. Áp dụng giới hạn 2 giờ và 60 ngày cả với nhân viên. Hai ghế, hai nhân sự và giờ làm đều cho thử nghiệm. Tạm giữ liên kết đến 7 ngày sau buổi hẹn. Chưa dùng thông tin bệnh nhân, chưa chốt vận hành, địa chỉ, số gọi, bản dịch hoặc chính sách. Xem [điều cần chốt](CAN_DIEN.md) và [giới hạn còn lại](HAN_CHE.md).
-- Concept B và Ocean Fresh Healthcare được giữ nguyên. Dùng các khung tham chiếu đã duyệt và kiểm trực tiếp trên trình duyệt. Không sửa tệp Figma, không kiểm lại hạn mức MCP trong GĐ4.
+- Giữ Concept B và Ocean Fresh Healthcare. Dùng khung tham chiếu đã lưu và kiểm trực tiếp trên trình duyệt. Figma MCP vẫn báo giới hạn Starter khi đọc lại khung đặt lịch. Không sửa tệp Figma.
 
 ---
 

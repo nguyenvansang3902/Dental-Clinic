@@ -162,7 +162,32 @@ You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your p
 
 ## Đối chiếu GĐ4
 
-Ngày 16/12/2026 · [Đặt lịch 18:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=18-315) · [Hôm nay 22:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=22-315) · [Xem 24 ảnh](../XEM-GD4.html). Giữ Concept B, Ocean Fresh Healthcare, phông chữ, nhận diện, bộ chọn cờ và hai hành động chính. Bản tham chiếu là các khung đã duyệt cùng ảnh triển khai GĐ2. Không sửa Figma, chưa đọc lại lớp qua MCP trong GĐ4.
+### Bản nâng cấp GĐ4
+
+Ngày 16/12/2026, người giao việc cho phép nâng cấp lớn trải nghiệm khách. Tham chiếu [Trang chủ 17:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=17-315) và [Đặt lịch 18:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=18-315). Giữ Concept B, Ocean Fresh Healthcare, phông, cờ ngôn ngữ và viền Aqua lệch. [Mở bộ ảnh](../XEM-GD4.html).
+
+| Trạng thái | Điện thoại | Máy tính bảng | Máy tính |
+|---|---|---|---|
+| Trang chủ | [360 px](gd4/ocean/trang-chu-360.png) | [768 px](gd4/ocean/trang-chu-768.png) | [1280 px](gd4/ocean/trang-chu-1280.png) |
+| Cẩm nang | [360 px](gd4/ocean/cam-nang-360.png) | [768 px](gd4/ocean/cam-nang-768.png) | [1280 px](gd4/ocean/cam-nang-1280.png) |
+| Câu hỏi theo chủ đề | [360 px](gd4/ocean/hoi-360.png) | [768 px](gd4/ocean/hoi-768.png) | [1280 px](gd4/ocean/hoi-1280.png) |
+| Chọn nhu cầu | [360 px](gd4/ocean/nhu-cau-360.png) | [768 px](gd4/ocean/nhu-cau-768.png) | [1280 px](gd4/ocean/nhu-cau-1280.png) |
+| Giờ trống | [360 px](gd4/ocean/chon-gio-360.png) | [768 px](gd4/ocean/chon-gio-768.png) | [1280 px](gd4/ocean/chon-gio-1280.png) |
+
+- Hai hành động ở đầu trang. Hình răng sứ và nước là minh họa tạo riêng bằng ImageGen, mã hóa WebP khoảng 114 KiB. Ảnh bàn chải có sẵn dùng ở [phần bác sĩ](gd4/ocean/bac-si-1280.png) trong lúc chờ ảnh thật. Gom [dịch vụ, giá và quy trình](gd4/ocean/dich-vu-1280.png) để rút ngắn đường cuộn. Giờ làm chưa xác nhận được ghi ở Liên hệ.
+- Bỏ dãy liên kết mũi tên. Tám hình nét riêng đi kèm tên chủ đề. Khung rộng đổi nội dung bên cạnh, dưới 760 px đưa tiêu điểm tới [phần đọc](gd4/ocean/doc-360.png) và cho quay lại lựa chọn. Hiện hướng dẫn khẩn trước hành động. Thanh di động giữ Gọi, Chat và Đặt lịch. Cỡ chữ lớn tự rút nhãn Chat tư vấn thành Chat.
+- Mở câu hỏi gợi ý theo ngữ cảnh và cho sửa. Nội dung chỉ được đưa vào ghi chú khi khách chủ động chọn, không tự trả lời y khoa hay giả người trực. GĐ5 sẽ nối hộp chat cho cả hai bác sĩ.
+- Bốn bước đặt lịch có tên rõ ràng. Khách được tư vấn trực tiếp bởi bác sĩ Văn Thành Lâm. Trên điện thoại hiện mô tả cho lựa chọn đang bật và lối đọc khẩn ngay trước nút Chọn giờ. Ngày giờ sớm nhất có cả mô tả cho công nghệ trợ giúp. Cột phụ gợi ý theo chủ đề khi đi từ cẩm nang.
+- Đã kiểm bằng Playwright và axe, bàn phím, giảm chuyển động, cờ và chữ dài. Đã kiểm riêng chiều rộng trang chủ và bước một ở 360 px, tăng cỡ chữ đến 200%. [Kết quả](KIEM_TRA_GD4.md). Chưa duyệt nội dung y khoa và chưa nghiệm thu GĐ4.
+- Phiên đọc lại qua Figma MCP đã tạo được nhưng khung 18:315 vẫn bị giới hạn. Không thay đổi tệp thiết kế. Thông báo nguyên văn dưới đây.
+
+```text
+You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: https://www.figma.com/files/team/1711805323509675412/all-projects?upgrade=mcp_rate_limit_paywall Use the whoami tool for more plan details. Learn more: https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/
+```
+
+### Mốc ban đầu trước khi nâng cấp
+
+Ngày 16/12/2026 · [Đặt lịch 18:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=18-315) · [Hôm nay 22:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=22-315) · [Xem bộ ảnh](../XEM-GD4.html). Giữ Concept B, Ocean Fresh Healthcare, phông chữ, nhận diện, bộ chọn cờ và hai hành động chính. Bản tham chiếu là các khung đã duyệt cùng ảnh triển khai GĐ2. Không sửa Figma, chưa đọc lại lớp qua MCP trong GĐ4.
 
 | Màn hình | Điện thoại | Máy tính bảng | Máy tính |
 |---|---|---|---|
@@ -175,7 +200,7 @@ Ngày 16/12/2026 · [Đặt lịch 18:315](https://www.figma.com/design/OXxbeZMT
 | Khóa giờ | [360 px](gd4/khoa-gio-360.png) | [768 px](gd4/khoa-gio-768.png) | [1280 px](gd4/khoa-gio-1280.png) |
 | Giờ làm việc | [360 px](gd4/gio-lam-360.png) | [768 px](gd4/gio-lam-768.png) | [1280 px](gd4/gio-lam-1280.png) |
 
-- **Giữ luồng đã duyệt.** Bốn bước, thông báo khẩn, chọn bác sĩ tùy ý, ba ô chưa chọn, trạng thái chờ minh bạch và liên kết riêng. Hôm nay ưu tiên lịch chờ và việc báo khách. Nút thử trạng thái nội bộ không đưa lên menu khách. Chỉ vào bản minh họa cũ qua liên kết GĐ2 trong README.
+- **Giữ luồng đã duyệt.** Phiên bản cũ có bốn bước, thông báo khẩn, chọn bác sĩ tùy ý, ba ô chưa chọn, trạng thái chờ minh bạch và liên kết riêng. Hôm nay ưu tiên lịch chờ và việc báo khách. Nút thử trạng thái nội bộ không đưa lên menu khách. Chỉ vào bản minh họa cũ qua liên kết GĐ2 trong README.
 - **Tinh chỉnh trong mã.** Mỗi tuần một hàng ở 360 px với vùng chạm ít nhất 44 px. Khi không đủ chỗ, chuyển sang lưới 4 cột. Sáng và chiều chia nhóm, giờ sớm nhất ở trước danh sách. Giảm cỡ chữ mã hẹn trên điện thoại để đọc liền mạch. Nút chọn ngày đọc đủ ngày tháng cùng thứ hiển thị. Hai thao tác xác nhận và đã báo khách tách riêng. Màu trạng thái đi kèm chữ.
 - **Theo nghiệp vụ mục 6.** Thêm trang liên kết riêng, lịch tuần, cửa sổ xử lý, khóa giờ và ca làm. Trong GĐ4 ô việc thứ hai hiển thị số lịch cần báo khách. Hộp chat và số tin chưa trả lời chờ GĐ5, không tạo số giả. Bàn phím mở từng dòng bằng Enter, chọn Đổi giờ và xác nhận thay cho thao tác kéo.
 - **Bằng chứng.** Ảnh thật của Chromium trên dữ liệu giả ở kho kiểm thử. Lịch giữa các ảnh có thể khác do các bài chạy đồng thời. Thử tự động thêm 320, 390, 640, 960 px ở màn chọn giờ, kiểm tràn ngang, vùng chạm, axe và mở lại bộ ảnh. Chưa thử thiết bị vật lý. Xem [kết quả, giới hạn](KIEM_TRA_GD4.md). Đang chờ người giao việc xem và nghiệm thu GĐ4.

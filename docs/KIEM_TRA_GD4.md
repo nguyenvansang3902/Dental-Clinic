@@ -1,6 +1,48 @@
 # Kiểm tra đặt lịch · GĐ4
 
-16/12/2026 · Dữ liệu giả · [24 ảnh](../XEM-GD4.html) · [Cách bấm thử](../README.md) · [Phạm vi và giới hạn](HAN_CHE.md)
+16/12/2026 · Dữ liệu giả · [36 ảnh](../XEM-GD4.html) · [Cách bấm thử](../README.md) · [Phạm vi và giới hạn](HAN_CHE.md)
+
+## Kiểm lại sau khi nâng cấp
+
+Đã chạy trên Windows với Chromium và dữ liệu giả. Hai bài bổ sung kiểm tám chủ đề bằng bàn phím, nội dung hiển thị tại chỗ, mở câu hỏi theo chủ đề, sửa và gắn ghi chú, không ghi vào URL hay bộ nhớ trình duyệt lâu dài, không gửi trước khi xác nhận và không cho chọn bác sĩ. Lịch thử tách khỏi lịch người dùng. Đã kiểm mở đủ 36 ảnh, đồng thời bấm thử trên cổng 3105 tại 360, 768, 1280 px.
+
+```text
+npm.cmd run check
+Test Files  5 passed (5)
+     Tests  39 passed (39)
+found 0 vulnerabilities
+
+npm.cmd run test:booking
+BR-01 • 20 yêu cầu cùng giờ, 1 giữ chỗ, 19 bị từ chối do trùng
+Tư vấn trực tiếp • chỉ bác sĩ chính, từ chối đổi bác sĩ từ máy khách.
+BR-02 / 03 • cả hai người và giờ dọn bị giữ, MySQL chặn ghi trùng
+
+npm.cmd run test:e2e
+35 passed (49.0s)
+
+npm.cmd run build
+✓ Compiled successfully in 945ms
+✓ Generating static pages using 14 workers (9/9) in 413ms
+
+npm.cmd run test:build
+Trang chủ • 360px • localhost { lcp: 264, cls: 0, KB: 407, external: 0 }
+Admin HTTP 404 • chứa lịch mẫu false
+API lịch local HTTP 404
+Đạt • CSP, trang chủ, đặt lịch mẫu, chặn Admin ở bản build
+```
+
+Trong lần kiểm đầu đã phát hiện ảnh WebP chưa được phép trong Next, nút giờ sớm nhất có phần ngày giờ chưa được đọc đầy đủ và bảng tuần có thể thay dòng khi đang kéo. Đã sửa cả ba và chạy lại. Chỉ số tốc độ ở trên là một lần đo cục bộ. Chưa kiểm thiết bị thật hoặc trình đọc màn hình thật.
+
+## Nguồn cho bác sĩ đối chiếu
+
+Tài liệu tham khảo cho bản nháp tiếng Việt, chưa phải xác nhận chuyên môn của phòng khám.
+
+- Ê buốt, đau răng và khó chịu chưa rõ nguyên nhân dựa trên [American Dental Association](https://www.mouthhealthy.org/all-topics-a-z/sensitive-teeth) và [NHS về đau răng](https://www.nhs.uk/symptoms/toothache/). Đã kiểm nguồn ADA qua Firecrawl.
+- Nướu, răng lệch và đổi màu theo [NHS về bệnh nướu](https://www.nhs.uk/conditions/gum-disease/), [University Hospitals Sussex](https://www.uhsussex.nhs.uk/services/oral-maxillofacial/orthodontics/) và [Cleveland Clinic](https://my.clevelandclinic.org/health/symptoms/10958-tooth-discoloration).
+- Răng bị bật, chăm sóc trẻ và sâu răng theo [NHS về chấn thương răng](https://www.nhs.uk/conditions/knocked-out-tooth/), [chăm sóc răng trẻ nhỏ](https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/) và [sâu răng](https://www.nhs.uk/conditions/tooth-decay/).
+- Đối chiếu dấu hiệu khẩn với [NHS England](https://www.england.nhs.uk/long-read/clinical-guidance-unscheduled-urgent-and-non-urgent-dental-care/) và số cấp cứu y tế Việt Nam với [Công báo Chính phủ](https://congbao.chinhphu.vn/tai-ve-van-ban-so-04-vbhn-btttt-36965-40179#page=31).
+
+## Mốc trước khi nâng cấp
 
 Đã chạy trên máy Windows, MySQL 8.4.11, Chromium qua Playwright. Kiểm thử dùng vts_checks và cổng 3107. Các lệnh dưới đây đều trả mã 0 ở lần chạy cuối. Trích đầu ra thực tế, lược các dòng cảnh báo màu hiển thị và 26 tên bài E2E trước GĐ4. Kết quả đo hiệu năng ở cuối là trang chủ cục bộ. Chưa đo thiết bị thật hay thời gian thao tác của người dùng.
 
