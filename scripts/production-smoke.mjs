@@ -95,6 +95,32 @@ try {
   });
   assert.equal(blocked.status(), 404);
   console.log("API lịch local HTTP", blocked.status());
+  const content = await page.request.post(base + "/api/noi-dung", {
+    data: { action: "read" },
+  });
+  assert.equal(content.status(), 403);
+  assert.deepEqual(await content.json(), { error: "denied" });
+  await page.goto(base + "/vi/bang-gia");
+  await page.locator(".directory-empty").waitFor();
+  assert.equal(await page.locator(".rate-line").count(), 0);
+  const example = await page
+    .locator(".directory-empty blockquote p")
+    .innerText();
+  const chatRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/api/chat"))
+      chatRequests.push(request.method());
+  });
+  await page.locator(".catalog-quick .chat-trigger").click();
+  assert.equal(
+    await page.getByRole("dialog").locator("textarea").inputValue(),
+    example.slice(1, -1),
+  );
+  assert.equal(await page.locator(".send-chat").count(), 0);
+  await page.keyboard.press("Escape");
+  assert.deepEqual(chatRequests, []);
+  assert.deepEqual(errors, []);
+  console.log("GĐ6 • kho nội dung cục bộ bị chặn, không xuất giá thử");
   console.log("Đạt • CSP, trang chủ, đặt lịch mẫu, chặn Admin ở bản build");
 } finally {
   await browser?.close();

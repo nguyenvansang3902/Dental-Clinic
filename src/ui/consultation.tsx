@@ -110,7 +110,13 @@ function ChatVisit({
 function revealPhone(el: HTMLInputElement | null) {
   if (el) el.scrollIntoView({ block: "center" });
 }
-export function Chat({ quick = false }: { quick?: boolean }) {
+export function Chat({
+  quick = false,
+  prompt,
+}: {
+  quick?: boolean;
+  prompt?: string;
+}) {
   const t = useTranslations(),
     c = useTranslations("consult"),
     locale = useLocale();
@@ -118,11 +124,14 @@ export function Chat({ quick = false }: { quick?: boolean }) {
     router = useRouter(),
     booking = path.endsWith("/dat-lich");
   const params = useSearchParams();
-  const offlinePreview = booking && params.get("mau") === "gd2";
+  // The packaged preview has no live chat API. Keep the handoff to booking local.
+  const offlinePreview =
+    process.env.NODE_ENV !== "development" ||
+    (booking && params.get("mau") === "gd2");
   const context = useConsultation();
   const [open, setOpen] = useState(false);
   const currentTopic = context?.suggestion;
-  const initial = context?.note || currentTopic?.question || "";
+  const initial = context?.note || currentTopic?.question || prompt || "";
   const [draft, setDraft] = useState<{ source: string; text: string }>();
   const text = draft?.source === initial ? draft.text : initial;
   const edit = (text: string) => setDraft({ source: initial, text });
@@ -304,7 +313,9 @@ export function Chat({ quick = false }: { quick?: boolean }) {
               >
                 <i />
                 {offlinePreview
-                  ? c("prompt")
+                  ? process.env.NODE_ENV !== "development"
+                    ? l("unavailable")
+                    : c("prompt")
                   : l(error || mode || "connecting")}
               </Dialog.Description>
             </div>
