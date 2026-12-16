@@ -74,7 +74,41 @@ test("BR-07 · mọi cặp trạng thái cho khách và nhân viên, hủy sát 
     }
   expect(canChange("CONFIRMED", "NO_SHOW", true, now + 1, now)).toBe(false);
 });
-test("BR-06 / BR-07 · số tương đương, không tra bằng mã, số hoặc liên kết kèm ID", () => {
+test("BR-07 · dán mã mới hoặc mã cũ chỉ cho phép tra cứu tóm tắt", () => {
+  for (const [input, code] of [
+    ["  k7m 3hf – a92 ", "K7M-3HF-A92"],
+    ["k7m3hfa92", "K7M-3HF-A92"],
+    ["vts-abcd1234ef", "VTS-ABCD1234EF"],
+  ]) {
+    expect(command.parse({ action: "lookup", code: input })).toEqual({
+      action: "lookup",
+      code,
+    });
+    for (const action of [
+      "view",
+      "move",
+      "cancel",
+      "options",
+      "consent",
+      "detail",
+    ]) {
+      expect(command.safeParse({ action, code }).success).toBe(false);
+    }
+  }
+  for (const input of [
+    { code: "" },
+    { code: "VTS-M01" },
+    { code: "0123456789" },
+    { code: "A".repeat(65) },
+    { code: "K7M-3HF-A92", id: crypto.randomUUID() },
+    { mobile: "0900000000" },
+    { code: "K7M-3HF-A92", token: "a".repeat(64) },
+  ])
+    expect(command.safeParse({ action: "lookup", ...input }).success).toBe(
+      false,
+    );
+});
+test("BR-06 / BR-07 · số tương đương, không quản lý bằng mã, số hoặc liên kết kèm ID", () => {
   expect(canonical("+84900000000")).toBe(canonical("0900000000"));
   for (const key of [
     { code: "VTS" },

@@ -16,6 +16,7 @@ const error = (error: string, n: number) => reply({ error }, n);
 type Budget = {
   limit: number;
   creates: number;
+  lookups: number;
   until: number;
   puzzle?: number;
 };
@@ -26,6 +27,7 @@ function budget(browser: string) {
   const bucket: Budget = clients.get(browser) ?? {
     limit: 0,
     creates: 0,
+    lookups: 0,
     until: now + 60000,
   };
   clients.set(browser, bucket);
@@ -53,6 +55,11 @@ export async function POST(req: NextRequest) {
   const parsed = command.safeParse(await body(req).catch(() => null));
   if (!parsed.success) return error("bad", 400);
   const x = parsed.data;
+  if (
+    x.action === "lookup" &&
+    (++rate.lookups > 10 || ++budget("global").lookups > 120)
+  )
+    return error("busy", 429);
   if (x.action === "create" && ++rate.creates > 4) {
     if (rate.creates > 12) return error("busy", 429);
     if (!rate.puzzle || String(rate.puzzle) !== req.headers.get("x-answer")) {
@@ -76,6 +83,7 @@ export async function POST(req: NextRequest) {
     if (
       ![
         "view",
+        "lookup",
         "slots",
         "staffSlots",
         "choices",

@@ -84,7 +84,7 @@ Mỗi dịch vụ có: nhóm, **ai thực hiện được** (chỉ bác sĩ chí
 3. **Thông tin** gồm họ tên, số điện thoại Việt Nam hoặc quốc tế, email và mô tả ngắn tùy chọn, ngôn ngữ liên hệ và đặt cho người thân hoặc trẻ em. Với trẻ em cần tên và quan hệ người giám hộ. Khi bỏ trống số điện thoại, báo “Vui lòng nhập số điện thoại.” Nếu đã nhập nhưng sai định dạng, hướng dẫn kiểm tra lại số. Số Việt Nam thông thường không cần thêm +84.
 4. **Xem lại và đồng ý** chỉ có một ô bắt buộc, ban đầu để trống. Nêu rõ phòng khám dùng thông tin khách cung cấp để đặt lịch và liên hệ về buổi khám. Nút Gửi yêu cầu chỉ bật sau khi đánh dấu, tắt lại nếu bỏ chọn. Máy chủ phải kiểm tra và ghi nhận đúng mục đích, phiên bản, thời điểm và trạng thái. Nhân viên liên hệ xác nhận, nhắc, đổi hoặc hủy lịch. Không đăng ký nhận tin nhắc tự động hay khuyến mãi khi đặt lịch. Giữ lịch sử và quyền rút từng lựa chọn đã đăng ký trước đây.
 
-Gửi xong: trang xác nhận có **mã lịch hẹn**, tóm tắt, nút thêm vào lịch (.ics), chỉ đường, liên kết đổi/hủy. Nói rõ **"Phòng khám sẽ xác nhận"**, không nói "đã đặt thành công" khi còn chờ.
+Gửi xong, trang xác nhận có **mã lịch hẹn** ngắn chia nhóm, nút Sao chép mã, tóm tắt, nút thêm vào lịch (.ics), chỉ đường, liên kết đổi/hủy. Nói rõ **"Phòng khám sẽ xác nhận"** khi còn chờ. Trong **Lịch hẹn của tôi**, khách dán hoặc gõ mã để xem lịch và cập nhật trạng thái. Chấp nhận chữ thường, khoảng trắng, thiếu dấu nối và mã VTS cũ còn hạn.
 
 ### 6.2 Máy trạng thái
 `PENDING` (chờ xác nhận, **đã giữ chỗ**) → `CONFIRMED` → `ARRIVED` → `COMPLETED`; nhánh: `REJECTED` (kèm lý do, gợi ý giờ khác), `CANCELLED_BY_PATIENT`, `CANCELLED_BY_CLINIC`, `NO_SHOW`, `EXPIRED`. Đổi giờ = giữ mã, ghi lịch sử. Bảng chuyển trạng thái nằm một chỗ, có test cho cả chuyển hợp lệ và không hợp lệ.
@@ -96,7 +96,8 @@ Gửi xong: trang xác nhận có **mã lịch hẹn**, tóm tắt, nút thêm v
 - **BR-04** Đặt trước tối thiểu 2 giờ, tối đa 60 ngày (Admin chỉnh được).
 - **BR-05** `PENDING` quá hạn (mặc định: 4 giờ làm việc) thì cảnh báo nổi bật cho phòng khám; chỉ chuyển `EXPIRED` và nhả chỗ khi đã qua giờ hẹn hoặc Admin bấm.
 - **BR-06** Một số điện thoại tối đa 2 lịch đang chờ. Chống spam: giới hạn tần suất, honeypot; chỉ bật CAPTCHA khi nghi ngờ.
-- **BR-07** Khách đổi/hủy qua liên kết bí mật (token ngẫu nhiên, lưu dạng băm, có hạn) hiện ở trang xác nhận và gửi email nếu có. Mất liên kết thì liên hệ phòng khám, nhân viên xác minh rồi cấp lại. **Không** cho xem lịch chỉ bằng số điện thoại hay mã lịch. OTP chỉ thêm khi đã nối dịch vụ SMS thật. Hủy sát giờ (dưới 3 giờ) thì hướng dẫn gọi điện.
+- **BR-07** Theo yêu cầu ngày 16/12/2026, mã ngẫu nhiên duy nhất cho phép tra cứu một lịch ở chế độ chỉ đọc, gồm giờ hẹn, bác sĩ và trạng thái hiện tại. Không trả tên khách, liên hệ, dịch vụ, ghi chú hay khóa quản lý. Giới hạn lượt thử và giữ mã ngoài URL, nhật ký và bộ nhớ lưu lâu dài của trình duyệt. Không tra bằng số điện thoại. Khi nhân viên bấm Hoàn tất khám, hiện **Đã hoàn thành**. Đúng 14 ngày kể từ sự kiện hoàn thành, ngừng cho khách xem và báo như mã không tồn tại. Không gia hạn khi nhắc tái khám, không xóa hồ sơ phòng khám.
+- **BR-07 (quản lý)** Khách đổi/hủy qua liên kết bí mật (token ngẫu nhiên, lưu dạng băm, có hạn) hiện ở trang xác nhận và gửi email nếu có. Mất liên kết thì liên hệ phòng khám, nhân viên xác minh rồi cấp lại. OTP chỉ thêm khi đã nối dịch vụ SMS thật. Hủy sát giờ (dưới 3 giờ) thì hướng dẫn gọi điện.
 - **BR-08** Gửi lại form (bấm đúp, mạng chập chờn) không tạo hai lịch (idempotency key).
 - **BR-09** Bác sĩ nghỉ đột xuất: khóa khung giờ, hệ thống liệt kê lịch bị ảnh hưởng để liên hệ từng người, không tự hủy.
 

@@ -7,6 +7,7 @@ import {
   day,
   warning,
   reject,
+  type AppointmentSummary,
   type Cmd,
   type Receipt,
   hour,
@@ -53,9 +54,77 @@ export function person(row: Appointment) {
     row.patient_guardian_enc!,
   );
 }
+// Nine independent base-32 characters, without 0/O or 1/I. Calendar writes
+// already hold the settings row lock. The DB unique index is the final guard.
+async function freshCode(tx: Tx) {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  for (let i = 0; i < 4; i++) {
+    const group = () =>
+      Array.from(randomBytes(3), (byte) => alphabet[byte & 31]).join("");
+    const code = [group(), group(), group()].join("-");
+    if (
+      !(await tx.appointment.findUnique({
+        where: { code },
+        select: { id: true },
+      }))
+    )
+      return code;
+  }
+  reject("unavailable");
+}
+
+// The completion event is immutable. Reminders, edits and replacement links
+// cannot restart the 14 days. A missing event must not grant access.
+async function completionLimit(tx: Tx, id: string, now: number) {
+  const event = await tx.appointmentEvent.findFirst({
+    where: { appointment_id: id, event_type: "COMPLETED" },
+    orderBy: { created_utc: "asc" },
+    select: { created_utc: true },
+  });
+  if (!event) reject("invalid");
+  const until = +event.created_utc + 14 * day;
+  if (now >= until) reject("invalid");
+  return until;
+}
+export async function lookup(
+  tx: Tx,
+  code: string,
+  now: number,
+): Promise<AppointmentSummary> {
+  const a = await tx.appointment.findUnique({
+    where: { code },
+    select: {
+      id: true,
+      code: true,
+      status: true,
+      start_utc: true,
+      lead_staff: { select: { display_name: true } },
+    },
+  });
+  if (!a) reject("invalid");
+  const expiresAt =
+    a.status === "COMPLETED"
+      ? await completionLimit(tx, a.id, now)
+      : +a.start_utc + 7 * day;
+  if (now >= expiresAt) reject("invalid");
+  await audit(tx, "CALENDAR_LOOKUP", undefined, a.id);
+  return {
+    code: a.code,
+    status: a.status,
+    start: +a.start_utc,
+    doctor: a.lead_staff.display_name,
+    expiresAt,
+  };
+}
 export async function issue(tx: Tx, a: Appointment) {
   const id = randomUUID(),
     key = secretFor(id);
+  const now = Date.now();
+  const expires = Math.max(+a.start_utc, now) + 7 * day;
+  const until =
+    a.status === "COMPLETED"
+      ? Math.min(expires, await completionLimit(tx, a.id, now))
+      : expires;
   await tx.appointmentLink.updateMany({
     where: { appointment_id: a.id, revoked_utc: null },
     data: { revoked_utc: new Date() },
@@ -65,7 +134,7 @@ export async function issue(tx: Tx, a: Appointment) {
       id,
       token_hash: hashLink(key),
       appointment_id: a.id,
-      expires_utc: new Date(Math.max(+a.start_utc, Date.now()) + 7 * day),
+      expires_utc: new Date(until),
     },
   });
   return key;
@@ -90,6 +159,8 @@ export async function byKey(tx: Tx, token: string, now: number) {
     include: { appointment: true },
   });
   if (!row) reject("invalid");
+  if (row.appointment.status === "COMPLETED")
+    await completionLimit(tx, row.appointment.id, now);
   return row.appointment;
 }
 const bookingPolicy = "GD4-local-2";
@@ -139,6 +210,10 @@ export async function receipt(
   return {
     code: a.code,
     status: a.status,
+    completedUntil:
+      a.status === "COMPLETED"
+        ? await completionLimit(tx, a.id, now)
+        : undefined,
     revision: a.revision,
     service: selected.service.visible ? selected.service.name_vi : "",
     doctor: selected.lead_staff.display_name,
@@ -228,7 +303,7 @@ export async function create(
   const a = await tx.appointment.create({
     data: {
       id,
-      code: "VTS-" + randomBytes(5).toString("hex").toUpperCase(),
+      code: await freshCode(tx),
       ...slot.times,
       service_id: input.service,
       contact_id: contact.id,

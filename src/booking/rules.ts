@@ -130,10 +130,21 @@ const own = { token: secret },
   privateRef = { ...own, ...rev };
 const comment = z.string().trim().min(2).max(200);
 const source = z.enum(["PHONE", "WALK_IN"]);
+export const lookupCode = z
+  .string()
+  .max(64)
+  .transform((value) => value.replace(/[\s‐‑‒–—-]/gu, "").toUpperCase())
+  .pipe(z.string().regex(/^(?:[A-HJ-NP-Z2-9]{9}|VTS[A-F0-9]{10})$/))
+  .transform((value) =>
+    value.length === 9
+      ? [value.slice(0, 3), value.slice(3, 6), value.slice(6)].join("-")
+      : "VTS-" + value.slice(3),
+  );
 export const command = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("slots"), ...choose }),
   z.strictObject({ action: z.literal("staffSlots"), ...choose }),
   z.strictObject({ action: z.literal("create"), ...book }),
+  z.strictObject({ action: z.literal("lookup"), code: lookupCode }),
   z.strictObject({ action: z.literal("view"), ...own }),
   z.strictObject({ action: z.literal("cancel"), ...privateRef }),
   z.strictObject({ action: z.literal("move"), ...privateRef, start: instant }),
@@ -202,9 +213,16 @@ export const command = z.discriminatedUnion("action", [
 ]);
 export type Cmd = z.infer<typeof command>;
 export const isGuest = (op: string) =>
-  ["slots", "create", "view", "cancel", "move", "consent", "options"].includes(
-    op,
-  );
+  [
+    "slots",
+    "create",
+    "lookup",
+    "view",
+    "cancel",
+    "move",
+    "consent",
+    "options",
+  ].includes(op);
 export const ownerOnly = (op: string) => ["lock", "schedule"].includes(op);
 export class Problem extends Error {}
 export function reject(code = "denied"): never {
@@ -217,6 +235,12 @@ export type ServiceChoice = {
   doctors: { id: string; name: string }[];
 };
 export type Availability = { days: { date: string; times: number[] }[] };
+export type AppointmentSummary = Pick<
+  Receipt,
+  "code" | "status" | "doctor" | "start"
+> & {
+  expiresAt: number;
+};
 export type Receipt = {
   code: string;
   status: Status;
@@ -230,4 +254,5 @@ export type Receipt = {
   reason?: string;
   alternative?: number;
   canCancel: boolean;
+  completedUntil?: number;
 };

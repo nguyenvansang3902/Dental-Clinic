@@ -13,7 +13,7 @@ import {
   type Receipt,
   type Cmd,
 } from "../src/booking/rules";
-import type { Create } from "../src/booking/records";
+import { lookup, byKey, issue, type Create } from "../src/booking/records";
 process.env.VTS_TEST = "1";
 if (!testing()) throw Error("Cần kho thử");
 const db = calendarDb();
@@ -235,6 +235,99 @@ async function run() {
   const hold = await db.appointment.findUniqueOrThrow({
     where: { code: pending.receipt.code },
   });
+  const code = hold.code;
+  assert.match(code, /^[A-HJ-NP-Z2-9]{3}(-[A-HJ-NP-Z2-9]{3}){2}$/);
+  assert.deepEqual(
+    await query({
+      action: "lookup",
+      code: code.replaceAll("-", "").toLowerCase(),
+    }),
+    {
+      code,
+      status: "PENDING",
+      start: pending.receipt.start,
+      doctor: pending.receipt.doctor,
+      expiresAt: pending.receipt.start + 7 * day,
+    },
+  );
+  // Simulate a visit at a different time from its booking and later follow-up.
+  await assert.rejects(
+    db.$transaction(async (tx) => {
+      const id = hold.id;
+      const finished = Date.now() - day;
+      const until = finished + 14 * day;
+      const completed = await tx.appointment.update({
+        where: { id },
+        data: { status: "COMPLETED" },
+      });
+      await assert.rejects(lookup(tx, code, finished), fault("invalid"));
+      await tx.appointmentEvent.createMany({
+        data: [
+          {
+            appointment_id: id,
+            event_type: "COMPLETED",
+            created_utc: new Date(finished),
+          },
+          {
+            appointment_id: id,
+            event_type: "RECALL",
+            created_utc: new Date(finished + day),
+          },
+        ],
+      });
+      assert.deepEqual(await lookup(tx, code, until - 1), {
+        code,
+        status: "COMPLETED",
+        start: pending.receipt.start,
+        doctor: pending.receipt.doctor,
+        expiresAt: until,
+      });
+      for (const now of [until, until + day]) {
+        await assert.rejects(lookup(tx, code, now), fault("invalid"));
+      }
+      const reissued = await issue(tx, completed);
+      await assert.rejects(
+        byKey(tx, pending.token, Date.now()),
+        fault("invalid"),
+      );
+      assert.equal((await byKey(tx, reissued, Date.now())).status, "COMPLETED");
+      await tx.appointmentLink.updateMany({
+        where: { appointment_id: id, revoked_utc: null },
+        data: { expires_utc: new Date(until + day) },
+      });
+      await assert.rejects(byKey(tx, reissued, until), fault("invalid"));
+      const legacy =
+        "VTS-" + randomUUID().replaceAll("-", "").slice(0, 10).toUpperCase();
+      const old = await tx.appointment.create({
+        data: {
+          ...completed,
+          id: randomUUID(),
+          code: legacy,
+          snapshot: {},
+          patient_guardian_enc: null,
+          symptoms_enc: null,
+        },
+      });
+      await tx.appointmentEvent.create({
+        data: {
+          appointment_id: old.id,
+          event_type: "COMPLETED",
+          created_utc: new Date(finished),
+        },
+      });
+      assert.equal((await lookup(tx, legacy, finished)).status, "COMPLETED");
+      await assert.rejects(lookup(tx, legacy, until), fault("invalid"));
+      assert.equal(
+        await tx.appointment.count({ where: { id, status: "COMPLETED" } }),
+        1,
+      );
+      throw Error("rollback_lookup");
+    }),
+    /rollback_lookup/,
+  );
+  console.log(
+    "BR-07 • tra cứu tối thiểu, còn hạn trước mốc 14 ngày 1 ms, khóa đúng mốc, giữ lịch nội bộ",
+  );
   const { expire } = await import("../src/booking/desk");
   // Simulate time in a rolled-back transaction under vts_checks.
   await assert.rejects(

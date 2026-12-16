@@ -8,6 +8,7 @@ import {
   create,
   event,
   issue,
+  lookup,
   withdrawConsent,
   protect,
   queue,
@@ -27,7 +28,13 @@ import {
 } from "./rules";
 import { Prisma } from "../generated/prisma/client";
 
-async function operate(tx: Tx, c: Config, x: Cmd, now: number, actor?: Actor) {
+async function operate(
+  tx: Tx,
+  c: Config,
+  x: Exclude<Cmd, { action: "lookup" }>,
+  now: number,
+  actor?: Actor,
+) {
   const guest = isGuest(x.action);
   if (!guest && (!actor || (ownerOnly(x.action) && actor.role !== "OWNER")))
     reject();
@@ -204,6 +211,7 @@ export async function booking(x: Cmd, actor?: Actor) {
         if (rows.length !== 1) reject("unavailable");
         const now = Date.now();
         await expire(tx, now);
+        if (x.action === "lookup") return lookup(tx, x.code, now);
         return operate(tx, await configuration(tx), x, now, actor);
       },
       { isolationLevel: "ReadCommitted", maxWait: 30000, timeout: 15000 },
