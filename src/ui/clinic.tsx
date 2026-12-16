@@ -26,7 +26,7 @@ import {
   type Cmd,
   type ServiceChoice,
 } from "@/booking/rules";
-import { Demo, Logo } from "./shared";
+import { Logo } from "./shared";
 import { request, issue } from "./api-calendar";
 import { Office } from "./chat-office";
 import { useStream } from "./chat-client";
@@ -353,7 +353,6 @@ export default function Clinic({
             </>
           )}
         </nav>
-        <Demo />
       </header>
       {view === "inbox" ? (
         <Office

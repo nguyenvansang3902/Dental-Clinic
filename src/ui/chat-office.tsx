@@ -30,10 +30,10 @@ import {
   type Payload,
   type Duty,
 } from "@/chat/contracts";
-import { labels, flags, language, locales, type Locale } from "@/i18n/locales";
+import { labels, flags, language, type Locale } from "@/i18n/locales";
 import { type ServiceChoice, when } from "@/booking/rules";
 import { chatRequest, useOutbox } from "./chat-client";
-import { ChatSettings } from "./chat-settings";
+import { ChatSettings, ReplyLanguage } from "./chat-settings";
 import { ChatLog } from "./chat-log";
 import { OutboxNotice } from "./chat-controls";
 import { issue } from "./api-calendar";
@@ -152,18 +152,7 @@ function Reply({
         {draft.private && <p className="private-tag">{a("noteHint")}</p>}
         {menu === "templates" && (
           <div className="reply-chips">
-            <select
-              className="field"
-              aria-label={a("lang")}
-              value={lang}
-              onChange={(e) => choose(e.target.value as Locale)}
-            >
-              {locales.map((k) => (
-                <option key={k} value={k}>
-                  {labels[k].lang}
-                </option>
-              ))}
-            </select>
+            <ReplyLanguage value={lang} change={choose} />
             <p className="hint">
               {a(options.length ? "templateInfo" : "noTemplate")}
             </p>
@@ -566,7 +555,10 @@ export function Office({
                 <b>{a("count", { n: rows.filter(waiting).length })}</b>
                 {average !== null && (
                   <p>
-                    {a("avg")} · {a("minutes", { n: average })}
+                    {a("avg")} ·{" "}
+                    {average === 0
+                      ? a("lessMinute")
+                      : a("minutes", { n: average })}
                   </p>
                 )}
               </div>

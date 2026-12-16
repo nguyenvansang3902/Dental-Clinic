@@ -11,7 +11,7 @@ import {
   Phone,
   Copy,
 } from "lucide-react";
-import { Demo, Logo, Popup } from "./shared";
+import { Logo, Popup } from "./shared";
 import { labels } from "@/i18n/locales";
 import { sample } from "./demo";
 
@@ -105,7 +105,6 @@ export default function Today({ empty }: { empty: boolean }) {
             {a("inbox")}
           </a>
         </nav>
-        <Demo />
       </header>
       <main id="main" className="workspace admin">
         <div className="wrap stage">

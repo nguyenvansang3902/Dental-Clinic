@@ -122,8 +122,7 @@ svg {
 .stack > * {
   max-width: 100%;
 }
-.hint,
-.demo {
+.hint {
   color: var(--color-muted);
   font-size: 0.9rem;
   line-height: 1.55;
@@ -160,7 +159,6 @@ svg {
 .tag,
 .icon,
 .choice,
-.demo,
 .placeholder,
 .quick {
   display: flex;
@@ -521,17 +519,6 @@ footer .ice {
 .small {
   display: none;
 }
-.demo {
-  gap: 12px;
-  padding-block: 12px;
-  flex-wrap: wrap;
-}
-.demo strong {
-  font-weight: 600;
-  color: var(--color-deep);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
 @keyframes enter {
   from {
     opacity: 0;
@@ -684,10 +671,6 @@ footer .ice {
   .quick .action {
     gap: 5px;
     padding-inline: 4px;
-  }
-  .demo {
-    font-size: 0.8125rem;
-    gap: 4px 10px;
   }
   .popup {
     padding: 22px;

@@ -488,9 +488,7 @@
 .reserve .steps-head {
   padding-bottom: 18px;
 }
-.reserve .demo {
-  padding-block: 8px 0;
-}
+.reserve .steps-head {padding-top: 10px}
 .reserve .steps-head .between {
   padding-block: 0 10px;
 }

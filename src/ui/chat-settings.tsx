@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslations } from "next-intl";
@@ -10,11 +11,43 @@ import {
   type Duty,
   type Topic,
 } from "@/chat/contracts";
-import { labels, locales, language, type Locale } from "@/i18n/locales";
+import { labels, flags, locales, language, type Locale } from "@/i18n/locales";
 import { when } from "@/booking/rules";
 import { chatRequest } from "./chat-client";
 import { issue } from "./api-calendar";
 
+export function ReplyLanguage({
+  value,
+  change,
+}: {
+  value: Locale;
+  change: (l: Locale) => void;
+}) {
+  const a = useTranslations("admin.deskChat");
+  return (
+    <div className="chat-languages" role="group" aria-label={a("lang")}>
+      {locales.map((k) => (
+        <button
+          key={k}
+          type="button"
+          className="flag"
+          lang={language[k]}
+          aria-pressed={value === k}
+          onClick={() => change(k)}
+        >
+          <Image
+            src={"/" + flags[k] + ".svg"}
+            alt=""
+            unoptimized
+            width={23}
+            height={17}
+          />
+          {labels[k].lang}
+        </button>
+      ))}
+    </div>
+  );
+}
 type Setting = Extract<ChatCommand, { action: "review" | "duty" }>;
 function Edit({
   topic,
@@ -127,20 +160,7 @@ function Settings({
                   ))}
                 </select>
               </label>
-              <label>
-                {a("lang")}
-                <select
-                  className="field"
-                  value={locale}
-                  onChange={(e) => lang(e.target.value as Locale)}
-                >
-                  {locales.map((k) => (
-                    <option value={k} key={k}>
-                      {labels[k].lang}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <ReplyLanguage value={locale} change={lang} />
             </div>
             <Edit
               key={topic + locale}

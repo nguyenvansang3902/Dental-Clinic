@@ -40,11 +40,11 @@ test("Chat · quyền từng phiên, tin lặp, ghi chú nội bộ, ảnh riên
       locale: "vi",
       key: randomUUID(),
       text: "Kiểm tra gửi ảnh",
-      consent: policyVersion,
+      notice: policyVersion,
       photo: { type: "image/jpeg", data: photo.toString("base64") },
     };
     for (const bad of [
-      { ...x, consent: false },
+      { ...x, notice: undefined },
       { ...x, id: randomUUID() },
       { ...x, photo: { ...x.photo, type: "image/png" } },
       {

@@ -24,7 +24,6 @@ import {
   type Receipt,
 } from "@/booking/rules";
 import { request, issue, privatePath } from "./api-calendar";
-import { Demo } from "./shared";
 import { AppointmentLookup, useExpiry } from "./appointment-lookup";
 
 export function Times({
@@ -327,7 +326,6 @@ export default function OwnAppointment() {
   const ref = { token: key, revision: a?.revision ?? 0 };
   return (
     <main id="main" className="workspace">
-      <Demo />
       <div className="wrap stage">
         <h1>{t("mine")}</h1>
         {lookup ? (

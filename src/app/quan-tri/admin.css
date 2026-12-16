@@ -7,9 +7,7 @@
 .admin-head .bar nav a {
   color: var(--color-deep);
 }
-.admin-head .demo {
-  padding-block: 10px;
-}
+
 .admin-head .tabs {
   display: none;
 }

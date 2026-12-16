@@ -252,7 +252,6 @@ export function Process({
                 <p>{a("unknown")}</p>
               )}
               {data.locale !== "vi" && <p className="hint">{a("draft")}</p>}
-              <p className="hint">{a("noCall")}</p>
             </div>
           ) : !error ? (
             <p>{t("booking.loading")}</p>

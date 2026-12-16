@@ -288,12 +288,3 @@ export function QuickNav({ home = false }: { home?: boolean }) {
     </nav>
   );
 }
-export function Demo() {
-  const t = useTranslations();
-  return (
-    <p className="wrap demo">
-      <strong>{t("demo")}</strong>
-      {t("noSend")}
-    </p>
-  );
-}

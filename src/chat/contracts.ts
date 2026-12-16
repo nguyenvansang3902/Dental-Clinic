@@ -17,7 +17,7 @@ export type Topic = (typeof topics)[number];
 export type Mode = (typeof modes)[number];
 export type Tag = (typeof tags)[number];
 export const maxPhoto = 5 * 1024 * 1024;
-export const policyVersion = "chat-local-1";
+export const policyVersion = "chat-send-2";
 const uuid = z.uuid(),
   locale = z.enum(["vi", "en", "zh"]);
 const message = z.string().trim().max(1500);
@@ -38,7 +38,7 @@ export const chatCommand = z.discriminatedUnion("action", [
     action: z.literal("send"),
     key: uuid,
     locale,
-    consent: z.literal(policyVersion),
+    notice: z.literal(policyVersion),
     text: message,
     photo: photo.optional(),
     call: call.optional(),

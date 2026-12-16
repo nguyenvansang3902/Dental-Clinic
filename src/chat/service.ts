@@ -242,11 +242,11 @@ async function post(
   if (!id) {
     if (!guest) reject();
     const conv = await tx.conversation.create({
-      data: { locale: x.locale, accepted_version: x.consent },
+      data: { locale: x.locale, accepted_version: x.notice },
     });
     id = conv.id;
     await tx.$executeRaw`INSERT INTO sessions (id,scope,token_hash,conversation_id,last_utc,expires_utc) VALUES (${randomUUID()},'CHAT',${hash(raw)},${id},${new Date(now)},${new Date(now + 7 * day)})`;
-    await audit(tx, "CHAT_CONSENT", id);
+    await audit(tx, "CHAT_FIRST_SEND", id);
   }
   const client_message_id = (actor?.id ?? "guest") + ":" + x.key;
   const known = await tx.message.findUnique({

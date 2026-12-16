@@ -1,3 +1,4 @@
+import { enterContact } from "./contact";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import vi from "../../src/i18n/vi.json" with { type: "json" };
@@ -224,7 +225,7 @@ test("Điện thoại • đặt mẫu, lỗi cạnh ô, quay lại và đồng 
   await button("Xem lại").click();
   await expect(button("Gửi yêu cầu")).toBeDisabled();
   await button("Sửa thông tin").click();
-  await button("Điền dữ liệu mẫu").click();
+  await enterContact(page);
   await button("Đổi giờ").click();
   await button("Giờ trống sớm nhất").click();
   await expect(page.locator("#email")).toHaveValue("mau@example.invalid");
@@ -310,7 +311,7 @@ test("Bộ chọn quốc kỳ và phần người giám hộ", async ({ page }) 
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Chọn giờ", exact: true }).click();
   await page.getByRole("button", { name: "09:00" }).click();
-  await page.getByText("Điền dữ liệu mẫu").click();
+  await enterContact(page);
   await page.getByText("Đặt cho người thân hoặc trẻ em").click();
   await page.getByText("Người khám là trẻ em").click();
   await page.getByText("Xem lại", { exact: true }).click();

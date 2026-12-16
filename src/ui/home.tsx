@@ -186,11 +186,7 @@ export default function Home() {
             <p className="hint">{missing("license")}</p>
             <div className="actions">
               {["policy", "terms"].map((k) => (
-                <Popup key={k} title={t(k)} body={t("pop." + k)}>
-                  {k === "policy" && (
-                    <p className="hint">{t("pop.policyDraft")}</p>
-                  )}
-                </Popup>
+                <Popup key={k} title={t(k)} body={t("pop." + k)} />
               ))}
             </div>
           </div>

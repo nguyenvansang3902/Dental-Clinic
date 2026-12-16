@@ -1,3 +1,4 @@
+import { enterContact } from "./contact";
 import {
   test,
   expect,
@@ -98,7 +99,7 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
   await expect(page.locator(".fortnight button")).toHaveCount(14);
   await check(page, "chon-gio", [320, 360, 390, 640, 768, 960, 1280]);
   await button(page, "Giờ trống sớm nhất").click();
-  await button(page, "Điền dữ liệu mẫu").click();
+  await enterContact(page);
   await button(page, "Xem lại").click();
   await expect(page.locator(":checked")).toHaveCount(0);
   await expect(page.getByRole("checkbox")).toHaveCount(1);
@@ -484,7 +485,7 @@ test("Chủ phòng khám • chỉnh ca mẫu, quyền thông báo và thêm l�
   await button(page, "Tuần sau").click();
   await page.locator('.fortnight button[data-empty="false"]').first().click();
   await page.locator(".picks button").last().click();
-  await button(page, "Điền dữ liệu mẫu").click();
+  await enterContact(page);
   await button(page, "Xem lại").click();
   await page.locator("#processing").check();
   await button(page, "Gửi yêu cầu").click();

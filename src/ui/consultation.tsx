@@ -2,6 +2,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   CalendarDays,
+  Copy,
+  Check,
   MessageCircleMore,
   NotebookPen,
   X,
@@ -12,11 +14,9 @@ import {
   Clock,
   MapPin,
   HeartPulse,
-  ShieldCheck,
-  Smile,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   createContext,
   useContext,
@@ -69,6 +69,44 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   );
 }
 
+function ChatVisit({
+  visit,
+}: {
+  visit: NonNullable<GuestView["appointment"]>;
+}) {
+  const t = useTranslations(),
+    [state, set] = useState("copy");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(visit.code);
+      set("copied");
+    } catch {
+      set("manual");
+    }
+  }
+  return (
+    <div className="chat-visit">
+      <CalendarDays />
+      <div>
+        <strong>{visit.code}</strong> · {t("calendar." + visit.status)}
+        <br />
+        {when(visit.start)}
+        {state === "manual" && <p>{t("lookup.manual")}</p>}
+      </div>
+      <button
+        className="icon"
+        aria-label={t("lookup." + (state === "copied" ? "copied" : "copy"))}
+        title={t("lookup.copy")}
+        onClick={copy}
+      >
+        {state === "copied" ? <Check /> : <Copy />}
+      </button>
+    </div>
+  );
+}
+function revealPhone(el: HTMLInputElement | null) {
+  if (el) el.scrollIntoView({ block: "center" });
+}
 export function Chat({ quick = false }: { quick?: boolean }) {
   const t = useTranslations(),
     c = useTranslations("consult"),
@@ -76,6 +114,8 @@ export function Chat({ quick = false }: { quick?: boolean }) {
   const path = usePathname(),
     router = useRouter(),
     booking = path.endsWith("/dat-lich");
+  const params = useSearchParams();
+  const offlinePreview = booking && params.get("mau") === "gd2";
   const context = useConsultation();
   const [open, setOpen] = useState(false);
   const currentTopic = context?.suggestion;
@@ -85,9 +125,10 @@ export function Chat({ quick = false }: { quick?: boolean }) {
   const edit = (text: string) => setDraft({ source: initial, text });
 
   const l = useTranslations("live");
-  const [active, activate] = useState(false),
-    [consent, agree] = useState(false);
-  const { data, error } = useStream<GuestView>(active ? locale : "");
+  const [active, activate] = useState(false);
+  const { data, error } = useStream<GuestView>(
+    active && !offlinePreview ? locale : "",
+  );
   const box = useOutbox(),
     input = useRef<HTMLInputElement>(null);
   const [photo, image] = useState<Post["photo"]>(),
@@ -103,7 +144,7 @@ export function Chat({ quick = false }: { quick?: boolean }) {
   const hasText = !!text.trim();
   const started = !!data?.started;
   const ok =
-    (started || consent) &&
+    !offlinePreview &&
     !box.held &&
     !reading &&
     !!data &&
@@ -172,7 +213,7 @@ export function Chat({ quick = false }: { quick?: boolean }) {
         action: "send",
         key: crypto.randomUUID(),
         locale: locale as Locale,
-        consent: policyVersion,
+        notice: policyVersion,
         text: text.trim(),
         photo,
         call: calling ? { mobile: number, at } : undefined,
@@ -222,18 +263,32 @@ export function Chat({ quick = false }: { quick?: boolean }) {
         >
           <div className="chat-top">
             <div className="chat-brand">
-              <Smile aria-hidden />
-              <span className="sr-only">{t("brand")}</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.35"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M25 11C19 8 15 2 9 4C2 6 3 14 5 20L10 34Q12 39 15 34C19 28 21 28 25 34Q28 39 30 34L35 19C40 3 28 0 20 7" />
+              </svg>
             </div>
             <div>
-              <Dialog.Title>{l("title")}</Dialog.Title>
+              <Dialog.Title>
+                <span className="sr-only">{t("chat")} · </span>
+                {t("brand")}
+              </Dialog.Title>
               <Dialog.Description
                 role="status"
                 className="chat-shift"
                 data-mode={error ? "" : mode}
               >
                 <i />
-                {l(error || mode || "connecting")}
+                {offlinePreview
+                  ? c("prompt")
+                  : l(error || mode || "connecting")}
               </Dialog.Description>
             </div>
             <Dialog.Close className="icon" aria-label={t("close")}>
@@ -253,15 +308,7 @@ export function Chat({ quick = false }: { quick?: boolean }) {
             </div>
           )}
           {data?.appointment && (
-            <div className="chat-visit">
-              <CalendarDays />
-              <div>
-                <b>{data.appointment.code}</b> ·{" "}
-                {t("calendar." + data.appointment.status)}
-                <br />
-                {when(data.appointment.start)}
-              </div>
-            </div>
+            <ChatVisit key={data.appointment.code} visit={data.appointment} />
           )}
           {started && data ? (
             <ChatLog
@@ -270,7 +317,7 @@ export function Chat({ quick = false }: { quick?: boolean }) {
               onLink={() => setOpen(false)}
             />
           ) : (
-            <div className="chat-welcome" tabIndex={0}>
+            <div className="chat-welcome">
               <h3>{l("intro")}</h3>
               <p>{l("anon")}</p>
               <div className="chat-topics" role="group" aria-label={c("draft")}>
@@ -308,6 +355,31 @@ export function Chat({ quick = false }: { quick?: boolean }) {
               {currentTopic && !topic && (
                 <p className="guidance">{currentTopic.ask}</p>
               )}
+              {!calling && !topic && !currentTopic && (
+                <div className="chat-water" aria-hidden>
+                  <svg
+                    viewBox="0 0 440 115"
+                    preserveAspectRatio="none"
+                    fill="none"
+                  >
+                    <path
+                      d="M0 38C130 155 310 17 440 60V115H0Z"
+                      fill="var(--color-ice)"
+                    />
+                    <path
+                      d="M0 66C236 155 317 -35 440 45V115H0Z"
+                      fill="var(--line)"
+                      opacity=".48"
+                    />
+                    <path
+                      d="M0 46C178 175 279 -6 440 39"
+                      stroke="var(--color-aqua)"
+                      strokeWidth="1.5"
+                      opacity=".52"
+                    />
+                  </svg>
+                </div>
+              )}
               {topic === "pain" && (
                 <p className="warning">{t("guide.urgent")}</p>
               )}
@@ -318,33 +390,37 @@ export function Chat({ quick = false }: { quick?: boolean }) {
           ) : (
             <div className="guest-write">
               <div className="chat-tools">
-                <button
-                  className="action"
-                  disabled={box.held}
-                  aria-expanded={calling}
-                  onClick={() => {
-                    call(!calling);
-                    warn("");
-                  }}
-                >
-                  <PhoneCall />
-                  {l(calling ? "closeCall" : "requestCall")}
-                </button>
-                {(!booking || hasText) && text.trim().length <= 300 && (
+                {!offlinePreview && (
                   <button
-                    type="button"
-                    disabled={box.held}
                     className="action"
-                    onClick={proceed}
+                    disabled={box.held}
+                    aria-expanded={calling}
+                    onClick={() => {
+                      call(!calling);
+                      warn("");
+                    }}
                   >
-                    {booking ? <NotebookPen /> : <CalendarDays />}
-                    {booking
-                      ? c(context?.note ? "replace" : "attach")
-                      : hasText
-                        ? c("save")
-                        : l("toBooking")}
+                    <PhoneCall />
+                    {l(calling ? "closeCall" : "requestCall")}
                   </button>
                 )}
+                {!calling &&
+                  (!booking || hasText) &&
+                  text.trim().length <= 300 && (
+                    <button
+                      type="button"
+                      disabled={box.held}
+                      className="action"
+                      onClick={proceed}
+                    >
+                      {booking ? <NotebookPen /> : <CalendarDays />}
+                      {booking
+                        ? c(context?.note ? "replace" : "attach")
+                        : hasText
+                          ? c("save")
+                          : l("toBooking")}
+                    </button>
+                  )}
               </div>
               {calling && (
                 <fieldset className="call-fields" disabled={box.held}>
@@ -353,6 +429,7 @@ export function Chat({ quick = false }: { quick?: boolean }) {
                     {t("booking.mobile")}
                     <input
                       type="tel"
+                      ref={revealPhone}
                       className="field"
                       autoComplete="off"
                       value={number}
@@ -371,18 +448,6 @@ export function Chat({ quick = false }: { quick?: boolean }) {
                   </label>
                   <p>{l("callHint")}</p>
                 </fieldset>
-              )}
-              {!started && (
-                <label className="chat-consent">
-                  <input
-                    type="checkbox"
-                    checked={consent}
-                    required
-                    disabled={box.held}
-                    onChange={(e) => agree(e.target.checked)}
-                  />
-                  {l("privacy")}
-                </label>
               )}
               {photo && (
                 <div className="preview-pic">
@@ -410,29 +475,33 @@ export function Chat({ quick = false }: { quick?: boolean }) {
               )}
               <OutboxNotice box={box} />
               <div className="chat-compose">
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  ref={input}
-                  hidden
-                  onChange={(e) => {
-                    upload(e.target.files?.[0]);
-                    e.target.value = "";
-                  }}
-                />
-                <button
-                  className="icon"
-                  title={l("addPhoto")}
-                  aria-label={l("addPhoto")}
-                  disabled={box.held || reading}
-                  onClick={() => input.current?.click()}
-                >
-                  <ImagePlus />
-                </button>
+                {!offlinePreview && (
+                  <>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      ref={input}
+                      hidden
+                      onChange={(e) => {
+                        upload(e.target.files?.[0]);
+                        e.target.value = "";
+                      }}
+                    />
+                    <button
+                      className="icon"
+                      title={l("addPhoto")}
+                      aria-label={l("addPhoto")}
+                      disabled={box.held || reading}
+                      onClick={() => input.current?.click()}
+                    >
+                      <ImagePlus />
+                    </button>
+                  </>
+                )}
                 <textarea
                   rows={2}
                   spellCheck={false}
-                  maxLength={1500}
+                  maxLength={offlinePreview ? 300 : 1500}
                   autoComplete="off"
                   aria-label={l("prompt")}
                   placeholder={l("placeholder")}
@@ -441,6 +510,7 @@ export function Chat({ quick = false }: { quick?: boolean }) {
                   onChange={(e) => edit(e.target.value)}
                   onKeyDown={(e) => {
                     if (
+                      !offlinePreview &&
                       e.key === "Enter" &&
                       !e.shiftKey &&
                       !e.nativeEvent.isComposing &&
@@ -451,25 +521,27 @@ export function Chat({ quick = false }: { quick?: boolean }) {
                     }
                   }}
                 />
-                <button
-                  className="icon send-chat"
-                  disabled={!ok}
-                  aria-label={l("send")}
-                  title={l("send")}
-                  onClick={send}
-                >
-                  <Send />
-                </button>
+                {!offlinePreview && (
+                  <button
+                    className="icon send-chat"
+                    disabled={!ok}
+                    aria-label={l("send")}
+                    aria-describedby={!started ? "chat-notice" : undefined}
+                    title={l("send")}
+                    onClick={send}
+                  >
+                    {!started && <span>{l("sendShort")}</span>}
+                    <Send />
+                  </button>
+                )}
               </div>
             </div>
           )}
           <div className="chat-foot">
-            <ShieldCheck />
-            <div>
-              {t("disclaimer")}
-              <br />
-              {l("sample")}
-            </div>
+            {!started && !offlinePreview && (
+              <p id="chat-notice">{l("privacy")}</p>
+            )}
+            <p>{t("disclaimer")}</p>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

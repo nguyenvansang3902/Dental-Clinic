@@ -20,7 +20,7 @@ import {
   CalendarPlus,
 } from "lucide-react";
 import { labels, type Locale } from "@/i18n/locales";
-import { Chat, Demo, Popup, LanguageChoice } from "./shared";
+import { Chat, Popup, LanguageChoice } from "./shared";
 import { useConsultation } from "./consultation";
 import { Times, ReceiptLink, CalendarButton } from "./appointment";
 import { BookingCode } from "./appointment-lookup";
@@ -317,7 +317,6 @@ export default function Booking({
       id="main"
     >
       <div className="steps-head">
-        <Demo />
         <div className="wrap">
           <div className="between">
             {conversation && (step === 0 || step === 4) ? (
@@ -528,31 +527,6 @@ export default function Booking({
             {step === 2 && (
               <>
                 <p>{b("required")}</p>
-                <div className="sample">
-                  <p>{b("privacy")}</p>
-                  <button
-                    className="action"
-                    onClick={() => {
-                      setErrors([]);
-                      setWho({
-                        ...blank,
-                        note: who.note,
-                        name: b("example"),
-                        mobile: services
-                          ? "000" +
-                            String(
-                              crypto.getRandomValues(new Uint32Array(1))[0] %
-                                10000000,
-                            ).padStart(7, "0")
-                          : sample.phone,
-                        email: sample.email,
-                      });
-                    }}
-                  >
-                    {b("fill")}
-                    <NotebookPen />
-                  </button>
-                </div>
                 <div className="inputs">
                   {field("name")}
                   {field("mobile")}
@@ -637,9 +611,7 @@ export default function Booking({
                     title={t("policy")}
                     body={t("pop.policy")}
                     icon={<LockKeyhole aria-hidden />}
-                  >
-                    <p className="hint">{t("pop.policyDraft")}</p>
-                  </Popup>
+                  />
                 </div>
                 <label className="trap" aria-hidden="true">
                   {c("website")}
