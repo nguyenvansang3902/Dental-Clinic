@@ -1,6 +1,10 @@
-# Vươn Tầm Smile · GĐ4 chờ nghiệm thu
+# Vươn Tầm Smile · GĐ5 đang triển khai
 
-Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ3, mốc `gd3-xong` tại `9a8c9ae`, và yêu cầu tiếp tục GĐ4. Đã triển khai và kiểm tra trên máy phát triển. Chưa nghiệm thu GĐ4. Chưa có tag `gd4-xong`. Chưa triển khai GĐ5.
+Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ4 và yêu cầu bắt đầu GĐ5. Mốc `gd4-xong` tại `c9dcf2a` có [kết quả kiểm tra](KIEM_TRA_GD4.md). GĐ3 đã nghiệm thu tại `9a8c9ae`. Giữ nguyên các mốc trước. GĐ5 chỉ dùng dữ liệu giả trên máy, chưa phát hành.
+
+## Chat tư vấn GĐ5
+
+Triển khai theo mục 7. Khách hỏi ẩn danh sau khi đồng ý, tùy chọn yêu cầu gọi lại. Hai bác sĩ cùng trực. Cần đối chiếu [chat khách và hộp thư đã duyệt](THIET_KE.md) với giao diện chạy thật, kiểm tra quyền trên tin và ảnh, mất kết nối, tạo lịch ngay trong hội thoại. Chờ chủ phòng khám xác nhận giờ phản hồi, thời hạn phiên và nội dung trả lời mẫu trước khi dùng thực tế.
 
 [Cẩm nang](http://127.0.0.1:3105/vi#kien-thuc) · [Thử đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Tra mã](http://127.0.0.1:3105/vi/lich-hen) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [51 ảnh](../XEM-GD4.html) · [Cách thử](../README.md) · [Kết quả](KIEM_TRA_GD4.md) · [Thiết kế](THIET_KE.md#đối-chiếu-gđ4)
 
@@ -13,7 +17,7 @@ Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ3, mốc `gd3-xong` t
 - Mốc `66b9eb0` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Câu hỏi về chi phí nằm trong khung tư vấn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
 - Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Chưa kết nối chat trực tiếp, cả hai bác sĩ sẽ được trực ở GĐ5.
 - Chỉ nhận lịch khách theo giờ bác sĩ Văn Thành Lâm, kể cả khi khách cố gửi mã người khác. Giữ lịch cũ, quyền phân công nội bộ và điều kiện ca cần phụ tá. Mốc `b0521e7` chờ tải đúng khoảng ngày trước khi cho kéo lịch.
-- Đạt 40 bài kiểm tra mã, 39 bài trình duyệt, 20 yêu cầu đặt đồng thời, kiểm hạn 14 ngày, đóng gói và thử bản đóng gói. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Tiếp theo chờ người giao việc bấm thử GĐ4. Chưa chuyển giai đoạn.
+- Đạt 40 bài kiểm tra mã, 39 bài trình duyệt, 20 yêu cầu đặt đồng thời, kiểm hạn 14 ngày, đóng gói và thử bản đóng gói. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Đã nghiệm thu.
 
 ## Tiến độ GĐ4
 
