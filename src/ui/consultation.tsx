@@ -1,6 +1,6 @@
 "use client";
 import * as Dialog from "@radix-ui/react-dialog";
-import { CalendarDays, MessageCircle, NotebookPen, X } from "lucide-react";
+import { CalendarDays, MessageCircleMore, NotebookPen, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useState, type ReactNode } from "react";
@@ -34,19 +34,7 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function Chat({
-  quick = false,
-  label,
-  className,
-  question,
-  topic,
-}: {
-  quick?: boolean;
-  label?: string;
-  className?: string;
-  question?: string;
-  topic?: Suggestion;
-}) {
+export function Chat({ quick = false }: { quick?: boolean }) {
   const t = useTranslations(),
     c = useTranslations("consult"),
     locale = useLocale();
@@ -54,11 +42,20 @@ export function Chat({
     router = useRouter(),
     booking = path.endsWith("/dat-lich");
   const context = useConsultation();
-  const [open, setOpen] = useState(false),
-    [text, edit] = useState("");
-  const currentTopic =
-    topic ?? (quick || booking ? context?.suggestion : undefined);
-  const initial = question ?? (context?.note || currentTopic?.question);
+  const [open, setOpen] = useState(false);
+  const currentTopic = context?.suggestion;
+  const initial = context?.note || currentTopic?.question || "";
+  const [draft, setDraft] = useState<{ source: string; text: string }>();
+  const text = draft?.source === initial ? draft.text : initial;
+  const edit = (text: string) => setDraft({ source: initial, text });
+  const ideas = c.raw("ideas") as string[];
+  const requests = c.raw("requests") as string[];
+  const prompts = currentTopic
+    ? [
+        [currentTopic.name, currentTopic.question],
+        [ideas[1], requests[1]],
+      ]
+    : ideas.map((label, i) => [label, requests[i]]);
   const selection = currentTopic?.choice;
   const hasText = Boolean(text.trim());
   function proceed() {
@@ -78,19 +75,19 @@ export function Chat({
     <Dialog.Root
       open={open}
       onOpenChange={(show) => {
-        if (show) edit(initial ?? "");
+        if (show && booking) setDraft(undefined);
         setOpen(show);
       }}
     >
-      <Dialog.Trigger className={className ?? (quick ? "action" : "btn")}>
-        <MessageCircle aria-hidden />
+      <Dialog.Trigger className="btn">
+        <MessageCircleMore aria-hidden />
         {quick ? (
           <>
             <span className="mini-chat">{t("shortChat")}</span>
             <span className="full-chat">{t("chat")}</span>
           </>
         ) : (
-          label || t("chat")
+          t("chat")
         )}
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -104,24 +101,24 @@ export function Chat({
           }}
         >
           <div className="compose-heading">
-            <MessageCircle aria-hidden />
+            <MessageCircleMore aria-hidden />
             {t("chat")}
           </div>
           <Dialog.Title>{c("heading")}</Dialog.Title>
           <Dialog.Description className="hint">
             {t("pop.chat")}
           </Dialog.Description>
-          {currentTopic ? (
-            <p className="guidance">{currentTopic.ask}</p>
-          ) : (
+          {currentTopic && <p className="guidance">{currentTopic.ask}</p>}
+          {(!booking || !currentTopic) && (
             <div className="prompt-list" role="group" aria-label={c("draft")}>
-              {(c.raw("ideas") as string[]).map((s, i) => (
+              {prompts.map(([label, question]) => (
                 <button
-                  key={s}
+                  key={label}
                   type="button"
-                  onClick={() => edit(c.raw("requests")[i])}
+                  aria-pressed={text === question}
+                  onClick={() => edit(question)}
                 >
-                  {s}
+                  {label}
                 </button>
               ))}
             </div>

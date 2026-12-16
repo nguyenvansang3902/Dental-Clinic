@@ -11,8 +11,35 @@ import {
 } from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
 import { useTranslations } from "next-intl";
-import { Book, Chat, Hours, Popup } from "./shared";
+import { useEffect, useRef } from "react";
+import { Hours, Logo, Popup, QuickNav } from "./shared";
 import Guide from "./guide";
+
+function HomeActions() {
+  const anchor = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const slot = anchor.current;
+    if (!slot) return;
+    // Observe the space in the hero, never the controls that move out of it.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        slot.toggleAttribute("data-docked", entry.boundingClientRect.top < 0);
+      },
+      // A jump back to the top can leave the slot below a short viewport.
+      { threshold: 1, rootMargin: "0px 0px 100% 0px" },
+    );
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="home-actions" ref={anchor}>
+      <div className="contact-strip">
+        <Logo toTop />
+        <QuickNav home />
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const t = useTranslations(),
@@ -43,10 +70,7 @@ export default function Home() {
                 </span>
               </h1>
               <p className="lead">{h("lead")}</p>
-              <div className="actions">
-                <Chat />
-                <Book />
-              </div>
+              <HomeActions />
               <a className="action guide-link" href="#kien-thuc">
                 <BookOpen />
                 {h("read")}
@@ -88,10 +112,6 @@ export default function Home() {
                 </summary>
                 <p>{missing("qualification")}</p>
               </details>
-              <div className="actions">
-                <Book />
-                <Chat />
-              </div>
             </div>
           </div>
         </section>
@@ -120,13 +140,6 @@ export default function Home() {
             <h2>{h("price")}</h2>
             <p>{h("estimate")}</p>
             <p className="hint">{missing("fees")}</p>
-            <div className="actions">
-              <Chat
-                label={h("askPrice")}
-                question={t.raw("consult.requests")[1]}
-              />
-              <Book />
-            </div>
           </div>
         </section>
         <section className="wrap visit" id="quy-trinh">
@@ -170,7 +183,6 @@ export default function Home() {
           <div className="stack">
             <h2>{clinic}</h2>
             <Hours />
-            <p>{missing("contact")}</p>
             <p className="hint">{missing("license")}</p>
             <div className="actions">
               {["policy", "terms"].map((k) => (
@@ -181,11 +193,8 @@ export default function Home() {
             </div>
           </div>
           <div className="stack">
-            <h2>{t("help")}</h2>
-            <div className="actions">
-              <Chat />
-              <Book />
-            </div>
+            <h2>{t("links.lien-he")}</h2>
+            <p>{missing("contact")}</p>
             <p className="map-pending">
               <MapPin />
               {missing("map")}

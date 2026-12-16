@@ -2,6 +2,65 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import original from "../../src/i18n/original.json" with { type: "json" };
 
+for (const width of [360, 768, 1280]) {
+  test(`Trang chủ • một cụm tư vấn và đặt lịch suốt trang ở ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/vi");
+    const chat = page.getByRole("button", { name: /^Chat( tư vấn)?$/ });
+    const book = page.getByRole("link", { name: "Đặt lịch", exact: true });
+    await expect(chat).toHaveCount(1);
+    await expect(book).toHaveCount(1);
+    await expect(
+      page.getByRole("button", { name: "Hỏi về chi phí" }),
+    ).toHaveCount(0);
+    await expect(book).toHaveAttribute("href", "/vi/dat-lich");
+    const first = await book.elementHandle();
+    for (const section of [
+      ".welcome",
+      "#kien-thuc",
+      "#bac-si",
+      "#bang-gia",
+      "#lien-he",
+      ".welcome",
+    ]) {
+      await page.locator(section).evaluate((el) => el.scrollIntoView());
+      await expect(chat).toBeInViewport({ ratio: 1 });
+      await expect(book).toBeInViewport({ ratio: 1 });
+      expect(
+        await book.evaluate((el, original) => el === original, first),
+      ).toBe(true);
+      if ((section === "#bac-si" || section === "#lien-he") && width >= 640) {
+        await page.locator(".contact-strip .logo").click();
+        await expect(page.locator(".mast")).toBeInViewport({ ratio: 1 });
+      }
+    }
+    await page.getByRole("button", { name: "Răng mọc lệch" }).click();
+    await expect(book).toHaveAttribute("href", "/vi/dat-lich?chon=2");
+    await chat.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("textbox")).toHaveValue(
+      original.guide.topics[3].question,
+    );
+    await dialog.getByRole("button", { name: "Chi phí", exact: true }).click();
+    await expect(dialog.getByRole("textbox")).toHaveValue(
+      original.consult.requests[1],
+    );
+    await dialog.getByRole("textbox").fill("Câu hỏi mẫu đang viết");
+    await page.keyboard.press("Escape");
+    await expect(chat).toBeFocused();
+    await chat.click();
+    await expect(dialog.getByRole("textbox")).toHaveValue(
+      "Câu hỏi mẫu đang viết",
+    );
+    await page.keyboard.press("Escape");
+    await book.click();
+    await expect(page.getByRole("radio").nth(2)).toBeChecked();
+    await expect(page.locator(".attached-note")).toHaveCount(0);
+  });
+}
+
 test("Cẩm nang • cả tám chủ đề trả lời tại chỗ, không đưa triệu chứng lên URL", async ({
   page,
 }) => {
@@ -20,7 +79,7 @@ test("Cẩm nang • cả tám chủ đề trả lời tại chỗ, không đưa
     for (const text of [topic.sign, topic.care, topic.visit])
       await expect(chapter).toContainText(text);
     await expect(
-      chapter.getByRole("link", { name: "Đặt lịch" }),
+      page.getByRole("link", { name: "Đặt lịch", exact: true }),
     ).toHaveAttribute("href", "/vi/dat-lich?chon=" + topic.choice);
     await expect(page).toHaveURL("/vi#kien-thuc");
   }

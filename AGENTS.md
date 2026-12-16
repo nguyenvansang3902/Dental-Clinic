@@ -8,6 +8,8 @@
 - Có thể dùng Docker trên máy phát triển từ GĐ2 nếu hữu ích, chẳng hạn cho MySQL 8 và hộp thư giả. Không bắt buộc Docker, không đổi công nghệ hay tự phát hành dịch vụ ra Internet.
 
 ## Mục tiêu
+Trang chủ chỉ có một cụm Chat tư vấn và Đặt lịch trên mỗi thiết bị. Ưu tiên chất lượng, cảm giác khi bấm và việc giữ đúng nhu cầu khách đã chọn. Không lặp hai nút ở từng phần hay đổi nhãn để tạo thêm lối trùng.
+
 Điều chỉnh GĐ4 ngày 16/12/2026 được phép nâng cấp lớn trang chủ và đặt lịch. Ưu tiên Chat tư vấn và Đặt lịch. Mở cẩm nang theo tình trạng tại chỗ, có hướng dẫn tự chăm sóc và thời điểm cần khám, chờ bác sĩ duyệt. Chỉ bác sĩ Văn Thành Lâm khám tư vấn với khách đặt trực tuyến, kiểm cả ở máy chủ. Hai bác sĩ đều có quyền trực chat ở GĐ5. Giữ nguyên phân công nội bộ và các mốc nghiệm thu.
 
 Website cho một phòng khám nha khoa nhỏ (bác sĩ chủ và một bác sĩ phụ kiêm trực chat): giới thiệu, bảng giá, **đặt lịch** và **chat tư vấn** (quan trọng nhất), trang quản trị, 3 ngôn ngữ vi / en / zh-CN.

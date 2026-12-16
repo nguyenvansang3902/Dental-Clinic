@@ -17,6 +17,7 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 ### Điều chỉnh GĐ4 ngày 16/12/2026 theo yêu cầu mới
 
 - Được nâng cấp lớn trải nghiệm trang chủ và đặt lịch. Giữ Concept B, Ocean Fresh, nhận diện và phông chữ đã duyệt. Ưu tiên Chat tư vấn và Đặt lịch, bỏ dãy mũi tên lặp. Mỗi nhu cầu mở nội dung ngay trên trang, có lối sang tư vấn theo chủ đề hoặc đặt buổi khám thích hợp.
+- Trang chủ dùng duy nhất một cụm Chat tư vấn và Đặt lịch. Hai nút phải dễ nhận ra, dễ bấm và giữ ngữ cảnh người đọc đã chọn. Trên màn hình rộng, cụm ở phần mở đầu thu gọn khi cuộn qua. Điện thoại dùng thanh dưới cùng với Gọi. Không lặp cụm nút trong cẩm nang, phần bác sĩ, bảng giá hay chân trang. Gợi ý hỏi chi phí đặt trong khung tư vấn.
 - Cẩm nang tóm tắt dấu hiệu, nguyên nhân có thể gặp, cách tự chăm sóc an toàn, lúc nên khám và tình huống cần đi cấp cứu. Có nguồn để đối chiếu và chờ bác sĩ duyệt trước khi phát hành. Không kết luận bệnh qua màn hình. Không đưa triệu chứng hay nội dung soạn vào đường dẫn, nhật ký hoặc tự gửi.
 - GĐ4 cho soạn câu hỏi theo ngữ cảnh, dùng lại trong ghi chú khi khách chủ động chọn. Hiển thị rõ giới hạn bản thử. Sang GĐ5 cả OWNER và ASSOCIATE đều được trực và trả lời khách, không buộc khách chọn người trực. Giữ mốc nghiệm thu và quy tắc mục 7.
 - Đặt lịch tư vấn trực tuyến chỉ nhận giờ bác sĩ chính Văn Thành Lâm có thể khám. Máy chủ áp dụng cùng điều kiện cho tìm giờ và giữ chỗ, kể cả khi khách sửa yêu cầu. Khi bác sĩ bận, không tự chuyển cho bác sĩ phụ. Giữ quyền xếp lịch nội bộ, khóa phụ tá khi cần và giữ phân công lịch đã có.
@@ -60,7 +61,7 @@ Từ chối mặc định. Mọi quyền kiểm ở **máy chủ** tại từng 
 ## 4. Sơ đồ trang
 
 **Khách** (mọi đường dẫn có tiền tố ngôn ngữ `/vi`, `/en`, `/zh`):
-1. **Trang chủ**: hero (ảnh phòng khám/bác sĩ, một câu giá trị, nút **Đặt lịch** và **Chat tư vấn**, giờ làm việc hôm nay); "Bạn đang gặp vấn đề gì?" (ê buốt, đau, chảy máu chân răng, răng lệch, mất răng, răng ố, khám cho bé) mở cẩm nang tại chỗ kèm Chat tư vấn và Đặt lịch, **không chẩn đoán**; dịch vụ; bác sĩ; quy trình một lần khám; cơ sở vật chất và vô trùng; bảng giá rút gọn; câu hỏi thường gặp; bản đồ và giờ mở cửa.
+1. **Trang chủ** có phần mở đầu với ảnh phòng khám hoặc bác sĩ, một câu giá trị và cụm **Chat tư vấn** và **Đặt lịch** dùng chung. Cẩm nang về ê buốt, đau, chảy máu chân răng, răng lệch, mất răng, răng ố và khám cho bé mở tại chỗ, **không chẩn đoán**. Các phần còn lại gồm dịch vụ, bác sĩ, quy trình một lần khám, cơ sở vật chất và vô trùng, bảng giá rút gọn, câu hỏi thường gặp, bản đồ và giờ mở cửa.
 2. **Dịch vụ** và trang chi tiết từng dịch vụ: dành cho ai, lợi ích, quy trình, thời gian dự kiến, số lần hẹn, chăm sóc sau điều trị, rủi ro và chống chỉ định, giá tham khảo, nút đặt lịch đã chọn sẵn dịch vụ.
 3. **Bác sĩ**: bằng cấp, chứng chỉ hành nghề, phạm vi chuyên môn, triết lý điều trị.
 4. **Bảng giá**, 5. **Kiến thức răng miệng** (bài viết, có tác giả và ngày duyệt), 6. **Liên hệ**, 7. **Đặt lịch**, 8. **Lịch hẹn của tôi**, 9. **Chính sách bảo vệ dữ liệu**, **Điều khoản**.

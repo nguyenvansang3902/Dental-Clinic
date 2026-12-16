@@ -10,7 +10,6 @@ import {
   ListFilter,
   ScanSearch,
 } from "lucide-react";
-import { Book, Chat } from "./shared";
 import { useConsultation } from "./consultation";
 import type primary from "@/i18n/original.json";
 
@@ -88,7 +87,13 @@ export default function Guide() {
       if (matchMedia("(max-width: 759px)").matches) {
         target.focus({ preventScroll: true });
         target.scrollIntoView({ block: "start" });
-      } else if (bounds.top < -20 || bounds.top > innerHeight * 0.6)
+      } else if (
+        bounds.top <
+          parseFloat(
+            getComputedStyle(document.documentElement).scrollPaddingTop,
+          ) ||
+        bounds.top > innerHeight * 0.6
+      )
         target.scrollIntoView({ block: "start" });
     });
   }
@@ -169,10 +174,6 @@ export default function Guide() {
             <CircleAlert />
             {g("urgent")}
           </p>
-          <div className="actions">
-            <Chat topic={topic} />
-            <Book topic={topic} />
-          </div>
           <details className="footnote">
             <summary>
               <BadgeInfo />

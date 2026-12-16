@@ -32,7 +32,7 @@
   "disclaimer": "Tư vấn qua chat không thay thế cho khám trực tiếp.",
   "legal": "Bản tiếng Việt là bản có giá trị áp dụng.",
   "pop": {
-    "chat": "Chưa có kết nối với bác sĩ. Bạn có thể thử soạn câu hỏi và đính kèm khi đặt lịch. Chỉ dùng dữ liệu giả.",
+    "chat": "Chưa có kết nối với bác sĩ. Chỉ dùng dữ liệu giả để thử soạn câu hỏi.",
     "mine": "Mở liên kết riêng đã lưu hoặc trong thư xác nhận để xem, đổi hoặc hủy lịch. Nếu mất liên kết, hãy liên hệ phòng khám để xác minh và cấp lại.",
     "phone": "[CẦN ĐIỀN: số điện thoại phòng khám]",
     "policy": "Họ tên và thông tin liên hệ giúp phòng khám sắp xếp và thông báo về lịch. Ghi chú là tùy chọn. Bản thử lưu dữ liệu giả trên máy này. [CẦN ĐIỀN: chính sách và thời hạn lưu đã duyệt]",
@@ -70,7 +70,6 @@
     "price": "Chi phí tham khảo",
     "estimate": "Chi phí phụ thuộc vào tình trạng răng và phương án bạn chọn. Bạn có thể hỏi trước về khoản cần chuẩn bị.",
     "fees": "dịch vụ, đơn vị, giá VND",
-    "askPrice": "Hỏi về chi phí",
     "faq": "Câu hỏi thường gặp",
     "questions": [
       "Chưa rõ dịch vụ thì đặt thế nào?",
@@ -372,7 +371,7 @@
     "replace": "Thay ghi chú bằng câu hỏi này",
     "attached": "Đã thêm ghi chú. Bạn có thể sửa ở bước 3.",
     "remove": "Bỏ ghi chú",
-    "local": "Chỉ khi bạn đồng ý và gửi yêu cầu đặt lịch, phòng khám mới nhận được ghi chú.",
+    "local": "Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý.",
     "topic": "Hỏi về {topic}",
     "chatLead": "Bạn còn băn khoăn?",
     "draft": "Chọn câu hỏi gợi ý",

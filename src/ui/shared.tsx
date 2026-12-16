@@ -1,7 +1,11 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import {
+  usePathname,
+  useRouter,
+  useSelectedLayoutSegment,
+} from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import * as Menu from "@radix-ui/react-dropdown-menu";
@@ -10,19 +14,21 @@ import {
   Menu as Bars,
   ChevronDown,
   Check,
-  CalendarDays,
+  CalendarCheck2,
   Phone,
   X,
   Clock3,
 } from "lucide-react";
-import { Chat, useConsultation, type Suggestion } from "./consultation";
+import { Chat, useConsultation } from "./consultation";
 export { Chat };
 import { flags, language, labels, locales, type Locale } from "@/i18n/locales";
 
-export function Logo() {
+export function Logo({ toTop = false }: { toTop?: boolean }) {
   const t = useTranslations();
+  const locale = useLocale();
+  const BrandLink = toTop ? "a" : Link;
   return (
-    <Link className="logo" href={"/" + useLocale()}>
+    <BrandLink className="logo" href={toTop ? "#dau-trang" : "/" + locale}>
       <svg
         aria-hidden="true"
         viewBox="0 0 40 40"
@@ -35,7 +41,7 @@ export function Logo() {
         <path d="M25 11C19 8 15 2 9 4C2 6 3 14 5 20L10 34Q12 39 15 34C19 28 21 28 25 34Q28 39 30 34L35 19C40 3 28 0 20 7" />
       </svg>
       {t("brand")}
-    </Link>
+    </BrandLink>
   );
 }
 export function LanguageChoice({
@@ -166,7 +172,7 @@ export function Header() {
   ));
   const mine = <Popup title={t("mine")} body={t("pop.mine")} />;
   return (
-    <header className="mast">
+    <header className="mast" id="dau-trang">
       <a href="#main" className="skip">
         {t("skip")}
       </a>
@@ -211,27 +217,16 @@ export function Hours() {
     </p>
   );
 }
-export function Book({
-  quick = false,
-  topic,
-}: {
-  quick?: boolean;
-  topic?: Suggestion;
-}) {
+function Book() {
   const t = useTranslations(),
     locale = useLocale(),
     path = usePathname();
-  const consult = useConsultation();
-  const current = topic ?? (quick ? consult?.suggestion : undefined);
-  const choice = current?.choice;
+  const choice = useConsultation()?.suggestion?.choice;
   return (
     <Link
       className="btn primary"
-      onNavigate={() => {
-        if (!path.endsWith("/dat-lich")) consult?.suggest(current);
-      }}
       href={
-        quick && path.endsWith("/dat-lich")
+        path.endsWith("/dat-lich")
           ? "#buoc-hien-tai"
           : "/" +
             locale +
@@ -239,18 +234,21 @@ export function Book({
             (choice === undefined ? "" : "?chon=" + choice)
       }
     >
-      <CalendarDays />
+      <CalendarCheck2 aria-hidden />
       {t("book")}
     </Link>
   );
 }
-export function QuickNav() {
+export function QuickNav({ home = false }: { home?: boolean }) {
   const t = useTranslations();
+  const segment = useSelectedLayoutSegment();
+  // The home page places this same navigation in the introduction.
+  if (!home && segment === null) return null;
   return (
     <nav className="quick" aria-label={t("tools")}>
       <Popup icon={<Phone />} title={t("phone")} body={t("pop.phone")} />
       <Chat quick />
-      <Book quick />
+      <Book />
     </nav>
   );
 }
