@@ -451,39 +451,32 @@ export default function OwnAppointment() {
           </div>
           {a && (
             <aside className="panel stack">
-              <h2>{c("optional")}</h2>
-              <p>{b("withdraw")}</p>
-              {(["reminder", "marketing"] as const).map((k) => (
-                <label key={k} className="tick">
-                  <input
-                    type="checkbox"
-                    checked={a[k]}
-                    onChange={() => {
-                      set({ ...a, [k]: !a[k] });
-                      msg("");
-                    }}
-                  />
-                  {b(k)}
-                </label>
-              ))}
-              <button
-                className="btn"
-                disabled={busy}
-                onClick={() =>
-                  run(
-                    {
-                      action: "consent",
-                      ...ref,
-                      marketing: a.marketing,
-                      reminder: a.reminder,
-                    },
-                    "saved",
-                  )
-                }
-              >
-                {c("save")}
-              </button>
-              <p className="hint">{t("pop.mine")}</p>
+              <h2>{b("keep")}</h2>
+              <p>{b("private")}</p>
+              {(a.reminder || a.marketing) && <h3>{c("optional")}</h3>}
+              {(["reminder", "marketing"] as const).map(
+                (k) =>
+                  a[k] && (
+                    <button
+                      key={k}
+                      className="btn"
+                      disabled={busy}
+                      onClick={() =>
+                        run(
+                          {
+                            action: "consent",
+                            ...ref,
+                            withdraw:
+                              k === "marketing" ? "MARKETING" : "REMINDER",
+                          },
+                          "saved",
+                        )
+                      }
+                    >
+                      {b(k)}
+                    </button>
+                  ),
+              )}
             </aside>
           )}
         </div>

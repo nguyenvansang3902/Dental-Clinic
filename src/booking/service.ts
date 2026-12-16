@@ -8,7 +8,7 @@ import {
   create,
   event,
   issue,
-  preferences,
+  withdrawConsent,
   protect,
   queue,
   receipt,
@@ -86,7 +86,7 @@ async function operate(tx: Tx, c: Config, x: Cmd, now: number, actor?: Actor) {
   let notify = false;
   await audit(tx, "CALENDAR_WRITE", guest ? undefined : actor, id);
   if (x.action === "consent") {
-    await preferences(tx, a, x);
+    await withdrawConsent(tx, a, x.withdraw);
     await event(tx, id, "CONSENT");
     a = await tx.appointment.update({ where, data: next });
   } else if (x.action === "move" || x.action === "reschedule") {

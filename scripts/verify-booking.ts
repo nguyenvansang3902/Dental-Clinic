@@ -76,7 +76,7 @@ async function run() {
       guardian: "",
       relation: "",
     },
-    consent: { processing: true, marketing: false, reminder: false },
+    consent: { processing: true },
     service: double.id,
     doctor: doc,
     key: randomUUID(),
@@ -86,7 +86,10 @@ async function run() {
   };
   for (const extra of [
     { website: "bot" },
-    { consent: { ...base.consent, processing: false } },
+    { consent: undefined },
+    { consent: { processing: false } },
+    { consent: { processing: true, marketing: true } },
+    { consent: { processing: true, reminder: true } },
     { id: randomUUID() },
   ])
     assert(!command.safeParse({ ...base, ...extra }).success);
@@ -110,8 +113,11 @@ async function run() {
     include: { appointment_slots: true, consents: true },
   });
   assert.equal(a.appointment_slots.length, 8);
-  assert.equal(a.consents.length, 3);
-  assert.equal(a.consents.filter((x) => x.decision).length, 1);
+  assert.equal(a.consents.length, 1);
+  assert.equal(a.consents[0].purpose, "PROCESS");
+  assert.equal(a.consents[0].decision, true);
+  assert.equal(a.consents[0].policy_version, "GD4-local-2");
+  assert(!receipt.reminder && !receipt.marketing);
   assert.equal(a.needs_notice, false);
   const helper = one.doctors[1].id;
   const publicChoices = await catalog("guest");

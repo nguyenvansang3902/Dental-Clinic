@@ -69,8 +69,7 @@ function Tooth({ index }: { index: number }) {
 
 export default function Guide() {
   const g = useTranslations("guide"),
-    h = useTranslations("intro"),
-    t = useTranslations();
+    h = useTranslations("intro");
   const topics = g.raw("topics") as typeof primary.guide.topics;
   const [index, select] = useState(0);
   const topic = topics[index];
@@ -179,9 +178,7 @@ export default function Guide() {
               <BadgeInfo />
               {g("info")}
             </summary>
-            <p>
-              {g("disclaimer")} {t("legal")}
-            </p>
+            <p>{g("disclaimer")}</p>
             <a
               className="action"
               referrerPolicy="no-referrer"

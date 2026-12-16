@@ -403,6 +403,27 @@ button:disabled {
   opacity: 0.65;
   transform: none;
 }
+.booking-permission .tick {
+  align-items: flex-start;
+  padding-bottom: 0;
+  text-wrap: pretty;
+}
+.booking-permission .action {
+  margin-left: 33px;
+  font-size: 0.94rem;
+}
+.booking-permission .action svg {
+  width: 17px;
+}
+.send-booking.btn.primary:disabled {
+  background: color-mix(in srgb, var(--color-muted) 12%, var(--color-surface));
+  color: var(--color-muted);
+  border-color: transparent;
+  opacity: 1;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
 .panel h2.code {
   font-size: clamp(1.22rem, 6.8vw, 1.9rem);
   letter-spacing: 0.01em;

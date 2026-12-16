@@ -119,8 +119,6 @@ const book = {
   locale: z.enum(["vi", "en", "zh"]),
   consent: z.strictObject({
     processing: z.literal(true),
-    reminder: z.boolean(),
-    marketing: z.boolean(),
   }),
   key: uuid,
   website: z.literal(""),
@@ -142,8 +140,7 @@ export const command = z.discriminatedUnion("action", [
   z.strictObject({
     action: z.literal("consent"),
     ...privateRef,
-    reminder: z.boolean(),
-    marketing: z.boolean(),
+    withdraw: z.enum(["REMINDER", "MARKETING"]),
   }),
   z.strictObject({ action: z.literal("options"), ...own }),
   z.strictObject({ action: z.literal("desk"), date: z.iso.date() }),

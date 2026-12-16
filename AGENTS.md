@@ -52,6 +52,7 @@ Lệnh: `dev`, `build`, `check`, `test:e2e`, `db:migrate`, `db:seed`, `db:backup
 - Trang khách chỉ hiện bản dịch đã duyệt; nếu chưa có thì dùng cơ chế fallback về tiếng Việt theo mục 8. Không viết cứng chữ hay màu trong component.
 - Không commit `.env`, khóa, mật khẩu; không ghi số điện thoại, mô tả triệu chứng, nội dung chat vào log.
 - Không tick sẵn ô đồng ý; không để máy tự trả lời câu hỏi y khoa.
+- Khi đặt lịch chỉ có một ô đồng ý cho phòng khám dùng thông tin để sắp xếp và liên hệ về buổi khám. Khóa nút gửi khi chưa chọn, kiểm tra cả ở máy chủ. Nhân viên chủ động nhắc lịch. Không gộp đăng ký nhận tin hay quảng cáo. Tiếng Việt là nguồn đối chiếu nội bộ khi duyệt bản dịch.
 
 ## Quy tắc thiết kế và sử dụng Figma (bắt buộc)
 - Theo mục 10 đã cập nhật. Aqua Blue #20B8D0 chủ đạo, Ocean Blue #009FC4 bổ trợ, nền trắng #FFFFFF và xanh băng #EAF8FC. Đặt lịch nền Deep Cyan #00758B chữ trắng. Chat tư vấn nền trắng, chữ và viền Deep Cyan. Không dùng đỏ đất hay mảng navy đậm. Giữ chữ trung tính và màu trạng thái theo mục 10. Dùng chữ tối trên Aqua.

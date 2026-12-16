@@ -818,6 +818,15 @@
   .reserve[data-step="0"] .columns > .panel {
     gap: 10px;
   }
+  .reserve[data-step="3"] .columns > .panel {
+    gap: 12px;
+  }
+  .reserve[data-step="3"] .details {
+    row-gap: 8px;
+  }
+  .reserve[data-step="3"] .divider {
+    padding-top: 10px;
+  }
   .reserve .needs-choice legend {
     margin-bottom: 10px;
   }

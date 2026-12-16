@@ -55,7 +55,8 @@ async function check(page: Page, label: string, widths = [360, 768, 1280]) {
       label + " " + width,
     ).toBe(true);
     if (
-      process.env.VTS_CAPTURE_GD4 === "yes" &&
+      (process.env.VTS_CAPTURE_GD4 === "yes" ||
+        process.env.VTS_CAPTURE_GD4 === label) &&
       [360, 768, 1280].includes(width)
     ) {
       await mkdir("docs/gd4", { recursive: true });
@@ -100,8 +101,10 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
   await button(page, "Điền dữ liệu mẫu").click();
   await button(page, "Xem lại").click();
   await expect(page.locator(":checked")).toHaveCount(0);
+  await expect(page.getByRole("checkbox")).toHaveCount(1);
+  await expect(button(page, "Gửi yêu cầu")).toBeDisabled();
   await page.locator("#processing").check();
-  await page.locator("#reminder").check();
+  await expect(button(page, "Gửi yêu cầu")).toBeEnabled();
   await button(page, "Gửi yêu cầu").click();
   const result = page.locator("h2.code");
   await expect(result).toBeVisible();
@@ -137,15 +140,14 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
     await expect(page.locator(".status-pill")).toHaveText("Đã xác nhận");
     await check(page, "lich-rieng");
     const old = await page.locator(".booked-time").innerText();
-    await page.getByRole("checkbox").first().uncheck();
-    await button(page, "Lưu lựa chọn").click();
-    await expect(page.getByText("Đã lưu lựa chọn")).toBeVisible();
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
+    await expect(page.getByText("Tin đã đăng ký")).toHaveCount(0);
     await button(page, "Đổi giờ").click();
     await button(page, "Giờ trống sớm nhất").click();
     await button(page, "Xác nhận đổi giờ").click();
     await expect(page.locator(".booked-time")).not.toHaveText(old);
     await expect(page.getByText(code, { exact: true })).toBeVisible();
-    await expect(page.getByRole("checkbox").first()).not.toBeChecked();
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
     const latest = await page.locator(".booked-time").innerText();
     await button(admin, "Cập nhật").click();
     await expect(row.first()).toContainText(latest);
@@ -198,7 +200,37 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
         "RECALL",
       ]),
     );
-    expect(saved.consents).toHaveLength(5);
+    expect(saved.consents).toMatchObject([
+      { purpose: "PROCESS", decision: true, policy_version: "GD4-local-2" },
+    ]);
+    // Reproduce subscriptions recorded under the previous policy in the test DB.
+    await calendarDb().consent.createMany({
+      data: (["REMINDER", "MARKETING"] as const).map((purpose) => ({
+        appointment_id: saved.id,
+        contact_id: saved.contact_id,
+        purpose,
+        decision: true,
+        policy_version: "GD4-local-1",
+      })),
+    });
+    await button(page, "Cập nhật").click();
+    await button(page, "Ngừng nhận tin nhắc lịch").click();
+    await expect(button(page, "Ngừng nhận tin nhắc lịch")).toHaveCount(0);
+    await button(page, "Ngừng nhận khuyến mãi").click();
+    await expect(page.getByText("Tin đã đăng ký")).toHaveCount(0);
+    await expect(
+      page.getByText("Đã ngừng nhận tin theo yêu cầu."),
+    ).toBeVisible();
+    const log = await calendarDb().consent.findMany({
+      where: { appointment_id: saved.id },
+    });
+    expect(log).toHaveLength(5);
+    expect(
+      log
+        .filter((x) => !x.decision)
+        .map((x) => x.purpose)
+        .sort(),
+    ).toEqual(["MARKETING", "REMINDER"]);
     await expect
       .poll(
         () =>
@@ -245,9 +277,17 @@ test("BR-05, BR-07, BR-09 • kiểm quyền, ca phụ bị khóa, cấp lại, 
         relation: "",
       },
       locale: "vi",
-      consent: { processing: true, marketing: false, reminder: false },
+      consent: { processing: true },
       website: "",
     };
+    for (const consent of [
+      undefined,
+      { processing: false },
+      { processing: true, marketing: true },
+      { processing: true, reminder: true },
+    ]) {
+      expect((await post(request, { ...input, consent })).status()).toBe(400);
+    }
     const result = await post(request, input);
     expect(result.status()).toBe(200);
     const { receipt, token } = await result.json();
@@ -369,7 +409,7 @@ test("BR-06 • chỉ yêu cầu phép tính khi có dấu hiệu spam, CSRF và
       relation: "",
     },
     locale: "vi",
-    consent: { processing: true, marketing: false, reminder: false },
+    consent: { processing: true },
     website: "",
   };
   expect((await request.post("/api/lich", { data: input })).status()).toBe(403);
@@ -430,7 +470,7 @@ test("GĐ4 • kéo sang ngày khác, chờ xác nhận, từ chối kèm giờ 
         relation: "",
       },
       locale: "vi",
-      consent: { processing: true, marketing: false, reminder: false },
+      consent: { processing: true },
       website: "",
     });
     expect(r.status()).toBe(200);

@@ -201,9 +201,29 @@ test("Điện thoại • đặt mẫu, lỗi cạnh ô, quay lại và đồng 
   await button("Giờ trống sớm nhất").click();
   await page.locator("#name").fill("Khách Mẫu");
   await button("Xem lại").click();
-  await expect(page.locator("#mobile-error")).toBeVisible();
+  await expect(page.locator("#mobile-error")).toHaveText(
+    "Vui lòng nhập số điện thoại.",
+  );
+  await expect(page.locator("#mobile")).toBeFocused();
   await expect(page.locator("#name")).toHaveValue("Khách Mẫu");
   await detail(page, "loi-nhap");
+  await page.locator("#mobile").fill("   ");
+  await button("Xem lại").click();
+  await expect(page.locator("#mobile-error")).toHaveText(
+    "Vui lòng nhập số điện thoại.",
+  );
+  await page.locator("#mobile").fill("012");
+  await button("Xem lại").click();
+  await expect(page.locator("#mobile-error")).toHaveText(
+    "Vui lòng kiểm tra lại số điện thoại.",
+  );
+  await page.locator("#mobile").fill("+1");
+  await button("Xem lại").click();
+  await expect(page.locator("#mobile-error")).toContainText("số quốc tế");
+  await page.locator("#mobile").fill("+1 202-555-0100");
+  await button("Xem lại").click();
+  await expect(button("Gửi yêu cầu")).toBeDisabled();
+  await button("Sửa thông tin").click();
   await button("Điền dữ liệu mẫu").click();
   await button("Đổi giờ").click();
   await button("Giờ trống sớm nhất").click();
@@ -211,14 +231,30 @@ test("Điện thoại • đặt mẫu, lỗi cạnh ô, quay lại và đồng 
   await layout(page);
   await audit(page);
   await button("Xem lại").click();
-  await expect(page.getByRole("checkbox")).toHaveCount(3);
+  await expect(page.getByRole("checkbox")).toHaveCount(1);
   await expect(page.locator(":checked")).toHaveCount(0);
   await audit(page);
   await detail(page, "dong-y");
-  await button("Gửi yêu cầu").click();
-  await expect(page.getByRole("main").getByRole("alert")).toHaveText(
-    "Cần đồng ý xử lý dữ liệu để gửi yêu cầu.",
+  await expect(button("Gửi yêu cầu")).toBeDisabled();
+  await button("Chính sách dữ liệu").click();
+  await expect(page.getByRole("dialog")).not.toContainText(
+    "bản có giá trị áp dụng",
   );
+  await page.keyboard.press("Escape");
+  await page.locator("#processing").check();
+  await expect(button("Gửi yêu cầu")).toBeEnabled();
+  await page.locator(".quick button").last().click();
+  await page.getByRole("dialog").getByRole("textbox").fill("Ghi chú thử");
+  await button("Thêm vào ghi chú đặt lịch").click();
+  await expect(button("Gửi yêu cầu")).toBeDisabled();
+  await expect(page.locator("#processing")).not.toBeChecked();
+  await page.locator("#processing").check();
+  await page.locator("#processing").uncheck();
+  await expect(button("Gửi yêu cầu")).toBeDisabled();
+  await page.locator("#processing").check();
+  await button("Sửa thông tin").click();
+  await button("Xem lại").click();
+  await expect(button("Gửi yêu cầu")).toBeDisabled();
   await page.locator("#processing").check();
   await expect(page.locator(":checked")).toHaveCount(1);
   await button("Gửi yêu cầu").click();

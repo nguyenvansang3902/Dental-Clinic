@@ -37,7 +37,6 @@ const blank = {
   guardian: "",
   relation: "",
 };
-const initialConsent = { processing: false, reminder: false, marketing: false };
 
 function Slots({
   index,
@@ -140,7 +139,10 @@ export default function Booking({
   }
   const [lang, setLang] = useState(locale),
     [errors, setErrors] = useState<string[]>([]),
-    [consent, setConsent] = useState(initialConsent);
+    [agreedNote, setAgreedNote] = useState<string>();
+  // Chat can replace the note while the review screen stays open.
+  const agreed = agreedNote !== undefined && agreedNote === who.note;
+  if (agreedNote !== undefined && !agreed) setAgreedNote(undefined);
   const c = useTranslations("calendar"),
     [start, setStart] = useState(0),
     [saving, wait] = useState(false),
@@ -156,15 +158,14 @@ export default function Booking({
     : (b.raw("needs") as string[]);
   const selected = services?.[need];
   async function submit() {
-    if (!consent.processing) return fail(["processing"]);
+    if (!agreed || saving) return;
     if (!services) {
       setWho(blank);
       draft?.suggest(undefined);
-      setConsent(initialConsent);
       go(4);
       return;
     }
-    if (!selected || saving) return;
+    if (!selected) return;
     wait(true);
     err("");
     key.current ||= crypto.randomUUID();
@@ -175,7 +176,7 @@ export default function Booking({
         start,
         person: who,
         locale: lang,
-        consent: { ...consent, processing: true as const },
+        consent: { processing: agreed } as const,
         key: key.current,
         website: (trap.current?.value ?? "") as "",
       };
@@ -188,7 +189,6 @@ export default function Booking({
       done(r);
       setWho(blank);
       draft?.suggest(undefined);
-      setConsent(initialConsent);
       key.current = "";
       go(4);
     } catch (e) {
@@ -214,6 +214,7 @@ export default function Booking({
     err("");
     ask("");
     setErrors([]);
+    setAgreedNote(undefined);
     setStep(s);
     requestAnimationFrame(() => {
       document.getElementById("stage")?.focus({ preventScroll: true });
@@ -234,6 +235,12 @@ export default function Booking({
     key: "name" | "mobile" | "email" | "guardian" | "relation" | "note",
   ) {
     const invalid = errors.includes(key);
+    const errorKey =
+      key !== "mobile" || !who.mobile.trim()
+        ? key
+        : who.mobile.trim().startsWith("+")
+          ? "internationalMobile"
+          : "invalidMobile";
     return (
       <div className={key === "note" ? "full" : ""}>
         <label htmlFor={key}>{b(key)}</label>
@@ -262,7 +269,7 @@ export default function Booking({
         />
         {invalid && (
           <span className="error" role="alert" id={key + "-error"}>
-            {b("errors." + key)}
+            {b("errors." + errorKey)}
           </span>
         )}
       </div>
@@ -587,43 +594,31 @@ export default function Booking({
                     </p>
                   )}
                 </div>
-                <div className="divider">
-                  <p>{office ? c("staffConsent") : b("necessary")}</p>
-                  <Popup title={t("policy")} body={t("pop.policy")}>
-                    <p>{t("legal")}</p>
+                <div className="divider booking-permission">
+                  <label className="tick">
+                    <input
+                      id="processing"
+                      type="checkbox"
+                      required
+                      disabled={saving}
+                      checked={agreed}
+                      onChange={(e) =>
+                        setAgreedNote(e.target.checked ? who.note : undefined)
+                      }
+                    />
+                    <span>
+                      {office ? c("staffConsent") : b("processing")}{" "}
+                      <span aria-hidden="true">*</span>
+                    </span>
+                  </label>
+                  <Popup
+                    title={t("policy")}
+                    body={t("pop.policy")}
+                    icon={<LockKeyhole aria-hidden />}
+                  >
+                    <p className="hint">{t("pop.policyDraft")}</p>
                   </Popup>
                 </div>
-                <div className="full">
-                  {(["processing", "reminder", "marketing"] as const).map(
-                    (k) => (
-                      <div key={k}>
-                        <label className="tick">
-                          <input
-                            id={k}
-                            aria-invalid={errors.includes(k)}
-                            aria-describedby={
-                              errors.includes(k) ? "consent-error" : undefined
-                            }
-                            type="checkbox"
-                            required={k === "processing"}
-                            checked={consent[k]}
-                            onChange={(e) => {
-                              setConsent({ ...consent, [k]: e.target.checked });
-                              if (k === "processing") setErrors([]);
-                            }}
-                          />
-                          {b(k)}
-                        </label>
-                        {k === "processing" && errors.length > 0 && (
-                          <p className="error" id="consent-error" role="alert">
-                            {b("consentError")}
-                          </p>
-                        )}
-                      </div>
-                    ),
-                  )}
-                </div>
-                <p className="hint">{b("withdraw")}</p>
                 <label className="trap" aria-hidden="true">
                   {c("website")}
                   <input ref={trap} tabIndex={-1} autoComplete="off" />
@@ -641,8 +636,8 @@ export default function Booking({
                   </label>
                 )}
                 <button
-                  className="btn primary full"
-                  disabled={saving}
+                  className="btn primary full send-booking"
+                  disabled={!agreed || saving}
                   onClick={submit}
                 >
                   <CalendarDays />
@@ -719,9 +714,7 @@ export default function Booking({
                   <h2>{b("urgent")}</h2>
                   <p>{b("warning")}</p>
                   <p>{b("tooth")}</p>
-                  <p className="hint">
-                    {b("draft")} · {t("legal")}
-                  </p>
+                  <p className="hint">{b("draft")}</p>
                 </div>
               </div>
             ) : (

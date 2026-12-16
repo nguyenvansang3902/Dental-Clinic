@@ -92,24 +92,28 @@ export async function byKey(tx: Tx, token: string, now: number) {
   if (!row) reject("invalid");
   return row.appointment;
 }
-export async function preferences(
+const bookingPolicy = "GD4-local-2";
+
+// Older bookings may still have a subscription. Only allow revoking it.
+export async function withdrawConsent(
   tx: Tx,
   a: Appointment,
-  data: { reminder: boolean; marketing: boolean },
-  first = false,
+  purpose: "MARKETING" | "REMINDER",
 ) {
-  const changes = [
-    ...(first ? [{ purpose: "PROCESS" as const, decision: true }] : []),
-    { purpose: "MARKETING" as const, decision: data.marketing },
-    { purpose: "REMINDER" as const, decision: data.reminder },
-  ];
-  await tx.consent.createMany({
-    data: changes.map((x) => ({
-      ...x,
-      policy_version: "GD4-local-1",
+  const latest = await tx.consent.findFirst({
+    where: { appointment_id: a.id, purpose },
+    orderBy: [{ recorded_utc: "desc" }, { decision: "asc" }],
+    select: { decision: true },
+  });
+  if (!latest?.decision) reject("stale");
+  await tx.consent.create({
+    data: {
+      purpose,
+      decision: false,
+      policy_version: bookingPolicy,
       appointment_id: a.id,
       contact_id: a.contact_id,
-    })),
+    },
   });
 }
 export async function receipt(
@@ -122,7 +126,7 @@ export async function receipt(
     select: {
       service: { select: { name_vi: true, visible: true } },
       lead_staff: { select: { display_name: true } },
-      consents: { orderBy: { recorded_utc: "desc" } },
+      consents: { orderBy: [{ recorded_utc: "desc" }, { decision: "asc" }] },
       appointment_events: {
         where: { event_type: { in: ["REJECTED", "CANCELLED_BY_CLINIC"] } },
         take: 1,
@@ -158,6 +162,7 @@ export async function create(
   actor?: Actor,
 ) {
   const { person: record, key, consent, locale, start } = input;
+  if (consent?.processing !== true) reject("invalid");
   const scope = actor?.id ?? "patient",
     key_hash = digest("request", key),
     body_hmac = digest("contents", JSON.stringify(input));
@@ -250,7 +255,15 @@ export async function create(
   await tx.bookingRequest.create({
     data: { scope, key_hash, body_hmac, appointment_id: id },
   });
-  await preferences(tx, a, consent, true);
+  await tx.consent.create({
+    data: {
+      appointment_id: a.id,
+      contact_id: a.contact_id,
+      purpose: "PROCESS",
+      decision: consent.processing,
+      policy_version: bookingPolicy,
+    },
+  });
   await event(tx, id, "PENDING", actor);
   await audit(tx, "CALENDAR_WRITE", actor, id);
   const token = await issue(tx, a);

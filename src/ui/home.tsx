@@ -187,7 +187,9 @@ export default function Home() {
             <div className="actions">
               {["policy", "terms"].map((k) => (
                 <Popup key={k} title={t(k)} body={t("pop." + k)}>
-                  <p>{t("legal")}</p>
+                  {k === "policy" && (
+                    <p className="hint">{t("pop.policyDraft")}</p>
+                  )}
                 </Popup>
               ))}
             </div>

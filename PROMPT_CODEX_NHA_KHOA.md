@@ -81,8 +81,8 @@ Mỗi dịch vụ có: nhóm, **ai thực hiện được** (chỉ bác sĩ chí
 ### 6.1 Luồng khách (tối đa 4 bước, không bắt tạo tài khoản, xong dưới 1 phút trên điện thoại)
 1. **Chọn nhu cầu**: dịch vụ, hoặc "Tôi chưa rõ, cần khám".
 2. **Chọn giờ**: hiển thị mặc định 2-4 tuần tới, có thể chuyển sang các tuần tiếp theo trong giới hạn đặt trước của BR-04 (mặc định 60 ngày); chỉ hiện giờ **thực sự đặt được**; có nút "Giờ trống sớm nhất". Bác sĩ Văn Thành Lâm trực tiếp khám tư vấn. Bỏ lựa chọn bác sĩ ở phía khách.
-3. **Thông tin**: họ tên, số điện thoại (nhận số Việt Nam và quốc tế có mã nước), email (không bắt buộc), ngôn ngữ muốn được liên hệ, mô tả ngắn (không bắt buộc), đặt cho người thân/trẻ em (nếu trẻ em: tên và quan hệ người giám hộ).
-4. **Xem lại và đồng ý**: ô đồng ý xử lý dữ liệu **không tick sẵn**. Tách thành hai lựa chọn tự nguyện, độc lập, không tick sẵn: nhận tin nhắc lịch hẹn và nhận tin khuyến mãi. Không buộc khách đồng ý nhận khuyến mãi hoặc tin nhắc tùy chọn để được đặt lịch; phân biệt thông báo cần thiết về xác nhận/đổi/hủy lịch với tin nhắc và marketing. Lưu phiên bản, mục đích, thời điểm và trạng thái đồng ý; cho phép rút lại lựa chọn tùy chọn. Gửi.
+3. **Thông tin** gồm họ tên, số điện thoại Việt Nam hoặc quốc tế, email và mô tả ngắn tùy chọn, ngôn ngữ liên hệ và đặt cho người thân hoặc trẻ em. Với trẻ em cần tên và quan hệ người giám hộ. Khi bỏ trống số điện thoại, báo “Vui lòng nhập số điện thoại.” Nếu đã nhập nhưng sai định dạng, hướng dẫn kiểm tra lại số. Số Việt Nam thông thường không cần thêm +84.
+4. **Xem lại và đồng ý** chỉ có một ô bắt buộc, ban đầu để trống. Nêu rõ phòng khám dùng thông tin khách cung cấp để đặt lịch và liên hệ về buổi khám. Nút Gửi yêu cầu chỉ bật sau khi đánh dấu, tắt lại nếu bỏ chọn. Máy chủ phải kiểm tra và ghi nhận đúng mục đích, phiên bản, thời điểm và trạng thái. Nhân viên liên hệ xác nhận, nhắc, đổi hoặc hủy lịch. Không đăng ký nhận tin nhắc tự động hay khuyến mãi khi đặt lịch. Giữ lịch sử và quyền rút từng lựa chọn đã đăng ký trước đây.
 
 Gửi xong: trang xác nhận có **mã lịch hẹn**, tóm tắt, nút thêm vào lịch (.ics), chỉ đường, liên kết đổi/hủy. Nói rõ **"Phòng khám sẽ xác nhận"**, không nói "đã đặt thành công" khi còn chờ.
 
@@ -134,7 +134,7 @@ Máy không thể tự bảo đảm dịch đúng tuyệt đối, nên bảo đ�
 3. Giá, đơn vị, số, ngày giờ, liều lượng chăm sóc **không gõ lại trong bản dịch**; lấy từ một nguồn dữ liệu chung.
 4. Lập `docs/THUAT_NGU.md` (bảng thuật ngữ Việt - Anh - Trung cho toàn bộ dịch vụ, chăm sóc sau điều trị, đồng ý dữ liệu) và dùng nhất quán. Các bản dịch bạn soạn đều là `DRAFT`.
 5. Trang Admin "Bản dịch": xem song song gốc và bản dịch, bấm duyệt, ghi ai duyệt, lúc nào. Xuất bảng CSV cho người biết tiếng kiểm (chống chèn công thức).
-6. Trang chính sách, điều khoản, cảnh báo y khoa phải ghi "bản tiếng Việt là bản có giá trị áp dụng".
+6. Khách đổi ngôn ngữ để đọc cùng nội dung và thực hiện cùng thao tác. Tiếng Việt là nguồn đối chiếu bản dịch nội bộ. Không hiển thị tuyên bố ưu tiên một ngôn ngữ trong chính sách, điều khoản hay cảnh báo. Giữ quy tắc duyệt và thông báo khi bản dịch chưa sẵn sàng.
 7. Có test: không thiếu khóa dịch giữa 3 file; `lang`, `hreflang` đúng; đổi ngôn ngữ giữ nguyên trang đang xem; chữ Trung hiển thị đúng phông, không vỡ dòng.
 
 ## 9. Bảng giá và Ẩn/Hiện
