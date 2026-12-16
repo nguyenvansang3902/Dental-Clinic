@@ -10,6 +10,7 @@ import "@fontsource/noto-sans-sc/400.css";
 import "./globals.css";
 import "./workspace.css";
 import "./chat.css";
+import "./catalog.css";
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NODE_ENV === "development"

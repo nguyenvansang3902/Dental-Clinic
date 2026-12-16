@@ -112,11 +112,13 @@ function Slots({
 
 export default function Booking({
   initial,
+  selectedSlug,
   services,
   office = false,
   conversation,
 }: {
   initial: number;
+  selectedSlug?: string;
   services?: ServiceChoice[];
   office?: boolean;
   conversation?: {
@@ -132,7 +134,9 @@ export default function Booking({
   const [step, setStep] = useState(0),
     [need, setNeed] = useState(
       services && !office
-        ? services.findIndex((v) => v.choice === initial)
+        ? services.findIndex((v) =>
+            selectedSlug ? v.slug === selectedSlug : v.choice === initial,
+          )
         : initial,
     ),
     [index, setIndex] = useState(0),
@@ -165,7 +169,11 @@ export default function Booking({
   const key = useRef(""),
     trap = useRef<HTMLInputElement>(null);
   const needs = services
-    ? services.map((x) => x.name)
+    ? services.map((x) =>
+        x.consult && x.choice === undefined
+          ? b("forConsult", { name: x.name })
+          : x.name,
+      )
     : (b.raw("needs") as string[]);
   const selected = services?.[need];
   async function submit() {
@@ -411,12 +419,12 @@ export default function Booking({
                 <fieldset className="needs-choice">
                   <legend className="tag">{b("choose")}</legend>
                   {needs.map((v, i) => {
-                    const n = services?.[i].choice ?? i;
+                    const n = services ? (services[i].choice ?? i + 3) : i;
                     const Icon =
                       [MessageCircleQuestion, Stethoscope, ClipboardList][n] ??
                       Stethoscope;
                     return (
-                      <label className="row" key={v}>
+                      <label className="row" key={services?.[i]?.id ?? v}>
                         {!office && <Icon aria-hidden />}
                         <input
                           type="radio"

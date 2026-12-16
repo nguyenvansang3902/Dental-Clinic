@@ -72,6 +72,14 @@ async function revokeAll(tx: Tx, user_id: string, except?: string) {
     data: { revoked_utc: new Date() },
   });
 }
+
+export function staffForContent(raw: string) {
+  return atomic(async (tx) => {
+    const auth = await current(tx, raw, true);
+    if (!auth || !permits(auth.user.role, "drafts")) return null;
+    return { id: auth.user.id, role: auth.user.role };
+  });
+}
 async function issue(tx: Tx, u: User, setup: boolean) {
   const grant = token(),
     seed = setup ? factor(u.handle).secret.base32 : undefined;

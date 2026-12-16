@@ -1,5 +1,67 @@
 {
-  "version": 6,
+  "version": 7,
+  "directory": {
+    "names": {
+      "dich-vu": "Dịch vụ",
+      "bang-gia": "Bảng giá",
+      "bac-si": "Bác sĩ",
+      "kien-thuc": "Kiến thức",
+      "lien-he": "Liên hệ",
+      "chinh-sach": "Chính sách dữ liệu",
+      "dieu-khoan": "Điều khoản"
+    },
+    "headers": {
+      "dich-vu": "Bạn muốn tìm hiểu dịch vụ nào?",
+      "bang-gia": "Chi phí theo dịch vụ",
+      "bac-si": "Văn Thành Lâm",
+      "kien-thuc": "Kiến thức răng miệng",
+      "lien-he": "Liên hệ phòng khám",
+      "chinh-sach": "Chính sách bảo vệ dữ liệu",
+      "dieu-khoan": "Điều khoản sử dụng"
+    },
+    "empty": "Bạn có thể hỏi phòng khám về dịch vụ và chi phí trước khi quyết định.",
+    "search": "Tìm dịch vụ",
+    "none": "Chưa tìm thấy dịch vụ phù hợp. Hãy thử một từ khác.",
+    "all": "Tất cả",
+    "priceTitle": "Chi phí tham khảo",
+    "reference": "Giá tham khảo, giá chính xác sau khi bác sĩ khám",
+    "request": "Nhận báo giá",
+    "ask": "Tôi muốn nhận báo giá cho {service} · {name}.",
+    "from": "Từ",
+    "since": "Áp dụng từ {date}",
+    "warranty": "Bảo hành · {text}",
+    "unit": {
+      "tooth": "răng",
+      "jaw": "hàm",
+      "visit": "lần",
+      "course": "liệu trình"
+    },
+    "details": {
+      "audience": "Dành cho ai?",
+      "benefit": "Lợi ích",
+      "process": "Quy trình",
+      "duration": "Thời gian dự kiến",
+      "visits": "Số lần hẹn",
+      "care": "Chăm sóc sau điều trị",
+      "risk": "Rủi ro",
+      "avoid": "Chống chỉ định"
+    },
+    "consult": "Đặt buổi khám tư vấn trước khi điều trị",
+    "offline": "Hãy liên hệ phòng khám để được hướng dẫn trước khi đến.",
+    "author": "Tác giả · {name}",
+    "review": "Duyệt ngày {date}",
+    "profile": "Bằng cấp, chứng chỉ hành nghề, phạm vi chuyên môn và triết lý điều trị",
+    "address": "Địa chỉ, giờ làm việc, điện thoại, email và bản đồ",
+    "more": "Xem tất cả dịch vụ",
+    "fees": "Xem bảng giá",
+    "doctor": "Hồ sơ bác sĩ",
+    "news": "Đọc bài viết",
+    "contact": "Thông tin liên hệ",
+    "directions": "Đường đi",
+    "facilities": "Cơ sở vật chất và vô trùng",
+    "reading": "Bài viết đã duyệt",
+    "guide": "Xem cẩm nang tại trang chủ"
+  },
   "live": {
     "alert": "Có tin nhắn mới trong hộp tư vấn",
     "title": "Vươn Tầm Smile",
@@ -180,6 +242,7 @@
     ]
   },
   "booking": {
+    "forConsult": "Khám tư vấn · {name}",
     "steps": [
       "Bạn cần khám gì?",
       "Chọn giờ khám",

@@ -162,16 +162,27 @@ export function Popup({
     </Dialog.Root>
   );
 }
-export function Header() {
+export function Header({ hidden = [] }: { hidden?: string[] }) {
   const t = useTranslations(),
     l = useLocale() as Locale;
   const [panel, setPanel] = useState<"menu" | "lookup" | null>(null);
   const desktop = useRef<HTMLButtonElement>(null);
-  const links = Object.keys(t.raw("links")).map((k) => (
-    <Link key={k} href={"/" + l + "#" + k} onClick={() => setPanel(null)}>
-      {t("links." + k)}
-    </Link>
-  ));
+  const links = Object.keys(t.raw("links"))
+    .filter((k) => !hidden.includes(k))
+    .map((k) => (
+      <Link
+        key={k}
+        href={
+          "/" +
+          l +
+          (k === "kien-thuc" && !hidden.includes("guide") ? "#" : "/") +
+          k
+        }
+        onClick={() => setPanel(null)}
+      >
+        {t("links." + k)}
+      </Link>
+    ));
   const lookup = panel === "lookup";
   return (
     <header className="mast" id="dau-trang">
@@ -250,7 +261,7 @@ export function Hours() {
     </p>
   );
 }
-function Book() {
+function Book({ service }: { service?: string }) {
   const t = useTranslations(),
     locale = useLocale(),
     path = usePathname();
@@ -264,7 +275,11 @@ function Book() {
           : "/" +
             locale +
             "/dat-lich" +
-            (choice === undefined ? "" : "?chon=" + choice)
+            (service
+              ? "?dichVu=" + service
+              : choice === undefined
+                ? ""
+                : "?chon=" + choice)
       }
     >
       <CalendarCheck2 aria-hidden />
@@ -272,19 +287,34 @@ function Book() {
     </Link>
   );
 }
-export function QuickNav({ home = false }: { home?: boolean }) {
+export function QuickNav({
+  home = false,
+  directory = false,
+  service,
+}: {
+  home?: boolean;
+  directory?: boolean;
+  service?: string;
+}) {
   const t = useTranslations();
   const segment = useSelectedLayoutSegment();
   // The home page places this same navigation in the introduction.
-  if (!home && segment === null) return null;
+  if (!home && !directory && segment !== "dat-lich" && segment !== "lich-hen")
+    return null;
   return (
     <nav
-      className={segment === "lich-hen" ? "quick lookup-chat" : "quick"}
+      className={
+        directory
+          ? "quick catalog-quick"
+          : segment === "lich-hen"
+            ? "quick lookup-chat"
+            : "quick"
+      }
       aria-label={t("tools")}
     >
       <Popup icon={<Phone />} title={t("phone")} body={t("pop.phone")} />
       <Chat quick />
-      <Book />
+      <Book service={service} />
     </nav>
   );
 }

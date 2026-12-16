@@ -19,37 +19,45 @@ export function origin() {
     ? "http://127.0.0.1:" + (testing() ? "3107" : "3105")
     : process.env.AUTH_ORIGIN!;
 }
-function create(booking = false, chat = false) {
+function create(booking = false, chat = false, content = false) {
   if (!authEnabled()) throw Error("Not configured");
   const qa = testing();
-  const password = chat
+  const password = content
     ? qa
-      ? process.env.CHECK_CHAT_PASSWORD
-      : process.env.CHAT_PASSWORD
-    : booking
+      ? process.env.CHECK_CONTENT_PASSWORD
+      : process.env.CONTENT_PASSWORD
+    : chat
       ? qa
-        ? process.env.CHECK_BOOKING_PASSWORD
-        : process.env.BOOKING_PASSWORD
-      : qa
-        ? process.env.CHECK_PASSWORD
-        : process.env.AUTH_PASSWORD;
+        ? process.env.CHECK_CHAT_PASSWORD
+        : process.env.CHAT_PASSWORD
+      : booking
+        ? qa
+          ? process.env.CHECK_BOOKING_PASSWORD
+          : process.env.BOOKING_PASSWORD
+        : qa
+          ? process.env.CHECK_PASSWORD
+          : process.env.AUTH_PASSWORD;
   if (local() && !/^[a-f0-9]{64}$/.test(password ?? ""))
     throw Error("Missing local configuration");
   const options = local()
     ? {
         host: "127.0.0.1",
         port: 33169,
-        user: chat
+        user: content
           ? qa
-            ? "vts_check_chat"
-            : "vts_chat"
-          : booking
+            ? "vts_check_content"
+            : "vts_content"
+          : chat
             ? qa
-              ? "vts_check_booking"
-              : "vts_booking"
-            : qa
-              ? "vts_check_id"
-              : "vts_identity",
+              ? "vts_check_chat"
+              : "vts_chat"
+            : booking
+              ? qa
+                ? "vts_check_booking"
+                : "vts_booking"
+              : qa
+                ? "vts_check_id"
+                : "vts_identity",
         password,
         database: qa ? "vts_checks" : "vts_demo",
         cachingRsaPublicKey: "mysql-public.pem",
@@ -64,6 +72,7 @@ function create(booking = false, chat = false) {
 const pool = globalThis as typeof globalThis & {
   vtsIdentity?: PrismaClient;
   vtsBooking?: PrismaClient;
+  vtsContent?: PrismaClient;
   vtsChat?: PrismaClient;
 };
 export function chatDb() {
@@ -86,4 +95,9 @@ export function calendarDb() {
   if (!local() && !process.env.BOOKING_DATABASE_URL)
     throw Error("Not configured");
   return (pool.vtsBooking ??= create(true));
+}
+
+export function contentDb() {
+  if (!local()) throw Error("Not configured");
+  return (pool.vtsContent ??= create(false, false, true));
 }

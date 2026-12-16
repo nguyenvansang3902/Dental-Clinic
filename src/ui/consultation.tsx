@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   CalendarDays,
@@ -43,6 +44,7 @@ import {
 import type primary from "@/i18n/original.json";
 export type Suggestion = (typeof primary.guide.topics)[number];
 type Consultation = {
+  quote: { current: ((message: string) => void) | null };
   note: string;
   setNote: (text: string) => void;
   suggestion?: Suggestion;
@@ -54,6 +56,7 @@ export const useConsultation = () => useContext(Draft);
 // One in-memory handoff across routes. A reload or leaving the booking clears the note.
 export function ConsultationProvider({ children }: { children: ReactNode }) {
   const path = usePathname();
+  const quote = useRef<((message: string) => void) | null>(null);
   const [from, setFrom] = useState(path);
   const [note, setNote] = useState("");
   const [suggestion, suggest] = useState<Suggestion>();
@@ -63,7 +66,7 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
     if (from.endsWith("/dat-lich")) setNote("");
   }
   return (
-    <Draft.Provider value={{ note, setNote, suggestion, suggest }}>
+    <Draft.Provider value={{ quote, note, setNote, suggestion, suggest }}>
       {children}
     </Draft.Provider>
   );
@@ -150,6 +153,22 @@ export function Chat({ quick = false }: { quick?: boolean }) {
     !!data &&
     !data.closed &&
     (hasText || !!photo || calling);
+  const quote = context?.quote;
+  useEffect(() => {
+    if (!quote || !quick) return;
+    quote.current = (message) => {
+      if (box.held) return;
+      activate(true);
+      choose(undefined);
+      setDraft({ source: initial, text: message });
+      call(true);
+      warn("");
+      setOpen(true);
+    };
+    return () => {
+      quote.current = null;
+    };
+  }, [quote, quick, box.held, initial]);
   const at = Date.parse(time + ":00+07:00");
   const mode = data?.mode;
   const answer = topic && data?.answers[topic];
@@ -316,6 +335,10 @@ export function Chat({ quick = false }: { quick?: boolean }) {
               onCall={() => call(true)}
               onLink={() => setOpen(false)}
             />
+          ) : calling ? (
+            <div className="chat-welcome">
+              <h3>{l("requestCall")}</h3>
+            </div>
           ) : (
             <div className="chat-welcome">
               <h3>{l("intro")}</h3>

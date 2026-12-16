@@ -234,6 +234,8 @@ export function reject(code = "denied"): never {
   throw new Problem(code);
 }
 export type ServiceChoice = {
+  slug?: string;
+  consult?: boolean;
   choice?: number;
   id: string;
   name: string;

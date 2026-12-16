@@ -1,0 +1,213 @@
+.directory-hero {
+  background:
+    radial-gradient(
+      ellipse 54% 116% at 91% 161%,
+      var(--color-ice) 80%,
+      var(--line) 80.5%,
+      transparent 81%
+    ),
+    linear-gradient(114deg, var(--color-ice), white 150%);
+  padding: 1.5rem 0 clamp(2rem, 4vw, 4rem);
+}
+.directory-hero nav:first-child,
+.directory-body a,
+.byline {
+  color: var(--color-deep);
+}
+.directory a:hover,
+.treatments a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.directory-title {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+.directory-title h1 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  letter-spacing: -0.05em;
+  max-width: 22ch;
+}
+.directory-title p {
+  margin-block: 0.75rem 0;
+  max-width: 50ch;
+}
+.directory-body {
+  padding-block: clamp(2rem, 4vw, 4rem) 8rem;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.directory-body h2 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+.directory-body h3 {
+  font-size: 1.08rem;
+}
+.directory-body p {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+.reading {
+  max-width: 70ch;
+  font-size: 1.1rem;
+}
+.reading h2 {
+  margin-bottom: 1rem;
+}
+.reading p,
+.service-notes p,
+.rate-line p {
+  white-space: pre-line;
+}
+.directory-find,
+.directory-find label,
+.rate-line,
+.rate-groups a,
+.treatment-list a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.directory-find label {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1rem;
+  border: 1px solid var(--color-muted);
+  border-radius: 12px;
+  color: var(--color-deep);
+}
+.directory-find input {
+  width: 100%;
+  min-width: 0;
+  color: var(--color-ink);
+  height: 3.3rem;
+}
+.directory-find .field {
+  max-width: 42%;
+  margin: 0;
+  min-height: 3.4rem;
+}
+.directory-find input::placeholder {
+  color: var(--color-muted);
+}
+.directory-find label:focus-within {
+  outline: 3px solid var(--color-deep);
+  outline-offset: 3px;
+}
+.directory-find input:focus {
+  outline: none;
+}
+.rate-line {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+  justify-content: space-between;
+}
+.rate-line > .btn {
+  flex: none;
+}
+.rate-line p.rate-amount {
+  color: var(--color-deep);
+  font-weight: 600;
+  margin: 0;
+  text-align: right;
+  font-size: 1.1rem;
+}
+.rate-amount span {
+  font-size: 0.94rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.rate-groups {
+  display: grid;
+  gap: 2.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rate-groups a {
+  padding: 1.25rem;
+  background: var(--color-ice);
+  border-radius: 16px 16px 0 0;
+}
+.rate-groups .rate-line {
+  padding-inline: 1.25rem;
+}
+.directory-body small {
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-muted);
+}
+.directory-body svg {
+  flex-shrink: 0;
+  color: var(--color-deep);
+}
+.treatment-list,
+.service-notes {
+  display: grid;
+  gap: 2rem 5%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.treatment-list article,
+.service-notes section {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.treatment-list article p {
+  padding-left: 2.5rem;
+}
+.service-notes h2 {
+  font-size: 1.25rem;
+  color: var(--color-deep);
+}
+.services-line > div:only-child,
+.visit > div:only-child {
+  grid-column: 1/-1;
+}
+.services-line .action,
+.doctor-story .action {
+  margin-top: 0.8rem;
+}
+@media (min-width: 640px) {
+  .directory .catalog-quick {
+    display: flex;
+    gap: 0.8rem;
+    flex: none;
+  }
+  .directory .catalog-quick > :first-child {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .directory-title {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 639px) {
+  .rate-line,
+  .directory-find {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rate-line .rate-amount {
+    align-self: start;
+  }
+  .directory-find .field {
+    max-width: 100%;
+  }
+  .treatment-list,
+  .service-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .directory-hero {
+    background: var(--color-ice);
+  }
+  .rate-groups .rate-line {
+    padding-inline: 0.25rem;
+  }
+}

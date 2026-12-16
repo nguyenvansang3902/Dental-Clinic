@@ -1,3 +1,4 @@
+import { allowBooking, visibility } from "../catalog/data";
 import { calendarDb, type Tx } from "../auth/db";
 import {
   allowed,
@@ -23,7 +24,7 @@ const offered = {
 };
 const team = {
   service_staff: {
-    where: { staff: { active: true } },
+    where: { assigned: true, staff: { active: true } },
     include: { staff: true },
     orderBy: { staff: { code: "asc" as const } },
   },
@@ -33,15 +34,27 @@ const consultationLead = "LAB-A";
 export async function catalog(
   audience: "office" | "guest" = "office",
 ): Promise<ServiceChoice[]> {
+  const internalOnly =
+    audience === "guest" &&
+    (await visibility(calendarDb())).hidden.includes("dich-vu");
   const rows = await calendarDb().service.findMany({
-    where: offered,
+    where: {
+      ...offered,
+      ...(internalOnly ? { slug: { startsWith: "lab-" } } : {}),
+    },
     include: team,
     orderBy: { slug: "asc" },
   });
   return rows
+    .sort(
+      (a, b) =>
+        Number(b.slug.startsWith("lab-")) - Number(a.slug.startsWith("lab-")),
+    )
     .map((s) => ({
       id: s.id,
       name: s.name_vi,
+      slug: s.slug,
+      consult: s.booking_mode === "CONSULT_ONLY",
       choice: /^lab-[012]$/.test(s.slug) ? Number(s.slug.slice(4)) : undefined,
       doctors: s.service_staff
         .filter(
@@ -97,6 +110,7 @@ export async function planner(
     include: team,
   });
   if (!service) reject("gone");
+  if (selection.consultation) await allowBooking(tx, service.slug);
   const { p, shifts, open, blocks, chairs } = c;
   const active = chairs.filter(
     (x) => x.active && (!selection.chair || x.id === selection.chair),

@@ -158,6 +158,7 @@ model ServiceStaff {
   staff      Staff   @relation(fields: [staff_id], references: [id], onDelete: Restrict)
   service_id String  @db.Char(36)
   service    Service @relation(fields: [service_id], references: [id], onDelete: Restrict)
+  assigned   Boolean @default(true)
   duty       Duty
 
   @@unique([service_id, staff_id, duty])
@@ -412,6 +413,7 @@ model PriceItem {
   min_vnd        BigInt
   max_vnd        BigInt?
   valid_from     DateTime       @db.Date
+  note           String? @db.Text
   warranty       String?
   price_history  PriceHistory[]
   content_blocks ContentBlock[]

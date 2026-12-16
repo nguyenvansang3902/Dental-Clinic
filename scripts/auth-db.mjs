@@ -149,6 +149,28 @@ for (const [schema, user, key] of [
   GRANT INSERT ON ${schema}.audit_logs TO ${account};
   GRANT INSERT (id,chat_message_id,kind) ON ${schema}.deliveries TO ${account};`);
 }
+for (const [schema, user, key] of [
+  ["vts_demo", "vts_content", "CONTENT_PASSWORD"],
+  ["vts_checks", "vts_check_content", "CHECK_CONTENT_PASSWORD"],
+]) {
+  const a = "'" + user + "'@'%'";
+  const tables = [
+    "price_items",
+    "posts",
+    "content_blocks",
+    "services",
+    "service_staff",
+  ];
+  runSql(`CREATE USER IF NOT EXISTS ${a} IDENTIFIED BY '${getKey(key)}';
+ ${tables.map((table) => "GRANT SELECT, INSERT, UPDATE ON " + schema + "." + table + " TO " + a + ";").join("\n")}
+ GRANT SELECT, INSERT ON ${schema}.price_history TO ${a};
+ GRANT SELECT (id,handle) ON ${schema}.users TO ${a};
+ GRANT SELECT (id,code,active) ON ${schema}.staff TO ${a};
+ GRANT SELECT, UPDATE (value,actor_id,updated_utc) ON ${schema}.settings TO ${a};
+ GRANT UPDATE (status) ON ${schema}.translations TO ${a};
+ GRANT SELECT (block_id,status) ON ${schema}.translations TO ${a};
+ GRANT INSERT ON ${schema}.audit_logs TO ${a};`);
+}
 if (!env.VTS_SMTP_PORT)
   appendFileSync(
     ".env",
