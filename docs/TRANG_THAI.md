@@ -1,6 +1,6 @@
-# Vươn Tầm Smile · GĐ3 chờ nghiệm thu
+# Vươn Tầm Smile · Đã nghiệm thu GĐ3
 
-**15/12/2026 · Người giao việc đã nghiệm thu GĐ2 và yêu cầu bắt đầu GĐ3.** Mốc `gd2-xong` tại `4fc5bc6`. Phần triển khai và tự kiểm GĐ3 đã xong trên máy phát triển. Chưa có mốc `gd3-xong` và chưa bắt đầu GĐ4.
+**15/12/2026 · Người giao việc đã nghiệm thu GĐ2 và yêu cầu bắt đầu GĐ3.** Mốc `gd2-xong` tại `4fc5bc6`. Phần triển khai và tự kiểm GĐ3 đã xong trên máy phát triển. Ngày 16/12/2026 người giao việc xác nhận nghiệm thu GĐ3 và yêu cầu tiếp tục GĐ4. Mốc `gd3-xong` lưu bản đã duyệt.
 
 [Xem 12 ảnh GĐ3](../XEM-GD3.html) · [Đăng nhập](http://127.0.0.1:3105/quan-tri/dang-nhap) · [Hướng dẫn Windows](../README.md) · [Đối chiếu giao diện](THIET_KE.md#đối-chiếu-gđ3) · [Kết quả thực chạy](KIEM_TRA_GD3.md)
 
@@ -15,7 +15,7 @@
 ## Giới hạn và bước tiếp
 
 - Xem [các mặc định, giới hạn và việc chưa kiểm](HAN_CHE.md), [đối chiếu bảo mật](BAO_MAT_KIEM_TRA.md), [sự cố](SU_CO.md). Chưa kiểm điện thoại thật, lệnh tạo chủ trong môi trường thật, khôi phục dữ liệu hoặc triển khai công khai. Không dùng dữ liệu bệnh nhân.
-- Đợi người giao việc duyệt GĐ3. GĐ4 về đặt lịch chỉ triển khai sau nghiệm thu và có lệnh mới. Các câu hỏi vận hành ở [CAN_DIEN.md](CAN_DIEN.md) vẫn còn hiệu lực.
+- Tiếp theo là GĐ4 về đặt lịch hai phía. Các câu hỏi vận hành ở [CAN_DIEN.md](CAN_DIEN.md) vẫn còn hiệu lực.
 
 ---
 
