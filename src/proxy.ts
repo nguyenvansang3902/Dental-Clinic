@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-export function proxy(request: NextRequest) {
+import { isLocale } from "./i18n/locales";
+import original from "./i18n/original.json";
+import { addressAvailable } from "./catalog/data";
+
+export async function proxy(request: NextRequest) {
   const dev = process.env.NODE_ENV === "development";
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const policy = [
@@ -25,7 +29,36 @@ export function proxy(request: NextRequest) {
   headers.set("x-path-locale", request.nextUrl.pathname.split("/")[1]);
   headers.set("content-security-policy", policy);
   headers.set("x-nonce", nonce);
-  const response = NextResponse.next({ request: { headers } });
+  // A streamed notFound can otherwise send HTTP 200 before the page resolves.
+  const [, locale, area, ...parts] = request.nextUrl.pathname.split("/");
+  const missing =
+    isLocale(locale) &&
+    area &&
+    !(await addressAvailable(
+      area,
+      parts,
+      request.nextUrl.searchParams.get("dichVu"),
+    ));
+  const response = missing
+    ? new NextResponse(
+        '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
+          original.brand +
+          '</title><main style="margin:12vh auto;max-width:34rem;padding:1.5rem;font:1.1rem system-ui;color:#12232e"><h1>' +
+          original.directory.gone +
+          '</h1><a style="color:#00758b" href="/' +
+          locale +
+          '">' +
+          original.home +
+          "</a></main></html>",
+        {
+          status: 404,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "private, no-store",
+          },
+        },
+      )
+    : NextResponse.next({ request: { headers } });
   if (/^\/(?:api\/)?quan-tri(?:\/|$)/.test(request.nextUrl.pathname))
     response.headers.set("Cache-Control", "private, no-store");
   for (const [k, v] of Object.entries({

@@ -11,7 +11,7 @@
 }
 .directory-hero nav:first-child,
 .directory-body a,
-.byline {
+.directory .byline {
   color: var(--color-deep);
 }
 .directory a:hover,
@@ -209,5 +209,69 @@
   }
   .rate-groups .rate-line {
     padding-inline: 0.25rem;
+  }
+}
+
+.directory-empty {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 8%;
+  align-items: center;
+  margin-block: 1.25rem;
+}
+.directory-empty h2 {
+  max-width: 19ch;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+.directory-empty p {
+  max-width: 48ch;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+.directory-empty blockquote {
+  background: var(--color-ice);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 28px 28px 28px 4px;
+  border-bottom: 4px solid var(--color-aqua);
+}
+.directory-empty blockquote p {
+  color: var(--color-ink);
+}
+@media (max-width: 767px) {
+  .directory-empty {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    gap: 1.25rem;
+  }
+  .directory-empty p {
+    font-size: 1rem;
+  }
+  .directory-title {
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .directory-title p {
+    margin-top: 0.5rem;
+  }
+  .directory-hero {
+    padding: 1rem 0 1.4rem;
+  }
+  .directory-body {
+    padding-top: 1.25rem;
+    gap: 1.25rem;
+  }
+  .rate-groups a {
+    padding: 0.875rem;
+  }
+  .rate-line {
+    gap: 0.625rem;
+    padding-block: 0.875rem;
+  }
+  .rate-line p.rate-amount {
+    font-size: 1rem;
+    text-align: left;
+  }
+  .rate-line .hint {
+    margin-top: 0.2rem;
   }
 }

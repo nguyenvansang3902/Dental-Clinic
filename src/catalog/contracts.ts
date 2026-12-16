@@ -81,7 +81,7 @@ export const service = z
     (s) =>
       s.booking !== "DIRECT" ||
       (!restricted.includes(s.slug) &&
-        !/implant|chỉnh nha|niềng răng|phục hình lớn/i.test(
+        !/implant|chỉnh nha|niềng răng|phục hình lớn|cầu răng|hàm tháo lắp|bọc (?:răng )?sứ|dán sứ/i.test(
           s.name + " " + s.group,
         )),
   );

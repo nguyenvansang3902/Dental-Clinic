@@ -1,6 +1,7 @@
 {
   "version": 7,
   "directory": {
+    "gone": "Trang này hiện không còn hiển thị.",
     "names": {
       "dich-vu": "Dịch vụ",
       "bang-gia": "Bảng giá",
@@ -19,7 +20,13 @@
       "chinh-sach": "Chính sách bảo vệ dữ liệu",
       "dieu-khoan": "Điều khoản sử dụng"
     },
-    "empty": "Bạn có thể hỏi phòng khám về dịch vụ và chi phí trước khi quyết định.",
+    "empty": "Bạn chưa cần biết tên dịch vụ. Hãy kể điều khiến bạn khó chịu và bạn đã gặp tình trạng đó bao lâu.",
+    "before": "Bạn có thể hỏi gì trước khi đến?",
+    "waitingPrice": "Phòng khám chưa đăng bảng giá. Bạn có thể hỏi qua chat để biết khoản cần chuẩn bị cho buổi khám.",
+    "waitingService": "Bạn cần hỗ trợ chọn dịch vụ?",
+    "example": "Gợi ý lời nhắn",
+    "examplePrice": "Tôi muốn đi khám lần đầu. Chi phí khám gồm những gì và trường hợp nào có thể phát sinh thêm phí?",
+    "exampleService": "Tôi hơi lo khi đi khám lần đầu. Phòng khám có thể hướng dẫn tôi nên chuẩn bị gì không?",
     "search": "Tìm dịch vụ",
     "none": "Chưa tìm thấy dịch vụ phù hợp. Hãy thử một từ khác.",
     "all": "Tất cả",
@@ -200,7 +207,11 @@
     "issue": "Điều gì khiến bạn khó chịu?",
     "samples": "Dịch vụ tham khảo",
     "services": "Bạn muốn khám gì?",
-    "items": ["Khám và tư vấn", "Chăm sóc răng miệng", "Nha khoa trẻ em"],
+    "items": [
+      "Đau hoặc ê buốt",
+      "Chăm sóc răng và nướu",
+      "Lần đầu đưa bé đi khám"
+    ],
     "scope": "dịch vụ và phạm vi được phép",
     "primary": "Bác sĩ trực tiếp tư vấn",
     "owner": "Chủ phòng khám {clinic}",

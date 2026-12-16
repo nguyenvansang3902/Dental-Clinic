@@ -178,23 +178,21 @@ export async function published(from: string): Promise<Published> {
               },
               orderBy: { name: "asc" },
             });
-      const rates = prices
-        .map(readPrice)
-        .map((p) => ({
-          id: p.id,
-          name: p.name,
-          service: p.service,
-          mode: p.mode,
-          unit: p.unit,
-          ...(p.mode === "PUBLIC"
-            ? {
-                amount: fee(p, from),
-                warranty: p.warranty,
-                note: p.note,
-                date: p.date,
-              }
-            : {}),
-        }));
+      const rates = prices.map(readPrice).map((p) => ({
+        id: p.id,
+        name: p.name,
+        service: p.service,
+        mode: p.mode,
+        unit: p.unit,
+        ...(p.mode === "PUBLIC"
+          ? {
+              amount: fee(p, from),
+              warranty: p.warranty,
+              note: p.note,
+              date: p.date,
+            }
+          : {}),
+      }));
       return {
         hidden,
         services,
@@ -214,4 +212,36 @@ export async function allowBooking(tx: Tx, slug: string) {
     (await visibility(tx)).hidden.includes("dich-vu")
   )
     reject("gone");
+}
+
+export async function addressAvailable(
+  area: string,
+  parts: string[],
+  selected: string | null,
+) {
+  const booking = area === "dat-lich" && selected !== null;
+  const section = sections.find((k) => k === (booking ? "dich-vu" : area));
+  if (!section) return true;
+  if (parts.length > 1) return false;
+  const slug = booking ? selected : parts[0];
+  if (!local()) return !slug;
+  const db = contentDb();
+  if ((await visibility(db)).hidden.includes(section)) return false;
+  if (!slug) return true;
+  if (!/^[a-z0-9-]{1,80}$/.test(slug) || slug.startsWith("lab-")) return false;
+  if (section === "dich-vu")
+    return !!(await db.service.findFirst({
+      where: {
+        slug,
+        visible: true,
+        ...(booking ? { booking_mode: { not: "OFFLINE" as const } } : {}),
+      },
+      select: { id: true },
+    }));
+  if (section === "kien-thuc")
+    return !!(await db.post.findFirst({
+      where: { slug, visible: true, reviewed_utc: { not: null } },
+      select: { id: true },
+    }));
+  return false;
 }

@@ -74,7 +74,19 @@ export function DirectoryList({
         [s.group, s.name, ...s.rates.map((r) => r.name)].join(" "),
       ).includes(normalize(value)),
   );
-  if (!items.length) return <p className="directory-empty">{t("empty")}</p>;
+  if (!items.length)
+    return (
+      <section className="directory-empty">
+        <div>
+          <h2>{t(prices ? "before" : "waitingService")}</h2>
+          <p>{t(prices ? "waitingPrice" : "empty")}</p>
+        </div>
+        <blockquote>
+          <span className="tag">{t("example")}</span>
+          <p>“{t(prices ? "examplePrice" : "exampleService")}”</p>
+        </blockquote>
+      </section>
+    );
   return (
     <>
       <div className="directory-find">
