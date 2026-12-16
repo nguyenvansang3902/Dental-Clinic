@@ -1,6 +1,16 @@
 # Kiểm tra đặt lịch · GĐ4
 
-16/12/2026 · Dữ liệu giả · [42 ảnh](../XEM-GD4.html) · [Cách bấm thử](../README.md) · [Phạm vi và giới hạn](HAN_CHE.md)
+16/12/2026 · Dữ liệu giả · [51 ảnh](../XEM-GD4.html) · [Cách bấm thử](../README.md) · [Phạm vi và giới hạn](HAN_CHE.md)
+
+## Tra cứu bằng mã và hết hạn sau khám
+
+Mốc `a168728` và `f5fc239` · 16/12/2026 · BR-07. Bài kiểm tra đầu tiên trên mã nguồn cũ thất bại vì máy chủ chưa nhận thao tác tra cứu. Sau khi triển khai đã chạy lại toàn bộ trên máy thử.
+
+- `npm.cmd run check` đạt 40/40, kiểm kiểu và cú pháp đạt, npm audit không báo lỗ hổng. Mã cũ và mới đều qua chuẩn hóa. Mã không cấp quyền truy cập riêng, xem chi tiết, đổi hay hủy.
+- `npm.cmd run test:booking` đạt trên MySQL của kho kiểm thử. Dùng giao dịch hoàn tác để mô phỏng thời điểm hoàn tất độc lập với giờ hẹn và sự kiện nhắc sau đó. Một mili giây trước mốc 14 ngày vẫn có kết quả. Đúng mốc và sau mốc, cả mã mới và mã cũ bị chặn. Liên kết quản lý không thể vượt mốc, lịch nội bộ vẫn còn. Nếu thiếu sự kiện hoàn thành, máy chủ từ chối. Trong 20 yêu cầu cùng giờ, chỉ một yêu cầu giữ được chỗ.
+- `npm.cmd run test:e2e` đạt 39/39 trong 54,6 giây. Kiểm giá trị gửi đến bộ nhớ tạm mô phỏng, dán mã, nhập thường, nhập thiếu gạch nối, đổi trình duyệt, trạng thái chờ, xác nhận, đổi giờ, hoàn thành, mở lại từ trang riêng và tự ẩn khi đồng hồ trình duyệt vượt hạn. Kiểm phản hồi chỉ gồm mã, trạng thái, giờ bắt đầu, bác sĩ, hạn tra cứu. Tệp .ics không chứa mã. Giới hạn lượt tra mã trả HTTP 429 ở lần thứ 11 trong một phút với cùng trình duyệt.
+- Đã xem bằng Chromium, kiểm axe và kích thước nút, bổ sung chiều rộng 320 px cho hộp tra cứu. Mở được đủ 51 ảnh đúng chiều rộng. Thử ở cổng 3105 với mã giả không tồn tại, kiểm đóng bằng Esc và trả tiêu điểm. Chưa kiểm trên điện thoại vật lý.
+- `npm.cmd run build` và `npm.cmd run test:build` đạt. Bản đóng gói vẫn chặn API lịch nội bộ và quản trị. Chưa triển khai công khai.
 
 ## Kiểm lại bước nhập thông tin và đồng ý
 
@@ -70,7 +80,7 @@ Tài liệu tham khảo cho bản nháp tiếng Việt, chưa phải xác nhận
 | BR-04 | Kiểm biên 2 giờ, 60 ngày, hai phía của biên và cấu hình khác bằng Vitest. Chủ lưu lại ca và ghế qua trình duyệt |
 | BR-05 | Kiểm giờ cảnh báo qua trưa, Chủ nhật và ngày khóa. Mô phỏng thời gian trong giao dịch thử hoàn tác. Sau cảnh báo vẫn giữ 8 ô, qua giờ hẹn nhả hết. Kiểm cả tranh chấp xác nhận và hết hạn |
 | BR-06 | Số nội địa và quốc tế được quy về cùng chỉ mục, gửi đồng thời chỉ giữ 2 lịch chờ. Kiểm bẫy bot, CSRF và thời điểm hiện câu hỏi chống gửi dồn dập |
-| BR-07 | Không đọc được qua mã, trường ID lạ, khóa sai, hết hạn và liên kết cũ sau khi cấp lại. Kiểm biên hủy trước 3 giờ. Trình duyệt kiểm tệp lịch, hủy, rút lựa chọn và giữ nguyên mã khi đổi |
+| BR-07 | Mã chỉ xem được tóm tắt đến hạn. Chặn quản lý qua mã, trường ID lạ, khóa sai, hết hạn và liên kết cũ sau khi cấp lại. Kiểm biên hủy trước 3 giờ. Trình duyệt kiểm tệp lịch, hủy, rút lựa chọn và giữ nguyên mã khi đổi |
 | BR-08 | Cùng khóa và cùng nội dung chỉ giữ 1 lịch và trả cùng liên kết. Cùng khóa khác nội dung bị từ chối |
 | BR-09 | Khóa người phụ làm lịch hiện trong danh sách cần liên hệ. Trạng thái ban đầu không bị tự hủy, xác nhận bị chặn. Bác sĩ phụ không được khóa giờ |
 | Hai phía | Khách đặt → bác sĩ phụ xác nhận → khách đổi → báo khách → đến khám → khám xong → lưu ngày nhắc. Kiểm sự kiện, lựa chọn, hàng đợi chuyển thư cục bộ và ngày nhắc bằng MySQL |

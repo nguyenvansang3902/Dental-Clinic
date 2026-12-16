@@ -1,6 +1,6 @@
 # Những việc cần chốt
 
-**Đã xác nhận** — Vươn Tầm Smile, bác sĩ chính kiêm chủ phòng khám Văn Thành Lâm, bảng màu Ocean Fresh Healthcare và concept B. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch. Đã nghiệm thu ba màn hình chạy thử GĐ2 cùng các chỉnh sửa nhỏ. Ngày 16/12/2026 đã nghiệm thu GĐ3. GĐ4 bấm thử theo [giả định và giới hạn](HAN_CHE.md), gồm thời hạn liên kết 7 ngày sau buổi hẹn, thời điểm được đánh dấu vắng và các ca mẫu. Cần chốt thêm người nhận thông báo, hộp thư, chính sách đồng ý và cách xác minh trước khi cấp lại liên kết. Các đề xuất vận hành dưới đây vẫn cần xác nhận. Không gửi hồ sơ bệnh nhân, khóa hay mật khẩu.
+**Đã xác nhận** — Vươn Tầm Smile, bác sĩ chính kiêm chủ phòng khám Văn Thành Lâm, bảng màu Ocean Fresh Healthcare và concept B. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch. Đã nghiệm thu ba màn hình chạy thử GĐ2 cùng các chỉnh sửa nhỏ. Ngày 16/12/2026 đã nghiệm thu GĐ3. GĐ4 bấm thử theo [giả định và giới hạn](HAN_CHE.md), gồm thời hạn liên kết quản lý ban đầu 7 ngày sau buổi hẹn, thời điểm được đánh dấu vắng và các ca mẫu. Mã tra cứu của lịch đã hoàn thành có hạn 14 ngày từ lúc nhân viên ghi nhận khám xong. Cần chốt thêm người nhận thông báo, hộp thư, chính sách đồng ý và cách xác minh trước khi cấp lại liên kết. Các đề xuất vận hành dưới đây vẫn cần xác nhận. Không gửi hồ sơ bệnh nhân, khóa hay mật khẩu.
 
 ## Câu hỏi về cách phòng khám làm việc
 

@@ -162,6 +162,19 @@ You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your p
 
 ## Đối chiếu GĐ4
 
+### Tra cứu bằng mã
+
+Ngày 16/12/2026, điều chỉnh từ [khung đặt lịch 18:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=18-315) theo góp ý của người giao việc. Giữ bốn bước, Concept B, màu Ocean Fresh và phông Be Vietnam Pro. Phiếu nền xanh băng dành nút Deep Cyan cho **Sao chép mã**. Mã có ba nhóm, mỗi nhóm ba ký tự, loại các cặp dễ nhầm 0 và O, 1 và I. Ở màn hình hẹp, nút xuống dưới mã. Liên kết quản lý và thao tác phụ nằm sau tóm tắt. Nếu trình duyệt chặn sao chép, mã được chọn để khách tự chép.
+
+Mục **Lịch hẹn của tôi** mở ngay trên trang đang xem. Điện thoại dùng cùng hộp thoại với trình đơn để tránh chồng lớp. Một ô nhận toàn bộ mã, hỗ trợ dán, Enter và Esc. Kết quả có biểu tượng kèm chữ, giờ khám, bác sĩ, mã, nút cập nhật và tra mã khác. Khi hoàn thành, hiển thị thời điểm cuối cùng khách có thể tra cứu theo giờ Việt Nam. Tệp Figma đã duyệt giữ nguyên.
+
+| Màn hình trên Chromium | 360 px | 768 px | 1280 px |
+|---|---|---|---|
+| Nhận mã | [Điện thoại](gd4/giu-cho-360.png) | [Máy tính bảng](gd4/giu-cho-768.png) | [Máy tính](gd4/giu-cho-1280.png) |
+| Nhập mã | [Điện thoại](gd4/tra-ma-360.png) | [Máy tính bảng](gd4/tra-ma-768.png) | [Máy tính](gd4/tra-ma-1280.png) |
+| Đã xác nhận | [Điện thoại](gd4/ket-qua-360.png) | [Máy tính bảng](gd4/ket-qua-768.png) | [Máy tính](gd4/ket-qua-1280.png) |
+| Đã hoàn thành | [Điện thoại](gd4/hoan-thanh-360.png) | [Máy tính bảng](gd4/hoan-thanh-768.png) | [Máy tính](gd4/hoan-thanh-1280.png) |
+
 ### Thông tin liên hệ và xác nhận
 
 Điều chỉnh ngày 16/12/2026 thay cho phương án ba ô ở bản mẫu GĐ1 và GĐ2. Lời nhắc dưới số điện thoại phân biệt ô trống, sai định dạng và số quốc tế bắt đầu bằng dấu +. Giữ số nội địa thông thường. Một ô duy nhất cho phép dùng thông tin để liên hệ và đặt lịch, không tích sẵn. Nút màu xám bị khóa cho đến khi khách chọn, lúc đó chuyển sang Deep Cyan. [Xem nút đang bật](gd4/ocean/san-sang-360.png) và [chính sách](gd4/ocean/chinh-sach-1280.png). Bỏ câu ưu tiên ngôn ngữ khỏi nội dung khách đọc. Chưa sửa các khung Figma lịch sử.

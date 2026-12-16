@@ -14,7 +14,8 @@ flowchart TD
   Price --> Quote["Nhận báo giá nếu cần yêu cầu"]
   Home --> Info["Bác sĩ · Kiến thức và bài viết · Liên hệ"]
   Home --> Terms["Chính sách dữ liệu · Điều khoản"]
-  Home --> My["Lịch hẹn của tôi · liên kết riêng"]
+  Home --> My["Lịch hẹn của tôi · tra cứu bằng mã"]
+  My --> Read["Giờ khám, bác sĩ, trạng thái · chỉ xem"]
   Home --> Book["Đặt lịch"]
   Detail --> Book
   Price --> Book
@@ -24,6 +25,7 @@ flowchart TD
   Chat --> Book
   Book --> Wait["Phòng khám sẽ xác nhận"]
   Wait --> My
+  Wait --> Private["Liên kết riêng · đổi giờ, hủy lịch"]
   Admin["/quan-tri · tiếng Việt · noindex"] --> Today["Hôm nay"]
   Today --> Ops["Lịch hẹn · Hộp chat · Khách hàng"]
   Admin --> CMS["Dịch vụ và giá · Nội dung và bản dịch · Hiển thị"]
@@ -51,7 +53,7 @@ Trang chi tiết nêu đối tượng, lợi ích, quy trình, thời gian, số
 3. Họ tên, điện thoại Việt Nam hoặc quốc tế, ngôn ngữ liên hệ. Email và mô tả ngắn tùy chọn. Nếu đặt hộ, phân biệt người khám và liên hệ. Trẻ em cần tên và quan hệ người giám hộ.
 4. Xem lại. Một ô bắt buộc, để trống ban đầu, cho phép dùng thông tin để đặt lịch và liên hệ về buổi khám. Nút gửi chỉ bật khi khách đồng ý. Bỏ chọn, quay lại sửa hoặc thay ghi chú từ chat sẽ tắt nút. Nhân viên liên hệ xác nhận và nhắc khách trước buổi khám. Không đăng ký nhận tin hay khuyến mãi. Khách có đăng ký cũ có thể ngừng từng loại qua liên kết riêng.
 
-Sau khi gửi, hiển thị “Phòng khám sẽ xác nhận”, mã, tóm tắt, tải .ics, chỉ đường, liên kết riêng để xem/đổi/hủy, gửi email khi có. Mất liên kết cần nhân viên xác minh. Mã hoặc điện thoại riêng lẻ không mở được lịch. Mục tiêu dưới một phút chưa đo.
+Sau khi gửi, hiển thị “Phòng khám sẽ xác nhận”, mã, tóm tắt, tải .ics, chỉ đường, liên kết riêng để xem/đổi/hủy, gửi email khi có. Mất liên kết cần nhân viên xác minh. Mã hẹn cho xem giờ, bác sĩ và trạng thái đến đúng 14 ngày kể từ khi hoàn tất khám. Mọi thay đổi vẫn cần liên kết riêng. Mục tiêu dưới một phút chưa đo.
 
 ## Khách trò chuyện và bác sĩ xử lý
 
