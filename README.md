@@ -2,6 +2,15 @@
 
 **Chỉ bấm thử trên máy này. Chọn “Điền dữ liệu mẫu”, không nhập thông tin bệnh nhân.** MySQL lưu lịch. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
 
+## Mở nhanh trên Windows
+
+1. Trong thư mục `<project-root>`, nhấp đúp [Start.cmd](Start.cmd).
+2. Chờ **ĐÃ SẴN SÀNG**. Cửa sổ tự đóng sau 5 giây. Mở [trang chủ](http://127.0.0.1:3105/vi) hoặc [trang quản trị](http://127.0.0.1:3105/quan-tri) trong trình duyệt.
+
+Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Docker Desktop vẫn cần được cài đặt. Tệp khởi động sẽ tự bật Docker khi cần, chờ MySQL và Mailpit sẵn sàng rồi chạy website ở nền. Nếu máy chủ đã chạy, tệp dùng lại máy chủ đó. Nếu có lỗi, cửa sổ giữ thông báo để bạn đọc.
+
+Giữ `Start.cmd` trong thư mục dự án cùng thư mục `scripts`. Muốn mở từ màn hình nền, hãy tạo lối tắt đến tệp. Đây là cách mở dự án đã cài đặt. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
+
 ## Thử trong vài phút
 
 1. [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) → **Tôi chưa rõ, cần khám** → **Chọn giờ** → **Giờ trống sớm nhất** → **Điền dữ liệu mẫu** → **Xem lại**. Chỉ đánh dấu đồng ý xử lý dữ liệu, bấm **Gửi yêu cầu**. Ghi nhận trạng thái “Phòng khám sẽ xác nhận”. Giữ trang hoặc sao chép liên kết riêng. Để thử tự hủy, chọn một giờ ngày mai cách hiện tại ít nhất 3 giờ.
@@ -28,16 +37,6 @@ Nếu cần thu hồi phiên, mở **Bảo mật** và chọn **Kết thúc phi�
 2. [Đặt lịch GĐ2](http://127.0.0.1:3105/vi/dat-lich?mau=gd2) — chọn “Tôi chưa rõ, cần khám”, bấm “Chọn giờ”, rồi “Giờ trống sớm nhất”. Bấm “Điền dữ liệu mẫu”, “Xem lại”. Thử gửi khi chưa chọn ô nào để xem báo lỗi. Chỉ chọn ô xử lý dữ liệu rồi bấm “Gửi yêu cầu”. Biên nhận minh họa có mã VTS-M01 và dòng “Phòng khám sẽ xác nhận”. Muốn thử lịch trống, ở bước 2 chọn ngày 23.
 3. [Hôm nay GĐ2](http://127.0.0.1:3105/quan-tri?mau=gd2) — đăng nhập rồi bấm “Xác nhận” rồi “Đã báo khách”. Thử đổi trạng thái trực hoặc [xem ngày chưa có lịch](http://127.0.0.1:3105/quan-tri?mau=trong). Dữ liệu bác sĩ và khách là hai ví dụ độc lập. Tải lại trang để trở về mẫu ban đầu.
 
-## Mở lại sau khi khởi động Windows
-
-Để đăng nhập, khởi động Docker Desktop trước. Mở thư mục có tệp này trong File Explorer, bấm vào thanh địa chỉ, gõ `powershell`, nhấn Enter. Chạy lệnh sau và giữ cửa sổ đó mở.
-
-```powershell
-npm.cmd run db:setup
-npm.cmd run dev
-```
-
-Khi thấy Ready, mở [trang chủ](http://127.0.0.1:3105/vi). Nhấn Ctrl+C trong cửa sổ vừa mở để dừng. Nếu cổng 3105 đã chạy, thử mở trang trước. Không cần chạy hai lần. Trang đặt lịch và quản trị cần MySQL đang hoạt động. Nếu nâng cấp từ GĐ2 hoặc GĐ3, chạy thêm `npm.cmd ci` và `npm.cmd run db:migrate` sau `db:setup` trước lần chạy đầu tiên.
 
 ## Cài lần đầu trên máy Windows khác
 
