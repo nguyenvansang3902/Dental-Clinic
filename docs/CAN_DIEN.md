@@ -1,10 +1,16 @@
 # Những việc cần chốt
 
+## Trước khi mở chat cho khách thật
+
+- Xác nhận giờ phản hồi, số tiếp nhận, cách xử lý yêu cầu gọi lại, thời gian trực và quy tắc mở lại hội thoại. Bản hiện tại dùng chung trạng thái, tự về ngoài giờ sau 1 giờ trực và nhận hẹn gọi trong 7 ngày tới theo giờ Việt Nam.
+- Chủ phòng khám duyệt nội dung trả lời theo từng chủ đề và ngôn ngữ. Giá, giờ làm, địa chỉ, chính sách và hướng dẫn chăm sóc cần thông tin chính thức. Không dùng câu nháp làm cam kết.
+- Chốt hạn phiên 7 ngày, hạn giữ tin và ảnh, thông báo khi gửi, cơ chế xác minh và xử lý yêu cầu về dữ liệu. Rà soát trước vận hành với dữ liệu thật.
+
 **Đã xác nhận** — Vươn Tầm Smile, bác sĩ chính kiêm chủ phòng khám Văn Thành Lâm, bảng màu Ocean Fresh Healthcare và concept B. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch. Đã nghiệm thu ba màn hình chạy thử GĐ2 cùng các chỉnh sửa nhỏ. Ngày 16/12/2026 đã nghiệm thu GĐ3. GĐ4 bấm thử theo [giả định và giới hạn](HAN_CHE.md), gồm thời hạn liên kết quản lý ban đầu 7 ngày sau buổi hẹn, thời điểm được đánh dấu vắng và các ca mẫu. Mã tra cứu của lịch đã hoàn thành có hạn 14 ngày từ lúc nhân viên ghi nhận khám xong. Cần chốt thêm người nhận thông báo, hộp thư, chính sách đồng ý và cách xác minh trước khi cấp lại liên kết. Các đề xuất vận hành dưới đây vẫn cần xác nhận. Không gửi hồ sơ bệnh nhân, khóa hay mật khẩu.
 
 ## Câu hỏi về cách phòng khám làm việc
 
-Đã chốt ngày 16/12/2026 rằng bác sĩ Văn Thành Lâm trực tiếp khám tư vấn cho khách đặt qua web. Cả hai bác sĩ có thể trực chat khi kết nối hộp thư ở GĐ5. Trước khi phát hành cần xác nhận mã phân công bác sĩ chính trên dữ liệu chính thức, giờ làm, ảnh được phép dùng, duyệt [tám chủ đề và hướng dẫn khẩn](KIEM_TRA_GD4.md#nguồn-cho-bác-sĩ-đối-chiếu) cùng các bản dịch. Ghi người duyệt, ngày và phiên bản sau khi có xác nhận.
+Đã chốt ngày 16/12/2026 rằng bác sĩ Văn Thành Lâm trực tiếp khám tư vấn cho khách đặt qua web. Cả hai bác sĩ có thể trực chat trong GĐ5. Trước khi phát hành cần xác nhận mã phân công bác sĩ chính trên dữ liệu chính thức, giờ làm, ảnh được phép dùng, duyệt [tám chủ đề và hướng dẫn khẩn](KIEM_TRA_GD4.md#nguồn-cho-bác-sĩ-đối-chiếu) cùng các bản dịch. Ghi người duyệt, ngày và phiên bản sau khi có xác nhận.
 
 | Câu hỏi | Cách xử lý đang đề xuất để duyệt |
 |---|---|

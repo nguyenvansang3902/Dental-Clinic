@@ -1,6 +1,6 @@
-# Vươn Tầm Smile · Đặt lịch GĐ4
+# Vươn Tầm Smile · Chat tư vấn GĐ5
 
-**Chỉ bấm thử trên máy này. Chọn “Điền dữ liệu mẫu”, không nhập thông tin bệnh nhân.** MySQL lưu lịch. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
+**Chỉ bấm thử trên máy này. Chỉ dùng tên, số điện thoại, ảnh và nội dung giả.** MySQL lưu lịch và hội thoại. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
 
 ## Mở và dừng dự án trên Windows
 
@@ -9,17 +9,25 @@
 
 Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Docker Desktop vẫn cần được cài đặt. Tệp khởi động sẽ tự bật Docker khi cần, chờ MySQL và Mailpit sẵn sàng rồi chạy website ở nền. Nếu máy chủ đã chạy, tệp dùng lại máy chủ đó. Nếu có lỗi, cửa sổ giữ thông báo để bạn đọc.
 
-**Khi dùng xong**, nhấp đúp [Stop.cmd](Stop.cmd) và chờ **ĐÃ DỪNG DỰ ÁN**. Cửa sổ tự đóng sau 3 giây. Tệp dừng website, MySQL và Mailpit của NhaKhoa. Docker Desktop và các dự án khác vẫn chạy. Dữ liệu lịch hẹn được giữ trong MySQL. Thư thử trong Mailpit có thể mất khi dừng. Muốn mở lại, nhấp đúp [Start.cmd](Start.cmd).
+**Khi dùng xong**, nhấp đúp [Stop.cmd](Stop.cmd) và chờ **ĐÃ DỪNG DỰ ÁN**. Cửa sổ tự đóng sau 3 giây. Tệp dừng website, MySQL và Mailpit của NhaKhoa. Docker Desktop và các dự án khác vẫn chạy. Lịch hẹn và hội thoại được giữ trong MySQL. Thư thử trong Mailpit có thể mất khi dừng. Muốn mở lại, nhấp đúp [Start.cmd](Start.cmd).
 
 Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muốn mở hoặc dừng từ màn hình nền, hãy tạo lối tắt đến từng tệp. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
 
-## Thử trong vài phút
+## Chat tư vấn
+
+1. Mở [trang chủ](http://127.0.0.1:3105/vi) và chọn **Chat tư vấn**. Chọn gợi ý hoặc tự viết, rồi bấm **Gửi**. Khách có thể nhắn ẩn danh. Chỉ nhập điện thoại khi muốn **Nhờ gọi lại**. Trên máy tính, Enter gửi tin và Shift+Enter xuống dòng.
+2. Ở cửa sổ khác, đăng nhập [quản trị](http://127.0.0.1:3105/quan-tri) và chọn **Hộp chat**. Bấm trạng thái để thay đổi ca trực. Mở hội thoại, thử trả lời, gắn liên kết, thêm ghi chú nội bộ và hẹn gọi. Khách không thấy ghi chú. Cả hai bác sĩ đều có thể trả lời. Chỉ chủ phòng khám duyệt câu trả lời mẫu. Mẫu trong kho kiểm thử tự động không được chuyển sang kho đang dùng.
+3. Sau khi khách xác nhận nhu cầu và đồng ý cung cấp thông tin, bấm **Tạo lịch** trong hội thoại. Chọn giờ, nhập thông tin và xác nhận. Kiểm tra mã, giờ và trạng thái ở cửa sổ khách. Khách có thể sao chép mã để nhập ở **Lịch hẹn của tôi**.
+
+[Ảnh 3 cỡ màn hình](docs/THIET_KE.md#đối-chiếu-gđ5) · [Kết quả kiểm tra](docs/KIEM_TRA_GD5.md) · [Giới hạn](docs/HAN_CHE.md)
+
+## Thử đặt lịch
 
 Trang chủ dùng một cụm **Chat tư vấn** và **Đặt lịch**. Trên máy tính, cụm này thu gọn ở mép trên màn hình khi bạn cuộn qua phần mở đầu. Trên điện thoại, dùng thanh dưới cùng.
 
-Mở [cẩm nang](http://127.0.0.1:3105/vi#kien-thuc), bấm **Răng ê buốt** rồi **Chat tư vấn**. Thử chọn **Chi phí** hoặc sửa câu hỏi mẫu, đóng và mở lại khung để viết tiếp. Chọn **Dùng câu hỏi khi đặt lịch** nếu muốn đưa câu hỏi vào ghi chú. Bản thử chưa gửi chat cho bác sĩ. Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý và bấm gửi. Khách không cần chọn bác sĩ, chỉ thấy giờ trống của bác sĩ Văn Thành Lâm.
+Mở [cẩm nang](http://127.0.0.1:3105/vi#kien-thuc), bấm **Răng ê buốt** rồi **Chat tư vấn**. Thử chọn **Chi phí** hoặc sửa câu hỏi mẫu, đóng và mở lại khung để viết tiếp. Chọn **Dùng câu hỏi khi đặt lịch** nếu muốn đưa câu hỏi vào ghi chú. Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý và bấm gửi. Khách không cần chọn bác sĩ, chỉ thấy giờ trống của bác sĩ Văn Thành Lâm.
 
-1. [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) → **Tôi chưa rõ, cần khám** → **Chọn giờ** → **Giờ trống sớm nhất** → **Điền dữ liệu mẫu** → **Xem lại**. Kiểm tra nút **Gửi yêu cầu** còn màu xám. Đánh dấu ô đồng ý cho phòng khám dùng thông tin để đặt lịch và liên hệ về buổi khám, sau đó bấm nút đã chuyển xanh. Ghi nhận trạng thái “Phòng khám sẽ xác nhận”. Bấm **Sao chép mã** và lưu mã ở nơi riêng tư. Nếu muốn đổi giờ hoặc hủy, lưu thêm liên kết riêng. Để thử tự hủy, chọn một giờ ngày mai cách hiện tại ít nhất 3 giờ.
+1. [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) → **Tôi chưa rõ, cần khám** → **Chọn giờ** → **Giờ trống sớm nhất** → nhập tên Khách Mẫu, số 0000000021 → **Xem lại**. Kiểm tra nút **Gửi yêu cầu** còn màu xám. Đánh dấu ô đồng ý cho phòng khám dùng thông tin để đặt lịch và liên hệ về buổi khám, sau đó bấm nút đã chuyển xanh. Ghi nhận trạng thái “Phòng khám sẽ xác nhận”. Bấm **Sao chép mã** và lưu mã ở nơi riêng tư. Nếu muốn đổi giờ hoặc hủy, lưu thêm liên kết riêng. Để thử tự hủy, chọn một giờ ngày mai cách hiện tại ít nhất 3 giờ.
 2. Mở [Lịch hẹn của tôi](http://127.0.0.1:3105/vi/lich-hen) từ đầu trang hoặc trong trình đơn trên điện thoại. Dán mã rồi bấm **Tra cứu**. Có thể gõ không dấu gạch nối hoặc dùng chữ thường. Bạn sẽ thấy giờ, bác sĩ và trạng thái **Chờ xác nhận**. Ai giữ mã đều xem được ba thông tin này.
 3. Xem [Bộ ảnh từ trình duyệt](XEM-GD4.html) hoặc mở [Hôm nay](http://127.0.0.1:3105/quan-tri) trong thẻ khác. Đăng nhập theo hướng dẫn bên dưới nếu đã có tài khoản. Bấm **Xác nhận**, mở lịch theo mã và xem việc **Đã báo khách**. Có thể kiểm tra [hộp thư giả](http://127.0.0.1:3108) trên máy này. Hộp thư cũng có thư của bài kiểm tự động, liên kết dùng cổng 3107 chỉ phục vụ bài kiểm. Lịch bạn thao tác dùng cổng 3105.
 4. Trong bảng tra cứu, bấm **Cập nhật** để xem trạng thái **Đã xác nhận**. Để đổi giờ, quay về trang nhận mã, mở **Xem, đổi hoặc hủy lịch** → **Cập nhật** → **Đổi giờ** → chọn giờ khác → **Xác nhận đổi giờ**. Mã vẫn giữ nguyên. Bác sĩ vào **Lịch hẹn**, chọn đúng ngày, mở theo mã để tiếp nhận, hoàn tất khám và chọn ngày nhắc. Khách tra lại sẽ thấy **Đã hoàn thành** và hạn tra cứu. Đủ 14 ngày từ lúc hoàn tất, mã báo hết hạn hoặc không tồn tại. Lịch nội bộ vẫn được giữ. Tại **7 ngày**, có thể kéo lịch sang ngày có giờ trống rồi chọn giờ mới. Dùng bàn phím bằng cách mở dòng lịch và chọn **Đổi giờ**.
@@ -41,7 +49,7 @@ Nếu cần thu hồi phiên, mở **Bảo mật** và chọn **Kết thúc phi�
 [Mở ba màn hình và ảnh đối chiếu](XEM-GD2.html). Ảnh vẫn xem được khi tắt máy chủ. Khi máy chủ đang chạy, có thể bấm trực tiếp các liên kết sau.
 
 1. [Trang chủ](http://127.0.0.1:3105/vi) — chọn quốc kỳ để thử đổi ngôn ngữ, bấm Chat tư vấn hoặc Đặt lịch. Trên điện thoại, thanh Gọi, Chat, Đặt lịch nằm sát đáy. Thử mục câu hỏi thường gặp và bấm Esc để đóng hộp thoại.
-2. [Đặt lịch GĐ2](http://127.0.0.1:3105/vi/dat-lich?mau=gd2) — chọn “Tôi chưa rõ, cần khám”, bấm “Chọn giờ”, rồi “Giờ trống sớm nhất”. Bấm “Điền dữ liệu mẫu”, “Xem lại”. Thử gửi khi chưa chọn ô nào để xem báo lỗi. Chỉ chọn ô xử lý dữ liệu rồi bấm “Gửi yêu cầu”. Biên nhận minh họa có mã VTS-M01 và dòng “Phòng khám sẽ xác nhận”. Muốn thử lịch trống, ở bước 2 chọn ngày 23.
+2. [Đặt lịch GĐ2](http://127.0.0.1:3105/vi/dat-lich?mau=gd2) — chọn “Tôi chưa rõ, cần khám”, bấm “Chọn giờ”, rồi “Giờ trống sớm nhất”. Nhập tên và số giả rồi bấm “Xem lại”. Nút gửi chỉ sáng sau khi đánh dấu ô xác nhận đặt lịch. Biên nhận minh họa có mã VTS-M01 và dòng “Phòng khám sẽ xác nhận”. Muốn thử lịch trống, ở bước 2 chọn ngày 23.
 3. [Hôm nay GĐ2](http://127.0.0.1:3105/quan-tri?mau=gd2) — đăng nhập rồi bấm “Xác nhận” rồi “Đã báo khách”. Thử đổi trạng thái trực hoặc [xem ngày chưa có lịch](http://127.0.0.1:3105/quan-tri?mau=trong). Dữ liệu bác sĩ và khách là hai ví dụ độc lập. Tải lại trang để trở về mẫu ban đầu.
 
 
@@ -60,7 +68,7 @@ npm.cmd run dev
 ```
 
 - Lệnh setup tạo `.env` tại máy nếu chưa có, tạo riêng cơ sở dữ liệu `vts_demo` trên cổng 33169 và cấp quyền chỉ đọc cho tài khoản ứng dụng. GĐ3 bổ sung các khóa riêng cho đăng nhập và kiểm thử nếu còn thiếu, giữ nguyên giá trị đã có. Giữ kín tệp này, không đưa vào Git hay gửi cho người khác. Không chép cấu hình từ máy khác. Khóa công khai `mysql-public.pem` được lấy từ container để xác thực cục bộ.
-- Lệnh migrate tạo các bảng, sinh mã Prisma và cấp quyền hạn chế trong 5 bảng xác thực. Dữ liệu thử tự động dùng riêng `vts_checks`. Seed chỉ dùng cho cơ sở dữ liệu mẫu. 15 dịch vụ cũ vẫn ẩn. GĐ4 có kịch bản riêng gồm 3 lựa chọn đặt lịch, 2 người và 2 ghế. Tài khoản MySQL đặt lịch độc lập với xác thực. Mailpit chỉ mở trên máy này, giao diện ở cổng 3108 và SMTP ở 3109. Nếu máy báo bận cổng hoặc thông tin kết nối không đúng, dừng cài đặt và kiểm tra cấu hình. Không xóa volume hay tự tạo lại khóa khi đã có dữ liệu.
+- Lệnh migrate tạo các bảng, sinh mã Prisma và cấp quyền hạn chế trong 5 bảng xác thực. Dữ liệu thử tự động dùng riêng `vts_checks`. Seed chỉ dùng cho cơ sở dữ liệu mẫu. 15 dịch vụ cũ vẫn ẩn. GĐ4 có kịch bản riêng gồm 3 lựa chọn đặt lịch, 2 người và 2 ghế. Tài khoản MySQL đặt lịch, chat và xác thực có quyền riêng. GĐ5 thêm cấu hình trực, quyền và khóa kết nối chat khi chạy `npm run db:migrate`. Mailpit chỉ mở trên máy này, giao diện ở cổng 3108 và SMTP ở 3109. Nếu máy báo bận cổng hoặc thông tin kết nối không đúng, dừng cài đặt và kiểm tra cấu hình. Không xóa volume hay tự tạo lại khóa khi đã có dữ liệu.
 - Để dừng riêng hai container MySQL và Mailpit, chạy `docker compose stop mysql mailbox`. Để dừng cả website, nhấp đúp [Stop.cmd](Stop.cmd).
 
 ## Kiểm tra lại

@@ -51,6 +51,7 @@ Lệnh: `dev`, `build`, `check`, `test:e2e`, `db:migrate`, `db:seed`, `db:backup
 - Mục bị ẩn phải bị loại ở máy chủ, không chỉ ẩn trên giao diện.
 - Trang khách chỉ hiện bản dịch đã duyệt; nếu chưa có thì dùng cơ chế fallback về tiếng Việt theo mục 8. Không viết cứng chữ hay màu trong component.
 - Không commit `.env`, khóa, mật khẩu; không ghi số điện thoại, mô tả triệu chứng, nội dung chat vào log.
+- Theo yêu cầu GĐ5, mở chat là có thể soạn và gửi ngay. Thông báo ngắn về mục đích lưu tin, không thêm ô đồng ý trong chat. Chỉ ghi nhận khi khách chủ động gửi. Đưa hướng dẫn thử với dữ liệu giả vào README và kịch bản kiểm thử. Không hiện băng “Bản mẫu” hay nút điền dữ liệu giả trên giao diện.
 - Không tick sẵn ô đồng ý; không để máy tự trả lời câu hỏi y khoa.
 - Khi đặt lịch chỉ có một ô đồng ý cho phòng khám dùng thông tin để sắp xếp và liên hệ về buổi khám. Khóa nút gửi khi chưa chọn, kiểm tra cả ở máy chủ. Nhân viên chủ động nhắc lịch. Không gộp đăng ký nhận tin hay quảng cáo. Tiếng Việt là nguồn đối chiếu nội bộ khi duyệt bản dịch.
 

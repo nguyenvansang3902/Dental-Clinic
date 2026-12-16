@@ -114,7 +114,7 @@ Ngay bước 1 có ghi chú: sưng lan ở mặt hoặc cổ, khó thở, khó n
 
 ## 7. CHAT TƯ VẤN
 
-- Nút chat ở mọi trang. Trước khi chat: tên + số điện thoại **hoặc** cho chat ẩn danh rồi xin số khi cần; hiển thị thông báo xử lý dữ liệu.
+- Nút chat ở mọi trang. Trước khi chat: tên + số điện thoại **hoặc** cho chat ẩn danh rồi xin số khi cần; hiển thị thông báo ngắn về việc lưu tin để tư vấn. Khách chủ động gửi trực tiếp mà không phải tick ô đồng ý trong chat. Lưu thời điểm và phiên bản thông báo tại lần gửi đầu. Hướng dẫn dùng dữ liệu giả nằm trong tài liệu kiểm thử. Không hiện banner bản mẫu hoặc nút điền dữ liệu giả trên giao diện. Giữ một ô bắt buộc ở bước cuối đặt lịch.
 - **Không giả vờ có người trực.** Người trực cũng phụ tá ca lớn nên có công tắc 3 trạng thái: "đang trực", "đang trong ca điều trị, sẽ trả lời sau", "ngoài giờ". Khách thấy đúng trạng thái đó; ngoài giờ thì nhận tin nhắn, hẹn thời gian trả lời, mời đặt lịch hoặc gọi.
 - Câu hỏi nhanh bấm sẵn (giá, giờ làm, địa chỉ, đặt lịch, đang đau) trả lời bằng nội dung Admin đã duyệt, **không dùng AI sinh câu trả lời y khoa**.
 - Nhân viên: hộp thư có chưa đọc, gắn nhãn, ghi chú nội bộ (khách không thấy), câu trả lời mẫu theo 3 ngôn ngữ, **tạo lịch hẹn ngay trong khung chat**, gửi liên kết dịch vụ/giá, đóng và mở lại hội thoại.

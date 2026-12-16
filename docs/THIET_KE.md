@@ -1,5 +1,22 @@
 # Vươn Tầm Smile · Thiết kế và đối chiếu giao diện
 
+## Đối chiếu GĐ5
+
+Dùng [Chat khách](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=21-315) và [Hộp chat bác sĩ](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=23-315) đã duyệt làm tham chiếu. Giữ Concept B, Ocean Fresh Healthcare, biểu tượng răng và Be Vietnam Pro. Các thay đổi dưới đây được làm trong mã nguồn, không sửa file Figma.
+
+| Tình huống | Điện thoại | Máy tính bảng | Máy tính |
+|---|---|---|---|
+| Trong ca điều trị | [360](gd5/khach-360.png) | [768](gd5/khach-768.png) | [1280](gd5/khach-1280.png) |
+| Đang trao đổi | [360](gd5/trao-doi-360.png) | [768](gd5/trao-doi-768.png) | [1280](gd5/trao-doi-1280.png) |
+| Bác sĩ nhận hẹn gọi | [360](gd5/hop-360.png) | [768](gd5/hop-768.png) | [1280](gd5/hop-1280.png) |
+| Sẵn sàng gửi ngoài giờ | [360](gd5/khach-sau-360.png) | | [1280](gd5/khach-sau.png) |
+| Đặt lịch sau khi bỏ dải thử nghiệm | [360](gd5/dat-lich-360.png) | | [1280](gd5/dat-lich-1280.png) |
+
+- Máy tính mở khung chat bên phải. Trên điện thoại, chat dùng trọn màn hình và ưu tiên vùng soạn tin. Biểu tượng răng nằm trong bóng thoại, sóng nước chỉ xuất hiện trước khi trò chuyện. Trạng thái ca có cả nhãn chữ.
+- Theo góp ý ngày 16/12, bỏ ô tick trong chat, dải “Bản mẫu”, nút tự điền và câu nhắc nhập dữ liệu giả. Khách có thể gửi ngay sau khi soạn. Tin đầu có một dòng về mục đích lưu tin. Ghi chú chỉ chuyển sang yêu cầu đặt lịch qua thao tác riêng. Giữ ô xác nhận cuối bước đặt lịch và cảnh báo chuyên môn.
+- Hộp chat thu về một cột trên điện thoại và máy tính bảng hẹp. Bác sĩ có thể gắn nhãn, soạn tin, xem lại ghi chú, nhận yêu cầu gọi lại và tạo lịch. Hai vùng soạn công khai và nội bộ giữ riêng nháp. Mẫu trả lời có quốc kỳ và tên ngôn ngữ.
+- [Kiểm tra trình duyệt và giới hạn](KIEM_TRA_GD5.md). Chờ nghiệm thu GĐ5 và phê duyệt nội dung vận hành.
+
 [Ảnh GĐ4](../XEM-GD4.html) · [Truy cập quản trị GĐ3](../XEM-GD3.html) · [Ba màn hình GĐ2](../XEM-GD2.html) · [Kết quả kiểm thử](KIEM_TRA_GD2.md) · [Đối chiếu GĐ2](#đối-chiếu-gđ2)
 
 **15/12/2026 · Bản 0.4 đã duyệt.** Đã duyệt bảng màu Ocean Fresh Healthcare và chọn B · Human-centered Boutique. Bác sĩ **Văn Thành Lâm** là bác sĩ chính kiêm chủ phòng khám. Đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch.

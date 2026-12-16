@@ -1,10 +1,13 @@
-# Vươn Tầm Smile · GĐ5 đang triển khai
+# Vươn Tầm Smile · GĐ5 chờ nghiệm thu
 
 Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ4 và yêu cầu bắt đầu GĐ5. Mốc `gd4-xong` tại `c9dcf2a` có [kết quả kiểm tra](KIEM_TRA_GD4.md). GĐ3 đã nghiệm thu tại `9a8c9ae`. Giữ nguyên các mốc trước. GĐ5 chỉ dùng dữ liệu giả trên máy, chưa phát hành.
 
 ## Chat tư vấn GĐ5
 
-Triển khai theo mục 7. Khách hỏi ẩn danh sau khi đồng ý, tùy chọn yêu cầu gọi lại. Hai bác sĩ cùng trực. Cần đối chiếu [chat khách và hộp thư đã duyệt](THIET_KE.md) với giao diện chạy thật, kiểm tra quyền trên tin và ảnh, mất kết nối, tạo lịch ngay trong hội thoại. Chờ chủ phòng khám xác nhận giờ phản hồi, thời hạn phiên và nội dung trả lời mẫu trước khi dùng thực tế.
+- Mốc `cfaa90c` lưu tin, ảnh, ghi chú nội bộ và phân quyền. Mốc `41edc51` làm chat khách, nhờ gọi và nối lại. Mốc `c2216f9` kết nối hộp chat của hai bác sĩ, duyệt mẫu, gắn nhãn và tạo lịch từ hội thoại.
+- Mốc `96c8e36` theo góp ý ngày 16/12/2026. Bỏ ô tick trong chat và lời nhắc dùng dữ liệu giả trên website. Khách chủ động bấm gửi, có dòng ngắn giải thích việc lưu tin. Bước cuối của đặt lịch vẫn có một ô xác nhận. Hướng dẫn thử nằm trong README.
+- Đạt 40 bài Vitest, 42 bài Playwright, kiểm tra tranh chấp lịch, build và kiểm tra bản đóng gói. [Báo cáo](KIEM_TRA_GD5.md) · [Ảnh và đối chiếu Figma](THIET_KE.md#đối-chiếu-gđ5) · [Trang khách](http://127.0.0.1:3105/vi) · [Hộp chat trong quản trị](http://127.0.0.1:3105/quan-tri).
+- Tạm giới hạn phiên khách 7 ngày, ca trực chung 1 giờ. Chờ chủ phòng khám chốt thời gian phản hồi, lưu dữ liệu, thông tin liên hệ, câu trả lời và bản dịch. Chưa nhận thông tin bệnh nhân thật. Chờ người giao việc nghiệm thu GĐ5. Chưa làm GĐ6.
 
 [Cẩm nang](http://127.0.0.1:3105/vi#kien-thuc) · [Thử đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Tra mã](http://127.0.0.1:3105/vi/lich-hen) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [51 ảnh](../XEM-GD4.html) · [Cách thử](../README.md) · [Kết quả](KIEM_TRA_GD4.md) · [Thiết kế](THIET_KE.md#đối-chiếu-gđ4)
 
@@ -15,7 +18,7 @@ Triển khai theo mục 7. Khách hỏi ẩn danh sau khi đồng ý, tùy chọ
 - Mốc `2fc17e6` phân biệt lỗi để trống và nhập sai số điện thoại. Xem lại có một ô đồng ý dùng thông tin cho lịch khám. Nút gửi bị khóa tới khi chọn, không đăng ký tin nhắc tự động hay quảng cáo. Nhân viên trực tiếp nhắc lịch. Khách vẫn rút được từng đăng ký cũ qua liên kết riêng. Bỏ câu ưu tiên bản tiếng Việt khỏi giao diện. [Ảnh hai bước](THIET_KE.md#thông-tin-liên-hệ-và-xác-nhận). Tiếp tục chờ duyệt chính sách, thời hạn lưu và các bản dịch trước khi phát hành.
 
 - Mốc `66b9eb0` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Câu hỏi về chi phí nằm trong khung tư vấn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
-- Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Chưa kết nối chat trực tiếp, cả hai bác sĩ sẽ được trực ở GĐ5.
+- Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Đã kết nối hộp chat cho cả hai bác sĩ ở GĐ5.
 - Chỉ nhận lịch khách theo giờ bác sĩ Văn Thành Lâm, kể cả khi khách cố gửi mã người khác. Giữ lịch cũ, quyền phân công nội bộ và điều kiện ca cần phụ tá. Mốc `b0521e7` chờ tải đúng khoảng ngày trước khi cho kéo lịch.
 - Đạt 40 bài kiểm tra mã, 39 bài trình duyệt, 20 yêu cầu đặt đồng thời, kiểm hạn 14 ngày, đóng gói và thử bản đóng gói. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Đã nghiệm thu.
 
@@ -38,7 +41,7 @@ Ngày 16/12/2026 đã bổ sung [Stop.cmd](../Stop.cmd). Tệp kiểm tra đư�
 
 ## Trước khi chuyển tiếp
 
-- Chờ người giao việc bấm thử và quyết định nghiệm thu GĐ4. GĐ5 chỉ làm sau khi nghiệm thu và có lệnh. Không phát hành công khai.
+- GĐ4 đã nghiệm thu. Chờ quyết định về GĐ5. Không phát hành công khai.
 - Giả định giữ mã, trạng thái và bác sĩ khi đổi. Áp dụng giới hạn 2 giờ và 60 ngày cả với nhân viên. Hai ghế, hai nhân sự và giờ làm đều cho thử nghiệm. Tạm giữ liên kết đến 7 ngày sau buổi hẹn. Chưa dùng thông tin bệnh nhân, chưa chốt vận hành, địa chỉ, số gọi, bản dịch hoặc chính sách. Xem [điều cần chốt](CAN_DIEN.md) và [giới hạn còn lại](HAN_CHE.md).
 - Giữ Concept B và Ocean Fresh Healthcare. Dùng khung tham chiếu đã lưu và kiểm trực tiếp trên trình duyệt. Figma MCP vẫn báo giới hạn Starter khi đọc lại khung đặt lịch. Không sửa tệp Figma.
 
