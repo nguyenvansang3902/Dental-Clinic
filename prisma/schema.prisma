@@ -315,11 +315,19 @@ model Conversation {
   closed_utc      DateTime?
   last_read_utc   DateTime?
   first_reply_utc DateTime?
+  last_guest_utc  DateTime?
+  last_reply_utc  DateTime?
+  last_note_utc   DateTime?
+  updated_utc     DateTime      @default(now()) @updatedAt
+  accepted_version String?
+  callback_enc    Bytes?
+  callback_due_utc DateTime?
   created_utc     DateTime      @default(now())
   appointments    Appointment[]
   messages        Message[]
   sessions        Session[]
 
+  @@index([closed_utc,updated_utc])
   @@map("conversations")
 }
 
@@ -336,6 +344,7 @@ model Message {
   attachments       Attachment[]
 
   @@unique([conversation_id, client_message_id])
+  @@index([conversation_id, created_utc])
   @@map("messages")
 }
 
@@ -346,6 +355,7 @@ model Attachment {
   storage_key String  @unique
   mime        String
   size        Int
+  data_enc    Bytes? @db.MediumBlob
 
   @@map("attachments")
 }
@@ -497,7 +507,8 @@ model AuditLog {
 
 model Delivery {
   id             String    @id @default(uuid()) @db.Char(36)
-  appointment_id String    @db.Char(36)
+  appointment_id String?   @db.Char(36)
+  chat_message_id String?  @db.Char(36)
   kind           String
   created_utc    DateTime  @default(now())
   delivered_utc  DateTime?

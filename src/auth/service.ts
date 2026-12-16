@@ -481,6 +481,13 @@ export type Dashboard = Extract<
   Awaited<ReturnType<typeof dashboard>>,
   { denied: false }
 >;
+export function staffForChat(raw: string, touch = false) {
+  return atomic(async (tx) => {
+    const auth = await current(tx, raw, touch);
+    if (!auth || !permits(auth.user.role, "chat")) return null;
+    return { id: auth.user.id, role: auth.user.role };
+  });
+}
 export function staffForCalendar(raw: string, settings = false, touch = true) {
   return atomic(async (tx) => {
     const auth = await current(tx, raw, touch);

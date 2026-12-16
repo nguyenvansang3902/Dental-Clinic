@@ -156,6 +156,11 @@ export const command = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("options"), ...own }),
   z.strictObject({ action: z.literal("desk"), date: z.iso.date() }),
   z.strictObject({ action: z.literal("add"), source, ...book }),
+  z.strictObject({
+    action: z.literal("fromChat"),
+    conversation: uuid,
+    ...book,
+  }),
   z.strictObject({ action: z.literal("detail"), ...ref }),
   z.strictObject({ action: z.literal("choices"), ...ref }),
   z.strictObject({

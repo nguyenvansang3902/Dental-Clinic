@@ -25,7 +25,7 @@
     "test:server": "node scripts/test-server.mjs",
     "postinstall": "prisma generate",
     "test:build": "node scripts/production-smoke.mjs",
-    "test:booking":"tsx scripts/verify-booking.ts",
+    "test:booking": "tsx scripts/verify-booking.ts",
     "db:identity": "tsx scripts/verify-identity.ts"
   },
   "dependencies": {
@@ -46,6 +46,7 @@
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "sharp": "0.35.6",
     "web-push": "4.0.0",
     "zod": "4.6.7"
   },

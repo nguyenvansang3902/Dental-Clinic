@@ -30,8 +30,8 @@ export function bound(req: NextRequest, browser: string) {
   return csrf(browser, read(req, "session"), read(req, "grant"));
 }
 
-export async function body(req: Request) {
-  if (!req.body || Number(req.headers.get("content-length")) > 8192) return;
+export async function body(req: Request, maxBytes = 8192) {
+  if (!req.body || Number(req.headers.get("content-length")) > maxBytes) return;
   const reader = req.body.getReader(),
     decoder = new TextDecoder("utf-8", { fatal: true });
   let length = 0,
@@ -40,7 +40,7 @@ export async function body(req: Request) {
     const part = await reader.read();
     if (part.done) break;
     length += part.value.byteLength;
-    if (length > 8192) {
+    if (length > maxBytes) {
       await reader.cancel();
       return;
     }

@@ -40,7 +40,7 @@ async function operate(
     reject();
   if (x.action === "slots" || x.action === "staffSlots")
     return (await planner(tx, c, now, { ...x, consultation: guest })).list();
-  if (x.action === "create" || x.action === "add")
+  if (x.action === "create" || x.action === "add" || x.action === "fromChat")
     return create(tx, c, now, x, guest ? undefined : actor);
   if (x.action === "desk") return desk(tx, c, now, x.date, actor!);
   if (x.action === "subscribe") {

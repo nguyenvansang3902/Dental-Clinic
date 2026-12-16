@@ -16,7 +16,7 @@ class LocalAdapter implements MessageAdapter {
 export const sms: MessageAdapter = new LocalAdapter(),
   zalo: MessageAdapter = new LocalAdapter();
 
-async function notifyDevices() {
+async function notifyDevices(subject: string) {
   const publicKey = process.env.VTS_PUSH_PUBLIC,
     privateKey = process.env.VTS_PUSH_PRIVATE;
   if (
@@ -37,7 +37,7 @@ async function notifyDevices() {
     devices.map((d) =>
       push.sendNotification(
         reveal<PushSubscription>(d.id, d.info_enc),
-        original.calendar.team,
+        subject,
         {
           vapidDetails: {
             publicKey,
@@ -84,28 +84,44 @@ async function drain() {
     )
       continue;
     try {
-      const a = await db.appointment.findUniqueOrThrow({
-        where: { id: task.appointment_id },
-      });
-      const team = task.kind === "TEAM";
-      const subject = team ? original.calendar.team : original.calendar.subject;
-      const key = team ? null : await activeKey(db, a.id, Date.now());
-      const to = team ? process.env.VTS_TEAM?.split(",") : person(a).email;
-      if (to && (team || key))
-        await smtp.sendMail({
-          from: "calendar@example.invalid",
-          to,
-          subject,
-          text: team
-            ? subject + "\n" + origin() + "/quan-tri"
-            : notice(
-                a.locale,
-                a.status,
-                +a.start_utc,
-                origin() + linkFor(a.locale, key!),
-              ),
+      if (task.kind === "CHAT" && task.chat_message_id) {
+        const subject = original.live.alert;
+        const to = process.env.VTS_TEAM?.split(",");
+        if (to?.length)
+          await smtp.sendMail({
+            from: "calendar@example.invalid",
+            to,
+            subject,
+            text: subject + "\n" + origin() + "/quan-tri",
+          });
+        await notifyDevices(subject);
+      } else {
+        if (!task.appointment_id) continue;
+        const a = await db.appointment.findUniqueOrThrow({
+          where: { id: task.appointment_id },
         });
-      if (team) await notifyDevices();
+        const team = task.kind === "TEAM";
+        const subject = team
+          ? original.calendar.team
+          : original.calendar.subject;
+        const key = team ? null : await activeKey(db, a.id, Date.now());
+        const to = team ? process.env.VTS_TEAM?.split(",") : person(a).email;
+        if (to && (team || key))
+          await smtp.sendMail({
+            from: "calendar@example.invalid",
+            to,
+            subject,
+            text: team
+              ? subject + "\n" + origin() + "/quan-tri"
+              : notice(
+                  a.locale,
+                  a.status,
+                  +a.start_utc,
+                  origin() + linkFor(a.locale, key!),
+                ),
+          });
+        if (team) await notifyDevices(subject);
+      }
       await db.delivery.update({
         where: { id: task.id },
         data: { delivered_utc: new Date() },

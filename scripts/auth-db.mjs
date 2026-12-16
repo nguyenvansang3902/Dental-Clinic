@@ -85,6 +85,7 @@ for (const [schema, user, key] of [
   const acc = "'" + user + "'@'%'";
   const grants = [
     ["SELECT", "staff", "services", "service_staff"],
+    ["SELECT (id, closed_utc)", "conversations"],
     ["SELECT, UPDATE (active)", "chairs"],
     ["SELECT, INSERT, UPDATE (retired)", "working_hours"],
     [
@@ -131,6 +132,22 @@ for (const [schema, user, key] of [
         )
         .join("\n"),
   );
+}
+for (const [schema, user, key] of [
+  ["vts_demo", "vts_chat", "CHAT_PASSWORD"],
+  ["vts_checks", "vts_check_chat", "CHECK_CHAT_PASSWORD"],
+]) {
+  const account = "'" + user + "'@'%'";
+  runSql(`CREATE USER IF NOT EXISTS ${account} IDENTIFIED BY '${getKey(key)}';
+  GRANT SELECT, INSERT, UPDATE (label,closed_utc,last_read_utc,first_reply_utc,last_guest_utc,last_reply_utc,last_note_utc,updated_utc,callback_enc,callback_due_utc,locale) ON ${schema}.conversations TO ${account};
+  GRANT SELECT, INSERT ON ${schema}.messages TO ${account};
+  GRANT SELECT, INSERT ON ${schema}.attachments TO ${account};
+  GRANT SELECT (id,token_hash,conversation_id,scope,expires_utc,revoked_utc), INSERT (id,token_hash,scope,conversation_id,expires_utc,last_utc) ON ${schema}.sessions TO ${account};
+  GRANT SELECT, UPDATE (value,actor_id,updated_utc) ON ${schema}.settings TO ${account};
+  GRANT SELECT (conversation_id,code,start_utc,status,id,created_utc) ON ${schema}.appointments TO ${account};
+  GRANT SELECT (id,appointment_id,event_type,created_utc) ON ${schema}.appointment_events TO ${account};
+  GRANT INSERT ON ${schema}.audit_logs TO ${account};
+  GRANT INSERT (id,chat_message_id,kind) ON ${schema}.deliveries TO ${account};`);
 }
 if (!env.VTS_SMTP_PORT)
   appendFileSync(

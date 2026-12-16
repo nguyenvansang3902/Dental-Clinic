@@ -14,7 +14,7 @@ import {
 } from "./rules";
 import type { Appointment } from "../generated/prisma/client";
 
-export type Create = Extract<Cmd, { action: "create" | "add" }>;
+export type Create = Extract<Cmd, { action: "create" | "add" | "fromChat" }>;
 export type Actor = { id: string; role: "OWNER" | "ASSOCIATE" };
 export const protect = (id: string, x: unknown) =>
   seal(id, JSON.stringify(x), "booking");
@@ -267,9 +267,16 @@ export async function create(
       receipt: await receipt(tx, known.appointment, now),
     };
   }
+  if (input.action === "fromChat") {
+    if (!actor) reject();
+    const conversation = await tx.$queryRaw<
+      { id: string }[]
+    >`SELECT id FROM conversations WHERE id=${input.conversation} AND closed_utc IS NULL FOR UPDATE`;
+    if (conversation.length !== 1) reject("stale");
+  }
   const plan = await planner(tx, c, now, {
     ...input,
-    consultation: input.action === "create",
+    consultation: input.action !== "add",
   });
   const slot = plan.fit(start);
   if (!slot) reject("gone");
@@ -309,7 +316,14 @@ export async function create(
       service_id: input.service,
       contact_id: contact.id,
       warn_at_utc: new Date(warning(now, c.open, c.blocks, c.p.warnHours)),
-      source: input.action === "create" ? "WEB" : input.source,
+      source:
+        input.action === "create"
+          ? "WEB"
+          : input.action === "fromChat"
+            ? "CHAT"
+            : input.source,
+      conversation_id:
+        input.action === "fromChat" ? input.conversation : undefined,
       locale,
       snapshot: {
         name: plan.service.name_vi,
