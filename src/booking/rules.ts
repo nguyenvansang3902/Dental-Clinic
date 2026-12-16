@@ -73,7 +73,7 @@ export const command=z.discriminatedUnion("action",[
  z.strictObject({action:z.literal("reissue"),...appointment,verified:z.literal(true)}),
  z.strictObject({action:z.literal("lock"),staff:uuid.optional(),chair:uuid.optional(),start:instant,end:instant}),
  z.strictObject({action:z.literal("schedule"),policy,open:z.array(shifts).min(1).max(28),chairs:z.array(uuid).min(1).max(50)}),
- z.strictObject({action:z.literal("subscribe"),endpoint:z.httpsUrl().max(1024),keys:z.strictObject({p256dh:z.string().regex(/^[\w-]{87}$/),auth:z.string().regex(/^[\w-]{22}$/)})})
+ z.strictObject({action:z.literal("subscribe"),endpoint:z.url({protocol:/^https$/}).max(1024),keys:z.strictObject({p256dh:z.string().regex(/^[\w-]{87}$/),auth:z.string().regex(/^[\w-]{22}$/)})})
 ])
 export type Cmd=z.infer<typeof command>
 export const isGuest=(op:string)=>["slots","create","view","cancel","move","consent","options"].includes(op)

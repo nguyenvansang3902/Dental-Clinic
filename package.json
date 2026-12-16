@@ -25,6 +25,7 @@
     "test:server": "node scripts/test-server.mjs",
     "postinstall": "prisma generate",
     "test:build": "node scripts/production-smoke.mjs",
+    "test:booking":"tsx scripts/verify-booking.ts",
     "db:identity": "tsx scripts/verify-identity.ts"
   },
   "dependencies": {

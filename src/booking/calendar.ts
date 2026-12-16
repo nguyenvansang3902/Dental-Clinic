@@ -23,6 +23,7 @@ export async function planner(tx:Tx,c:Config,now:number,selection:{service:strin
  if(!service)reject("gone")
  const {p,shifts,open,blocks,chairs}=c
  const active=chairs.filter(x=>x.active&&(!selection.chair||x.id===selection.chair))
+ const {needs_assistant}=service
  const teamRows=service.service_staff
  const leads=teamRows.filter(x=>x.duty==="LEAD"&&(!selection.doctor||selection.doctor===x.staff_id))
  const assistants=teamRows.filter(x=>x.duty==="ASSIST")
@@ -47,8 +48,8 @@ export async function planner(tx:Tx,c:Config,now:number,selection:{service:strin
   if(!chair)return
   for(const lead of leads){
    if(!free(lead.staff_id))continue
-   const helper=service.needs_assistant?assistants.find(x=>x.staff_id!==lead.staff_id&&free(x.staff_id)):null
-   if(service.needs_assistant&&!helper)continue
+   const helper=needs_assistant?assistants.find(x=>x.staff_id!==lead.staff_id&&free(x.staff_id)):null
+   if(needs_assistant&&!helper)continue
    return {times:{start_utc:new Date(start),end_utc:new Date(start+duration),blocked_until_utc:new Date(end),lead_staff_id:lead.staff_id},slots:slots.flatMap(t=>[
     {staff_id:lead.staff_id,chair_id:chair.id,slot_utc:new Date(t),duty:"LEAD" as const},
     ...(helper?[{staff_id:helper.staff_id,chair_id:null,slot_utc:new Date(t),duty:"ASSIST" as const}]:[])
