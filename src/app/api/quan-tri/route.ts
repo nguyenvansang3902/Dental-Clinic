@@ -3,7 +3,7 @@ import { origin } from "@/auth/db";
 import { commands, life, challenge, type ErrorName } from "@/auth/policy";
 import { matches, token } from "@/auth/crypto";
 import { execute } from "@/auth/service";
-import {read,write,valid,bound,body} from "@/auth/http"
+import { read, write, valid, bound, body } from "@/auth/http";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const cache = {

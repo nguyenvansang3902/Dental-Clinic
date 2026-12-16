@@ -249,21 +249,109 @@ input[type="checkbox"] {
     padding: 12px;
   }
 }
-.picker{container-type:inline-size}
-.fortnight{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.fortnight .btn{border:1px solid var(--line);padding:6px 2px;font-size:.88rem;line-height:1.35}
-.fortnight .btn strong{font-size:1.12rem;font-weight:600}
-.fortnight .btn i{height:4px;width:4px;border-radius:50%;background:currentColor;margin-top:4px}
-.fortnight .btn[data-empty=true]:not([aria-pressed=true]){color:var(--color-muted);background:var(--soft)}
-.fortnight .btn[data-empty=true] i{visibility:hidden}
-.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin-top:10px}
-.picks .btn{padding:8px 4px;min-height:46px;letter-spacing:.015em;font-variant-numeric:tabular-nums}
-.picker .hours{display:flex;gap:8px;color:var(--color-muted)}
-.picker .between{gap:6px}
-@container (max-width:349px){.fortnight{grid-template-columns:repeat(4,minmax(0,1fr))}.fortnight .btn{gap:4px;flex-direction:row;flex-wrap:wrap;min-height:46px}.fortnight .btn i{display:none}.fortnight .btn strong{font-size:1rem}}
-.status-pill{display:inline-flex;align-items:center;gap:7px;background:var(--color-ice);color:var(--dark);border-radius:9px;padding:6px 10px;font-weight:600;font-size:.94rem}
-.status-pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--color-deep)}
-.panel .booked-time:not(.tag){font-size:clamp(1.35rem,3vw,2.25rem)}
-.action.cancel{color:var(--color-danger)}
-.trap{position:absolute;left:-10000px}
-button:disabled{cursor:default;opacity:.65;transform:none}
+.picker {
+  container-type: inline-size;
+}
+.fortnight {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.fortnight .btn {
+  border: 1px solid var(--line);
+  padding: 6px 2px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.fortnight .btn strong {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.fortnight .btn i {
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-top: 4px;
+}
+.fortnight .btn[data-empty="true"]:not([aria-pressed="true"]) {
+  color: var(--color-muted);
+  background: var(--soft);
+}
+.fortnight .btn[data-empty="true"] i {
+  visibility: hidden;
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.picks .btn {
+  padding: 8px 4px;
+  min-height: 46px;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.picker .hours {
+  display: flex;
+  gap: 8px;
+  color: var(--color-muted);
+}
+.picker .between {
+  gap: 6px;
+}
+@container (min-width:294px) and (max-width:349px){
+ .fortnight{width:calc(100% + 26px);max-width:none;margin-inline:-13px;gap:5px 2px}
+ .fortnight .btn{border-radius:9px}
+}
+@container (max-width:293px) {
+  .fortnight {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fortnight .btn {
+    gap: 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 46px;
+  }
+  .fortnight .btn i {
+    display: none;
+  }
+  .fortnight .btn strong {
+    font-size: 1rem;
+  }
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--color-ice);
+  color: var(--dark);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.status-pill:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-deep);
+}
+.panel .booked-time:not(.tag) {
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+}
+.action.cancel {
+  color: var(--color-danger);
+}
+.trap {
+  position: absolute;
+  left: -10000px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.65;
+  transform: none;
+}
+.panel h2.code{font-size:clamp(1.22rem,6.8vw,1.9rem);letter-spacing:.01em;font-variant-numeric:tabular-nums}

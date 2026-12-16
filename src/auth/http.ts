@@ -1,11 +1,16 @@
-import {NextRequest,NextResponse} from "next/server"
-import {authEnabled,origin} from "./db"
-import {csrf} from "./crypto"
+import { NextRequest, NextResponse } from "next/server";
+import { authEnabled, origin } from "./db";
+import { csrf } from "./crypto";
 export function read(req: NextRequest, key: string) {
   const val = req.cookies.get("__Host-vts-" + key)?.value;
   return val && /^[a-zA-Z0-9_-]{43}$/.test(val) ? val : "";
 }
-export function write(res: NextResponse, key: string, value: string, maxAge: number) {
+export function write(
+  res: NextResponse,
+  key: string,
+  value: string,
+  maxAge: number,
+) {
   res.cookies.set("__Host-vts-" + key, value, {
     secure: true,
     httpOnly: true,

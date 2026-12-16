@@ -1,114 +1,477 @@
-"use client"
-import {useEffect,useState} from "react"
-import {useLocale,useTranslations} from "next-intl"
-import {CalendarPlus,Clock3,Copy,ChevronLeft,ChevronRight,LockKeyhole,RefreshCw,Sun,Sunrise} from "lucide-react"
-import {clock,midnight,mutable,shortDate,weekday,when,type Availability,type Cmd,type Receipt} from "@/booking/rules"
-import {request,issue,privatePath} from "./api-calendar"
-import {Demo} from "./shared"
+"use client";
+import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  CalendarPlus,
+  Clock3,
+  Copy,
+  ChevronLeft,
+  ChevronRight,
+  LockKeyhole,
+  RefreshCw,
+  Sun,
+  Sunrise,
+} from "lucide-react";
+import {
+  clock,
+  midnight,
+  mutable,
+  shortDate,
+  weekday,
+  when,
+  type Availability,
+  type Cmd,
+  type Receipt,
+} from "@/booking/rules";
+import { request, issue, privatePath } from "./api-calendar";
+import { Demo } from "./shared";
 
-export function Times({query,pick}:{query:Extract<Cmd,{action:"slots"|"choices"|"options"}>;pick:(v:number)=>void}){
- const b=useTranslations("booking"),c=useTranslations("calendar")
- const [data,set]=useState<Availability>(),[error,fail]=useState(""),[index,select]=useState(0),[page,turn]=useState(0),[attempt,retry]=useState(0)
- const json=JSON.stringify(query)
- useEffect(()=>{
-  let live=true
-  request<Availability>(JSON.parse(json)).then(res=>{if(live){
-   set(res);fail("");const i=Math.max(0,res.days.findIndex(x=>x.times.length))
-   select(i);turn(Math.floor(i/14))
-  }}).catch(e=>{if(live)fail(issue(e))})
-  return ()=>{live=false}
- },[json,attempt])
- if(error)return <div role="alert"><p className="error">{c(error)}</p><button className="action" onClick={()=>retry(attempt+1)}>{c("retry")}</button></div>
- if(!data)return <p role="status">{b("loading")}</p>
- const {days}=data,first=days.find(x=>x.times.length)?.times[0],active=days[index],slice=days.slice(page*14,page*14+14)
- function show(p:number){turn(p);select(p*14)}
- return <div className="stack full picker">
- <div className="between">
- <button className="icon" disabled={!page} onClick={()=>show(page-1)} aria-label={b("prev")}><ChevronLeft/></button>
- <strong>{c("range",{from:shortDate(midnight(slice[0].date)),to:shortDate(midnight(slice[slice.length-1].date))})}</strong>
- <button className="icon" disabled={page*14+14>=days.length} onClick={()=>show(page+1)} aria-label={b("next")}><ChevronRight/></button>
- </div>
- <div className="dates fortnight">{slice.map((x,i)=>{
- const t=midnight(x.date),n=weekday(t)
- return <button key={x.date} className="btn" aria-label={shortDate(t)} aria-pressed={i+page*14===index} data-empty={!x.times.length} onClick={()=>select(i+page*14)}>
- <span>{n===7?c("sunday"):b("weekday",{n:n+1})}</span><strong>{x.date.slice(-2)}</strong><i/>
- </button>})}</div>
- <p className="hint">{c("zone")}</p>
- {first&&<button className="btn primary full" onClick={()=>pick(first)}><Clock3/>{b("soon")}</button>}
- <div className="stack full" aria-live="polite">
- <h2>{c("pickDay")} · {active.date.split("-").reverse().join("/")}</h2>
- {!active.times.length&&<p className="warning">{first?b("empty"):c("unready")}</p>}
- {[true,false].map(am=>{
- const times=active.times.filter(x=>(clock(x)<"12:00")===am)
- return times.length?<div className="full" key={String(am)}><div className="hours">{am?<Sunrise/>:<Sun/>}{c(am?"morning":"afternoon")}</div>
- <div className="picks">{times.map(t=><button className="btn" key={t} onClick={()=>pick(t)}>{clock(t)}</button>)}</div></div>:null})}
- </div></div>
+export function Times({
+  query,
+  pick,
+}: {
+  query: Extract<Cmd, { action: "slots" | "choices" | "options" }>;
+  pick: (v: number) => void;
+}) {
+  const b = useTranslations("booking"),
+    c = useTranslations("calendar");
+  const [data, set] = useState<Availability>(),
+    [error, fail] = useState(""),
+    [index, select] = useState(0),
+    [page, turn] = useState(0),
+    [attempt, retry] = useState(0);
+  const json = JSON.stringify(query);
+  useEffect(() => {
+    let live = true;
+    request<Availability>(JSON.parse(json))
+      .then((res) => {
+        if (live) {
+          set(res);
+          fail("");
+          const i = Math.max(
+            0,
+            res.days.findIndex((x) => x.times.length),
+          );
+          select(i);
+          turn(Math.floor(i / 14));
+        }
+      })
+      .catch((e) => {
+        if (live) fail(issue(e));
+      });
+    return () => {
+      live = false;
+    };
+  }, [json, attempt]);
+  if (error)
+    return (
+      <div role="alert">
+        <p className="error">{c(error)}</p>
+        <button className="action" onClick={() => retry(attempt + 1)}>
+          {c("retry")}
+        </button>
+      </div>
+    );
+  if (!data) return <p role="status">{b("loading")}</p>;
+  const { days } = data,
+    first = days.find((x) => x.times.length)?.times[0],
+    active = days[index],
+    slice = days.slice(page * 14, page * 14 + 14);
+  function show(p: number) {
+    turn(p);
+    select(p * 14);
+  }
+  return (
+    <div className="stack full picker">
+      <div className="between">
+        <button
+          className="icon"
+          disabled={!page}
+          onClick={() => show(page - 1)}
+          aria-label={b("prev")}
+        >
+          <ChevronLeft />
+        </button>
+        <strong>
+          {c("range", {
+            from: shortDate(midnight(slice[0].date)),
+            to: shortDate(midnight(slice[slice.length - 1].date)),
+          })}
+        </strong>
+        <button
+          className="icon"
+          disabled={page * 14 + 14 >= days.length}
+          onClick={() => show(page + 1)}
+          aria-label={b("next")}
+        >
+          <ChevronRight />
+        </button>
+      </div>
+      <div className="dates fortnight">
+        {slice.map((x, i) => {
+          const t = midnight(x.date),
+            n = weekday(t);
+          return (
+            <button
+              key={x.date}
+              className="btn"
+              
+              aria-pressed={i + page * 14 === index}
+              data-empty={!x.times.length}
+              onClick={() => select(i + page * 14)}
+            >
+              <span>{n === 7 ? c("sunday") : b("weekday", { n: n + 1 })}</span>
+              <strong>{x.date.slice(-2)}<span className="sr-only">/{x.date.slice(5,7)}</span></strong>
+              <i />
+            </button>
+          );
+        })}
+      </div>
+      <p className="hint">{c("zone")}</p>
+      {first && (
+        <button className="btn primary full" onClick={() => pick(first)}>
+          <Clock3 />
+          {b("soon")}
+        </button>
+      )}
+      <div className="stack full" aria-live="polite">
+        <h2>
+          {c("pickDay")} · {active.date.split("-").reverse().join("/")}
+        </h2>
+        {!active.times.length && (
+          <p className="warning">{first ? b("empty") : c("unready")}</p>
+        )}
+        {[true, false].map((am) => {
+          const times = active.times.filter((x) => clock(x) < "12:00" === am);
+          return times.length ? (
+            <div className="full" key={String(am)}>
+              <div className="hours">
+                {am ? <Sunrise /> : <Sun />}
+                {c(am ? "morning" : "afternoon")}
+              </div>
+              <div className="picks">
+                {times.map((t) => (
+                  <button className="btn" key={t} onClick={() => pick(t)}>
+                    {clock(t)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null;
+        })}
+      </div>
+    </div>
+  );
 }
-export function CopyText({value,title}:{value:string;title:string}){
- const t=useTranslations("calendar"),[state,set]=useState("")
- return <div className="full"><button className="action" onClick={async()=>{try{await navigator.clipboard.writeText(value);set("copied")}catch{set("linkFailed")}}}><Copy/>{title}</button>
- {state&&<p role="status">{t(state)}</p>}{state==="linkFailed"&&<textarea className="field" aria-label={title} readOnly onFocus={e=>e.target.select()} value={value}/>}</div>
+export function CopyText({ value, title }: { value: string; title: string }) {
+  const t = useTranslations("calendar"),
+    [state, set] = useState("");
+  return (
+    <div className="full">
+      <button
+        className="action"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(value);
+            set("copied");
+          } catch {
+            set("linkFailed");
+          }
+        }}
+      >
+        <Copy />
+        {title}
+      </button>
+      {state && <p role="status">{t(state)}</p>}
+      {state === "linkFailed" && (
+        <textarea
+          className="field"
+          aria-label={title}
+          readOnly
+          onFocus={(e) => e.target.select()}
+          value={value}
+        />
+      )}
+    </div>
+  );
 }
-function ics(a:Receipt,title:string){
- const utc=(t:number)=>new Date(t).toISOString().replace(/[-:]|\.000/g,"")
- const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VTS//Calendar//VI","BEGIN:VEVENT","UID:"+a.code+"@vts.invalid","DTSTAMP:"+utc(Date.now()),"DTSTART:"+utc(a.start),"DTEND:"+utc(a.end),"SUMMARY:"+title,"STATUS:"+(a.status==="PENDING"?"TENTATIVE":"CONFIRMED"),"END:VEVENT","END:VCALENDAR",""]
- const href=URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"}))
- const el=document.createElement("a");el.href=href;el.download=a.code+".ics";el.click();setTimeout(()=>URL.revokeObjectURL(href),30000)
+function ics(a: Receipt, title: string) {
+  const utc = (t: number) =>
+    new Date(t).toISOString().replace(/[-:]|\.000/g, "");
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//VTS//Calendar//VI",
+    "BEGIN:VEVENT",
+    "UID:" + a.code + "@vts.invalid",
+    "DTSTAMP:" + utc(Date.now()),
+    "DTSTART:" + utc(a.start),
+    "DTEND:" + utc(a.end),
+    "SUMMARY:" + title,
+    "STATUS:" + (a.status === "PENDING" ? "TENTATIVE" : "CONFIRMED"),
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ];
+  const href = URL.createObjectURL(
+    new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }),
+  );
+  const el = document.createElement("a");
+  el.href = href;
+  el.download = a.code + ".ics";
+  el.click();
+  setTimeout(() => URL.revokeObjectURL(href), 30000);
 }
-export function CalendarButton({a}:{a:Receipt}){
- const t=useTranslations()
- return <button className="action" onClick={()=>ics(a,t("brand"))}><CalendarPlus/>{t("booking.ics")}</button>
+export function CalendarButton({ a }: { a: Receipt }) {
+  const t = useTranslations();
+  return (
+    <button className="action" onClick={() => ics(a, t("brand"))}>
+      <CalendarPlus />
+      {t("booking.ics")}
+    </button>
+  );
 }
-export function ReceiptLink({a,token}:{a:Receipt;token:string}){
- const t=useTranslations("booking"),lang=useLocale()
- const path=privatePath(lang,token)
- return <><div className="sample"><strong>{t("keep")}</strong><p>{t("private")}</p><CopyLink path={path}/></div>
- <a className="btn primary" href={path}><LockKeyhole/>{t("manage")}</a><CalendarButton a={a}/></>
+export function ReceiptLink({ a, token }: { a: Receipt; token: string }) {
+  const t = useTranslations("booking"),
+    lang = useLocale();
+  const path = privatePath(lang, token);
+  return (
+    <>
+      <div className="sample">
+        <strong>{t("keep")}</strong>
+        <p>{t("private")}</p>
+        <CopyLink path={path} />
+      </div>
+      <a className="btn primary" href={path}>
+        <LockKeyhole />
+        {t("manage")}
+      </a>
+      <CalendarButton a={a} />
+    </>
+  );
 }
-function CopyLink({path}:{path:string}){
- const t=useTranslations("calendar")
- return <CopyText title={t("copy")} value={window.location.origin+path}/>
+function CopyLink({ path }: { path: string }) {
+  const t = useTranslations("calendar");
+  return <CopyText title={t("copy")} value={window.location.origin + path} />;
 }
-export default function OwnAppointment(){
- const t=useTranslations(),c=useTranslations("calendar"),b=useTranslations("booking")
- const [key,setKey]=useState(""),[a,set]=useState<Receipt>(),[message,msg]=useState(""),[error,fail]=useState(""),[busy,wait]=useState(false),[mode,go]=useState(""),[start,pick]=useState(0)
- useEffect(()=>{
-  const token=location.hash.slice(1)
-  let live=true
-  if(/^[a-f0-9]{64}$/.test(token))request<Receipt>({action:"view",token}).then(x=>{if(live){setKey(token);set(x)}}).catch(e=>{if(live)fail(issue(e))})
-  else Promise.resolve().then(()=>{if(live)fail("invalid")})
-  return ()=>{live=false}
- },[])
- async function run(x:Cmd,ok=""){
-  wait(true);fail("");msg("")
-  try{set(await request<Receipt>(x));go("");pick(0);msg(ok)}
-  catch(e){fail(issue(e))}finally{wait(false)}
- }
- const ref={token:key,revision:a?.revision??0}
- return <main id="main" className="workspace"><Demo/><div className="wrap stage">
- <h1>{t("mine")}</h1>
- <div className="columns"><div className="panel stack">
- {error&&<div role="alert" className="error">{c(error)}</div>}
- {message&&<p className="success" role="status">{c(message)}</p>}
- {!a&&!error&&<p role="status">{b("loading")}</p>}
- {a&&<>
- <div className="between"><span className="status-pill">{c(a.status)}</span><button className="action" disabled={busy} onClick={()=>run({action:"view",token:key})}><RefreshCw/>{c("refresh")}</button></div>
- <h2 className="booked-time">{when(a.start)}</h2>
- <dl className="details"><dt>{b("code")}</dt><dd>{a.code}</dd><dt>{b("need")}</dt><dd>{a.service}</dd><dt>{b("dentist")}</dt><dd>{a.doctor}</dd></dl>
- {a.reason&&<p>{a.reason}</p>}{a.alternative&&<p>{c("suggestion")} · {when(a.alternative)}</p>}
- {mutable(a.status)&&<>
- {mode==="move"?<>
- <button className="action" onClick={()=>{go("");pick(0)}}><ChevronLeft/>{c("keep")}</button>
- {start?<div className="stack sample"><strong>{when(start)}</strong><button className="btn primary" disabled={busy} onClick={()=>run({...ref,action:"move",start},"changeDone")}>{c("confirmTime")}</button><button className="action" onClick={()=>pick(0)}>{c("chooseTime")}</button></div>:<Times query={{action:"options",token:key}} pick={pick}/>}
- </>:mode==="cancel"?<div className="stack sample"><strong>{c("sure")}</strong><div className="actions"><button className="btn" onClick={()=>go("")}>{c("keep")}</button><button className="action cancel" disabled={busy} onClick={()=>run({...ref,action:"cancel"})}>{c("confirm")}</button></div></div>:
- <><div className="actions"><button className="btn primary" onClick={()=>go("move")}>{b("change")}</button>{a.canCancel?<button className="btn" onClick={()=>go("cancel")}>{c("cancel")}</button>:<p>{c("call")}</p>}</div>
- <CalendarButton a={a}/></>}
- </>}
- </>}
- </div>
- {a&&<aside className="panel stack"><h2>{c("optional")}</h2><p>{b("withdraw")}</p>
- {(["reminder","marketing"] as const).map(k=><label key={k} className="tick"><input type="checkbox" checked={a[k]} onChange={()=>{set({...a,[k]:!a[k]});msg("")}}/>{b(k)}</label>)}
- <button className="btn" disabled={busy} onClick={()=>run({action:"consent",...ref,marketing:a.marketing,reminder:a.reminder},"saved")}>{c("save")}</button>
- <p className="hint">{t("pop.mine")}</p></aside>}
- </div></div></main>
+export default function OwnAppointment() {
+  const t = useTranslations(),
+    c = useTranslations("calendar"),
+    b = useTranslations("booking");
+  const [key, setKey] = useState(""),
+    [a, set] = useState<Receipt>(),
+    [message, msg] = useState(""),
+    [error, fail] = useState(""),
+    [busy, wait] = useState(false),
+    [mode, go] = useState(""),
+    [start, pick] = useState(0);
+  useEffect(() => {
+    const token = location.hash.slice(1);
+    let live = true;
+    if (/^[a-f0-9]{64}$/.test(token))
+      request<Receipt>({ action: "view", token })
+        .then((x) => {
+          if (live) {
+            setKey(token);
+            set(x);
+          }
+        })
+        .catch((e) => {
+          if (live) fail(issue(e));
+        });
+    else
+      Promise.resolve().then(() => {
+        if (live) fail("invalid");
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  async function run(x: Cmd, ok = "") {
+    wait(true);
+    fail("");
+    msg("");
+    try {
+      set(await request<Receipt>(x));
+      go("");
+      pick(0);
+      msg(ok);
+    } catch (e) {
+      fail(issue(e));
+    } finally {
+      wait(false);
+    }
+  }
+  const ref = { token: key, revision: a?.revision ?? 0 };
+  return (
+    <main id="main" className="workspace">
+      <Demo />
+      <div className="wrap stage">
+        <h1>{t("mine")}</h1>
+        <div className="columns">
+          <div className="panel stack">
+            {error && (
+              <div role="alert" className="error">
+                {c(error)}
+              </div>
+            )}
+            {message && (
+              <p className="success" role="status">
+                {c(message)}
+              </p>
+            )}
+            {!a && !error && <p role="status">{b("loading")}</p>}
+            {a && (
+              <>
+                <div className="between">
+                  <span className="status-pill">{c(a.status)}</span>
+                  <button
+                    className="action"
+                    disabled={busy}
+                    onClick={() => run({ action: "view", token: key })}
+                  >
+                    <RefreshCw />
+                    {c("refresh")}
+                  </button>
+                </div>
+                <h2 className="booked-time">{when(a.start)}</h2>
+                <dl className="details">
+                  <dt>{b("code")}</dt>
+                  <dd>{a.code}</dd>
+                  <dt>{b("need")}</dt>
+                  <dd>{a.service}</dd>
+                  <dt>{b("dentist")}</dt>
+                  <dd>{a.doctor}</dd>
+                </dl>
+                {a.reason && <p>{a.reason}</p>}
+                {a.alternative && (
+                  <p>
+                    {c("suggestion")} · {when(a.alternative)}
+                  </p>
+                )}
+                {mutable(a.status) && (
+                  <>
+                    {mode === "move" ? (
+                      <>
+                        <button
+                          className="action"
+                          onClick={() => {
+                            go("");
+                            pick(0);
+                          }}
+                        >
+                          <ChevronLeft />
+                          {c("keep")}
+                        </button>
+                        {start ? (
+                          <div className="stack sample">
+                            <strong>{when(start)}</strong>
+                            <button
+                              className="btn primary"
+                              disabled={busy}
+                              onClick={() =>
+                                run(
+                                  { ...ref, action: "move", start },
+                                  "changeDone",
+                                )
+                              }
+                            >
+                              {c("confirmTime")}
+                            </button>
+                            <button className="action" onClick={() => pick(0)}>
+                              {c("chooseTime")}
+                            </button>
+                          </div>
+                        ) : (
+                          <Times
+                            query={{ action: "options", token: key }}
+                            pick={pick}
+                          />
+                        )}
+                      </>
+                    ) : mode === "cancel" ? (
+                      <div className="stack sample">
+                        <strong>{c("sure")}</strong>
+                        <div className="actions">
+                          <button className="btn" onClick={() => go("")}>
+                            {c("keep")}
+                          </button>
+                          <button
+                            className="action cancel"
+                            disabled={busy}
+                            onClick={() => run({ ...ref, action: "cancel" })}
+                          >
+                            {c("confirm")}
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        <div className="actions">
+                          <button
+                            className="btn primary"
+                            onClick={() => go("move")}
+                          >
+                            {b("change")}
+                          </button>
+                          {a.canCancel ? (
+                            <button
+                              className="btn"
+                              onClick={() => go("cancel")}
+                            >
+                              {c("cancel")}
+                            </button>
+                          ) : (
+                            <p>{c("call")}</p>
+                          )}
+                        </div>
+                        <CalendarButton a={a} />
+                      </>
+                    )}
+                  </>
+                )}
+              </>
+            )}
+          </div>
+          {a && (
+            <aside className="panel stack">
+              <h2>{c("optional")}</h2>
+              <p>{b("withdraw")}</p>
+              {(["reminder", "marketing"] as const).map((k) => (
+                <label key={k} className="tick">
+                  <input
+                    type="checkbox"
+                    checked={a[k]}
+                    onChange={() => {
+                      set({ ...a, [k]: !a[k] });
+                      msg("");
+                    }}
+                  />
+                  {b(k)}
+                </label>
+              ))}
+              <button
+                className="btn"
+                disabled={busy}
+                onClick={() =>
+                  run(
+                    {
+                      action: "consent",
+                      ...ref,
+                      marketing: a.marketing,
+                      reminder: a.reminder,
+                    },
+                    "saved",
+                  )
+                }
+              >
+                {c("save")}
+              </button>
+              <p className="hint">{t("pop.mine")}</p>
+            </aside>
+          )}
+        </div>
+      </div>
+    </main>
+  );
 }

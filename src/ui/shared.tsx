@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname,useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import * as Menu from "@radix-ui/react-dropdown-menu";
@@ -45,7 +45,8 @@ export function LanguageChoice({
   change?: (l: Locale) => void;
 }) {
   const t = useTranslations();
-  const path = usePathname(),router=useRouter();
+  const path = usePathname(),
+    router = useRouter();
   function label(l: Locale, compact = false) {
     return (
       <span lang={language[l]} className="flag">
@@ -99,7 +100,13 @@ export function LanguageChoice({
                 <a
                   className="choice"
                   aria-current={selected === l}
-                  onClick={e=>{if(path.endsWith("/lich-hen")&&location.hash){e.preventDefault();router.push("/"+l+path.slice(3)+location.hash)}}} href={"/" + l + path.slice(3)}
+                  onClick={(e) => {
+                    if (path.endsWith("/lich-hen") && location.hash) {
+                      e.preventDefault();
+                      router.push("/" + l + path.slice(3) + location.hash);
+                    }
+                  }}
+                  href={"/" + l + path.slice(3)}
                   hrefLang={language[l]}
                 >
                   {label(l)}

@@ -1,0 +1,167 @@
+import {test,expect,type Page,type APIRequestContext} from "@playwright/test"
+import AxeBuilder from "@axe-core/playwright"
+import {loginSample} from "./fixture"
+import {mkdir} from "node:fs/promises"
+import {dateKey,day,midnight,unit,type Availability} from "../../src/booking/rules"
+import {catalog} from "../../src/booking/calendar"
+import {calendarDb} from "../../src/auth/db"
+import {randomUUID,randomInt} from "node:crypto"
+import type {Desk} from "../../src/booking/desk"
+const baseURL="http://127.0.0.1:3107"
+async function post(req:APIRequestContext,data:unknown){
+ const {csrf}=await (await req.get("/api/quan-tri")).json()
+ return req.post("/api/lich",{data,headers:{origin:baseURL,"x-vts-csrf":csrf}})
+}
+async function check(page:Page,label:string,widths=[360,768,1280]){
+ const old=page.viewportSize()!
+ for(const width of widths){
+  await page.setViewportSize({width,height:880})
+  await page.evaluate(async()=>{await document.fonts.ready})
+  const problems=await page.evaluate(()=>Array.from(document.querySelectorAll("button,a,input:not([type=radio],[type=checkbox],[tabindex='-1']),select,.tick,.needs-choice label")).filter(e=>{
+    const r=e.getBoundingClientRect()
+    return r.width>0&&r.height>0&&(r.width<43.9||r.height<43.9)
+  }).map(x=>x.tagName+"."+x.className))
+  expect(problems,label+" "+width).toEqual([])
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+" "+width).toBe(true)
+  if(process.env.VTS_CAPTURE_GD4==="yes"&&[360,768,1280].includes(width)){
+   await mkdir("docs/gd4",{recursive:true})
+   await page.evaluate(()=>window.scrollTo(0,0))
+   const height=await page.evaluate(()=>document.documentElement.scrollHeight)
+   if(width===360&&!await page.getByRole("dialog").count())await page.setViewportSize({width,height})
+   await page.screenshot({path:"docs/gd4/"+label+"-"+width+".png",fullPage:true,animations:"disabled"})
+  }
+ }
+ await page.setViewportSize(old)
+ const {violations}=await new AxeBuilder({page}).analyze()
+ expect(violations.filter(v=>["serious","critical"].includes(v.impact??"")).map(v=>[v.id,v.nodes.map(n=>n.target)]),label).toEqual([])
+}
+const button=(page:Page,name:string)=>page.getByRole("button",{name,exact:true})
+test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, khách đổi, tiếp nhận, hoàn tất và nhắc tái khám",async({page,browser})=>{
+ test.setTimeout(140000)
+ const errors:string[]=[]
+ page.on("pageerror",e=>errors.push(e.name))
+ await page.setViewportSize({width:360,height:840})
+ await page.goto("/vi/dat-lich")
+ await page.getByText("Tôi chưa rõ, cần khám",{exact:true}).click()
+ await button(page,"Chọn giờ").click()
+ await expect(page.locator(".fortnight button")).toHaveCount(14)
+ await check(page,"chon-gio",[320,360,390,640,768,960,1280])
+ await button(page,"Giờ trống sớm nhất").click()
+ await button(page,"Điền dữ liệu mẫu").click()
+ await button(page,"Xem lại").click()
+ await expect(page.locator(":checked")).toHaveCount(0)
+ await page.locator("#processing").check()
+ await page.locator("#reminder").check()
+ await button(page,"Gửi yêu cầu").click()
+ const result=page.locator("h2.code")
+ await expect(result).toBeVisible()
+ const code=(await result.innerText()).trim()
+ expect(code).toMatch(/^VTS-[A-F0-9]{10}$/)
+ await check(page,"giu-cho")
+ const dl=page.waitForEvent("download")
+ await button(page,"Thêm vào lịch (.ics)").click()
+ expect((await dl).suggestedFilename()).toBe(code+".ics")
+ const staff=await browser.newContext({baseURL,viewport:{width:360,height:840}})
+ try{
+ await loginSample(staff.request)
+ const admin=await staff.newPage()
+ admin.on("response",async res=>{if(res.url().endsWith("/api/lich")&&!res.ok())console.warn("Lỗi API lịch",res.status(),(await res.json()).error)})
+ admin.on("pageerror",e=>errors.push(e.name))
+ await admin.goto("/quan-tri")
+ const row=admin.locator('.appointment[data-code="'+code+'"]')
+ await expect(row.first()).toBeVisible()
+ await check(admin,"hom-nay")
+ await row.getByRole("button",{name:"Xác nhận",exact:true}).first().click()
+ await expect(admin.getByText("Đã cập nhật",{exact:true})).toBeVisible()
+ await expect(row.first()).toContainText("Đã xác nhận")
+ await page.getByRole("link",{name:"Xem, đổi hoặc hủy lịch"}).click()
+ await expect(page.locator(".status-pill")).toHaveText("Đã xác nhận")
+ await check(page,"lich-rieng")
+ const old=await page.locator(".booked-time").innerText()
+ await page.getByRole("checkbox").first().uncheck()
+ await button(page,"Lưu lựa chọn").click()
+ await expect(page.getByText("Đã lưu lựa chọn")).toBeVisible()
+ await button(page,"Đổi giờ").click()
+ await button(page,"Giờ trống sớm nhất").click()
+ await button(page,"Xác nhận đổi giờ").click()
+ await expect(page.locator(".booked-time")).not.toHaveText(old)
+ await expect(page.getByText(code,{exact:true})).toBeVisible()
+ await expect(page.getByRole("checkbox").first()).not.toBeChecked()
+ const latest=await page.locator(".booked-time").innerText()
+ await button(admin,"Cập nhật").click()
+ await expect(row.first()).toContainText(latest)
+ const clickRow=async()=>{await row.first().locator(".jump").click();await expect(admin.getByRole("dialog").getByText(/Khách Mẫu/)).toBeVisible()}
+ const perform=async(name:string)=>{
+ await button(admin,name).click()
+ await expect(admin.getByRole("dialog")).toHaveCount(0)
+ }
+ await clickRow()
+ await check(admin,"xu-ly")
+ await perform("Đã báo khách")
+ const [d,m,y]=latest.split(" · ")[1].split("/")
+ await button(admin,"Lịch hẹn").click()
+ await admin.getByLabel("Ngày bắt đầu").fill([y,m,d].join("-"))
+ await expect(row.first()).toBeVisible()
+ await clickRow()
+ await perform("Tiếp nhận")
+ await expect(row.first()).toContainText("Đã đến")
+ await clickRow()
+ await perform("Hoàn tất khám")
+ await expect(row.first()).toContainText("Đã khám xong")
+ await clickRow()
+ const due=dateKey(Date.now()+180*day)
+ await admin.getByLabel("Nhắc tái khám").fill(due)
+ await perform("Lưu ngày nhắc")
+ await expect(row.first()).toContainText("Nhắc tái khám")
+ await button(admin,"7 ngày").click()
+ await expect(admin.locator(".agenda-day")).toHaveCount(7)
+ await check(admin,"lich-tuan")
+ await button(page,"Cập nhật").click()
+ await expect(page.locator(".status-pill")).toHaveText("Đã khám xong")
+ const saved=await calendarDb().appointment.findUniqueOrThrow({where:{code},include:{consents:true,appointment_events:true}})
+ expect(+(saved.recall_due_utc!)).toBe(midnight(due))
+ expect(saved.appointment_events.map(x=>x.event_type)).toEqual(expect.arrayContaining(["PENDING","CONFIRMED","MOVED","ARRIVED","NOTIFIED","COMPLETED","RECALL"]))
+ expect(saved.consents).toHaveLength(5)
+ await expect.poll(()=>calendarDb().delivery.count({where:{appointment_id:saved.id,delivered_utc:{not:null}}}),{timeout:15000}).toBeGreaterThanOrEqual(4)
+ expect(errors).toEqual([])
+ }finally{await staff.close()}
+})
+test("BR-05, BR-07, BR-09 • kiểm quyền, ca phụ bị khóa, cấp lại, tranh chấp xử lý",async({request,browser})=>{
+ const services=await catalog()
+ const owner=await browser.newContext({baseURL}),assistant=await browser.newContext({baseURL})
+ try{
+ await loginSample(owner.request,"OWNER")
+ await loginSample(assistant.request)
+ const service=services[2].id
+ const {days}=await (await post(request,{action:"slots",service})).json() as Availability
+ const start=days.at(-8)!.times[0]??days.flatMap(d=>d.times).at(-20)!
+ const input={action:"create",service,key:randomUUID(),start,person:{name:"Khách Mẫu",mobile:"000"+randomInt(1000000,9999999),email:"",note:"",relative:false,child:false,guardian:"",relation:""},locale:"vi",consent:{processing:true,marketing:false,reminder:false},website:""}
+ const result=await post(request,input)
+ expect(result.status()).toBe(200)
+ const {receipt,token}=await result.json()
+ const date=dateKey(start)
+ const desk=async()=>await (await post(owner.request,{action:"desk",date})).json() as Desk
+ const row=(await desk()).items.find(x=>x.code===receipt.code)!
+ const id=row.id
+ const helper=row.staff.find(x=>x!==row.doctor)
+ expect(helper).toBeTruthy()
+ const lock={action:"lock",staff:helper,start,end:start+unit}
+ expect((await post(request,{action:"detail",id})).status()).toBe(403)
+ expect((await post(request,{action:"view",token,id})).status()).toBe(400)
+ expect((await post(request,{action:"view",code:receipt.code})).status()).toBe(400)
+ expect((await post(assistant.request,lock)).status()).toBe(403)
+ expect((await post(owner.request,lock)).status()).toBe(200)
+ const affected=(await desk()).items.find(x=>x.id===id)!
+ expect(affected.affected).toBe(true)
+ expect(affected.status).toBe("PENDING")
+ const reissue=await post(assistant.request,{action:"reissue",id,verified:true,revision:1})
+ expect(reissue.status()).toBe(200)
+ expect((await post(request,{action:"view",token})).status()).toBe(403)
+ const newer=await reissue.json()
+ expect((await post(request,{action:"view",token:newer.token})).status()).toBe(200)
+ const conclude=(to:string,req:APIRequestContext)=>post(req,{action:"transition",id,revision:2,to,reason:"Kiểm thử"})
+ const res=await Promise.all([conclude("CONFIRMED",assistant.request),conclude("EXPIRED",owner.request)])
+ expect(res.map(x=>x.status()).sort()).toEqual([200,409])
+ if(res[0].ok())expect((await post(request,{action:"cancel",revision:3,token:newer.token})).status()).toBe(200)
+ }finally{await owner.close();await assistant.close()}
+})
