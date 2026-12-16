@@ -2,10 +2,14 @@ import { demoClient } from "./local";
 import assert from "node:assert/strict";
 const db = demoClient();
 try {
-  const demo = await db.service.findMany({
+  const samples = await db.service.findMany({
     where: { sample: true },
     include: { service_staff: true },
   });
+  const demo=samples.filter(s=>s.service_group!=="LAB")
+  const lab=samples.filter(s=>s.service_group==="LAB")
+  assert.equal(lab.length,3)
+  assert(lab.every(s=>s.slug.startsWith("lab-") && s.service_staff.length===2))
   assert.equal(demo.length, 15);
   assert(
     demo.every(

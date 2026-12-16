@@ -78,3 +78,23 @@ for (const [name, user, password] of [
 console.log(
   "Đã cấp quyền xác thực tách biệt cho vts_demo và vts_checks. Nhật ký chỉ đọc và thêm.",
 );
+for (const [schema,user,key] of [
+ ["vts_demo","vts_booking","BOOKING_PASSWORD"],
+ ["vts_checks","vts_check_booking","CHECK_BOOKING_PASSWORD"],
+]){
+ const acc="'"+user+"'@'%'";
+ const grants=[
+ ["SELECT","staff","services","service_staff"],
+ ["SELECT, UPDATE (active)","chairs"],
+ ["SELECT, INSERT, UPDATE (retired)","working_hours"],
+ ["SELECT, INSERT","time_off","contacts","consents","booking_requests","audit_logs","appointment_events"],
+ ["SELECT, INSERT, DELETE","appointment_slots"],
+ ["SELECT, INSERT, UPDATE (revoked_utc, expires_utc)","appointment_links"],
+ ["SELECT, INSERT, UPDATE (attempts, delivered_utc)","deliveries"],
+ ["SELECT, INSERT, UPDATE (info_enc, owner)","push_devices"],
+ ["SELECT, UPDATE (value,actor_id,updated_utc)","settings"],
+ ["SELECT, INSERT, UPDATE (start_utc,end_utc,blocked_until_utc,lead_staff_id,status,revision,needs_notice,recall_due_utc)","appointments"]
+ ];
+ runSql("CREATE USER IF NOT EXISTS "+acc+" IDENTIFIED BY '"+getKey(key)+"';\n"+grants.map(([priv,...tables])=>tables.map(table=>"GRANT "+priv+" ON "+schema+"."+table+" TO "+acc+";").join("\n")).join("\n"))
+}
+if(!env.VTS_SMTP_PORT)appendFileSync(".env","\nVTS_SMTP_HOST=127.0.0.1\nVTS_SMTP_PORT=3109\nVTS_TEAM=owner@example.invalid,assistant@example.invalid\n")

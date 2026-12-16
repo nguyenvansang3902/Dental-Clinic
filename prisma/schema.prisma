@@ -168,6 +168,7 @@ model WorkingHours {
   id          String  @id @default(uuid()) @db.Char(36)
   staff_id    String? @db.Char(36)
   staff       Staff?  @relation(fields: [staff_id], references: [id], onDelete: Restrict)
+  retired     Boolean @default(false)
   weekday     Int
   from_minute Int
   to_minute   Int
@@ -222,6 +223,8 @@ model Appointment {
   snapshot             Json
   patient_guardian_enc Bytes?
   symptoms_enc         Bytes?
+  revision             Int                @default(1)
+  needs_notice         Boolean            @default(false)
   recall_due_utc       DateTime?
   created_utc          DateTime           @default(now())
   appointment_slots    AppointmentSlot[]
@@ -490,4 +493,24 @@ model AuditLog {
 
   @@index([created_utc])
   @@map("audit_logs")
+}
+
+model Delivery {
+  id             String    @id @default(uuid()) @db.Char(36)
+  appointment_id String    @db.Char(36)
+  kind           String
+  created_utc    DateTime  @default(now())
+  delivered_utc  DateTime?
+  attempts       Int       @default(0)
+
+  @@index([delivered_utc, created_utc])
+  @@map("deliveries")
+}
+
+model PushDevice {
+  id       String @id @db.Char(64)
+  owner    String @db.Char(36)
+  info_enc Bytes
+
+  @@map("push_devices")
 }

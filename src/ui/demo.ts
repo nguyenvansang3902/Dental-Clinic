@@ -19,7 +19,7 @@ export const sampleSlots = [
   ["15:00"],
 ];
 export const contact = z
-  .object({
+  .strictObject({
     name: z.string().trim().min(1).max(90),
     mobile: z
       .string()
@@ -34,6 +34,7 @@ export const contact = z
     relation: z.string().max(60),
   })
   .superRefine((x, ctx) => {
+    if (x.child && !x.relative) ctx.addIssue({code:"custom",message:"relative",path:["relative"]});
     if (x.relative && x.child)
       for (const k of ["guardian", "relation"] as const)
         if (!x[k].trim())

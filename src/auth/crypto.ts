@@ -38,23 +38,23 @@ export function matches(a: string, b: string) {
     r = Buffer.from(b);
   return l.length === r.length && timingSafeEqual(l, r);
 }
-export function seal(owner: string, value: string) {
+export function seal(owner: string, value: string, purpose="totp") {
   const nonce = randomBytes(12),
     cipher = createCipheriv("aes-256-gcm", key("enc"), nonce);
-  cipher.setAAD(Buffer.from("vts:totp:1:" + owner));
+  cipher.setAAD(Buffer.from("vts:"+purpose+":1:" + owner));
   const data = Buffer.concat([cipher.update(value, "utf8"), cipher.final()]);
   return new Uint8Array(
     Buffer.concat([Buffer.from([1]), nonce, cipher.getAuthTag(), data]),
   );
 }
-export function open(owner: string, value: Uint8Array) {
+export function open(owner: string, value: Uint8Array, purpose="totp") {
   if (value[0] !== 1) throw Error("Unknown key version");
   const decipher = createDecipheriv(
     "aes-256-gcm",
     key("enc"),
     value.subarray(1, 13),
   );
-  decipher.setAAD(Buffer.from("vts:totp:1:" + owner));
+  decipher.setAAD(Buffer.from("vts:"+purpose+":1:" + owner));
   decipher.setAuthTag(value.subarray(13, 29));
   return Buffer.concat([
     decipher.update(value.subarray(29)),

@@ -424,7 +424,7 @@ export async function dashboard(raw: string, view: View) {
     const logs =
       view === "audit"
         ? await tx.auditLog.findMany({
-            where: { resource_type: "identity" },
+            where: { resource_type: {in:["identity","calendar"]} },
             take: 80,
             orderBy: [{ created_utc: "desc" }, { id: "desc" }],
             select: {
@@ -480,3 +480,12 @@ export type Dashboard = Extract<
   Awaited<ReturnType<typeof dashboard>>,
   { denied: false }
 >;
+export function staffForCalendar(raw:string,settings=false){
+ return atomic(async tx=>{
+  const auth=await current(tx,raw)
+  if(!auth)return null
+  const {id,role}=auth.user
+  if(!permits(role,settings?"schedule":"appointments")){await record(tx,id,"DENIED");return null}
+  return {id,role}
+ })
+}
