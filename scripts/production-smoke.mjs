@@ -90,6 +90,11 @@ try {
   );
   assert(!html.includes("VTS-M01") && !html.includes("Ưu tiên xác nhận"));
   assert.equal(admin.status, 404);
+  const blocked = await page.request.post(base + "/api/lich", {
+    data: { action: "desk" },
+  });
+  assert.equal(blocked.status(), 404);
+  console.log("API lịch local HTTP", blocked.status());
   console.log("Đạt • CSP, trang chủ, đặt lịch mẫu, chặn Admin ở bản build");
 } finally {
   await browser?.close();

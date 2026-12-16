@@ -65,7 +65,7 @@ export async function issue(tx: Tx, a: Appointment) {
       id,
       token_hash: hashLink(key),
       appointment_id: a.id,
-      expires_utc: new Date(+a.start_utc + 7 * day),
+      expires_utc: new Date(Math.max(+a.start_utc, Date.now()) + 7 * day),
     },
   });
   return key;

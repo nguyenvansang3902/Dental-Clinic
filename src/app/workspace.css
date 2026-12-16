@@ -300,9 +300,16 @@ input[type="checkbox"] {
 .picker .between {
   gap: 6px;
 }
-@container (min-width:294px) and (max-width:349px){
- .fortnight{width:calc(100% + 26px);max-width:none;margin-inline:-13px;gap:5px 2px}
- .fortnight .btn{border-radius:9px}
+@container (min-width:294px) and (max-width:349px) {
+  .fortnight {
+    width: calc(100% + 26px);
+    max-width: none;
+    margin-inline: -13px;
+    gap: 5px 2px;
+  }
+  .fortnight .btn {
+    border-radius: 9px;
+  }
 }
 @container (max-width:293px) {
   .fortnight {
@@ -354,4 +361,8 @@ button:disabled {
   opacity: 0.65;
   transform: none;
 }
-.panel h2.code{font-size:clamp(1.22rem,6.8vw,1.9rem);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.panel h2.code {
+  font-size: clamp(1.22rem, 6.8vw, 1.9rem);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}

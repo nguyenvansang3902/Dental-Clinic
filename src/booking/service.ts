@@ -1,6 +1,6 @@
 import { calendarDb, type Tx } from "../auth/db";
 import { digest } from "../auth/crypto";
-import { configuration, planner, type Config } from "./calendar";
+import { configuration, impacted, planner, type Config } from "./calendar";
 import { configure, desk, detail, expire } from "./desk";
 import {
   audit,
@@ -117,6 +117,13 @@ async function operate(tx: Tx, c: Config, x: Cmd, now: number, actor?: Actor) {
     const to = x.action === "cancel" ? "CANCELLED_BY_PATIENT" : x.to;
     if (!canChange(status, to, !guest, +a.start_utc, now))
       reject(guest && mutable(status) ? "call" : "stale");
+    if (to === "CONFIRMED") {
+      const appointment_slots = await tx.appointmentSlot.findMany({
+        where: { appointment_id: id },
+        select: { staff_id: true, chair_id: true },
+      });
+      if (impacted({ ...a, appointment_slots }, c)) reject("blocked");
+    }
     const reason = x.action === "transition" ? x.reason : undefined;
     if (["REJECTED", "CANCELLED_BY_CLINIC", "EXPIRED"].includes(to) && !reason)
       reject("reason");

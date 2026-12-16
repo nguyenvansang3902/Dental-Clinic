@@ -23,6 +23,28 @@ const fault = (name: string) => (e: unknown) =>
   e instanceof Problem && e.message === name;
 const fake = () => "000" + randomInt(1000000, 9999999);
 async function run() {
+  const grants = (
+    await db.$queryRaw<Record<string, string>[]>`SHOW GRANTS`
+  ).map((r) => Object.values(r)[0].replaceAll(String.fromCharCode(96), ""));
+  assert(
+    grants.every(
+      (x) =>
+        /^GRANT USAGE/.test(x) ||
+        (!/ALL PRIVILEGES|GRANT OPTION|\.users |\.sessions |\.messages |\.\*/.test(
+          x,
+        ) &&
+          (!x.includes("DELETE") || x.includes(".appointment_slots "))),
+    ),
+  );
+  assert(
+    grants.some(
+      (x) =>
+        x.includes("INSERT") &&
+        x.includes(".audit_logs ") &&
+        !/UPDATE|DELETE/.test(x),
+    ),
+  );
+  console.log("Quyền lịch tách riêng. Chỉ được nhả ô trên appointment_slots.");
   const [one, , double] = await catalog();
   const doc = one.doctors[0].id;
   const times = async (service: string, doctor = doc) =>
@@ -142,19 +164,17 @@ async function run() {
   });
   const number = fake();
   const batch = await Promise.allSettled(
-    starts
-      .slice(2, 5)
-      .map((start, i) =>
-        create({
-          ...base,
-          key: randomUUID(),
-          person: {
-            ...base.person,
-            mobile: i ? number : "+84" + number.slice(1),
-          },
-          start,
-        }),
-      ),
+    starts.slice(2, 5).map((start, i) =>
+      create({
+        ...base,
+        key: randomUUID(),
+        person: {
+          ...base.person,
+          mobile: i ? number : "+84" + number.slice(1),
+        },
+        start,
+      }),
+    ),
   );
   assert.equal(batch.filter((x) => x.status === "fulfilled").length, 2);
   assert(
@@ -167,6 +187,46 @@ async function run() {
   ])
     await query({ action: "cancel", token: r.token, revision: 1 });
   assert((await times(one.id, helper)).includes(start));
+  const pending = await create({
+    ...base,
+    key: randomUUID(),
+    start: starts[6],
+  });
+  const hold = await db.appointment.findUniqueOrThrow({
+    where: { code: pending.receipt.code },
+  });
+  const { expire } = await import("../src/booking/desk");
+  // Simulate time in a rolled-back transaction under vts_checks.
+  await assert.rejects(
+    db.$transaction(async (tx) => {
+      await expire(tx, +hold.warn_at_utc + 1);
+      assert.equal(
+        (await tx.appointment.findUniqueOrThrow({ where: { id: hold.id } }))
+          .status,
+        "PENDING",
+      );
+      assert.equal(
+        await tx.appointmentSlot.count({ where: { appointment_id: hold.id } }),
+        8,
+      );
+      await expire(tx, +hold.start_utc + 1);
+      assert.equal(
+        (await tx.appointment.findUniqueOrThrow({ where: { id: hold.id } }))
+          .status,
+        "EXPIRED",
+      );
+      assert.equal(
+        await tx.appointmentSlot.count({ where: { appointment_id: hold.id } }),
+        0,
+      );
+      throw new Error("rollback_clock");
+    }),
+    /rollback_clock/,
+  );
+  await query({ action: "cancel", token: pending.token, revision: 1 });
+  console.log(
+    "BR-05 • quá cảnh báo vẫn giữ chỗ, quá giờ hẹn mới hết hạn và nhả ô",
+  );
   console.log(
     "BR-06 / 07 / 08 • 2 lịch chờ, liên kết sai hoặc hết hạn bị chặn, gửi lại chỉ một mã, đổi trùng giữ nguyên, hủy nhả ô",
   );

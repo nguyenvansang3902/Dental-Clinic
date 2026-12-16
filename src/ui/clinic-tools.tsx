@@ -267,7 +267,7 @@ export function Process({
             </button>
           )}
           <div className="actions">
-            {pending && (
+            {pending && !x.affected && (
               <button
                 className="btn primary"
                 disabled={busy}

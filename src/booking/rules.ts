@@ -111,7 +111,6 @@ const uuid = z.uuid(),
 const choose = {
   service: uuid,
   doctor: uuid.optional(),
-  chair: uuid.optional(),
 };
 const book = {
   ...choose,

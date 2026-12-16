@@ -7,7 +7,6 @@ import {
   ChevronRight,
   ChevronLeft,
   CircleCheck,
-  Clock3,
   RefreshCw,
   X,
   CalendarDays,
@@ -16,6 +15,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslations } from "next-intl";
 import type { Desk, Item } from "@/booking/desk";
 import {
+  weekday,
   dateKey,
   day,
   midnight,
@@ -82,6 +82,19 @@ export default function Clinic({
         osc.start();
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
         osc.stop(ctx.currentTime + 0.4);
+        if (
+          !pushKey &&
+          "Notification" in window &&
+          Notification.permission === "granted" &&
+          "serviceWorker" in navigator
+        ) {
+          void navigator.serviceWorker
+            .getRegistration()
+            .then((r) =>
+              r?.showNotification(c("team"), { tag: "vts-calendar" }),
+            )
+            .catch(() => {});
+        }
       }
       last.current = d.now;
       set(d);
@@ -92,11 +105,11 @@ export default function Clinic({
         open("");
       }
     }
-  }, [date]);
+  }, [date, c, pushKey]);
   useEffect(() => {
     const ready = setTimeout(load, 0),
       timer = setInterval(() => {
-        if (!document.hidden && !panel) void load();
+        if ((!document.hidden || audio.current) && !panel) void load();
       }, 20000);
     return () => {
       clearTimeout(ready);
@@ -109,13 +122,17 @@ export default function Clinic({
       await ctx.resume();
       hear("sound");
       if (
-        !pushKey ||
+        !("Notification" in window) ||
         !("serviceWorker" in navigator) ||
         (await Notification.requestPermission()) !== "granted"
       )
         return;
       const reg = await navigator.serviceWorker.register("/lich-sw.js");
       await navigator.serviceWorker.ready;
+      if (!pushKey) {
+        hear("localEnabled");
+        return;
+      }
       const sub = await reg.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: pushKey,
@@ -480,6 +497,7 @@ export default function Clinic({
                     <section
                       key={date}
                       className="agenda-day"
+                      data-today={date === today}
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={(e) => {
                         e.preventDefault();
@@ -489,7 +507,7 @@ export default function Clinic({
                       }}
                     >
                       <h3>
-                        <Clock3 />
+                        {a.raw("days")[weekday(midnight(date)) - 1]} ·{" "}
                         {shortDate(midnight(date))}
                       </h3>
                       {list.length ? (

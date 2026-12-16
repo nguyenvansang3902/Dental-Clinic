@@ -328,3 +328,15 @@
     gap: 4px;
   }
 }
+.agenda-day[data-today="true"] {
+  border-color: var(--color-deep);
+}
+.agenda-day[data-today="true"] h3 {
+  color: var(--color-deep);
+}
+.agenda.week .agenda-day h3 {
+  font-size: 1rem;
+}
+.agenda.week .agenda-day {
+  border-radius: 0 0 12px 12px;
+}

@@ -143,5 +143,6 @@
   "newTime": "Chọn giờ trên ngày đã kéo đến",
   "draft": "Tin nhắn dùng tiếng Việt kèm thông báo chờ duyệt bản dịch.",
   "slots": "Giờ trống",
-  "unknown": "Chưa có liên kết còn hạn."
+  "unknown": "Chưa có liên kết còn hạn.",
+  "localEnabled": "Thông báo khi mở trang"
 }

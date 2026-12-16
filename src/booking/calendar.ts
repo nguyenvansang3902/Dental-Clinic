@@ -62,7 +62,10 @@ export async function configuration(tx: Tx) {
     }));
   const blocks = await tx.timeOff.findMany();
   const chairs = await tx.chair.findMany({
-    where: { code: { startsWith: "G" } },
+    where:
+      process.env.VTS_ENV === "local"
+        ? { code: { startsWith: "G" } }
+        : undefined,
     orderBy: { code: "asc" },
   });
   return { p, shifts, open, blocks, chairs };

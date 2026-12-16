@@ -54,6 +54,6 @@ compose(
     'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root',
   ],
   `CREATE USER IF NOT EXISTS 'vts_app'@'%' IDENTIFIED BY '${pass}';
-GRANT SELECT ON vts_demo.* TO 'vts_app'@'%';`,
+GRANT USAGE ON *.* TO 'vts_app'@'%';`,
 );
 console.log("MySQL 8.4 • 127.0.0.1:33169 • vts_demo • sẵn sàng");

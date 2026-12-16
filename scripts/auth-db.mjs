@@ -137,3 +137,16 @@ if (!env.VTS_SMTP_PORT)
     ".env",
     "\nVTS_SMTP_HOST=127.0.0.1\nVTS_SMTP_PORT=3109\nVTS_TEAM=owner@example.invalid,assistant@example.invalid\n",
   );
+// Replace the old demo-wide reader grant with the tables used by db:verify.
+runSql(`
+SET @allowed=(SELECT COUNT(*) FROM information_schema.schema_privileges WHERE grantee=CONCAT(CHAR(39),'vts_app',CHAR(39),'@',CHAR(39),'%',CHAR(39)) AND table_schema='vts_demo' AND privilege_type='SELECT');
+SET @stmt=IF(@allowed>0,"REVOKE SELECT ON vts_demo.* FROM 'vts_app'@'%'","SELECT 1");
+PREPARE read_scope FROM @stmt;
+EXECUTE read_scope;
+DEALLOCATE PREPARE read_scope;
+GRANT SELECT ON vts_demo.services TO 'vts_app'@'%';
+GRANT SELECT ON vts_demo.service_staff TO 'vts_app'@'%';
+GRANT SELECT ON vts_demo.staff TO 'vts_app'@'%';
+GRANT SELECT ON vts_demo.chairs TO 'vts_app'@'%';
+GRANT SELECT (id) ON vts_demo.appointment_slots TO 'vts_app'@'%';
+`);

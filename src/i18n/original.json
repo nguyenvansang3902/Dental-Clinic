@@ -252,6 +252,7 @@
     "again": "Thử lại",
     "thisWeek": "Tuần đầu",
     "range": "Từ {from} đến {to}",
-    "month": "Tháng {m} · {y}"
+    "month": "Tháng {m} · {y}",
+    "blocked": "Khung giờ vừa bị khóa. Hãy liên hệ khách để chọn giờ khác."
   }
 }

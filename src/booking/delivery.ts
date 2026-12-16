@@ -1,5 +1,5 @@
 import { createTransport } from "nodemailer";
-import { calendarDb, origin } from "../auth/db";
+import { db as identity, calendarDb, origin } from "../auth/db";
 import { activeKey, linkFor, person, reveal } from "./records";
 import { notice } from "./message";
 import type { PushSubscription } from "web-push";
@@ -26,7 +26,13 @@ async function notifyDevices() {
   )
     return;
   const push = await import("web-push");
-  const devices = await calendarDb().pushDevice.findMany();
+  const active = await identity().user.findMany({
+    where: { active: true, totp_enc: { not: null } },
+    select: { id: true },
+  });
+  const devices = await calendarDb().pushDevice.findMany({
+    where: { owner: { in: active.map((x) => x.id) } },
+  });
   await Promise.allSettled(
     devices.map((d) =>
       push.sendNotification(

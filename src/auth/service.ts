@@ -235,7 +235,7 @@ async function second(
   return { session, device: browser, data: { codes } };
 }
 
-async function current(tx: Tx, raw: string) {
+async function current(tx: Tx, raw: string, touch = true) {
   if (!raw) return null;
   const token_hash = digest("session", raw);
   const ref = await tx.session.findUnique({
@@ -256,10 +256,11 @@ async function current(tx: Tx, raw: string) {
     },
   });
   if (!session || !user.active || !user.totp_enc) return null;
-  await tx.session.update({
-    where: { id: session.id },
-    data: { last_utc: now },
-  });
+  if (touch)
+    await tx.session.update({
+      where: { id: session.id },
+      data: { last_utc: now },
+    });
   return { user, session };
 }
 async function manage(
@@ -480,9 +481,9 @@ export type Dashboard = Extract<
   Awaited<ReturnType<typeof dashboard>>,
   { denied: false }
 >;
-export function staffForCalendar(raw: string, settings = false) {
+export function staffForCalendar(raw: string, settings = false, touch = true) {
   return atomic(async (tx) => {
-    const auth = await current(tx, raw);
+    const auth = await current(tx, raw, touch);
     if (!auth) return null;
     const { id, role } = auth.user;
     if (!permits(role, settings ? "schedule" : "appointments")) {

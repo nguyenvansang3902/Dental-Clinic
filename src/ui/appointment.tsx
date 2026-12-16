@@ -53,7 +53,7 @@ export function Times({
             res.days.findIndex((x) => x.times.length),
           );
           select(i);
-          turn(Math.floor(i / 14));
+          turn(Math.floor(i / 7));
         }
       })
       .catch((e) => {
@@ -76,10 +76,10 @@ export function Times({
   const { days } = data,
     first = days.find((x) => x.times.length)?.times[0],
     active = days[index],
-    slice = days.slice(page * 14, page * 14 + 14);
+    slice = days.slice(page * 7, page * 7 + 14);
   function show(p: number) {
     turn(p);
-    select(p * 14);
+    select(p * 7);
   }
   return (
     <div className="stack full picker">
@@ -100,7 +100,7 @@ export function Times({
         </strong>
         <button
           className="icon"
-          disabled={page * 14 + 14 >= days.length}
+          disabled={page * 7 + 14 >= days.length}
           onClick={() => show(page + 1)}
           aria-label={b("next")}
         >
@@ -115,13 +115,16 @@ export function Times({
             <button
               key={x.date}
               className="btn"
-              
-              aria-pressed={i + page * 14 === index}
+
+              aria-pressed={i + page * 7 === index}
               data-empty={!x.times.length}
-              onClick={() => select(i + page * 14)}
+              onClick={() => select(i + page * 7)}
             >
               <span>{n === 7 ? c("sunday") : b("weekday", { n: n + 1 })}</span>
-              <strong>{x.date.slice(-2)}<span className="sr-only">/{x.date.slice(5,7)}</span></strong>
+              <strong>
+                {x.date.slice(-2)}
+                <span className="sr-only">/{x.date.slice(5, 7)}</span>
+              </strong>
               <i />
             </button>
           );

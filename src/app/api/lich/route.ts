@@ -66,7 +66,11 @@ export async function POST(req: NextRequest) {
   try {
     const actor = isGuest(x.action)
       ? undefined
-      : await staffForCalendar(read(req, "session"), ownerOnly(x.action));
+      : await staffForCalendar(
+          read(req, "session"),
+          ownerOnly(x.action),
+          x.action !== "desk",
+        );
     if (actor === null) return error("denied", 403);
     const result = await booking(x, actor);
     if (
