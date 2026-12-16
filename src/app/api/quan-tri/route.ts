@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authEnabled, origin } from "@/auth/db";
+import { origin } from "@/auth/db";
 import { commands, life, challenge, type ErrorName } from "@/auth/policy";
-import { csrf, matches, token } from "@/auth/crypto";
+import { matches, token } from "@/auth/crypto";
 import { execute } from "@/auth/service";
+import {read,write,valid,bound,body} from "@/auth/http"
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const cache = {
@@ -11,29 +12,6 @@ const cache = {
 };
 const error = (error: ErrorName, status: number) =>
   NextResponse.json({ error }, { status, headers: cache });
-function read(req: NextRequest, key: string) {
-  const val = req.cookies.get("__Host-vts-" + key)?.value;
-  return val && /^[a-zA-Z0-9_-]{43}$/.test(val) ? val : "";
-}
-function write(res: NextResponse, key: string, value: string, maxAge: number) {
-  res.cookies.set("__Host-vts-" + key, value, {
-    secure: true,
-    httpOnly: true,
-    sameSite: "strict",
-    path: "/",
-    maxAge,
-  });
-}
-function valid(req: NextRequest) {
-  return (
-    authEnabled() &&
-    req.headers.get("host") === new URL(origin()).host &&
-    !req.nextUrl.search
-  );
-}
-function bound(req: NextRequest, browser: string) {
-  return csrf(browser, read(req, "session"), read(req, "grant"));
-}
 export async function GET(req: NextRequest) {
   if (!valid(req)) return error("denied", 404);
   if (req.headers.get("sec-fetch-site") === "cross-site")
@@ -55,24 +33,6 @@ function withinBudget() {
     attempts = 0;
   }
   return ++attempts <= 120;
-}
-async function body(req: Request) {
-  if (!req.body || Number(req.headers.get("content-length")) > 8192) return;
-  const reader = req.body.getReader(),
-    decoder = new TextDecoder("utf-8", { fatal: true });
-  let length = 0,
-    text = "";
-  for (;;) {
-    const part = await reader.read();
-    if (part.done) break;
-    length += part.value.byteLength;
-    if (length > 8192) {
-      await reader.cancel();
-      return;
-    }
-    text += decoder.decode(part.value, { stream: true });
-  }
-  return JSON.parse(text + decoder.decode());
 }
 export async function POST(req: NextRequest) {
   if (!valid(req)) return error("denied", 404);

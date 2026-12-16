@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState,useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import {
@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 import { labels, type Locale } from "@/i18n/locales";
 import { Chat, Demo, Popup, LanguageChoice } from "./shared";
+import {Times,ReceiptLink} from "./appointment"
+import {request,issue,RequestError} from "./api-calendar"
+import {when,type Receipt,type ServiceChoice} from "@/booking/rules"
 import { sample, sampleSlots, contact } from "./demo";
 
 const blank = {
@@ -101,7 +104,7 @@ function Slots({
   );
 }
 
-export default function Booking({ initial }: { initial: number }) {
+export default function Booking({ initial,services,office=false }: { initial: number;services?:ServiceChoice[];office?:boolean }) {
   const t = useTranslations(),
     b = useTranslations("booking"),
     locale = useLocale() as Locale;
@@ -114,9 +117,29 @@ export default function Booking({ initial }: { initial: number }) {
     [lang, setLang] = useState(locale),
     [errors, setErrors] = useState<string[]>([]),
     [consent, setConsent] = useState(initialConsent);
-  const needs = b.raw("needs") as string[];
-  const doctorName = doctor === "auto" ? b("auto") : t("doctor");
+const c=useTranslations("calendar"),[start,setStart]=useState(0),[saving,wait]=useState(false),[error,err]=useState(""),[result,done]=useState<{receipt:Receipt;token:string}>(),[question,ask]=useState(""),[answer,solve]=useState(""),[source,via]=useState<"PHONE"|"WALK_IN">("PHONE")
+ const key=useRef(""),trap=useRef<HTMLInputElement>(null)
+ const needs=services?services.map(x=>x.name):b.raw("needs") as string[]
+ const selected=services?.[need]
+ async function submit(){
+  if(!consent.processing)return fail(["processing"])
+  if(!services){setWho(blank);setConsent(initialConsent);go(4);return}
+  if(!selected||saving)return
+  wait(true);err("")
+  key.current ||= crypto.randomUUID()
+  try{
+   const data={service:selected.id,doctor:doctor==="auto"?undefined:doctor,start,person:who,locale:lang,consent:{...consent,processing:true as const},key:key.current,website:(trap.current?.value??"") as ""}
+   const r=await request<{receipt:Receipt;token:string}>(office?{...data,action:"add",source}:{...data,action:"create"},answer)
+   done(r);setWho(blank);setConsent(initialConsent);key.current="";go(4)
+  }catch(e){
+   if(e instanceof RequestError&&e.question){ask(e.question);solve("")}
+   if(issue(e)==="gone"){go(1);key.current=""}
+   err(issue(e))
+  }finally{wait(false)}
+ }
+  const doctorName = doctor === "auto" ? b("auto") : selected?.doctors.find(x=>x.id===doctor)?.name??t("doctor");
   function go(s: number) {
+ err("");ask("");
     setErrors([]);
     setStep(s);
     requestAnimationFrame(() => {
@@ -180,12 +203,12 @@ export default function Booking({ initial }: { initial: number }) {
         <>
           <dt>{b("time")}</dt>
           <dd>
-            {time} · {21 + Math.floor(index / 4) * 7 + (index % 4)}/12/2026
+            {services?when(start):time+" · "+(21 + Math.floor(index / 4) * 7 + (index % 4))+"/12/2026"}
           </dd>
         </>
       )}
       <dt>{b("dentist")}</dt>
-      <dd>{doctorName}</dd>
+      <dd>{step===4&&result?result.receipt.doctor:doctorName}</dd>
     </dl>
   );
   return (
@@ -195,12 +218,12 @@ export default function Booking({ initial }: { initial: number }) {
         <div className="wrap">
           <div className="between">
             {step === 0 || step === 4 ? (
-              <Link className="action" href={"/" + locale}>
+              <Link className="action" href={office?"/quan-tri":"/" + locale}>
                 <ArrowLeft />
-                {t("home")}
+                {office?c("desk"):t("home")}
               </Link>
             ) : (
-              <button className="action" onClick={() => go(step - 1)}>
+              <button className="action" disabled={saving} onClick={() => go(step - 1)}>
                 <ArrowLeft />
                 {b(step === 3 ? "edit" : "back")}
               </button>
@@ -224,9 +247,12 @@ export default function Booking({ initial }: { initial: number }) {
         </h1>
         <div className="columns" key={step}>
           <div className="panel stack">
-            {step === 0 && (
+            {error&&<p role="alert" className="error">{c(error)}</p>}
+ {step === 0 && (
               <>
-                <fieldset className="needs-choice">
+                {office&&<label className="full">{c("source")}<select className="field" value={source} onChange={e=>via(e.target.value==="PHONE"?"PHONE":"WALK_IN")}><option value="PHONE">{c("PHONE")}</option><option value="WALK_IN">{c("WALK_IN")}</option></select></label>}
+ {!needs.length&&<p role="status">{c("unready")}</p>}
+ <fieldset className="needs-choice">
                   <legend className="tag">{b("choose")}</legend>
                   {needs.map((v, i) => (
                     <label className="row" key={v}>
@@ -240,7 +266,7 @@ export default function Booking({ initial }: { initial: number }) {
                         }
                         checked={need === i}
                         onChange={() => {
-                          setNeed(i);
+                          setNeed(i);setDoctor("auto");
                           setErrors([]);
                         }}
                       />
@@ -274,10 +300,10 @@ export default function Booking({ initial }: { initial: number }) {
                     onChange={(e) => setDoctor(e.target.value)}
                   >
                     <option value="auto">{b("auto")}</option>
-                    <option value="owner">{t("doctor")}</option>
+                    {selected?selected.doctors.map(x=><option key={x.id} value={x.id}>{x.name}</option>):<option value="owner">{t("doctor")}</option>}
                   </select>
                 </label>
-                <Slots
+                {selected?<Times key={doctor} query={{action:"slots",service:selected.id,doctor:doctor==="auto"?undefined:doctor}} pick={t=>{setStart(t);go(2)}}/>:<Slots
                   index={index}
                   select={setIndex}
                   pick={(s, i) => {
@@ -285,7 +311,7 @@ export default function Booking({ initial }: { initial: number }) {
                     setIndex(i);
                     go(2);
                   }}
-                />
+                />}
               </>
             )}
             {step === 2 && (
@@ -300,7 +326,7 @@ export default function Booking({ initial }: { initial: number }) {
                       setWho({
                         ...blank,
                         name: b("example"),
-                        mobile: sample.phone,
+                        mobile: services?"000"+String(crypto.getRandomValues(new Uint32Array(1))[0]%10000000).padStart(7,"0"):sample.phone,
                         email: sample.email,
                       });
                     }}
@@ -327,7 +353,7 @@ export default function Booking({ initial }: { initial: number }) {
                           type="checkbox"
                           checked={who[k]}
                           onChange={(e) => {
-                            setWho({ ...who, [k]: e.target.checked });
+                            setWho({ ...who, [k]: e.target.checked,...(!e.target.checked?{child:false,guardian:"",relation:""}:{}) });
                             setErrors([]);
                           }}
                         />
@@ -367,7 +393,7 @@ export default function Booking({ initial }: { initial: number }) {
                   )}
                 </div>
                 <div className="divider">
-                  <p>{b("necessary")}</p>
+                  <p>{office?c("staffConsent"):b("necessary")}</p>
                   <Popup title={t("policy")} body={t("pop.policy")}>
                     <p>{t("legal")}</p>
                   </Popup>
@@ -403,17 +429,11 @@ export default function Booking({ initial }: { initial: number }) {
                   )}
                 </div>
                 <p className="hint">{b("withdraw")}</p>
-                <button
-                  className="btn primary full"
-                  onClick={() => {
-                    if (!consent.processing) return fail(["processing"]);
-                    setWho(blank);
-                    setConsent(initialConsent);
-                    go(4);
-                  }}
-                >
+                <label className="trap" aria-hidden="true">{c("website")}<input ref={trap} tabIndex={-1} autoComplete="off"/></label>
+ {question&&<label>{c("puzzle")} · {question}<input className="field" inputMode="numeric" maxLength={2} value={answer} onChange={e=>solve(e.target.value)}/></label>}
+ <button className="btn primary full" disabled={saving} onClick={submit}>
                   <CalendarDays />
-                  {b("confirm")}
+                  {saving?c("send"):b("confirm")}
                 </button>
               </>
             )}
@@ -425,10 +445,10 @@ export default function Booking({ initial }: { initial: number }) {
                 </p>
                 <div>
                   {b("code")}
-                  <h2 className="code">{sample.code}</h2>
+                  <h2 className="code">{result?.receipt.code??sample.code}</h2>
                 </div>
                 {summary}
-                <div className="sample">
+                {result?<ReceiptLink a={result.receipt} token={result.token}/>:<><div className="sample">
                   <strong>{b("keep")}</strong>
                   <p>{b("private")}</p>
                 </div>
@@ -438,12 +458,13 @@ export default function Booking({ initial }: { initial: number }) {
                   title={b("manage")}
                   body={t("pop.mine")}
                 />
+                </>}
                 <div className="actions">
-                  <Popup
+                  {!result&&<Popup
                     title={b("ics")}
                     icon={<CalendarPlus />}
                     body={t("pop.ics")}
-                  />
+                  />}
                   <Popup
                     title={b("directions")}
                     icon={<MapPin />}
@@ -453,7 +474,7 @@ export default function Booking({ initial }: { initial: number }) {
                 <button
                   className="action"
                   onClick={() => {
-                    setNeed(-1);
+                    done(undefined);setNeed(-1);
                     setIndex(0);
                     setLang(locale);
                     setDoctor("auto");
@@ -509,7 +530,7 @@ export default function Booking({ initial }: { initial: number }) {
             <div className="panel stack">
               <h2>{t("help")}</h2>
               <p>{t("disclaimer")}</p>
-              <Chat />
+              {!office&&<Chat />}
             </div>
           </aside>
         </div>

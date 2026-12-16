@@ -181,6 +181,9 @@ test("Điện thoại • đặt mẫu, lỗi cạnh ô, quay lại và đồng 
   await page.goto("/vi");
   await ready(page);
   await page.locator(".quick a").click();
+  await expect(page).toHaveURL("/vi/dat-lich");
+  // Preserve the offline GĐ2 fixture independently of the connected GĐ4 calendar.
+  await page.goto("/vi/dat-lich?mau=gd2");
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   await button("Chọn giờ").click();
@@ -229,7 +232,7 @@ test("Điện thoại • đặt mẫu, lỗi cạnh ô, quay lại và đồng 
 test("Hôm nay • xác nhận và báo khách là hai việc riêng", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await loginSample(page.request);
-  await page.goto("/quan-tri");
+  await page.goto("/quan-tri?mau=gd2");
   await ready(page);
   await page.getByRole("button", { name: "Xác nhận", exact: true }).click();
   await expect(page.getByText("Cần báo khách", { exact: true })).toBeVisible();
@@ -262,7 +265,7 @@ test("Trang chủ tiếng Anh và Trung giữ cảnh báo, giao diện và cờ 
 });
 test("Bộ chọn quốc kỳ và phần người giám hộ", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("/vi/dat-lich?chon=1");
+  await page.goto("/vi/dat-lich?chon=1&mau=gd2");
   await ready(page);
   await page.locator("header .language").click();
   await expect(page.getByRole("menu")).toBeVisible();

@@ -1,6 +1,6 @@
 # GĐ4 · Đang làm đặt lịch
 
-Ngày 16/12/2026 đã nghiệm thu GĐ3 tại `9a8c9ae`. Mốc 1 đã chạy trên MySQL, 20 yêu cầu cùng giờ chỉ giữ một chỗ. Vitest đạt 33/33. Đang nối API và giao diện. Tiếp theo là luồng khách, màn bác sĩ và kiểm thử đồng thời. Giữ trạng thái khi đổi, áp dụng cùng giới hạn cho nhân viên. Chưa có giờ làm thật. Chưa nghiệm thu GĐ4.
+Ngày 16/12/2026 đã nghiệm thu GĐ3 tại `9a8c9ae`. Mốc 1 đã chạy trên MySQL, 20 yêu cầu cùng giờ chỉ giữ một chỗ. Vitest đạt 33/33. Mốc 2 đã nối luồng khách, đang chờ kiểm trình duyệt. Mốc 3 đang làm trang Hôm nay. Tiếp theo là luồng khách, màn bác sĩ và kiểm thử đồng thời. Giữ trạng thái khi đổi, áp dụng cùng giới hạn cho nhân viên. Chưa có giờ làm thật. Chưa nghiệm thu GĐ4.
 
 # Vươn Tầm Smile · Đã nghiệm thu GĐ3
 

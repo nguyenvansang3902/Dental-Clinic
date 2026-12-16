@@ -1,3 +1,4 @@
+import {catalog} from "@/booking/calendar"
 import { alternatives } from "@/i18n/locales";
 import original from "@/i18n/original.json";
 import Booking from "@/ui/booking";
@@ -8,11 +9,12 @@ export const metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ chon?: string }>;
+  searchParams: Promise<{ chon?: string;mau?:string }>;
 }) {
-  const v = (await searchParams).chon;
+  const {chon:v,mau}=await searchParams;
+ const live=process.env.NODE_ENV==="development"&&process.env.VTS_ENV==="local"&&mau!=="gd2"
   return (
-    <Booking
+    <Booking services={live?await catalog():undefined}
       initial={typeof v === "string" && /^[012]$/.test(v) ? Number(v) : -1}
     />
   );
