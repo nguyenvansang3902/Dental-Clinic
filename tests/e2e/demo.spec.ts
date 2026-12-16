@@ -271,6 +271,9 @@ test("Hôm nay • xác nhận và báo khách là hai việc riêng", async ({ 
   await loginSample(page.request);
   await page.goto("/quan-tri?mau=gd2");
   await ready(page);
+  await expect(page.locator("main")).toContainText("Khách A", {
+    timeout: 1500,
+  });
   await page.getByRole("button", { name: "Xác nhận", exact: true }).click();
   await expect(page.getByText("Cần báo khách", { exact: true })).toBeVisible();
   await detail(page, "bao-khach");

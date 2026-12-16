@@ -23,7 +23,7 @@ export default function Today({ empty }: { empty: boolean }) {
     [copied, copy] = useState("");
   const metrics = a.raw("metrics") as string[],
     duties = a.raw("duty") as string[];
-  const name = t("booking.example"),
+  const name = a("first"),
     text = a("text", { date: sample.date, time: sample.first });
   const call = <Popup title={t("phone")} icon={<Phone />} body={a("mock")} />;
   const schedule = (
