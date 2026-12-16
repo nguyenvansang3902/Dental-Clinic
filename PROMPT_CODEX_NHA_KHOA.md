@@ -14,6 +14,13 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 8. GĐ1 dùng Design-first Development với Plugin Figma. Từ GĐ2 áp dụng Hybrid Development theo mục 10.1. Đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi. Figma đã duyệt là nền tảng tham khảo cho giao diện.
 9. GĐ1 có thể tạm dừng giữa chừng để tôi chọn concept; chọn concept không đồng nghĩa với nghiệm thu toàn GĐ1. Chỉ bắt đầu GĐ2 khi tôi đã duyệt thiết kế hoàn chỉnh và nghiệm thu GĐ1. Nếu Figma không khả dụng, ghi blocker và đề xuất phương án thay thế; chỉ dùng phương án thay thế sau khi tôi đồng ý.
 
+### Điều chỉnh GĐ4 ngày 16/12/2026 theo yêu cầu mới
+
+- Được nâng cấp lớn trải nghiệm trang chủ và đặt lịch. Giữ Concept B, Ocean Fresh, nhận diện và phông chữ đã duyệt. Ưu tiên Chat tư vấn và Đặt lịch, bỏ dãy mũi tên lặp. Mỗi nhu cầu mở nội dung ngay trên trang, có lối sang tư vấn theo chủ đề hoặc đặt buổi khám thích hợp.
+- Cẩm nang tóm tắt dấu hiệu, nguyên nhân có thể gặp, cách tự chăm sóc an toàn, lúc nên khám và tình huống cần đi cấp cứu. Có nguồn để đối chiếu và chờ bác sĩ duyệt trước khi phát hành. Không kết luận bệnh qua màn hình. Không đưa triệu chứng hay nội dung soạn vào đường dẫn, nhật ký hoặc tự gửi.
+- GĐ4 cho soạn câu hỏi theo ngữ cảnh, dùng lại trong ghi chú khi khách chủ động chọn. Hiển thị rõ giới hạn bản thử. Sang GĐ5 cả OWNER và ASSOCIATE đều được trực và trả lời khách, không buộc khách chọn người trực. Giữ mốc nghiệm thu và quy tắc mục 7.
+- Đặt lịch tư vấn trực tuyến chỉ nhận giờ bác sĩ chính Văn Thành Lâm có thể khám. Máy chủ áp dụng cùng điều kiện cho tìm giờ và giữ chỗ, kể cả khi khách sửa yêu cầu. Khi bác sĩ bận, không tự chuyển cho bác sĩ phụ. Giữ quyền xếp lịch nội bộ, khóa phụ tá khi cần và giữ phân công lịch đã có.
+
 ## 1. Bối cảnh và mục tiêu
 
 ## Mốc đã duyệt ngày 15/12/2026
@@ -24,7 +31,7 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 - Phòng khám nha khoa nhỏ. **Bác sĩ chủ phòng khám** (bác sĩ chính) và **một chị bác sĩ phụ**: làm ca nhẹ, phụ tá ca lớn, kiêm trực chat và xếp lịch. Không có lễ tân, không có người trực 24/7.
 - Phòng khám chưa có website. Website phục vụ marketing: (1) tạo niềm tin, (2) cho khách xem dịch vụ, giá, (3) **tư vấn và đặt lịch** (quan trọng nhất), (4) giảm việc tay cho hai người vận hành.
 - Chỉ số cần đo được trong trang quản trị: số yêu cầu đặt lịch, tỉ lệ xác nhận, tỉ lệ đến khám, tỉ lệ vắng, thời gian phản hồi chat, nguồn khách (UTM).
-- https://medpro.vn chỉ là **tham khảo về luồng** (lối vào đặt khám rõ ngay đầu trang, chọn dịch vụ / bác sĩ / ngày giờ, nút liên hệ luôn sẵn). Đó là sàn đặt khám hàng trăm cơ sở; đây là **một phòng khám** nên phải gọn, ấm, mang dấu ấn bác sĩ. Không sao chép giao diện, hình, chữ, logo, và không làm dạng lưới hàng chục ô chức năng.
+- https://medpro.vn chỉ là **tham khảo về luồng** (lối vào đặt khám rõ ngay đầu trang, chọn dịch vụ và ngày giờ, nút liên hệ luôn sẵn). Đó là sàn đặt khám hàng trăm cơ sở; đây là **một phòng khám** nên phải gọn, ấm, mang dấu ấn bác sĩ. Không sao chép giao diện, hình, chữ, logo, và không làm dạng lưới hàng chục ô chức năng.
 
 **Ngoài phạm vi bản đầu (không tự thêm):** thanh toán online, hồ sơ bệnh án điện tử, chẩn đoán từ ảnh, chatbot AI trả lời y khoa, video call, app di động, nhiều chi nhánh.
 
@@ -53,7 +60,7 @@ Từ chối mặc định. Mọi quyền kiểm ở **máy chủ** tại từng 
 ## 4. Sơ đồ trang
 
 **Khách** (mọi đường dẫn có tiền tố ngôn ngữ `/vi`, `/en`, `/zh`):
-1. **Trang chủ**: hero (ảnh phòng khám/bác sĩ, một câu giá trị, nút **Đặt lịch** và **Chat tư vấn**, giờ làm việc hôm nay); "Bạn đang gặp vấn đề gì?" (ê buốt, đau, chảy máu chân răng, răng lệch, mất răng, răng ố, khám cho bé) dẫn tới dịch vụ liên quan, **không chẩn đoán**; dịch vụ; bác sĩ; quy trình một lần khám; cơ sở vật chất và vô trùng; bảng giá rút gọn; câu hỏi thường gặp; bản đồ và giờ mở cửa.
+1. **Trang chủ**: hero (ảnh phòng khám/bác sĩ, một câu giá trị, nút **Đặt lịch** và **Chat tư vấn**, giờ làm việc hôm nay); "Bạn đang gặp vấn đề gì?" (ê buốt, đau, chảy máu chân răng, răng lệch, mất răng, răng ố, khám cho bé) mở cẩm nang tại chỗ kèm Chat tư vấn và Đặt lịch, **không chẩn đoán**; dịch vụ; bác sĩ; quy trình một lần khám; cơ sở vật chất và vô trùng; bảng giá rút gọn; câu hỏi thường gặp; bản đồ và giờ mở cửa.
 2. **Dịch vụ** và trang chi tiết từng dịch vụ: dành cho ai, lợi ích, quy trình, thời gian dự kiến, số lần hẹn, chăm sóc sau điều trị, rủi ro và chống chỉ định, giá tham khảo, nút đặt lịch đã chọn sẵn dịch vụ.
 3. **Bác sĩ**: bằng cấp, chứng chỉ hành nghề, phạm vi chuyên môn, triết lý điều trị.
 4. **Bảng giá**, 5. **Kiến thức răng miệng** (bài viết, có tác giả và ngày duyệt), 6. **Liên hệ**, 7. **Đặt lịch**, 8. **Lịch hẹn của tôi**, 9. **Chính sách bảo vệ dữ liệu**, **Điều khoản**.
@@ -72,7 +79,7 @@ Mỗi dịch vụ có: nhóm, **ai thực hiện được** (chỉ bác sĩ chí
 
 ### 6.1 Luồng khách (tối đa 4 bước, không bắt tạo tài khoản, xong dưới 1 phút trên điện thoại)
 1. **Chọn nhu cầu**: dịch vụ, hoặc "Tôi chưa rõ, cần khám".
-2. **Chọn giờ**: hiển thị mặc định 2-4 tuần tới, có thể chuyển sang các tuần tiếp theo trong giới hạn đặt trước của BR-04 (mặc định 60 ngày); chỉ hiện giờ **thực sự đặt được**; có nút "Giờ trống sớm nhất". Bác sĩ: mặc định "Phòng khám sắp xếp".
+2. **Chọn giờ**: hiển thị mặc định 2-4 tuần tới, có thể chuyển sang các tuần tiếp theo trong giới hạn đặt trước của BR-04 (mặc định 60 ngày); chỉ hiện giờ **thực sự đặt được**; có nút "Giờ trống sớm nhất". Bác sĩ Văn Thành Lâm trực tiếp khám tư vấn. Bỏ lựa chọn bác sĩ ở phía khách.
 3. **Thông tin**: họ tên, số điện thoại (nhận số Việt Nam và quốc tế có mã nước), email (không bắt buộc), ngôn ngữ muốn được liên hệ, mô tả ngắn (không bắt buộc), đặt cho người thân/trẻ em (nếu trẻ em: tên và quan hệ người giám hộ).
 4. **Xem lại và đồng ý**: ô đồng ý xử lý dữ liệu **không tick sẵn**. Tách thành hai lựa chọn tự nguyện, độc lập, không tick sẵn: nhận tin nhắc lịch hẹn và nhận tin khuyến mãi. Không buộc khách đồng ý nhận khuyến mãi hoặc tin nhắc tùy chọn để được đặt lịch; phân biệt thông báo cần thiết về xác nhận/đổi/hủy lịch với tin nhắc và marketing. Lưu phiên bản, mục đích, thời điểm và trạng thái đồng ý; cho phép rút lại lựa chọn tùy chọn. Gửi.
 
