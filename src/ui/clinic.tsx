@@ -1,4 +1,6 @@
 "use client";
+import { useRouter } from "next/navigation";
+import CatalogOffice from "./catalog-office";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Bell,
@@ -46,6 +48,7 @@ export default function Clinic({
   const t = useTranslations(),
     a = useTranslations("admin"),
     c = useTranslations("calendar");
+  const router = useRouter();
   const [view, show] = useState("today"),
     [date, select] = useState(""),
     [week, weekly] = useState(false),
@@ -199,6 +202,7 @@ export default function Clinic({
     }
   }
   function nav(name: string) {
+    if (view === "content") router.refresh();
     show(name);
     select("");
     filter("");
@@ -342,6 +346,13 @@ export default function Clinic({
             {a("inbox")}
             {fresh > 0 && <b className="chat-count">{fresh}</b>}
           </button>
+          <button
+            className="action"
+            aria-pressed={view === "content"}
+            onClick={() => nav("content")}
+          >
+            {a(owner ? "editor.title" : "editor.content")}
+          </button>
           {owner && (
             <>
               <button className="action" onClick={() => dialog("lock")}>
@@ -354,7 +365,9 @@ export default function Clinic({
           )}
         </nav>
       </header>
-      {view === "inbox" ? (
+      {view === "content" ? (
+        <CatalogOffice owner={owner} />
+      ) : view === "inbox" ? (
         <Office
           data={chat.data}
           error={chat.error}

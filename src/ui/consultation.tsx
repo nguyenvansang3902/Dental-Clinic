@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useImperativeHandle } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   CalendarDays,
@@ -154,9 +154,9 @@ export function Chat({ quick = false }: { quick?: boolean }) {
     !data.closed &&
     (hasText || !!photo || calling);
   const quote = context?.quote;
-  useEffect(() => {
-    if (!quote || !quick) return;
-    quote.current = (message) => {
+  useImperativeHandle(
+    quick ? quote : null,
+    () => (message: string) => {
       if (box.held) return;
       activate(true);
       choose(undefined);
@@ -164,11 +164,9 @@ export function Chat({ quick = false }: { quick?: boolean }) {
       call(true);
       warn("");
       setOpen(true);
-    };
-    return () => {
-      quote.current = null;
-    };
-  }, [quote, quick, box.held, initial]);
+    },
+    [box.held, initial],
+  );
   const at = Date.parse(time + ":00+07:00");
   const mode = data?.mode;
   const answer = topic && data?.answers[topic];
