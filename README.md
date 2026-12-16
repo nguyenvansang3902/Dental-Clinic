@@ -2,14 +2,16 @@
 
 **Chỉ bấm thử trên máy này. Chọn “Điền dữ liệu mẫu”, không nhập thông tin bệnh nhân.** MySQL lưu lịch. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
 
-## Mở nhanh trên Windows
+## Mở và dừng dự án trên Windows
 
 1. Trong thư mục `<project-root>`, nhấp đúp [Start.cmd](Start.cmd).
 2. Chờ **ĐÃ SẴN SÀNG**. Cửa sổ tự đóng sau 5 giây. Mở [trang chủ](http://127.0.0.1:3105/vi) hoặc [trang quản trị](http://127.0.0.1:3105/quan-tri) trong trình duyệt.
 
 Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Docker Desktop vẫn cần được cài đặt. Tệp khởi động sẽ tự bật Docker khi cần, chờ MySQL và Mailpit sẵn sàng rồi chạy website ở nền. Nếu máy chủ đã chạy, tệp dùng lại máy chủ đó. Nếu có lỗi, cửa sổ giữ thông báo để bạn đọc.
 
-Giữ `Start.cmd` trong thư mục dự án cùng thư mục `scripts`. Muốn mở từ màn hình nền, hãy tạo lối tắt đến tệp. Đây là cách mở dự án đã cài đặt. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
+**Khi dùng xong**, nhấp đúp [Stop.cmd](Stop.cmd) và chờ **ĐÃ DỪNG DỰ ÁN**. Cửa sổ tự đóng sau 3 giây. Tệp dừng website, MySQL và Mailpit của NhaKhoa. Docker Desktop và các dự án khác vẫn chạy. Dữ liệu lịch hẹn được giữ trong MySQL. Thư thử trong Mailpit có thể mất khi dừng. Muốn mở lại, nhấp đúp [Start.cmd](Start.cmd).
+
+Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muốn mở hoặc dừng từ màn hình nền, hãy tạo lối tắt đến từng tệp. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
 
 ## Thử trong vài phút
 
@@ -54,7 +56,7 @@ npm.cmd run dev
 
 - Lệnh setup tạo `.env` tại máy nếu chưa có, tạo riêng cơ sở dữ liệu `vts_demo` trên cổng 33169 và cấp quyền chỉ đọc cho tài khoản ứng dụng. GĐ3 bổ sung các khóa riêng cho đăng nhập và kiểm thử nếu còn thiếu, giữ nguyên giá trị đã có. Giữ kín tệp này, không đưa vào Git hay gửi cho người khác. Không chép cấu hình từ máy khác. Khóa công khai `mysql-public.pem` được lấy từ container để xác thực cục bộ.
 - Lệnh migrate tạo các bảng, sinh mã Prisma và cấp quyền hạn chế trong 5 bảng xác thực. Dữ liệu thử tự động dùng riêng `vts_checks`. Seed chỉ dùng cho cơ sở dữ liệu mẫu. 15 dịch vụ cũ vẫn ẩn. GĐ4 có kịch bản riêng gồm 3 lựa chọn đặt lịch, 2 người và 2 ghế. Tài khoản MySQL đặt lịch độc lập với xác thực. Mailpit chỉ mở trên máy này, giao diện ở cổng 3108 và SMTP ở 3109. Nếu máy báo bận cổng hoặc thông tin kết nối không đúng, dừng cài đặt và kiểm tra cấu hình. Không xóa volume hay tự tạo lại khóa khi đã có dữ liệu.
-- Để dừng MySQL riêng của dự án, chạy `docker compose stop mysql mailbox`. Chạy lại `npm.cmd run db:setup` để mở. Không cần cài MySQL trực tiếp vào Windows.
+- Để dừng riêng hai container MySQL và Mailpit, chạy `docker compose stop mysql mailbox`. Để dừng cả website, nhấp đúp [Stop.cmd](Stop.cmd).
 
 ## Kiểm tra lại
 

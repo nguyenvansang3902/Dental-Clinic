@@ -11,11 +11,15 @@ Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ3, mốc `gd3-xong` t
 3. **Bác sĩ.** Mốc `55823b0`. Hôm nay, lịch ngày và tuần, thêm lịch, liên hệ khách, đổi bằng kéo hoặc bàn phím, nhắc tái khám. Chủ chỉnh ca, ghế và khóa giờ. Có âm báo, thông báo khi mở trang và mã tích hợp Web Push. Dịch vụ đẩy bên ngoài đang tắt.
 4. **Kiểm thử và sửa.** Mốc `9dd6b38`, `dfd5891`. Vitest 34/34, Playwright 33/33, bài 20 yêu cầu đúng 1 giữ chỗ. Build, kiểm bản build, quyền và dữ liệu đạt. Mở lại cổng 3105 thành công trong 5 phiên Chromium mới.
 
-## Mở nhanh trên Windows
+## Mở và dừng dự án trên Windows
 
 Ngày 16/12/2026 đã bổ sung [Start.cmd](../Start.cmd) tại thư mục gốc NhaKhoa. Nhấp đúp rồi chờ “ĐÃ SẴN SÀNG”. Trình khởi động tự bật Docker Desktop khi cần, chờ MySQL và Mailpit, sau đó chạy máy chủ cục bộ ở nền. Không tự mở trình duyệt hoặc thay dữ liệu.
 
 Đã thử khi máy chủ và MySQL dừng, xác nhận sử dụng lại đúng container. Sau khi cửa sổ đóng, trang chủ, đặt lịch và đăng nhập đều phản hồi. Đã thử bấm lại khi máy chủ đang chạy. Mô phỏng Docker chưa bật bằng kiểm thử tự động, chưa thử khởi động lại toàn bộ Windows hoặc tắt hẳn Docker Desktop trong lần kiểm này. `npm.cmd run check` đạt 37/37 bài. GĐ4 vẫn chờ nghiệm thu.
+
+Ngày 16/12/2026 đã bổ sung [Stop.cmd](../Stop.cmd). Tệp kiểm tra đường dẫn tiến trình Next.js của dự án trên cổng 3105 trước khi dừng website, rồi dừng hai dịch vụ `mysql` và `mailbox` thuộc `vts-gd2`. Giữ nguyên Docker Desktop và dữ liệu MySQL. Thư thử trong Mailpit có thể mất khi dừng.
+
+Đã thử trên cổng 3107 với hai container tạm đóng vai trò hai dịch vụ. Đã kiểm tra dừng, bấm dừng lần nữa, mở lại đúng hai container, tải trang chủ thành công và giữ nguyên chương trình khác chiếm cổng thử. Phiên trên cổng 3105 và hai container đang dùng vẫn chạy. `npm.cmd run check` đạt 39/39 bài.
 
 ## Trước khi chuyển tiếp
 
