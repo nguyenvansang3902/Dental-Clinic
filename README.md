@@ -15,7 +15,9 @@ Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muố
 
 ## Thử trong vài phút
 
-Mở [cẩm nang](http://127.0.0.1:3105/vi#kien-thuc) và chọn **Răng ê buốt**. Đọc hướng dẫn ngay trên trang, bấm **Chat tư vấn**, sửa câu hỏi mẫu rồi chọn **Dùng câu hỏi khi đặt lịch**. Bản thử chưa gửi chat cho bác sĩ. Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý và bấm gửi. Khách không cần chọn bác sĩ, chỉ thấy giờ trống của bác sĩ Văn Thành Lâm.
+Trang chủ dùng một cụm **Chat tư vấn** và **Đặt lịch**. Trên máy tính, cụm này thu gọn ở mép trên màn hình khi bạn cuộn qua phần mở đầu. Trên điện thoại, dùng thanh dưới cùng.
+
+Mở [cẩm nang](http://127.0.0.1:3105/vi#kien-thuc), bấm **Răng ê buốt** rồi **Chat tư vấn**. Thử chọn **Chi phí** hoặc sửa câu hỏi mẫu, đóng và mở lại khung để viết tiếp. Chọn **Dùng câu hỏi khi đặt lịch** nếu muốn đưa câu hỏi vào ghi chú. Bản thử chưa gửi chat cho bác sĩ. Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý và bấm gửi. Khách không cần chọn bác sĩ, chỉ thấy giờ trống của bác sĩ Văn Thành Lâm.
 
 1. [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) → **Tôi chưa rõ, cần khám** → **Chọn giờ** → **Giờ trống sớm nhất** → **Điền dữ liệu mẫu** → **Xem lại**. Chỉ đánh dấu đồng ý xử lý dữ liệu, bấm **Gửi yêu cầu**. Ghi nhận trạng thái “Phòng khám sẽ xác nhận”. Giữ trang hoặc sao chép liên kết riêng. Để thử tự hủy, chọn một giờ ngày mai cách hiện tại ít nhất 3 giờ.
 2. Xem [Bộ ảnh từ trình duyệt](XEM-GD4.html) hoặc mở [Hôm nay](http://127.0.0.1:3105/quan-tri) trong thẻ khác. Đăng nhập theo hướng dẫn bên dưới nếu đã có tài khoản. Bấm **Xác nhận**, mở lịch theo mã và xem việc **Đã báo khách**. Có thể kiểm tra [hộp thư giả](http://127.0.0.1:3108) trên máy này. Hộp thư cũng có thư của bài kiểm tự động, liên kết dùng cổng 3107 chỉ phục vụ bài kiểm. Lịch bạn thao tác dùng cổng 3105.

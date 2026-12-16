@@ -2,7 +2,15 @@
 
 16/12/2026 · Dữ liệu giả · [36 ảnh](../XEM-GD4.html) · [Cách bấm thử](../README.md) · [Phạm vi và giới hạn](HAN_CHE.md)
 
-## Kiểm lại sau khi nâng cấp
+## Kiểm lại cụm tư vấn và đặt lịch
+
+Mốc `66b9eb0` ngày 16/12/2026. Tái hiện trên Chromium ở 1280 và 360 px. Trang cũ hiển thị năm nút đặt lịch, bốn nút chat và một nút hỏi chi phí cũng mở khung chat. Bài kiểm tra mới thất bại trên bản cũ ngay khi đếm nút Chat tư vấn.
+
+- Ba bài mới ở 360, 768 và 1280 px kiểm tra chỉ có một cụm khi cuộn lần lượt qua phần mở đầu, cẩm nang, bác sĩ, bảng giá và liên hệ. Kiểm tra chọn nhu cầu, sửa câu gợi ý, đóng rồi mở lại, bấm đặt lịch riêng không làm ghi chú tự đính kèm. Thử thêm trở về đầu trang hai lần bằng logo.
+- Kiểm tra thủ công trên Chromium ở các độ rộng trung gian và phóng chữ 200%. Đã thay phương án nút nổi góc dưới vì có thể che câu hỏi thường gặp. Kiểm tra lại ở 1707 px với chủ đề Răng ê buốt và mở đủ 36 ảnh trong bộ xem. Chưa thử trên điện thoại vật lý.
+- `npm.cmd run check` đạt 39 bài. `npm.cmd run test:e2e` đạt 38 bài. `npm.cmd run build` và `npm.cmd run test:build` thành công. Một lần đo trên máy ở 360 px ghi nhận LCP 1000 ms, CLS 0, 406 KB và không gọi tài nguyên ngoài.
+
+## Kiểm lại sau khi nâng cấp lần đầu
 
 Đã chạy trên Windows với Chromium và dữ liệu giả. Hai bài bổ sung kiểm tám chủ đề bằng bàn phím, nội dung hiển thị tại chỗ, mở câu hỏi theo chủ đề, sửa và gắn ghi chú, không ghi vào URL hay bộ nhớ trình duyệt lâu dài, không gửi trước khi xác nhận và không cho chọn bác sĩ. Lịch thử tách khỏi lịch người dùng. Đã kiểm mở đủ 36 ảnh, đồng thời bấm thử trên cổng 3105 tại 360, 768, 1280 px.
 

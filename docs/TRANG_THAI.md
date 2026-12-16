@@ -6,9 +6,10 @@ Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ3, mốc `gd3-xong` t
 
 ## Bản nâng cấp theo góp ý ngày 16/12/2026
 
+- Mốc `66b9eb0` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Câu hỏi về chi phí nằm trong khung tư vấn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
 - Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Chưa kết nối chat trực tiếp, cả hai bác sĩ sẽ được trực ở GĐ5.
 - Chỉ nhận lịch khách theo giờ bác sĩ Văn Thành Lâm, kể cả khi khách cố gửi mã người khác. Giữ lịch cũ, quyền phân công nội bộ và điều kiện ca cần phụ tá. Mốc `b0521e7` chờ tải đúng khoảng ngày trước khi cho kéo lịch.
-- Đạt 39 bài kiểm tra mã, 35 bài trình duyệt, thử 20 yêu cầu đồng thời, build và thử bản build. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Tiếp theo chờ người giao việc bấm thử GĐ4. Chưa chuyển giai đoạn.
+- Đạt 39 bài kiểm tra mã, 38 bài trình duyệt, đóng gói và thử bản đóng gói. Kiểm tra 20 yêu cầu đồng thời đã đạt ở mốc đặt lịch trước. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Tiếp theo chờ người giao việc bấm thử GĐ4. Chưa chuyển giai đoạn.
 
 ## Tiến độ GĐ4
 
