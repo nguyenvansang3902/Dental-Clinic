@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vươn Tầm Smile · Thử đặt lịch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf8fc;color:#12232e;font:1rem/1.55 "Segoe UI",sans-serif}header{background:white;border-bottom:1px solid #bfe5ef}.wrap{max-width:1380px;padding:0 4vw;margin:auto}header .wrap,.actions,.sizes{display:flex;flex-wrap:wrap;align-items:center;gap:14px}header .wrap{justify-content:space-between;padding-block:18px}header b{font-size:1.35rem;display:flex;gap:12px;align-items:center}svg{width:35px;stroke:#009fc4}a,button{color:#00758b;font:600 1rem "Segoe UI",sans-serif;text-decoration:none;display:inline-flex;align-items:center;min-height:46px;cursor:pointer;border:0;padding:8px 14px;border-radius:12px;background:transparent}a:hover,button:hover{background:#d8f4fa}a.primary,button[aria-pressed=true]{background:#00758b;color:white}h1{font-size:clamp(1.65rem,4vw,2.8rem);line-height:1.22;margin:.5rem 0}h2{margin:0;font-size:1.25rem}.intro{margin-block:32px}p{max-width:68ch;color:#405967;margin:.5rem 0 1rem}small{font-size:.92rem;color:#00758b;font-weight:600}main{display:grid;grid-template-columns:255px minmax(0,1fr);gap:26px;align-items:start;padding-bottom:50px}nav,article{background:white;border-radius:20px;padding:20px}nav{display:grid;gap:4px;position:sticky;top:20px}nav strong{margin:14px 0 4px 12px}nav button{text-align:left}article{overflow:hidden}.sizes{gap:4px;margin-bottom:16px}.sizes button{font-size:.925rem}img{display:block;width:auto;max-width:100%;height:auto;margin:auto;border:1px solid #c6e7ef}a:focus-visible,button:focus-visible{outline:3px solid #12232e;outline-offset:2px}
+@media(max-width:820px){main{grid-template-columns:1fr;gap:14px}nav{position:static;grid-template-columns:1fr 1fr}nav strong{grid-column:1/-1}nav,article{padding:12px}button{padding-inline:10px}.intro{margin-block:18px}}
+</style></head>
+<body><header><div class="wrap"><b><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke-width="2"><path d="M25 11C19 8 15 2 9 4C2 6 3 14 5 20L10 34Q12 39 15 34L19 28Q20 27 22 29L25 34Q28 39 30 34L35 19C40 3 28 0 20 7"/></svg>Vươn Tầm Smile</b><div class="actions"><a href="http://127.0.0.1:3105/quan-tri">Dành cho bác sĩ</a><a class="primary" href="http://127.0.0.1:3105/vi/dat-lich">Thử đặt lịch</a></div></div></header>
+<div class="wrap"><div class="intro"><small>GĐ4 · Bản xem trên máy</small><h1>Từ lúc chọn giờ đến khi tái khám</h1><p>Đây là ảnh chụp từ trình duyệt với dữ liệu giả. Chọn một màn hình để xem ở ba kích thước. Để thao tác trực tiếp, chọn “Thử đặt lịch” khi máy chủ đang chạy.</p></div>
+<main><nav aria-label="Chọn màn hình"><strong>Khách đến khám</strong><button data-i="0">Chọn giờ khám</button><button data-i="1">Giữ chỗ và nhận mã</button><button data-i="2">Lịch hẹn của tôi</button><strong>Phòng khám</strong><button data-i="3">Hôm nay</button><button data-i="4">Xử lý lịch hẹn</button><button data-i="5">Lịch tuần</button><button data-i="6">Khóa giờ</button><button data-i="7">Giờ làm việc</button></nav>
+<article><div aria-live="polite"><h2></h2><p></p></div><div class="sizes" role="group" aria-label="Kích thước ảnh"><button data-width="360">Điện thoại</button><button data-width="768">Máy tính bảng</button><button data-width="1280">Máy tính</button></div><a style="display:block;padding:0" id="open" target="_blank" rel="noreferrer"><img id="photo"></a></article></main></div>
+<script>
+const screens=[["chon-gio","Chọn giờ khám","Xem hai tuần, chọn bác sĩ hoặc để phòng khám sắp xếp. Nút giờ trống sớm nhất tìm trong toàn bộ thời gian được phép đặt."],["giu-cho","Giữ chỗ và nhận mã","Mã hẹn giúp trao đổi với phòng khám. Khách cần giữ liên kết riêng để tự quản lý lịch."],["lich-rieng","Lịch hẹn của tôi","Đổi giờ, hủy lịch khi còn đủ thời gian và thay đổi lựa chọn nhận tin. Có thể thêm lịch vào điện thoại."],["hom-nay","Hôm nay","Bác sĩ xử lý các lịch chờ trước, sau đó liên hệ khách và theo dõi lịch trong ngày."],["xu-ly","Xử lý lịch hẹn","Xác nhận và báo khách là hai việc riêng. Chỉ dùng số mẫu, không gọi ra ngoài."],["lich-tuan","Lịch tuần","Lọc theo bác sĩ hoặc ghế. Kéo sang ngày khác hoặc mở từng lịch để đổi giờ."],["khoa-gio","Khóa giờ","Khi có người nghỉ, chủ phòng khám khóa giờ rồi liên hệ các khách có lịch bị ảnh hưởng."],["gio-lam","Giờ làm việc","Chủ phòng khám quản lý ca, số ghế và giới hạn đặt trước. Các giờ trong hình đều là dữ liệu thử."]]
+let width=360, i=0
+const article=document.querySelector("article"), photo=document.querySelector("#photo")
+function render(){
+ document.querySelectorAll("[data-i]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)))
+ document.querySelectorAll("[data-width]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.width===width)))
+ const [file,title,body]=screens[i]
+ article.querySelector("h2").textContent=title
+ article.querySelector("p").textContent=body
+ photo.alt=title+" · "+width+" px"
+ photo.src="docs/gd4/"+file+"-"+width+".png"
+ document.querySelector("#open").href=photo.src
+}
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+ if(b.dataset.i!==undefined){i=+b.dataset.i;if(innerWidth<=820)article.scrollIntoView()}else width=+b.dataset.width
+ render()
+})
+render()
+</script></body></html>

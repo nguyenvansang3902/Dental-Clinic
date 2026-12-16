@@ -61,3 +61,7 @@ Từ chối mọi chuyển khác, kể cả nhảy từ chờ sang đã khám, h
 | BR-10 | Ngoài máy trạng thái lịch. Khi ẩn, loại khỏi HTML, JSON, RSC, tìm kiếm, sitemap, dữ liệu cấu trúc và cache. Kiểm URL trả 404 và tìm chuỗi giá trong phản hồi thô. |
 
 Cần thử toàn bộ cặp trạng thái hợp lệ và bị cấm, quyền của từng vai trò, đường khách đặt → bác sĩ phụ xác nhận → khách đổi → đến khám → hoàn tất → nhắc tái khám, và tạo lịch từ chat. **Chưa kiểm** các hành vi trên. Chưa có ứng dụng ở GĐ1.
+
+## Đối chiếu GĐ4 ngày 16/12/2026
+
+Trạng thái kiểm ở trên thuộc hồ sơ GĐ1. Bảng chuyển đang chạy trong [rules.ts](../src/booking/rules.ts). [Báo cáo GĐ4](KIEM_TRA_GD4.md) ghi kết quả BR-01 đến BR-09. Đổi giờ giữ nguyên mã, bác sĩ và trạng thái. Lịch chờ quá giờ hẹn được xử lý tại giao dịch kế tiếp. Khung giờ khóa không tự hủy các lịch cũ và chặn xác nhận khi còn bị ảnh hưởng. Các ngoại lệ chờ chốt ở [giới hạn](HAN_CHE.md).

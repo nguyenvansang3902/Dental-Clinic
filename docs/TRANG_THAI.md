@@ -1,6 +1,23 @@
-# GĐ4 · Đang làm đặt lịch
+# Vươn Tầm Smile · GĐ4 chờ nghiệm thu
 
-Ngày 16/12/2026 đã nghiệm thu GĐ3 tại `9a8c9ae`. Mốc 1 đã chạy trên MySQL, 20 yêu cầu cùng giờ chỉ giữ một chỗ. Vitest đạt 33/33. Mốc 2 và 3 đã nối luồng khách với Hôm nay. Mốc 4 đã chạy đường vàng trên Chromium mô phỏng điện thoại và thử khóa ca phụ. Đang kiểm thêm các tình huống phụ và bản build. Tiếp theo là luồng khách, màn bác sĩ và kiểm thử đồng thời. Giữ trạng thái khi đổi, áp dụng cùng giới hạn cho nhân viên. Chưa có giờ làm thật. Chưa nghiệm thu GĐ4.
+Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ3, mốc `gd3-xong` tại `9a8c9ae`, và yêu cầu tiếp tục GĐ4. Đã triển khai và kiểm tra trên máy phát triển. Chưa nghiệm thu GĐ4. Chưa có tag `gd4-xong`. Chưa triển khai GĐ5.
+
+[Thử đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [24 ảnh](../XEM-GD4.html) · [Cách thử](../README.md) · [Kết quả](KIEM_TRA_GD4.md) · [Thiết kế](THIET_KE.md#đối-chiếu-gđ4)
+
+## Tiến độ GĐ4
+
+1. **Lịch và MySQL.** Mốc `b3bba34`, `0f71dea`. Kho thử riêng, tài khoản dữ liệu riêng, giữ và nhả chỗ 15 phút, khóa bác sĩ chính, phụ và ghế. Gửi lặp, chuyển trạng thái, mã hóa, liên kết có hạn, kiểm đồng thời. Vẫn giữ đủ 15 dịch vụ ẩn.
+2. **Khách.** Mốc `97a8439`. Bốn bước, chọn giờ trong hai tuần, xem tiếp theo tuần. Có quản lý bằng liên kết, tệp .ics, đổi, hủy và cập nhật lựa chọn. Hộp thư Mailpit nội bộ. Không gọi hoặc gửi tin ra ngoài.
+3. **Bác sĩ.** Mốc `55823b0`. Hôm nay, lịch ngày và tuần, thêm lịch, liên hệ khách, đổi bằng kéo hoặc bàn phím, nhắc tái khám. Chủ chỉnh ca, ghế và khóa giờ. Có âm báo, thông báo khi mở trang và mã tích hợp Web Push. Dịch vụ đẩy bên ngoài đang tắt.
+4. **Kiểm thử và sửa.** Mốc `9dd6b38`, `dfd5891`. Vitest 34/34, Playwright 33/33, bài 20 yêu cầu đúng 1 giữ chỗ. Build, kiểm bản build, quyền và dữ liệu đạt. Mở lại cổng 3105 thành công trong 5 phiên Chromium mới.
+
+## Trước khi chuyển tiếp
+
+- Chờ người giao việc bấm thử và quyết định nghiệm thu GĐ4. GĐ5 chỉ làm sau khi nghiệm thu và có lệnh. Không phát hành công khai.
+- Giả định giữ mã, trạng thái và bác sĩ khi đổi. Áp dụng giới hạn 2 giờ và 60 ngày cả với nhân viên. Hai ghế, hai nhân sự và giờ làm đều cho thử nghiệm. Tạm giữ liên kết đến 7 ngày sau buổi hẹn. Chưa dùng thông tin bệnh nhân, chưa chốt vận hành, địa chỉ, số gọi, bản dịch hoặc chính sách. Xem [điều cần chốt](CAN_DIEN.md) và [giới hạn còn lại](HAN_CHE.md).
+- Concept B và Ocean Fresh Healthcare được giữ nguyên. Dùng các khung tham chiếu đã duyệt và kiểm trực tiếp trên trình duyệt. Không sửa tệp Figma, không kiểm lại hạn mức MCP trong GĐ4.
+
+---
 
 # Vươn Tầm Smile · Đã nghiệm thu GĐ3
 

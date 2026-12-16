@@ -1,3 +1,16 @@
+# Phạm vi GĐ4 · 16/12/2026
+
+- Lịch hai bên dùng MySQL trong chế độ phát triển, chỉ dùng dữ liệu giả. Mở trang đặt lịch thông thường sẽ lưu thông tin khi bấm gửi. Không lưu khi chỉ mở danh sách giờ. Các đường dẫn mẫu GĐ2 tách riêng. Bản build local khóa API đặt lịch và quản trị.
+- Giả định tạm dùng theo [danh sách cần điền](CAN_DIEN.md). Hai ghế, hai nhân sự, thứ hai đến thứ bảy 08:00–12:00 và 13:30–17:30. Buổi mẫu 30 hoặc 45 phút cộng 15 phút dọn, nhu cầu thứ ba dùng cả hai người. Đây là kịch bản kiểm thử. Không khẳng định thông tin hoạt động hay chỉ định chuyên môn của Vươn Tầm Smile.
+- Cả nhân viên và khách áp dụng khoảng đặt 2 giờ đến 60 ngày. Đổi giờ giữ mã, người phụ trách và trạng thái. Khi tự hủy dưới 3 giờ cần liên hệ phòng khám. Tạm cho đánh dấu vắng từ giờ bắt đầu. Ca xong sớm và vắng giữ đủ ô. Cảnh báo tính theo giờ làm chung và ngày khóa cả phòng. Phiên bản hiện tại kiểm hết hạn khi có yêu cầu tiếp theo. Không có tác vụ định kỳ độc lập. Khóa giờ tự hết tác dụng sau giờ kết thúc. Chưa có thao tác mở khóa sớm hay đổi hàng loạt lịch bị ảnh hưởng.
+- Liên kết riêng hết hạn 7 ngày sau buổi hẹn, cấp lại cần nhân viên xác nhận đã xác minh. OTP qua SMS chưa triển khai. Chưa có số thật, bản đồ và chỉ đường, nội dung y tế và chính sách được duyệt. Ngôn ngữ liên hệ được lưu. Nội dung và tin soạn sẵn dùng bản gốc tiếng Việt và thông báo tương ứng khi bản dịch chưa được duyệt. Đổi ngôn ngữ giữa lúc điền có thể cần nhập lại.
+- Hộp thư Mailpit trên 127.0.0.1 nhận thư có liên kết riêng. Chỉ dùng trên máy riêng tin cậy. Không dùng hộp thư này cho dữ liệu thật. Thư của bài kiểm chỉ hoạt động cùng máy chủ thử. Có thể mất thư giả khi dừng hộp thư. Hàng đợi thử lại khi có hoạt động, tối đa 5 lượt. SMS và Zalo là mô phỏng. Thông báo cục bộ và âm báo yêu cầu bật trong trình duyệt, phụ thuộc quyền máy và trang đang mở. Web Push khi đóng trang cần cấu hình VAPID và cho phép kết nối dịch vụ ngoài. Chưa kích hoạt gửi bên ngoài, chưa kiểm thông báo hệ điều hành hoặc âm thanh trên thiết bị thật.
+- Bộ giới hạn tần suất chạy trong một tiến trình và có phép tính khi thấy bất thường. Chưa thử tải lớn, mạng thật hay các biện pháp ở biên. Mỗi lần cập nhật khóa chung hàng cấu hình để bảo đảm thứ tự giao dịch cho một phòng khám nhỏ. Các thử nghiệm dùng dữ liệu giả, Chromium và máy cục bộ. Không suy ra mức bảo mật hay tuân thủ toàn diện. Chưa kiểm sao lưu, phục hồi, luân chuyển khóa, điện thoại thật, người dùng thực tế hay duyệt pháp lý. Chưa phát hành.
+
+## Hồ sơ trước GĐ4
+
+Các nhận xét dưới đây ghi lại tình trạng tại GĐ3. Nội dung liên quan đặt lịch đã được thay thế bằng phần GĐ4 ở trên.
+
 # Phạm vi bản chạy GĐ3
 
 - Ba màn hình mẫu có tương tác cục bộ. Mã, ngày tháng 12/2026, tên khách, phân công, thời lượng và ghế đều dùng minh họa. Nhu cầu trên trang chủ mở loại buổi khám mẫu. Không suy ra chẩn đoán. Nút gọi, chat, liên kết riêng, điều khoản, tệp lịch, chỉ đường, từ chối và đổi giờ của bác sĩ chỉ mở thông tin minh họa. Chưa có API nghiệp vụ đặt lịch hoặc chat. Nút sao chép trong Admin chỉ sao chép câu mẫu khi người thử chủ động bấm.

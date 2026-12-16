@@ -1,3 +1,16 @@
+# Kiểm tra bảo mật · GĐ4
+
+16/12/2026 · [Bằng chứng thực chạy](KIEM_TRA_GD4.md) · [Giới hạn](HAN_CHE.md)
+
+| Nội dung | Kiểm tra | Kết quả |
+|---|---|---|
+| Kiểm quyền | Khách không đọc được chi tiết nội bộ, bác sĩ phụ không khóa lịch, chủ được khóa và đổi ca. Phiên tự tải danh sách không gia hạn đăng nhập. | Đạt các bài HTTP, phần gia hạn kiểm bằng mã |
+| Liên kết riêng | Kiểm mã, token giả, hết hạn, vừa cấp lại và trường ID lạ. URL dùng phần sau dấu #, thân POST kiểm bằng Zod. Máy chủ dùng HMAC tách mục đích để tạo liên kết từ định danh ngẫu nhiên, lưu băm để tra cứu. | Đạt trường hợp đã thử |
+| Gửi yêu cầu | Thiếu CSRF bị chặn, bẫy bot và câu hỏi sau lượt thứ 4 trong một phút. Tối đa hai lịch chờ cho cùng số chuẩn hóa. Khóa chống gửi lặp gắn nội dung. | Đạt ở dev |
+| Dữ liệu | Dữ liệu liên hệ, giám hộ, mô tả và chi tiết sự kiện dùng AES-256-GCM với mục đích riêng. Điện thoại tra bằng HMAC. Ghi sự kiện truy cập và thay đổi, không ghi nội dung khách vào nhật ký. | Kiểm mã và đường đọc ghi dữ liệu mẫu, chưa đánh giá độc lập |
+| MySQL | Tách người dùng đặt lịch, quyền tài khoản xác thực giữ riêng. Giới hạn tài khoản đọc cũ vào các bảng phục vụ kiểm mẫu. Quyền DELETE của tài khoản lịch chỉ cho ô giữ chỗ. | Đạt các phép kiểm quyền và ghi đồng thời |
+| Phát hành | Máy chủ local chỉ nghe trên loopback. API lịch và quản trị bị chặn ở bản build local. Hộp thư thử chỉ dùng trên máy tin cậy. | Đã thử chặn, chưa kiểm triển khai thật |
+
 # Kiểm tra bảo mật · GĐ3
 
 Ngày 15/12/2026 · [Kết quả chạy](KIEM_TRA_GD3.md) · [Sự cố](SU_CO.md) · [Giới hạn](HAN_CHE.md)

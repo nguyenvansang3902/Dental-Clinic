@@ -202,3 +202,7 @@ erDiagram
 - Mỗi user có nhiều login_challenges dùng cho bước sau mật khẩu. Chỉ lưu mã băm có khóa, phiên bản xác thực, hạn và thời điểm đã dùng. Khóa TOTP khi thiết lập được mã hóa và xóa khỏi lần thử khi hoàn tất.
 - Mỗi user có nhiều recovery_codes chỉ lưu HMAC và thời điểm đã dùng. Xác thực thiết bị mới bằng mã khôi phục sẽ thay bộ mã sau khi hoàn thành.
 - users thêm trạng thái khóa tạm, lần TOTP gần nhất, phiên bản xác thực, mốc hết hạn mật khẩu tạm và chỉ mục duy nhất cho tài khoản chủ đầu tiên. sessions thêm thời điểm tạo, lần hoạt động cuối và mã thiết bị đã băm. audit_logs dùng quyền chỉ đọc và thêm cho ứng dụng.
+
+## Bổ sung khi triển khai GĐ4
+
+Migration `202612160001_booking` bổ sung số phiên bản và việc cần báo khách trên appointments, cờ ngừng dùng trên working_hours để giữ lịch sử ca, bảng deliveries cho hàng đợi thông báo và push_devices cho đăng ký thông báo đã mã hóa. Hai bảng mới tham chiếu định danh ở lớp ứng dụng. Giữ hai ràng buộc duy nhất trên appointment_slots. Giải phóng ô trong giao dịch, giữ nguyên bản ghi lịch và sự kiện. [Bằng chứng MySQL](KIEM_TRA_GD4.md).

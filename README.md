@@ -1,6 +1,14 @@
-# Vươn Tầm Smile · Quản trị GĐ3
+# Vươn Tầm Smile · Đặt lịch GĐ4
 
-**Chỉ dùng trên máy phát triển, không nhập dữ liệu bệnh nhân thật.** Trang khách và đặt lịch vẫn là bản mẫu. Phần quản trị đã có đăng nhập và xác thực hai bước.
+**Chỉ bấm thử trên máy này. Chọn “Điền dữ liệu mẫu”, không nhập thông tin bệnh nhân.** MySQL lưu lịch. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
+
+## Thử trong vài phút
+
+1. [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) → **Tôi chưa rõ, cần khám** → **Chọn giờ** → **Giờ trống sớm nhất** → **Điền dữ liệu mẫu** → **Xem lại**. Chỉ đánh dấu đồng ý xử lý dữ liệu, bấm **Gửi yêu cầu**. Ghi nhận trạng thái “Phòng khám sẽ xác nhận”. Giữ trang hoặc sao chép liên kết riêng. Để thử tự hủy, chọn một giờ ngày mai cách hiện tại ít nhất 3 giờ.
+2. Xem [24 ảnh từ trình duyệt](XEM-GD4.html) hoặc mở [Hôm nay](http://127.0.0.1:3105/quan-tri) trong thẻ khác. Đăng nhập theo hướng dẫn bên dưới nếu đã có tài khoản. Bấm **Xác nhận**, mở lịch theo mã và xem việc **Đã báo khách**. Có thể kiểm tra [hộp thư giả](http://127.0.0.1:3108) trên máy này. Hộp thư cũng có thư của bài kiểm tự động, liên kết dùng cổng 3107 chỉ phục vụ bài kiểm. Lịch bạn thao tác dùng cổng 3105.
+3. Quay về trang của khách, mở **Xem, đổi hoặc hủy lịch** → **Cập nhật** → **Đổi giờ** → chọn giờ khác → **Xác nhận đổi giờ**. Mã vẫn giữ nguyên. Bác sĩ vào **Lịch hẹn**, chọn đúng ngày, mở theo mã để tiếp nhận, hoàn tất khám và chọn ngày nhắc. Tại **7 ngày**, có thể kéo lịch sang ngày có giờ trống rồi chọn giờ mới. Dùng bàn phím bằng cách mở dòng lịch và chọn **Đổi giờ**.
+
+Các giờ và ca làm đều là giả định. Chưa có địa chỉ hoặc số phòng khám để chỉ đường và gọi thật. Thông báo cục bộ cần chủ động bật trên trình duyệt. Để thử lịch nhập từ nhân viên, dùng **Thêm lịch**. Chỉ chủ có **Giờ làm việc** và **Khóa giờ**. Xem [các giới hạn](docs/HAN_CHE.md) và [báo cáo GĐ4](docs/KIEM_TRA_GD4.md).
 
 ## Mở trang quản trị
 
@@ -17,8 +25,8 @@ Nếu cần thu hồi phiên, mở **Bảo mật** và chọn **Kết thúc phi�
 [Mở ba màn hình và ảnh đối chiếu](XEM-GD2.html). Ảnh vẫn xem được khi tắt máy chủ. Khi máy chủ đang chạy, có thể bấm trực tiếp các liên kết sau.
 
 1. [Trang chủ](http://127.0.0.1:3105/vi) — chọn quốc kỳ để thử đổi ngôn ngữ, bấm Chat tư vấn hoặc Đặt lịch. Trên điện thoại, thanh Gọi, Chat, Đặt lịch nằm sát đáy. Thử mục câu hỏi thường gặp và bấm Esc để đóng hộp thoại.
-2. [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) — chọn “Tôi chưa rõ, cần khám”, bấm “Chọn giờ”, rồi “Giờ trống sớm nhất”. Bấm “Điền dữ liệu mẫu”, “Xem lại”. Thử gửi khi chưa chọn ô nào để xem báo lỗi. Chỉ chọn ô xử lý dữ liệu rồi bấm “Gửi yêu cầu”. Biên nhận minh họa có mã VTS-M01 và dòng “Phòng khám sẽ xác nhận”. Muốn thử lịch trống, ở bước 2 chọn ngày 23.
-3. [Hôm nay](http://127.0.0.1:3105/quan-tri) — đăng nhập rồi bấm “Xác nhận” rồi “Đã báo khách”. Thử đổi trạng thái trực hoặc [xem ngày chưa có lịch](http://127.0.0.1:3105/quan-tri?mau=trong). Dữ liệu bác sĩ và khách là hai ví dụ độc lập. Tải lại trang để trở về mẫu ban đầu.
+2. [Đặt lịch GĐ2](http://127.0.0.1:3105/vi/dat-lich?mau=gd2) — chọn “Tôi chưa rõ, cần khám”, bấm “Chọn giờ”, rồi “Giờ trống sớm nhất”. Bấm “Điền dữ liệu mẫu”, “Xem lại”. Thử gửi khi chưa chọn ô nào để xem báo lỗi. Chỉ chọn ô xử lý dữ liệu rồi bấm “Gửi yêu cầu”. Biên nhận minh họa có mã VTS-M01 và dòng “Phòng khám sẽ xác nhận”. Muốn thử lịch trống, ở bước 2 chọn ngày 23.
+3. [Hôm nay GĐ2](http://127.0.0.1:3105/quan-tri?mau=gd2) — đăng nhập rồi bấm “Xác nhận” rồi “Đã báo khách”. Thử đổi trạng thái trực hoặc [xem ngày chưa có lịch](http://127.0.0.1:3105/quan-tri?mau=trong). Dữ liệu bác sĩ và khách là hai ví dụ độc lập. Tải lại trang để trở về mẫu ban đầu.
 
 ## Mở lại sau khi khởi động Windows
 
@@ -29,7 +37,7 @@ npm.cmd run db:setup
 npm.cmd run dev
 ```
 
-Khi thấy Ready, mở [trang chủ](http://127.0.0.1:3105/vi). Nhấn Ctrl+C trong cửa sổ vừa mở để dừng. Nếu cổng 3105 đã chạy, thử mở trang trước. Không cần chạy hai lần. Hai trang khách dùng dữ liệu minh họa. Trang quản trị cần MySQL đang hoạt động. Nếu nâng cấp từ bản GĐ2 cũ, chạy thêm `npm.cmd ci` và `npm.cmd run db:migrate` sau `db:setup` trước lần chạy đầu tiên.
+Khi thấy Ready, mở [trang chủ](http://127.0.0.1:3105/vi). Nhấn Ctrl+C trong cửa sổ vừa mở để dừng. Nếu cổng 3105 đã chạy, thử mở trang trước. Không cần chạy hai lần. Trang đặt lịch và quản trị cần MySQL đang hoạt động. Nếu nâng cấp từ GĐ2 hoặc GĐ3, chạy thêm `npm.cmd ci` và `npm.cmd run db:migrate` sau `db:setup` trước lần chạy đầu tiên.
 
 ## Cài lần đầu trên máy Windows khác
 
@@ -46,8 +54,8 @@ npm.cmd run dev
 ```
 
 - Lệnh setup tạo `.env` tại máy nếu chưa có, tạo riêng cơ sở dữ liệu `vts_demo` trên cổng 33169 và cấp quyền chỉ đọc cho tài khoản ứng dụng. GĐ3 bổ sung các khóa riêng cho đăng nhập và kiểm thử nếu còn thiếu, giữ nguyên giá trị đã có. Giữ kín tệp này, không đưa vào Git hay gửi cho người khác. Không chép cấu hình từ máy khác. Khóa công khai `mysql-public.pem` được lấy từ container để xác thực cục bộ.
-- Lệnh migrate tạo các bảng, sinh mã Prisma và cấp quyền hạn chế trong 5 bảng xác thực. Dữ liệu thử tự động dùng riêng `vts_checks`. Seed chỉ dùng cho cơ sở dữ liệu mẫu. Tên và ghế là giả, 15 dịch vụ đều ẩn. Nếu máy báo bận cổng hoặc thông tin kết nối không đúng, dừng cài đặt và kiểm tra cấu hình. Không xóa volume hay tự tạo lại khóa khi đã có dữ liệu.
-- Để dừng MySQL riêng của dự án, chạy `docker compose stop mysql`. Chạy lại `npm.cmd run db:setup` để mở. Không cần cài MySQL trực tiếp vào Windows.
+- Lệnh migrate tạo các bảng, sinh mã Prisma và cấp quyền hạn chế trong 5 bảng xác thực. Dữ liệu thử tự động dùng riêng `vts_checks`. Seed chỉ dùng cho cơ sở dữ liệu mẫu. 15 dịch vụ cũ vẫn ẩn. GĐ4 có kịch bản riêng gồm 3 lựa chọn đặt lịch, 2 người và 2 ghế. Tài khoản MySQL đặt lịch độc lập với xác thực. Mailpit chỉ mở trên máy này, giao diện ở cổng 3108 và SMTP ở 3109. Nếu máy báo bận cổng hoặc thông tin kết nối không đúng, dừng cài đặt và kiểm tra cấu hình. Không xóa volume hay tự tạo lại khóa khi đã có dữ liệu.
+- Để dừng MySQL riêng của dự án, chạy `docker compose stop mysql mailbox`. Chạy lại `npm.cmd run db:setup` để mở. Không cần cài MySQL trực tiếp vào Windows.
 
 ## Kiểm tra lại
 
@@ -56,11 +64,12 @@ Trong một cửa sổ PowerShell khác tại cùng thư mục, cài Chromium ch
 ```powershell
 npx.cmd playwright install chromium --only-shell
 npm.cmd run check
+npm.cmd run test:booking
 npm.cmd run test:e2e
 npm.cmd run build
 npm.cmd run test:build
 ```
 
-`check` gồm quy tắc mã nguồn, TypeScript, kiểm thử đơn vị và kiểm tra thư viện. Playwright khởi động máy chủ thử riêng tại cổng 3107 và tạo tài khoản giả ngẫu nhiên trong `vts_checks`. Để trống cổng này trước khi chạy. Muốn làm mới ảnh, đặt `$env:VTS_CAPTURE='yes'` trước khi chạy E2E. Lệnh cuối mở tạm bản build tại 127.0.0.1 trên cổng 3106, kiểm tra trang khách và xác minh trang bác sĩ bị chặn rồi tắt tiến trình đó.
+`check` gồm quy tắc mã nguồn, TypeScript, kiểm thử đơn vị và kiểm tra thư viện. Playwright khởi động máy chủ thử riêng tại cổng 3107 và tạo tài khoản giả ngẫu nhiên trong `vts_checks`. Để trống cổng này trước khi chạy. Muốn làm mới ảnh, đặt `$env:VTS_CAPTURE_GD4='yes'` trước khi chạy E2E. Lệnh cuối mở tạm bản build tại 127.0.0.1 trên cổng 3106, kiểm tra trang khách và xác minh trang bác sĩ bị chặn rồi tắt tiến trình đó.
 
-[Đối chiếu giao diện](docs/THIET_KE.md) · [Kết quả chạy thật](docs/KIEM_TRA_GD3.md) · [Giới hạn](docs/HAN_CHE.md) · [Thông tin còn thiếu](docs/CAN_DIEN.md) · [Trạng thái](docs/TRANG_THAI.md)
+[Đối chiếu giao diện](docs/THIET_KE.md) · [Kết quả chạy thật](docs/KIEM_TRA_GD4.md) · [Giới hạn](docs/HAN_CHE.md) · [Thông tin còn thiếu](docs/CAN_DIEN.md) · [Trạng thái](docs/TRANG_THAI.md)
