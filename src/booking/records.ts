@@ -269,9 +269,11 @@ export async function create(
   }
   if (input.action === "fromChat") {
     if (!actor) reject();
+    // Serialize with chat close/reopen without granting the calendar writer UPDATE on conversations.
+    await tx.$queryRaw`SELECT id FROM settings WHERE name='chat' FOR UPDATE`;
     const conversation = await tx.$queryRaw<
       { id: string }[]
-    >`SELECT id FROM conversations WHERE id=${input.conversation} AND closed_utc IS NULL FOR UPDATE`;
+    >`SELECT id FROM conversations WHERE id=${input.conversation} AND closed_utc IS NULL`;
     if (conversation.length !== 1) reject("stale");
   }
   const plan = await planner(tx, c, now, {

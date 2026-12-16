@@ -28,6 +28,9 @@ import {
 } from "@/booking/rules";
 import { Demo, Logo } from "./shared";
 import { request, issue } from "./api-calendar";
+import { Office } from "./chat-office";
+import { useStream } from "./chat-client";
+import { waiting, unread, type Inbox } from "@/chat/contracts";
 import Booking from "./booking";
 import { Process, Hours } from "./clinic-tools";
 
@@ -59,6 +62,44 @@ export default function Clinic({
   const audio = useRef<AudioContext | null>(null),
     last = useRef(0),
     seq = useRef(0);
+  const chat = useStream<Inbox>("office");
+  const previous = useRef<number | undefined>(undefined);
+  const awaiting = chat.data?.rows.filter(waiting).length ?? 0;
+  const fresh = chat.data?.rows.filter(unread).length ?? 0;
+  const ring = useCallback(
+    (title: string, tag: string) => {
+      if (!audio.current) return;
+      const ctx = audio.current,
+        osc = ctx.createOscillator(),
+        gain = ctx.createGain();
+      gain.gain.value = 0.08;
+      osc.frequency.value = 660;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.stop(ctx.currentTime + 0.4);
+      if (
+        !pushKey &&
+        "Notification" in window &&
+        Notification.permission === "granted" &&
+        "serviceWorker" in navigator
+      ) {
+        void navigator.serviceWorker
+          .getRegistration()
+          .then((r) => r?.showNotification(title, { tag }))
+          .catch(() => {});
+      }
+    },
+    [pushKey],
+  );
+  useEffect(() => {
+    if (!chat.data) return;
+    const lastGuest = chat.data.rows.reduce((n, r) => Math.max(n, r.guest), 0);
+    if (previous.current !== undefined && lastGuest > previous.current)
+      ring(t("live.alert"), "vts-chat");
+    previous.current = lastGuest;
+  }, [chat.data, ring, t]);
   const load = useCallback(async () => {
     const attempt = ++seq.current;
     try {
@@ -73,29 +114,7 @@ export default function Clinic({
         audio.current &&
         d.items.some((x) => x.created > last.current && x.status === "PENDING")
       ) {
-        const ctx = audio.current,
-          osc = ctx.createOscillator(),
-          gain = ctx.createGain();
-        gain.gain.value = 0.08;
-        osc.frequency.value = 660;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.stop(ctx.currentTime + 0.4);
-        if (
-          !pushKey &&
-          "Notification" in window &&
-          Notification.permission === "granted" &&
-          "serviceWorker" in navigator
-        ) {
-          void navigator.serviceWorker
-            .getRegistration()
-            .then((r) =>
-              r?.showNotification(c("team"), { tag: "vts-calendar" }),
-            )
-            .catch(() => {});
-        }
+        ring(c("team"), "vts-calendar");
       }
       last.current = d.now;
       set({ ...d, rangeStart });
@@ -106,7 +125,7 @@ export default function Clinic({
         open("");
       }
     }
-  }, [date, c, pushKey]);
+  }, [date, c, ring]);
   useEffect(() => {
     const ready = setTimeout(load, 0),
       timer = setInterval(() => {
@@ -315,6 +334,14 @@ export default function Clinic({
           >
             {a("schedule")}
           </button>
+          <button
+            className="action"
+            aria-pressed={view === "inbox"}
+            onClick={() => nav("inbox")}
+          >
+            {a("inbox")}
+            {fresh > 0 && <b className="chat-count">{fresh}</b>}
+          </button>
           {owner && (
             <>
               <button className="action" onClick={() => dialog("lock")}>
@@ -328,207 +355,225 @@ export default function Clinic({
         </nav>
         <Demo />
       </header>
-      <main id="main" className="workspace admin">
-        <div className="wrap stage">
-          <div className="between desk-title">
-            <div>
-              <div className="tag">
-                {today && today.split("-").reverse().join("/")}
+      {view === "inbox" ? (
+        <Office
+          data={chat.data}
+          error={chat.error}
+          owner={owner}
+          services={services}
+        />
+      ) : (
+        <main id="main" className="workspace admin">
+          <div className="wrap stage">
+            <div className="between desk-title">
+              <div>
+                <div className="tag">
+                  {today && today.split("-").reverse().join("/")}
+                </div>
+                <h1>{view === "today" ? t("today") : a("schedule")}</h1>
               </div>
-              <h1>{view === "today" ? t("today") : a("schedule")}</h1>
+              <button className="btn primary" onClick={() => nav("add")}>
+                <CalendarPlus />
+                {a("add")}
+              </button>
             </div>
-            <button className="btn primary" onClick={() => nav("add")}>
-              <CalendarPlus />
-              {a("add")}
-            </button>
-          </div>
-          {!panel && errorText}
-          {state && (
-            <p role="status" className="success">
-              {a(state)}
-            </p>
-          )}
-          {!!data?.alerts && <p className="warning">{a("issue")}</p>}
-          {!data ? (
-            <p role="status">{t("booking.loading")}</p>
-          ) : view === "today" ? (
-            <>
-              <dl className="metrics">
-                {[pending, todo, visits, due].map((arr, i) => (
-                  <div key={i}>
-                    <dt>{labels[i]}</dt>
-                    <dd>{arr.length}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="columns">
-                <section className="panel stack">
-                  <div className="between">
-                    <h2>{a("review")}</h2>
-                    <button
-                      className="action"
-                      onClick={() => {
-                        fail("");
-                        void load();
-                      }}
-                    >
-                      <RefreshCw />
-                      {c("refresh")}
-                    </button>
-                  </div>
-                  {!groups.some(([, items]) => items.length) && (
-                    <div className="stack full empty">
-                      <CircleCheck />
-                      <h3>{a("nomore")}</h3>
-                      <p>{a("unready")}</p>
-                    </div>
-                  )}
-                  {groups.map(([name, items]) =>
-                    items.length ? (
-                      <div key={name} className="full">
-                        <h3
-                          className={
-                            name === "alert" ? "warning" : "queue-title"
-                          }
-                        >
-                          {name === "review" ? a.raw("titles")[0] : a(name)}
-                        </h3>
-                        {items.map((x) => row(x))}
-                      </div>
-                    ) : null,
-                  )}
-                </section>
-                <section className="panel stack">
-                  <h2>{a("upcoming")}</h2>
-                  {visits.length ? (
-                    visits.map((x) => row(x, true))
-                  ) : (
-                    <p>{a("noSchedule")}</p>
-                  )}
-                  <button className="action" onClick={() => nav("schedule")}>
-                    <CalendarDays />
-                    {a("view")}
+            {!panel && errorText}
+            {state && (
+              <p role="status" className="success">
+                {a(state)}
+              </p>
+            )}
+            {!!data?.alerts && <p className="warning">{a("issue")}</p>}
+            {!data ? (
+              <p role="status">{t("booking.loading")}</p>
+            ) : view === "today" ? (
+              <>
+                {awaiting > 0 && (
+                  <button
+                    className="action awaiting"
+                    onClick={() => nav("inbox")}
+                  >
+                    {a.raw("metrics")[1]}{" "}
+                    <b className="chat-count">{awaiting}</b>
                   </button>
-                </section>
-              </div>
-            </>
-          ) : (
-            <section className="panel stack planner">
-              <div className="actions full">
-                <button
-                  className="btn"
-                  aria-pressed={!week}
-                  onClick={() => weekly(false)}
-                >
-                  {a("day")}
-                </button>
-                <button
-                  className="btn"
-                  aria-pressed={week}
-                  onClick={() => weekly(true)}
-                >
-                  {a("week")}
-                </button>
-                <button className="action" onClick={() => select("")}>
-                  {t("today")}
-                </button>
-              </div>
-              <div className="date-line">
-                <button
-                  className="icon"
-                  aria-label={a("previous")}
-                  onClick={() => navigate(-1)}
-                >
-                  <ChevronLeft />
-                </button>
-                <input
-                  type="date"
-                  className="field"
-                  aria-label={a("date")}
-                  value={start}
-                  onChange={(e) => select(e.target.value)}
-                />
-                <button
-                  className="icon"
-                  aria-label={a("later")}
-                  onClick={() => navigate(1)}
-                >
-                  <ChevronRight />
-                </button>
-              </div>
-              <div className="inputs">
-                <select
-                  className="field"
-                  aria-label={t("booking.dentist")}
-                  value={staff}
-                  onChange={(e) => filter(e.target.value)}
-                >
-                  <option value="">{a("doctor")}</option>
-                  {data.people.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.display_name}
-                    </option>
+                )}
+                <dl className="metrics">
+                  {[pending, todo, visits, due].map((arr, i) => (
+                    <div key={i}>
+                      <dt>{labels[i]}</dt>
+                      <dd>{arr.length}</dd>
+                    </div>
                   ))}
-                </select>
-                <select
-                  className="field"
-                  aria-label={a("chairs")}
-                  value={chair}
-                  onChange={(e) => choose(e.target.value)}
-                >
-                  <option value="">{a("chairFilter")}</option>
-                  {data.chairs.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.code}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              {week && <p className="hint">{a("drag")}</p>}
-              {data.rangeStart !== start ? (
-                !error && <p role="status">{a("loadingSchedule")}</p>
-              ) : (
-                <div className={week ? "agenda week" : "agenda"}>
-                  {Array.from({ length: week ? 7 : 1 }, (_, i) => {
-                    const date = dateKey(midnight(start) + i * day);
-                    const list = rows.filter(
-                      (x) =>
-                        dateKey(x.start) === date &&
-                        (!staff || x.staff.includes(staff)) &&
-                        (!chair || x.chair === chair),
-                    );
-                    return (
-                      <section
-                        key={date}
-                        className="agenda-day"
-                        data-today={date === today}
-                        onDragOver={(e) => e.preventDefault()}
-                        onDrop={(e) => {
-                          e.preventDefault();
-                          const id = e.dataTransfer.getData("text/plain"),
-                            x = rows.find((x) => x.id === id);
-                          if (x && mutable(x.status))
-                            dialog("heading", x, date);
+                </dl>
+                <div className="columns">
+                  <section className="panel stack">
+                    <div className="between">
+                      <h2>{a("review")}</h2>
+                      <button
+                        className="action"
+                        onClick={() => {
+                          fail("");
+                          void load();
                         }}
                       >
-                        <h3>
-                          {a.raw("days")[weekday(midnight(date)) - 1]} ·{" "}
-                          {shortDate(midnight(date))}
-                        </h3>
-                        {list.length ? (
-                          list.map((x) => row(x, true))
-                        ) : (
-                          <p className="hint">{a("noSchedule")}</p>
-                        )}
-                      </section>
-                    );
-                  })}
+                        <RefreshCw />
+                        {c("refresh")}
+                      </button>
+                    </div>
+                    {!groups.some(([, items]) => items.length) && (
+                      <div className="stack full empty">
+                        <CircleCheck />
+                        <h3>{a("nomore")}</h3>
+                        <p>{a("unready")}</p>
+                      </div>
+                    )}
+                    {groups.map(([name, items]) =>
+                      items.length ? (
+                        <div key={name} className="full">
+                          <h3
+                            className={
+                              name === "alert" ? "warning" : "queue-title"
+                            }
+                          >
+                            {name === "review" ? a.raw("titles")[0] : a(name)}
+                          </h3>
+                          {items.map((x) => row(x))}
+                        </div>
+                      ) : null,
+                    )}
+                  </section>
+                  <section className="panel stack">
+                    <h2>{a("upcoming")}</h2>
+                    {visits.length ? (
+                      visits.map((x) => row(x, true))
+                    ) : (
+                      <p>{a("noSchedule")}</p>
+                    )}
+                    <button className="action" onClick={() => nav("schedule")}>
+                      <CalendarDays />
+                      {a("view")}
+                    </button>
+                  </section>
                 </div>
-              )}
-            </section>
-          )}
-        </div>
-      </main>
+              </>
+            ) : (
+              <section className="panel stack planner">
+                <div className="actions full">
+                  <button
+                    className="btn"
+                    aria-pressed={!week}
+                    onClick={() => weekly(false)}
+                  >
+                    {a("day")}
+                  </button>
+                  <button
+                    className="btn"
+                    aria-pressed={week}
+                    onClick={() => weekly(true)}
+                  >
+                    {a("week")}
+                  </button>
+                  <button className="action" onClick={() => select("")}>
+                    {t("today")}
+                  </button>
+                </div>
+                <div className="date-line">
+                  <button
+                    className="icon"
+                    aria-label={a("previous")}
+                    onClick={() => navigate(-1)}
+                  >
+                    <ChevronLeft />
+                  </button>
+                  <input
+                    type="date"
+                    className="field"
+                    aria-label={a("date")}
+                    value={start}
+                    onChange={(e) => select(e.target.value)}
+                  />
+                  <button
+                    className="icon"
+                    aria-label={a("later")}
+                    onClick={() => navigate(1)}
+                  >
+                    <ChevronRight />
+                  </button>
+                </div>
+                <div className="inputs">
+                  <select
+                    className="field"
+                    aria-label={t("booking.dentist")}
+                    value={staff}
+                    onChange={(e) => filter(e.target.value)}
+                  >
+                    <option value="">{a("doctor")}</option>
+                    {data.people.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.display_name}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="field"
+                    aria-label={a("chairs")}
+                    value={chair}
+                    onChange={(e) => choose(e.target.value)}
+                  >
+                    <option value="">{a("chairFilter")}</option>
+                    {data.chairs.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.code}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {week && <p className="hint">{a("drag")}</p>}
+                {data.rangeStart !== start ? (
+                  !error && <p role="status">{a("loadingSchedule")}</p>
+                ) : (
+                  <div className={week ? "agenda week" : "agenda"}>
+                    {Array.from({ length: week ? 7 : 1 }, (_, i) => {
+                      const date = dateKey(midnight(start) + i * day);
+                      const list = rows.filter(
+                        (x) =>
+                          dateKey(x.start) === date &&
+                          (!staff || x.staff.includes(staff)) &&
+                          (!chair || x.chair === chair),
+                      );
+                      return (
+                        <section
+                          key={date}
+                          className="agenda-day"
+                          data-today={date === today}
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            const id = e.dataTransfer.getData("text/plain"),
+                              x = rows.find((x) => x.id === id);
+                            if (x && mutable(x.status))
+                              dialog("heading", x, date);
+                          }}
+                        >
+                          <h3>
+                            {a.raw("days")[weekday(midnight(date)) - 1]} ·{" "}
+                            {shortDate(midnight(date))}
+                          </h3>
+                          {list.length ? (
+                            list.map((x) => row(x, true))
+                          ) : (
+                            <p className="hint">{a("noSchedule")}</p>
+                          )}
+                        </section>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            )}
+          </div>
+        </main>
+      )}
       <Dialog.Root
         open={!!panel}
         onOpenChange={(v) => {

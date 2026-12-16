@@ -114,10 +114,17 @@ export default function Booking({
   initial,
   services,
   office = false,
+  conversation,
 }: {
   initial: number;
   services?: ServiceChoice[];
   office?: boolean;
+  conversation?: {
+    id: string;
+    locale: Locale;
+    mobile?: string;
+    onBack: () => void;
+  };
 }) {
   const t = useTranslations(),
     b = useTranslations("booking"),
@@ -132,13 +139,16 @@ export default function Booking({
     [time, setTime] = useState(""),
     [doctor, setDoctor] = useState("auto");
   const draft = useConsultation();
-  const [person, setPerson] = useState(blank);
+  const [person, setPerson] = useState({
+    ...blank,
+    mobile: conversation?.mobile ?? "",
+  });
   const who = draft ? { ...person, note: draft.note } : person;
   function setWho(data: typeof blank) {
     setPerson(data);
     draft?.setNote(data.note);
   }
-  const [lang, setLang] = useState(locale),
+  const [lang, setLang] = useState(conversation?.locale ?? locale),
     [errors, setErrors] = useState<string[]>([]),
     [agreedNote, setAgreedNote] = useState<string>();
   // Chat can replace the note while the review screen stays open.
@@ -182,9 +192,11 @@ export default function Booking({
         website: (trap.current?.value ?? "") as "",
       };
       const r = await request<{ receipt: Receipt; token: string }>(
-        office
-          ? { ...data, action: "add", source }
-          : { ...data, action: "create" },
+        conversation
+          ? { ...data, action: "fromChat", conversation: conversation.id }
+          : office
+            ? { ...data, action: "add", source }
+            : { ...data, action: "create" },
         answer,
       );
       done(r);
@@ -206,11 +218,12 @@ export default function Booking({
       wait(false);
     }
   }
-  const doctorName = !office
-    ? t("doctor")
-    : doctor === "auto"
-      ? b("auto")
-      : (selected?.doctors.find((x) => x.id === doctor)?.name ?? t("doctor"));
+  const doctorName =
+    conversation || !office
+      ? t("doctor")
+      : doctor === "auto"
+        ? b("auto")
+        : (selected?.doctors.find((x) => x.id === doctor)?.name ?? t("doctor"));
   function go(s: number) {
     err("");
     ask("");
@@ -307,7 +320,12 @@ export default function Booking({
         <Demo />
         <div className="wrap">
           <div className="between">
-            {step === 0 || step === 4 ? (
+            {conversation && (step === 0 || step === 4) ? (
+              <button className="action" onClick={conversation.onBack}>
+                <ArrowLeft />
+                {t("admin.deskChat.back")}
+              </button>
+            ) : step === 0 || step === 4 ? (
               <Link
                 className="action"
                 href={office ? "/quan-tri" : "/" + locale}
@@ -346,7 +364,10 @@ export default function Booking({
         <h1 id="stage" tabIndex={-1}>
           {b.raw("steps")[step]}
         </h1>
-        {!office && step < 2 && (
+        {conversation && (
+          <p className="hint">{t("admin.deskChat.permission")}</p>
+        )}
+        {(!office || conversation) && step < 2 && (
           <p className="with-doctor">
             <Stethoscope />
             {b("withDoctor")} <strong>{t("doctor")}</strong>
@@ -372,7 +393,7 @@ export default function Booking({
             )}
             {step === 0 && (
               <>
-                {office && (
+                {office && !conversation && (
                   <label className="full">
                     {c("source")}
                     <select
@@ -457,7 +478,7 @@ export default function Booking({
             )}
             {step === 1 && (
               <>
-                {office && (
+                {office && !conversation && (
                   <label className="full">
                     {b("dentist")}
                     <select
@@ -482,7 +503,7 @@ export default function Booking({
                   <Times
                     key={doctor}
                     query={{
-                      action: office ? "staffSlots" : "slots",
+                      action: office && !conversation ? "staffSlots" : "slots",
                       service: selected.id,
                       doctor: !office || doctor === "auto" ? undefined : doctor,
                     }}
@@ -700,7 +721,7 @@ export default function Booking({
                       setNeed(-1);
                       draft?.suggest(undefined);
                       setIndex(0);
-                      setLang(locale);
+                      setLang(conversation?.locale ?? locale);
                       setDoctor("auto");
                       setTime("");
                       go(0);
