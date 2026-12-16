@@ -210,6 +210,7 @@ export async function receipt(
   return {
     code: a.code,
     status: a.status,
+    calendarUid: digest("calendar-export", a.id).slice(0, 32),
     completedUntil:
       a.status === "COMPLETED"
         ? await completionLimit(tx, a.id, now)

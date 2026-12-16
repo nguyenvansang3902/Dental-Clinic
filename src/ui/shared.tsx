@@ -7,7 +7,7 @@ import {
   useSelectedLayoutSegment,
 } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -20,6 +20,7 @@ import {
   Clock3,
 } from "lucide-react";
 import { Chat, useConsultation } from "./consultation";
+import { AppointmentLookup } from "./appointment-lookup";
 export { Chat };
 import { flags, language, labels, locales, type Locale } from "@/i18n/locales";
 
@@ -164,13 +165,14 @@ export function Popup({
 export function Header() {
   const t = useTranslations(),
     l = useLocale() as Locale;
-  const [open, set] = useState(false);
+  const [panel, setPanel] = useState<"menu" | "lookup" | null>(null);
+  const desktop = useRef<HTMLButtonElement>(null);
   const links = Object.keys(t.raw("links")).map((k) => (
-    <Link key={k} href={"/" + l + "#" + k} onClick={() => set(false)}>
+    <Link key={k} href={"/" + l + "#" + k} onClick={() => setPanel(null)}>
       {t("links." + k)}
     </Link>
   ));
-  const mine = <Popup title={t("mine")} body={t("pop.mine")} />;
+  const lookup = panel === "lookup";
   return (
     <header className="mast" id="dau-trang">
       <a href="#main" className="skip">
@@ -181,8 +183,20 @@ export function Header() {
         <nav aria-label={t("nav")}>{links}</nav>
         <div className="tools">
           <LanguageChoice selected={l} />
-          <div className="mine">{mine}</div>
-          <Dialog.Root open={open} onOpenChange={set}>
+          <div className="mine">
+            <button
+              className="action"
+              aria-haspopup="dialog"
+              ref={desktop}
+              onClick={() => setPanel("lookup")}
+            >
+              {t("mine")}
+            </button>
+          </div>
+          <Dialog.Root
+            open={panel !== null}
+            onOpenChange={(open) => setPanel(open ? "menu" : null)}
+          >
             <Dialog.Trigger className="icon burger" aria-label={t("open")}>
               <Bars />
             </Dialog.Trigger>
@@ -191,11 +205,30 @@ export function Header() {
               <Dialog.Content
                 aria-describedby={undefined}
                 lang="vi"
-                className="popup mobile-links"
+                className={
+                  lookup ? "popup stack lookup-popup" : "popup mobile-links"
+                }
+                onCloseAutoFocus={(e) => {
+                  if (desktop.current?.offsetWidth) {
+                    e.preventDefault();
+                    desktop.current.focus();
+                  }
+                }}
               >
-                <Dialog.Title>{t("brand")}</Dialog.Title>
-                {links}
-                {mine}
+                <Dialog.Title>{t(lookup ? "mine" : "brand")}</Dialog.Title>
+                {lookup ? (
+                  <AppointmentLookup focus />
+                ) : (
+                  <>
+                    {links}
+                    <button
+                      className="action"
+                      onClick={() => setPanel("lookup")}
+                    >
+                      {t("mine")}
+                    </button>
+                  </>
+                )}
                 <Dialog.Close className="icon dismiss" aria-label={t("close")}>
                   <X />
                 </Dialog.Close>

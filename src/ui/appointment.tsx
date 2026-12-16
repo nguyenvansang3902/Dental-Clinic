@@ -25,6 +25,7 @@ import {
 } from "@/booking/rules";
 import { request, issue, privatePath } from "./api-calendar";
 import { Demo } from "./shared";
+import { AppointmentLookup, useExpiry } from "./appointment-lookup";
 
 export function Times({
   query,
@@ -219,7 +220,7 @@ function ics(a: Receipt, title: string) {
     "VERSION:2.0",
     "PRODID:-//VTS//Calendar//VI",
     "BEGIN:VEVENT",
-    "UID:" + a.code + "@vts.invalid",
+    "UID:" + a.calendarUid + "@vts.invalid",
     "DTSTAMP:" + utc(Date.now()),
     "DTSTART:" + utc(a.start),
     "DTEND:" + utc(a.end),
@@ -234,7 +235,7 @@ function ics(a: Receipt, title: string) {
   );
   const el = document.createElement("a");
   el.href = href;
-  el.download = a.code + ".ics";
+  el.download = "Vuon-Tam-Smile.ics";
   el.click();
   setTimeout(() => URL.revokeObjectURL(href), 30000);
 }
@@ -247,23 +248,22 @@ export function CalendarButton({ a }: { a: Receipt }) {
     </button>
   );
 }
-export function ReceiptLink({ a, token }: { a: Receipt; token: string }) {
+export function ReceiptLink({ token }: { token: string }) {
   const t = useTranslations("booking"),
     lang = useLocale();
   const path = privatePath(lang, token);
   return (
-    <>
-      <div className="sample">
-        <strong>{t("keep")}</strong>
-        <p>{t("private")}</p>
+    <div className="private-links divider full">
+      <strong>{t("keep")}</strong>
+      <p className="hint">{t("private")}</p>
+      <div className="actions">
+        <a className="action" href={path}>
+          <LockKeyhole />
+          {t("manage")}
+        </a>
         <CopyLink path={path} />
       </div>
-      <a className="btn primary" href={path}>
-        <LockKeyhole />
-        {t("manage")}
-      </a>
-      <CalendarButton a={a} />
-    </>
+    </div>
   );
 }
 function CopyLink({ path }: { path: string }) {
@@ -275,12 +275,15 @@ export default function OwnAppointment() {
     c = useTranslations("calendar"),
     b = useTranslations("booking");
   const [key, setKey] = useState(""),
-    [a, set] = useState<Receipt>(),
+    [receipt, set] = useState<Receipt>(),
+    [lookup, showLookup] = useState(false),
     [message, msg] = useState(""),
     [error, fail] = useState(""),
     [busy, wait] = useState(false),
     [mode, go] = useState(""),
     [start, pick] = useState(0);
+  const expired = useExpiry(receipt?.completedUntil);
+  const a = expired ? undefined : receipt;
   useEffect(() => {
     const token = location.hash.slice(1);
     let live = true;
@@ -297,7 +300,9 @@ export default function OwnAppointment() {
         });
     else
       Promise.resolve().then(() => {
-        if (live) fail("invalid");
+        if (!live) return;
+        if (token) fail("invalid");
+        else showLookup(true);
       });
     return () => {
       live = false;
@@ -313,6 +318,7 @@ export default function OwnAppointment() {
       pick(0);
       msg(ok);
     } catch (e) {
+      if (issue(e) === "invalid") set(undefined);
       fail(issue(e));
     } finally {
       wait(false);
@@ -324,162 +330,180 @@ export default function OwnAppointment() {
       <Demo />
       <div className="wrap stage">
         <h1>{t("mine")}</h1>
-        <div className="columns">
-          <div className="panel stack">
-            {error && (
-              <div role="alert" className="error">
-                {c(error)}
-              </div>
-            )}
-            {message && (
-              <p className="success" role="status">
-                {c(message)}
-              </p>
-            )}
-            {!a && !error && <p role="status">{b("loading")}</p>}
-            {a && (
-              <>
-                <div className="between">
-                  <span className="status-pill">{c(a.status)}</span>
-                  <button
-                    className="action"
-                    disabled={busy}
-                    onClick={() => run({ action: "view", token: key })}
-                  >
-                    <RefreshCw />
-                    {c("refresh")}
-                  </button>
+        {lookup ? (
+          <div className="panel lookup-page">
+            <AppointmentLookup />
+          </div>
+        ) : (
+          <div className="columns">
+            <div className="panel stack">
+              {(expired || error) && (
+                <div role="alert" className="error">
+                  {expired ? t("lookup.invalid") : c(error)}
                 </div>
-                <h2 className="booked-time">{when(a.start)}</h2>
-                <dl className="details">
-                  <dt>{b("code")}</dt>
-                  <dd>{a.code}</dd>
-                  <dt>{b("need")}</dt>
-                  <dd>{a.service}</dd>
-                  <dt>{b("dentist")}</dt>
-                  <dd>{a.doctor}</dd>
-                </dl>
-                {a.reason && <p>{a.reason}</p>}
-                {a.alternative && (
-                  <p>
-                    {c("suggestion")} · {when(a.alternative)}
-                  </p>
-                )}
-                {mutable(a.status) && (
-                  <>
-                    {mode === "move" ? (
-                      <>
-                        <button
-                          className="action"
-                          onClick={() => {
-                            go("");
-                            pick(0);
-                          }}
-                        >
-                          <ChevronLeft />
-                          {c("keep")}
-                        </button>
-                        {start ? (
-                          <div className="stack sample">
-                            <strong>{when(start)}</strong>
-                            <button
-                              className="btn primary"
-                              disabled={busy}
-                              onClick={() =>
-                                run(
-                                  { ...ref, action: "move", start },
-                                  "changeDone",
-                                )
-                              }
-                            >
-                              {c("confirmTime")}
-                            </button>
-                            <button className="action" onClick={() => pick(0)}>
-                              {c("chooseTime")}
-                            </button>
-                          </div>
-                        ) : (
-                          <Times
-                            query={{ action: "options", token: key }}
-                            pick={pick}
-                          />
-                        )}
-                      </>
-                    ) : mode === "cancel" ? (
-                      <div className="stack sample">
-                        <strong>{c("sure")}</strong>
-                        <div className="actions">
-                          <button className="btn" onClick={() => go("")}>
+              )}
+              {!a && (expired || error === "invalid") && <AppointmentLookup />}
+              {message && (
+                <p className="success" role="status">
+                  {c(message)}
+                </p>
+              )}
+              {!a && !error && !expired && (
+                <p role="status">{t("lookup.loading")}</p>
+              )}
+              {a && (
+                <>
+                  <div className="between">
+                    <span className="status-pill">{c(a.status)}</span>
+                    <button
+                      className="action"
+                      disabled={busy}
+                      onClick={() => run({ action: "view", token: key })}
+                    >
+                      <RefreshCw />
+                      {c("refresh")}
+                    </button>
+                  </div>
+                  <h2 className="booked-time">{when(a.start)}</h2>
+                  <dl className="details">
+                    <dt>{b("code")}</dt>
+                    <dd>{a.code}</dd>
+                    <dt>{b("need")}</dt>
+                    <dd>{a.service}</dd>
+                    <dt>{b("dentist")}</dt>
+                    <dd>{a.doctor}</dd>
+                  </dl>
+                  {a.reason && <p>{a.reason}</p>}
+                  {a.alternative && (
+                    <p>
+                      {c("suggestion")} · {when(a.alternative)}
+                    </p>
+                  )}
+                  {mutable(a.status) && (
+                    <>
+                      {mode === "move" ? (
+                        <>
+                          <button
+                            className="action"
+                            onClick={() => {
+                              go("");
+                              pick(0);
+                            }}
+                          >
+                            <ChevronLeft />
                             {c("keep")}
                           </button>
-                          <button
-                            className="action cancel"
-                            disabled={busy}
-                            onClick={() => run({ ...ref, action: "cancel" })}
-                          >
-                            {c("confirm")}
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <>
-                        <div className="actions">
-                          <button
-                            className="btn primary"
-                            onClick={() => go("move")}
-                          >
-                            {b("change")}
-                          </button>
-                          {a.canCancel ? (
-                            <button
-                              className="btn"
-                              onClick={() => go("cancel")}
-                            >
-                              {c("cancel")}
-                            </button>
+                          {start ? (
+                            <div className="stack sample">
+                              <strong>{when(start)}</strong>
+                              <button
+                                className="btn primary"
+                                disabled={busy}
+                                onClick={() =>
+                                  run(
+                                    { ...ref, action: "move", start },
+                                    "changeDone",
+                                  )
+                                }
+                              >
+                                {c("confirmTime")}
+                              </button>
+                              <button
+                                className="action"
+                                onClick={() => pick(0)}
+                              >
+                                {c("chooseTime")}
+                              </button>
+                            </div>
                           ) : (
-                            <p>{c("call")}</p>
+                            <Times
+                              query={{ action: "options", token: key }}
+                              pick={pick}
+                            />
                           )}
+                        </>
+                      ) : mode === "cancel" ? (
+                        <div className="stack sample">
+                          <strong>{c("sure")}</strong>
+                          <div className="actions">
+                            <button className="btn" onClick={() => go("")}>
+                              {c("keep")}
+                            </button>
+                            <button
+                              className="action cancel"
+                              disabled={busy}
+                              onClick={() => run({ ...ref, action: "cancel" })}
+                            >
+                              {c("confirm")}
+                            </button>
+                          </div>
                         </div>
-                        <CalendarButton a={a} />
-                      </>
-                    )}
+                      ) : (
+                        <>
+                          <div className="actions">
+                            <button
+                              className="btn primary"
+                              onClick={() => go("move")}
+                            >
+                              {b("change")}
+                            </button>
+                            {a.canCancel ? (
+                              <button
+                                className="btn"
+                                onClick={() => go("cancel")}
+                              >
+                                {c("cancel")}
+                              </button>
+                            ) : (
+                              <p>{c("call")}</p>
+                            )}
+                          </div>
+                          <CalendarButton a={a} />
+                        </>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+            {a && (
+              <aside className="panel stack">
+                {a.completedUntil ? (
+                  <p>{t("lookup.until", { time: when(a.completedUntil) })}</p>
+                ) : (
+                  <>
+                    <h2>{b("keep")}</h2>
+                    <p>{b("private")}</p>
                   </>
                 )}
-              </>
+                {(a.reminder || a.marketing) && <h3>{c("optional")}</h3>}
+                {(["reminder", "marketing"] as const).map(
+                  (k) =>
+                    a[k] && (
+                      <button
+                        key={k}
+                        className="btn"
+                        disabled={busy}
+                        onClick={() =>
+                          run(
+                            {
+                              action: "consent",
+                              ...ref,
+                              withdraw:
+                                k === "marketing" ? "MARKETING" : "REMINDER",
+                            },
+                            "saved",
+                          )
+                        }
+                      >
+                        {b(k)}
+                      </button>
+                    ),
+                )}
+              </aside>
             )}
           </div>
-          {a && (
-            <aside className="panel stack">
-              <h2>{b("keep")}</h2>
-              <p>{b("private")}</p>
-              {(a.reminder || a.marketing) && <h3>{c("optional")}</h3>}
-              {(["reminder", "marketing"] as const).map(
-                (k) =>
-                  a[k] && (
-                    <button
-                      key={k}
-                      className="btn"
-                      disabled={busy}
-                      onClick={() =>
-                        run(
-                          {
-                            action: "consent",
-                            ...ref,
-                            withdraw:
-                              k === "marketing" ? "MARKETING" : "REMINDER",
-                          },
-                          "saved",
-                        )
-                      }
-                    >
-                      {b(k)}
-                    </button>
-                  ),
-              )}
-            </aside>
-          )}
-        </div>
+        )}
       </div>
     </main>
   );

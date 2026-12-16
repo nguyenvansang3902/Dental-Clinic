@@ -6,7 +6,7 @@ import {
 } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { loginSample } from "./fixture";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import {
   dateKey,
   day,
@@ -56,7 +56,7 @@ async function check(page: Page, label: string, widths = [360, 768, 1280]) {
     ).toBe(true);
     if (
       (process.env.VTS_CAPTURE_GD4 === "yes" ||
-        process.env.VTS_CAPTURE_GD4 === label) &&
+        process.env.VTS_CAPTURE_GD4?.split(",").includes(label)) &&
       [360, 768, 1280].includes(width)
     ) {
       await mkdir("docs/gd4", { recursive: true });
@@ -109,16 +109,74 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
   const result = page.locator("h2.code");
   await expect(result).toBeVisible();
   const code = (await result.innerText()).trim();
-  expect(code).toMatch(/^VTS-[A-F0-9]{10}$/);
+  expect(code).toMatch(/^[A-HJ-NP-Z2-9]{3}(-[A-HJ-NP-Z2-9]{3}){2}$/);
   await check(page, "giu-cho");
+  // Keep the user's clipboard intact. Capture exactly what the button copies.
+  await page.evaluate(() => {
+    let saved = "";
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          saved = text;
+        },
+        readText: async () => saved,
+      },
+    });
+  });
+  await button(page, "Sao chép mã").click();
+  await expect(button(page, "Đã chép mã")).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toBe(code);
+  await button(page, "Mở trình đơn").click();
+  await button(page, "Lịch hẹn của tôi").click();
+  const field = page.getByRole("textbox", { name: "Mã lịch hẹn" });
+  await expect(field).toBeFocused();
+  await check(page, "tra-ma", [320, 360, 768, 1280]);
+  await field.press("Enter");
+  await expect(page.getByRole("alert")).toHaveText(
+    "Vui lòng nhập mã lịch hẹn.",
+  );
+  await field.fill("ZZZ-ZZZ-ZZZ");
+  await button(page, "Tra cứu").click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Mã lịch hẹn đã hết hạn hoặc không tồn tại.",
+  );
+  await field.fill(copied);
+  await field.press("Enter");
+  await expect(page.locator(".visit-state")).toHaveText("Chờ xác nhận");
+  await button(page, "Tra mã khác").click();
+  await expect(field).toHaveValue("");
+  await page.keyboard.press("Escape");
+  await expect(button(page, "Mở trình đơn")).toBeFocused();
+  await expect(result).toHaveText(code);
   const dl = page.waitForEvent("download");
   await button(page, "Thêm vào lịch (.ics)").click();
-  expect((await dl).suggestedFilename()).toBe(code + ".ics");
+  const event = await dl;
+  expect(event.suggestedFilename()).toBe("Vuon-Tam-Smile.ics");
+  const file = await readFile(await event.path(), "utf8");
+  expect(file).toContain("BEGIN:VEVENT");
+  expect(file).not.toContain(code);
   const staff = await browser.newContext({
     baseURL,
     viewport: { width: 360, height: 840 },
   });
+  const visitor = await browser.newContext({
+    baseURL,
+    viewport: { width: 1280, height: 880 },
+  });
+  const guest = await visitor.newPage();
   try {
+    await guest.goto("/en");
+    await button(guest, "Lịch hẹn của tôi").click();
+    const input = guest.getByRole("textbox", { name: "Mã lịch hẹn" });
+    await input.fill(copied.toLowerCase().replaceAll("-", " "));
+    await input.press("Enter");
+    const status = guest.locator(".visit-state");
+    await expect(status).toHaveText("Chờ xác nhận");
+    expect(guest.url()).toBe(baseURL + "/en");
+    await expect(guest.getByRole("dialog")).not.toContainText(
+      /Khách Mẫu|@|Chưa rõ|Xem, đổi hoặc hủy/,
+    );
     await loginSample(staff.request);
     const admin = await staff.newPage();
     admin.on("response", async (res) => {
@@ -136,6 +194,9 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
       .click();
     await expect(admin.getByText("Đã cập nhật", { exact: true })).toBeVisible();
     await expect(row.first()).toContainText("Đã xác nhận");
+    await button(guest, "Cập nhật").click();
+    await expect(status).toHaveText("Đã xác nhận");
+    await check(guest, "ket-qua", [320, 360, 768, 1280]);
     await page.getByRole("link", { name: "Xem, đổi hoặc hủy lịch" }).click();
     await expect(page.locator(".status-pill")).toHaveText("Đã xác nhận");
     await check(page, "lich-rieng");
@@ -149,6 +210,8 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
     await expect(page.getByText(code, { exact: true })).toBeVisible();
     await expect(page.getByRole("checkbox")).toHaveCount(0);
     const latest = await page.locator(".booked-time").innerText();
+    await button(guest, "Cập nhật").click();
+    await expect(guest.locator(".lookup-result")).toContainText(latest);
     await button(admin, "Cập nhật").click();
     await expect(row.first()).toContainText(latest);
     const clickRow = async () => {
@@ -173,7 +236,11 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
     await expect(row.first()).toContainText("Đã đến");
     await clickRow();
     await perform("Hoàn tất khám");
-    await expect(row.first()).toContainText("Đã khám xong");
+    await expect(row.first()).toContainText("Đã hoàn thành");
+    await button(guest, "Cập nhật").click();
+    await expect(status).toHaveText("Đã hoàn thành");
+    await expect(guest.getByText(/Bạn có thể tra cứu đến/)).toBeVisible();
+    await check(guest, "hoan-thanh");
     await clickRow();
     const due = dateKey(Date.now() + 180 * day);
     await admin.getByLabel("Nhắc tái khám").fill(due);
@@ -183,12 +250,35 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
     await expect(admin.locator(".agenda-day")).toHaveCount(7);
     await check(admin, "lich-tuan");
     await button(page, "Cập nhật").click();
-    await expect(page.locator(".status-pill")).toHaveText("Đã khám xong");
+    await expect(page.locator(".status-pill")).toHaveText("Đã hoàn thành");
     const saved = await calendarDb().appointment.findUniqueOrThrow({
       where: { code },
       include: { consents: true, appointment_events: true },
     });
     expect(+saved.recall_due_utc!).toBe(midnight(due));
+    const complete = saved.appointment_events.find(
+      (e) => e.event_type === "COMPLETED",
+    )!;
+    const until = +complete.created_utc + 14 * day;
+    const read = await post(guest.request, { action: "lookup", code });
+    expect(read.headers()["cache-control"]).toContain("no-store");
+    expect(await read.json()).toEqual({
+      code,
+      status: "COMPLETED",
+      doctor: "Văn Thành Lâm",
+      start: +saved.start_utc,
+      expiresAt: until,
+    });
+    await guest.clock.install();
+    await guest.goto("/vi/lich-hen");
+    await input.fill(code.replaceAll("-", ""));
+    await input.press("Enter");
+    await expect(status).toHaveText("Đã hoàn thành");
+    await guest.clock.fastForward(14 * day + 1000);
+    await expect(guest.locator(".lookup-result")).toHaveCount(0);
+    await expect(guest.locator("form.lookup").getByRole("alert")).toHaveText(
+      "Mã lịch hẹn đã hết hạn hoặc không tồn tại.",
+    );
     expect(saved.appointment_events.map((x) => x.event_type)).toEqual(
       expect.arrayContaining([
         "PENDING",
@@ -242,7 +332,22 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
       .toBeGreaterThanOrEqual(4);
     expect(errors).toEqual([]);
   } finally {
+    await visitor.close();
     await staff.close();
+  }
+});
+test("BR-07 • giới hạn số lần thử mã trong cùng trình duyệt", async ({
+  request,
+}) => {
+  for (let i = 0; i < 11; i++) {
+    const attempt = await post(request, {
+      action: "lookup",
+      code: "VTS-" + randomUUID().replaceAll("-", "").slice(0, 10),
+    });
+    expect(attempt.status()).toBe(i === 10 ? 429 : 403);
+    expect(await attempt.json()).toEqual({
+      error: i === 10 ? "busy" : "invalid",
+    });
   }
 });
 test("BR-05, BR-07, BR-09 • kiểm quyền, ca phụ bị khóa, cấp lại, tranh chấp xử lý", async ({

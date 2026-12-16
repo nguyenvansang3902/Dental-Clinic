@@ -22,7 +22,8 @@ import {
 import { labels, type Locale } from "@/i18n/locales";
 import { Chat, Demo, Popup, LanguageChoice } from "./shared";
 import { useConsultation } from "./consultation";
-import { Times, ReceiptLink } from "./appointment";
+import { Times, ReceiptLink, CalendarButton } from "./appointment";
+import { BookingCode } from "./appointment-lookup";
 import { request, issue, RequestError } from "./api-calendar";
 import { when, type Receipt, type ServiceChoice } from "@/booking/rules";
 import { sample, sampleSlots, contact } from "./demo";
@@ -651,15 +652,18 @@ export default function Booking({
                   <Clock3 />
                   {b("pending")}
                 </p>
-                <div>
-                  {b("code")}
-                  <h2 className="code">
-                    {result?.receipt.code ?? sample.code}
-                  </h2>
-                </div>
+                {result ? (
+                  <BookingCode code={result.receipt.code} />
+                ) : (
+                  <div>
+                    {b("code")}
+                    <h2 className="code">{sample.code}</h2>
+                    <p className="hint">{t("lookup.sample")}</p>
+                  </div>
+                )}
                 {summary}
                 {result ? (
-                  <ReceiptLink a={result.receipt} token={result.token} />
+                  <ReceiptLink token={result.token} />
                 ) : (
                   <>
                     <div className="sample">
@@ -670,12 +674,14 @@ export default function Booking({
                       className="btn primary"
                       icon={<LockKeyhole />}
                       title={b("manage")}
-                      body={t("pop.mine")}
+                      body={t("lookup.sample")}
                     />
                   </>
                 )}
-                <div className="actions">
-                  {!result && (
+                <div className="actions full divider">
+                  {result ? (
+                    <CalendarButton a={result.receipt} />
+                  ) : (
                     <Popup
                       title={b("ics")}
                       icon={<CalendarPlus />}
@@ -687,22 +693,22 @@ export default function Booking({
                     icon={<MapPin />}
                     body={t("pop.directions")}
                   />
+                  <button
+                    className="action"
+                    onClick={() => {
+                      done(undefined);
+                      setNeed(-1);
+                      draft?.suggest(undefined);
+                      setIndex(0);
+                      setLang(locale);
+                      setDoctor("auto");
+                      setTime("");
+                      go(0);
+                    }}
+                  >
+                    {b("again")}
+                  </button>
                 </div>
-                <button
-                  className="action"
-                  onClick={() => {
-                    done(undefined);
-                    setNeed(-1);
-                    draft?.suggest(undefined);
-                    setIndex(0);
-                    setLang(locale);
-                    setDoctor("auto");
-                    setTime("");
-                    go(0);
-                  }}
-                >
-                  {b("again")}
-                </button>
               </>
             )}
           </div>

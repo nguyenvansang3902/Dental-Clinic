@@ -243,6 +243,7 @@ export type AppointmentSummary = Pick<
 };
 export type Receipt = {
   code: string;
+  calendarUid: string;
   status: Status;
   revision: number;
   start: number;

@@ -429,3 +429,148 @@ button:disabled {
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
 }
+.ticket {
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--color-ice);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+.ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ticket-row p,
+.lookup label {
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+.ticket .code:not(.tag) {
+  letter-spacing: 0.045em;
+  font-weight: 700;
+  color: var(--dark);
+  user-select: all;
+}
+.ticket .hint {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed
+    color-mix(in srgb, var(--color-ocean) 45%, var(--color-surface));
+}
+.private-links .actions > div {
+  width: auto;
+  max-width: 100%;
+}
+.private-links p {
+  margin-block: 5px;
+}
+.lookup-popup {
+  border-radius: 22px;
+  gap: 10px;
+}
+.lookup-popup h2 {
+  font-size: 1.5rem;
+}
+.stage:has(> .lookup-page) {
+  max-width: 500px;
+}
+.lookup .field:focus-visible {
+  outline-offset: 1px;
+  outline-width: 2px;
+  border-color: var(--color-deep);
+}
+.lookup .field {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: 1.1rem;
+  min-width: 0;
+}
+.lookup .field::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+.lookup-note {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+}
+.lookup-note .lucide {
+  width: 16px;
+  color: var(--color-deep);
+}
+.lookup-result {
+  margin-top: 8px;
+  background: var(--color-ice);
+  border-radius: var(--radius-panel);
+  padding: 18px;
+  outline: none;
+}
+.visit-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: var(--dark);
+}
+.visit-state[data-status="PENDING"] {
+  color: var(--color-warning);
+}
+.visit-state[data-status="COMPLETED"] {
+  color: var(--color-success);
+}
+.visit-state .lucide {
+  width: 24px;
+  height: 24px;
+}
+.lookup-result .details {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.lookup-result dd {
+  text-align: end;
+  font-weight: 600;
+}
+.lookup-result dd:last-child {
+  user-select: all;
+}
+.lookup .between {
+  flex-wrap: wrap;
+}
+.lookup .btn {
+  padding: 10px 16px;
+  min-height: 48px;
+  font-size: 1rem;
+}
+@media (max-width: 590px) {
+  .ticket-row .btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 9px;
+    font-size: 1rem;
+  }
+  .ticket-row > div {
+    width: 100%;
+    text-align: center;
+  }
+  .lookup-result {
+    padding: 14px;
+  }
+  .lookup-result .details {
+    font-size: 0.87rem;
+  }
+  .private-links .actions {
+    gap: 0 16px;
+  }
+}
