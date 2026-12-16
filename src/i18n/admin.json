@@ -23,6 +23,7 @@
   "overdue": "Đã chờ quá 4 giờ làm việc",
   "status": "Đã xác nhận",
   "pending": "Đang chờ",
+  "loadingSchedule": "Đang tải lịch hẹn…",
   "hints": [
     "Chỗ vẫn được giữ. Cần kiểm tra và phản hồi.",
     "Chưa báo khách. Giữ việc này trong danh sách cho đến khi đã liên hệ.",

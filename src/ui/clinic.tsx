@@ -48,7 +48,7 @@ export default function Clinic({
     [week, weekly] = useState(false),
     [staff, filter] = useState(""),
     [chair, choose] = useState("");
-  const [data, set] = useState<Desk>(),
+  const [data, set] = useState<Desk & { rangeStart: string }>(),
     [error, fail] = useState(""),
     [state, msg] = useState(""),
     [panel, open] = useState(""),
@@ -62,9 +62,10 @@ export default function Clinic({
   const load = useCallback(async () => {
     const attempt = ++seq.current;
     try {
+      const rangeStart = date || dateKey(Date.now());
       const d = await request<Desk>({
         action: "desk",
-        date: date || dateKey(Date.now()),
+        date: rangeStart,
       });
       if (attempt !== seq.current) return;
       if (
@@ -97,7 +98,7 @@ export default function Clinic({
         }
       }
       last.current = d.now;
-      set(d);
+      set({ ...d, rangeStart });
     } catch (e) {
       fail(issue(e));
       if (issue(e) === "denied") {
@@ -484,41 +485,46 @@ export default function Clinic({
                 </select>
               </div>
               {week && <p className="hint">{a("drag")}</p>}
-              <div className={week ? "agenda week" : "agenda"}>
-                {Array.from({ length: week ? 7 : 1 }, (_, i) => {
-                  const date = dateKey(midnight(start) + i * day);
-                  const list = rows.filter(
-                    (x) =>
-                      dateKey(x.start) === date &&
-                      (!staff || x.staff.includes(staff)) &&
-                      (!chair || x.chair === chair),
-                  );
-                  return (
-                    <section
-                      key={date}
-                      className="agenda-day"
-                      data-today={date === today}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        const id = e.dataTransfer.getData("text/plain"),
-                          x = rows.find((x) => x.id === id);
-                        if (x && mutable(x.status)) dialog("heading", x, date);
-                      }}
-                    >
-                      <h3>
-                        {a.raw("days")[weekday(midnight(date)) - 1]} ·{" "}
-                        {shortDate(midnight(date))}
-                      </h3>
-                      {list.length ? (
-                        list.map((x) => row(x, true))
-                      ) : (
-                        <p className="hint">{a("noSchedule")}</p>
-                      )}
-                    </section>
-                  );
-                })}
-              </div>
+              {data.rangeStart !== start ? (
+                !error && <p role="status">{a("loadingSchedule")}</p>
+              ) : (
+                <div className={week ? "agenda week" : "agenda"}>
+                  {Array.from({ length: week ? 7 : 1 }, (_, i) => {
+                    const date = dateKey(midnight(start) + i * day);
+                    const list = rows.filter(
+                      (x) =>
+                        dateKey(x.start) === date &&
+                        (!staff || x.staff.includes(staff)) &&
+                        (!chair || x.chair === chair),
+                    );
+                    return (
+                      <section
+                        key={date}
+                        className="agenda-day"
+                        data-today={date === today}
+                        onDragOver={(e) => e.preventDefault()}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          const id = e.dataTransfer.getData("text/plain"),
+                            x = rows.find((x) => x.id === id);
+                          if (x && mutable(x.status))
+                            dialog("heading", x, date);
+                        }}
+                      >
+                        <h3>
+                          {a.raw("days")[weekday(midnight(date)) - 1]} ·{" "}
+                          {shortDate(midnight(date))}
+                        </h3>
+                        {list.length ? (
+                          list.map((x) => row(x, true))
+                        ) : (
+                          <p className="hint">{a("noSchedule")}</p>
+                        )}
+                      </section>
+                    );
+                  })}
+                </div>
+              )}
             </section>
           )}
         </div>
