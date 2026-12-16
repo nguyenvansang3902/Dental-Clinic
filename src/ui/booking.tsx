@@ -4,7 +4,12 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import {
   ArrowLeft,
-  ArrowRight,
+  FileCheck2,
+  Stethoscope,
+  MessageCircleQuestion,
+  ClipboardList,
+  CalendarClock,
+  NotebookPen,
   CalendarDays,
   CircleAlert,
   Clock3,
@@ -16,6 +21,7 @@ import {
 } from "lucide-react";
 import { labels, type Locale } from "@/i18n/locales";
 import { Chat, Demo, Popup, LanguageChoice } from "./shared";
+import { useConsultation } from "./consultation";
 import { Times, ReceiptLink } from "./appointment";
 import { request, issue, RequestError } from "./api-calendar";
 import { when, type Receipt, type ServiceChoice } from "@/booking/rules";
@@ -117,12 +123,22 @@ export default function Booking({
     b = useTranslations("booking"),
     locale = useLocale() as Locale;
   const [step, setStep] = useState(0),
-    [need, setNeed] = useState(initial),
+    [need, setNeed] = useState(
+      services && !office
+        ? services.findIndex((v) => v.choice === initial)
+        : initial,
+    ),
     [index, setIndex] = useState(0),
     [time, setTime] = useState(""),
     [doctor, setDoctor] = useState("auto");
-  const [who, setWho] = useState(blank),
-    [lang, setLang] = useState(locale),
+  const draft = useConsultation();
+  const [person, setPerson] = useState(blank);
+  const who = draft ? { ...person, note: draft.note } : person;
+  function setWho(data: typeof blank) {
+    setPerson(data);
+    draft?.setNote(data.note);
+  }
+  const [lang, setLang] = useState(locale),
     [errors, setErrors] = useState<string[]>([]),
     [consent, setConsent] = useState(initialConsent);
   const c = useTranslations("calendar"),
@@ -143,6 +159,7 @@ export default function Booking({
     if (!consent.processing) return fail(["processing"]);
     if (!services) {
       setWho(blank);
+      draft?.suggest(undefined);
       setConsent(initialConsent);
       go(4);
       return;
@@ -154,7 +171,7 @@ export default function Booking({
     try {
       const data = {
         service: selected.id,
-        doctor: doctor === "auto" ? undefined : doctor,
+        doctor: !office || doctor === "auto" ? undefined : doctor,
         start,
         person: who,
         locale: lang,
@@ -170,6 +187,7 @@ export default function Booking({
       );
       done(r);
       setWho(blank);
+      draft?.suggest(undefined);
       setConsent(initialConsent);
       key.current = "";
       go(4);
@@ -187,8 +205,9 @@ export default function Booking({
       wait(false);
     }
   }
-  const doctorName =
-    doctor === "auto"
+  const doctorName = !office
+    ? t("doctor")
+    : doctor === "auto"
       ? b("auto")
       : (selected?.doctors.find((x) => x.id === doctor)?.name ?? t("doctor"));
   function go(s: number) {
@@ -271,7 +290,11 @@ export default function Booking({
     </dl>
   );
   return (
-    <main className="workspace" id="main">
+    <main
+      className={office ? "workspace" : "workspace reserve"}
+      data-step={step}
+      id="main"
+    >
       <div className="steps-head">
         <Demo />
         <div className="wrap">
@@ -301,7 +324,11 @@ export default function Booking({
           {step < 4 && (
             <div className="progress" aria-hidden>
               {[0, 1, 2, 3].map((n) => (
-                <span key={n} className={n <= step ? "filled" : ""} />
+                <span key={n} className={n <= step ? "filled" : ""}>
+                  {!office && (
+                    <span className="progress-label">{b.raw("titles")[n]}</span>
+                  )}
+                </span>
               ))}
             </div>
           )}
@@ -311,8 +338,25 @@ export default function Booking({
         <h1 id="stage" tabIndex={-1}>
           {b.raw("steps")[step]}
         </h1>
+        {!office && step < 2 && (
+          <p className="with-doctor">
+            <Stethoscope />
+            {b("withDoctor")} <strong>{t("doctor")}</strong>
+          </p>
+        )}
         <div className="columns" key={step}>
-          <div className="panel stack">
+          <div id="buoc-hien-tai" className="panel stack">
+            {draft?.note && step < 2 && (
+              <div className="attached-note">
+                <NotebookPen />
+                <div>
+                  <p>{t("consult.attached")}</p>
+                  <button className="action" onClick={() => draft.setNote("")}>
+                    {t("consult.remove")}
+                  </button>
+                </div>
+              </div>
+            )}
             {error && (
               <p role="alert" className="error">
                 {c(error)}
@@ -338,71 +382,101 @@ export default function Booking({
                 {!needs.length && <p role="status">{c("unready")}</p>}
                 <fieldset className="needs-choice">
                   <legend className="tag">{b("choose")}</legend>
-                  {needs.map((v, i) => (
-                    <label className="row" key={v}>
-                      <input
-                        type="radio"
-                        id={i === 0 ? "need" : undefined}
-                        name="need"
-                        required
-                        aria-describedby={
-                          errors.includes("need") ? "need-error" : undefined
-                        }
-                        checked={need === i}
-                        onChange={() => {
-                          setNeed(i);
-                          setDoctor("auto");
-                          setErrors([]);
-                        }}
-                      />
-                      {v}
-                      {need === i ? <Check /> : <ArrowRight />}
-                    </label>
-                  ))}
+                  {needs.map((v, i) => {
+                    const n = services?.[i].choice ?? i;
+                    const Icon =
+                      [MessageCircleQuestion, Stethoscope, ClipboardList][n] ??
+                      Stethoscope;
+                    return (
+                      <label className="row" key={v}>
+                        {!office && <Icon aria-hidden />}
+                        <input
+                          type="radio"
+                          id={i === 0 ? "need" : undefined}
+                          name="need"
+                          required
+                          aria-describedby={
+                            errors.includes("need")
+                              ? "need-error"
+                              : !office && b.raw("descriptions")[n]
+                                ? "need-detail-" + n
+                                : undefined
+                          }
+                          aria-label={v}
+                          checked={need === i}
+                          onChange={() => {
+                            setNeed(i);
+                            if (n !== draft?.suggestion?.choice)
+                              draft?.suggest(undefined);
+                            setDoctor("auto");
+                            setErrors([]);
+                          }}
+                        />
+                        <span>
+                          <span>{v}</span>
+                          {!office && b.raw("descriptions")[n] && (
+                            <small id={"need-detail-" + n}>
+                              {b.raw("descriptions")[n]}
+                            </small>
+                          )}
+                        </span>
+                        {office && need === i && <Check />}
+                      </label>
+                    );
+                  })}
                 </fieldset>
                 {errors.length > 0 && (
                   <p className="error" id="need-error" role="alert">
                     {b("needMissing")}
                   </p>
                 )}
-                <p>{b("consult")}</p>
+                {office ? (
+                  <p>{b("consult")}</p>
+                ) : (
+                  <a href="#khan-cap" className="action urgent-link">
+                    <CircleAlert />
+                    {b("urgent")}
+                  </a>
+                )}
                 <button
                   className="btn primary"
                   onClick={() => (need < 0 ? fail(["need"]) : go(1))}
                 >
-                  <ArrowRight />
+                  <CalendarClock />
                   {b("pickTime")}
                 </button>
               </>
             )}
             {step === 1 && (
               <>
-                <label className="full">
-                  {b("dentist")}
-                  <select
-                    className="field"
-                    value={doctor}
-                    onChange={(e) => setDoctor(e.target.value)}
-                  >
-                    <option value="auto">{b("auto")}</option>
-                    {selected ? (
-                      selected.doctors.map((x) => (
-                        <option key={x.id} value={x.id}>
-                          {x.name}
-                        </option>
-                      ))
-                    ) : (
-                      <option value="owner">{t("doctor")}</option>
-                    )}
-                  </select>
-                </label>
+                {office && (
+                  <label className="full">
+                    {b("dentist")}
+                    <select
+                      className="field"
+                      value={doctor}
+                      onChange={(e) => setDoctor(e.target.value)}
+                    >
+                      <option value="auto">{b("auto")}</option>
+                      {selected ? (
+                        selected.doctors.map((x) => (
+                          <option key={x.id} value={x.id}>
+                            {x.name}
+                          </option>
+                        ))
+                      ) : (
+                        <option value="owner">{t("doctor")}</option>
+                      )}
+                    </select>
+                  </label>
+                )}
                 {selected ? (
                   <Times
                     key={doctor}
                     query={{
-                      action: "slots",
+                      action: office ? "staffSlots" : "slots",
                       service: selected.id,
-                      doctor: doctor === "auto" ? undefined : doctor,
+                      doctor: !office || doctor === "auto" ? undefined : doctor,
                     }}
                     pick={(t) => {
                       setStart(t);
@@ -433,6 +507,7 @@ export default function Booking({
                       setErrors([]);
                       setWho({
                         ...blank,
+                        note: who.note,
                         name: b("example"),
                         mobile: services
                           ? "000" +
@@ -446,7 +521,7 @@ export default function Booking({
                     }}
                   >
                     {b("fill")}
-                    <ArrowRight />
+                    <NotebookPen />
                   </button>
                 </div>
                 <div className="inputs">
@@ -489,7 +564,7 @@ export default function Booking({
                   )}
                 </div>
                 <button className="btn primary" onClick={review}>
-                  <ArrowRight />
+                  <FileCheck2 />
                   {b("review")}
                 </button>
               </>
@@ -623,6 +698,7 @@ export default function Booking({
                   onClick={() => {
                     done(undefined);
                     setNeed(-1);
+                    draft?.suggest(undefined);
                     setIndex(0);
                     setLang(locale);
                     setDoctor("auto");
@@ -637,7 +713,7 @@ export default function Booking({
           </div>
           <aside className="stack">
             {step === 0 ? (
-              <div className="alert-box">
+              <div className="alert-box" id="khan-cap" tabIndex={-1}>
                 <CircleAlert />
                 <div>
                   <h2>{b("urgent")}</h2>
@@ -675,11 +751,19 @@ export default function Booking({
                 )}
               </div>
             )}
-            <div className="panel stack">
-              <h2>{t("help")}</h2>
-              <p>{t("disclaimer")}</p>
-              {!office && <Chat />}
-            </div>
+            {!office && (
+              <div className="panel ask-first stack">
+                <h2>
+                  {draft?.suggestion && draft.suggestion.choice !== 0
+                    ? t("consult.topic", {
+                        topic: draft.suggestion.name.toLocaleLowerCase("vi"),
+                      })
+                    : t("consult.chatLead")}
+                </h2>
+                <p>{draft?.suggestion?.ask ?? b("tip")}</p>
+                <Chat />
+              </div>
+            )}
           </aside>
         </div>
       </div>

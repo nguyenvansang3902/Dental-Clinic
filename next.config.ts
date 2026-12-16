@@ -12,6 +12,11 @@ const config: NextConfig = {
   experimental: { agentUpgrade: false },
   devIndicators: false,
   poweredByHeader: false,
-  images: { localPatterns: [{ pathname: "/cham-soc.jpg", search: "" }] },
+  images: {
+    localPatterns: [
+      { pathname: "/cham-soc.jpg", search: "" },
+      { pathname: "/ngoc-bien.webp", search: "" },
+    ],
+  },
 };
 export default createNextIntlPlugin("./src/i18n/request.ts")(config);

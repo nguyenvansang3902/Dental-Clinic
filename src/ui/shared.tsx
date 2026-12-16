@@ -11,11 +11,12 @@ import {
   ChevronDown,
   Check,
   CalendarDays,
-  MessageCircle,
   Phone,
   X,
   Clock3,
 } from "lucide-react";
+import { Chat, useConsultation, type Suggestion } from "./consultation";
+export { Chat };
 import { flags, language, labels, locales, type Locale } from "@/i18n/locales";
 
 export function Logo() {
@@ -210,43 +211,37 @@ export function Hours() {
     </p>
   );
 }
-export function Book({ quick = false }: { quick?: boolean }) {
+export function Book({
+  quick = false,
+  topic,
+}: {
+  quick?: boolean;
+  topic?: Suggestion;
+}) {
   const t = useTranslations(),
     locale = useLocale(),
     path = usePathname();
+  const consult = useConsultation();
+  const current = topic ?? (quick ? consult?.suggestion : undefined);
+  const choice = current?.choice;
   return (
     <Link
       className="btn primary"
+      onNavigate={() => {
+        if (!path.endsWith("/dat-lich")) consult?.suggest(current);
+      }}
       href={
         quick && path.endsWith("/dat-lich")
-          ? "#main"
-          : "/" + locale + "/dat-lich"
+          ? "#buoc-hien-tai"
+          : "/" +
+            locale +
+            "/dat-lich" +
+            (choice === undefined ? "" : "?chon=" + choice)
       }
     >
       <CalendarDays />
       {t("book")}
     </Link>
-  );
-}
-export function Chat({
-  quick = false,
-  label,
-  className,
-}: {
-  quick?: boolean;
-  label?: string;
-  className?: string;
-}) {
-  const t = useTranslations();
-  return (
-    <Popup
-      className={className ?? (quick ? "action" : "btn")}
-      icon={<MessageCircle />}
-      title={label || t(quick ? "shortChat" : "chat")}
-      body={t("pop.chat")}
-    >
-      <p className="hint">{t("disclaimer")}</p>
-    </Popup>
   );
 }
 export function QuickNav() {

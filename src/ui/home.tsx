@@ -1,44 +1,30 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Image as Picture, MapPin, Plus } from "lucide-react";
+import {
+  BookOpen,
+  Wallet,
+  Plus,
+  Stethoscope,
+  MapPin,
+  Sparkles,
+  Baby,
+} from "lucide-react";
 import * as Accordion from "@radix-ui/react-accordion";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Book, Chat, Hours, Popup } from "./shared";
+import Guide from "./guide";
 
 export default function Home() {
   const t = useTranslations(),
     h = useTranslations("intro");
-  const clinic = t("brand"),
-    book = "/" + useLocale() + "/dat-lich";
+  const clinic = t("brand");
   const missing = (key: string) => t("pending", { field: h(key) });
   const list = (key: string) => h.raw(key) as string[];
-  const placeholder = (key: string) => (
-    <div className="placeholder">
-      {key === "map" ? <MapPin /> : <Picture />}
-      {missing(key)}
-    </div>
-  );
-  const actions = (
-    <div className="actions">
-      <Book />
-      <Chat />
-    </div>
-  );
   return (
     <>
-      <main id="main">
-        <section className="ice">
+      <main id="main" className="boutique">
+        <section className="welcome">
           <div className="wrap hero">
-            <div className="portrait">
-              <Image
-                alt={h("alt")}
-                src="/cham-soc.jpg"
-                fill
-                preload
-                sizes="(max-width:639px) 90vw,(max-width:1200px) 42vw, 500px"
-              />
-            </div>
             <div className="intro">
               <p className="tag">{h("first")}</p>
               <h1>
@@ -57,104 +43,109 @@ export default function Home() {
                 </span>
               </h1>
               <p className="lead">{h("lead")}</p>
-              {actions}
-              <Hours />
-            </div>
-          </div>
-        </section>
-        <section className="wrap split prep">
-          <h2>{h("prepare")}</h2>
-          <div>
-            <a className="row" href="#quy-trinh">
-              {h("visit")}
-              <ArrowRight />
-            </a>
-            <a className="row" href="#bang-gia">
-              {h("cost")}
-              <ArrowRight />
-            </a>
-          </div>
-        </section>
-        <section className="ice block-pad">
-          <div className="wrap">
-            <p className="tag">{h("byNeed")}</p>
-            <h2>{h("issue")}</h2>
-            <div className="needs">
-              {list("needs").map((v, i) => (
-                <Link
-                  key={v}
-                  className="row"
-                  href={book + "?chon=" + [1, 1, 1, 2, 2, 2, 1, 0][i]}
-                >
-                  {v}
-                  <ArrowRight />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="wrap block-pad" id="dich-vu">
-          <p className="tag">{h("samples")}</p>
-          <h2>{h("services", { clinic })}</h2>
-          <div className="trio">
-            {list("items").map((v, i) => (
-              <div key={v}>
-                <h3>{v}</h3>
-                {i === 0 ? (
-                  <Link className="row" href={book + "?chon=1"}>
-                    {h("select")}
-                    <ArrowRight />
-                  </Link>
-                ) : (
-                  <Chat className="action" label={h("ask")} />
-                )}
+              <div className="actions">
+                <Chat />
+                <Book />
               </div>
-            ))}
+              <a className="action guide-link" href="#kien-thuc">
+                <BookOpen />
+                {h("read")}
+              </a>
+            </div>
+            <div className="hero-art">
+              <div className="portrait">
+                <Image
+                  alt={h("alt")}
+                  src="/ngoc-bien.webp"
+                  fill
+                  preload
+                  sizes="(max-width:639px) 88vw,(max-width:1200px) 45vw, 550px"
+                />
+              </div>
+            </div>
           </div>
-          <p className="hint">{missing("scope")}</p>
         </section>
-        <section id="bac-si" className="ice block-pad">
-          <div className="wrap split">
-            {placeholder("portrait")}
-            <div className="stack">
+        <Guide />
+        <section id="bac-si" className="ice">
+          <div className="wrap doctor-story">
+            <div className="photo-care">
+              <Image
+                src="/cham-soc.jpg"
+                alt=""
+                fill
+                sizes="(max-width:639px) 90vw, (max-width:1199px) 40vw, 465px"
+              />
+            </div>
+            <div>
               <p className="tag">{h("primary")}</p>
               <h2>{t("doctor")}</h2>
-              <p>{h("owner", { clinic })}</p>
-              <p className="hint">{missing("qualification")}</p>
-              <Chat />
+              <p className="byline">{h("owner", { clinic })}</p>
+              <p>{h("consultation")}</p>
+              <details className="footnote">
+                <summary>
+                  <Stethoscope />
+                  {h("profile")}
+                </summary>
+                <p>{missing("qualification")}</p>
+              </details>
+              <div className="actions">
+                <Book />
+                <Chat />
+              </div>
             </div>
           </div>
         </section>
-        <section className="wrap block-pad" id="quy-trinh">
-          <h2>{h("visit")}</h2>
-          <ol className="trio">
-            {list("steps").map((v, i) => (
-              <li key={v}>
-                <span className="tag">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{v}</h3>
-              </li>
-            ))}
-          </ol>
-          <p className="hint">{h("waiting")}</p>
-        </section>
-        <section className="ice block-pad">
-          <div className="wrap split">
-            <div className="stack">
-              <p className="tag">{h("space")}</p>
-              <h2>{h("facilities")}</h2>
-              <p>{missing("equip")}</p>
+        <section className="wrap services-line" id="dich-vu">
+          <div>
+            <p className="tag">{h("samples")}</p>
+            <h2>{h("services")}</h2>
+            <div className="treatments">
+              {list("items").map((v, i) => {
+                const Mark = [Stethoscope, Sparkles, Baby][i];
+                return (
+                  <div key={v}>
+                    <Mark />
+                    <div>
+                      <h3>{v}</h3>
+                      <p>{list("servicesText")[i]}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            {placeholder("photo")}
+            <p className="hint">{missing("scope")}</p>
           </div>
-        </section>
-        <section className="wrap block-pad split start">
-          <div className="stack" id="bang-gia">
+          <div className="estimate stack" id="bang-gia">
+            <Wallet />
             <h2>{h("price")}</h2>
             <p>{h("estimate")}</p>
             <p className="hint">{missing("fees")}</p>
-            <Chat label={h("askPrice")} />
+            <div className="actions">
+              <Chat
+                label={h("askPrice")}
+                question={t.raw("consult.requests")[1]}
+              />
+              <Book />
+            </div>
           </div>
-          <div id="kien-thuc">
+        </section>
+        <section className="wrap visit" id="quy-trinh">
+          <div>
+            <h2>{h("visit")}</h2>
+            <ol>
+              {list("steps").map((title, i) => (
+                <li key={title}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{list("stepText")[i]}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="hint">{h("waiting")}</p>
+          </div>
+          <div>
             <h2>{h("faq")}</h2>
             <Accordion.Root type="single" collapsible className="mt-6">
               {list("questions").map((v, i) => (
@@ -174,26 +165,33 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer id="lien-he">
-        <div className="ice block-pad">
-          <div className="wrap split">
-            <div className="stack">
-              <h2>{clinic}</h2>
-              <Hours />
-              <p>{missing("contact")}</p>
-              <p className="hint">{missing("license")}</p>
-              <div className="actions">
-                {["policy", "terms"].map((k) => (
-                  <Popup key={k} title={t(k)} body={t("pop." + k)}>
-                    <p>{t("legal")}</p>
-                  </Popup>
-                ))}
-              </div>
+      <footer id="lien-he" className="ice">
+        <div className="wrap closing">
+          <div className="stack">
+            <h2>{clinic}</h2>
+            <Hours />
+            <p>{missing("contact")}</p>
+            <p className="hint">{missing("license")}</p>
+            <div className="actions">
+              {["policy", "terms"].map((k) => (
+                <Popup key={k} title={t(k)} body={t("pop." + k)}>
+                  <p>{t("legal")}</p>
+                </Popup>
+              ))}
             </div>
-            {placeholder("map")}
+          </div>
+          <div className="stack">
+            <h2>{t("help")}</h2>
+            <div className="actions">
+              <Chat />
+              <Book />
+            </div>
+            <p className="map-pending">
+              <MapPin />
+              {missing("map")}
+            </p>
           </div>
         </div>
-        <div className="wrap end-actions">{actions}</div>
       </footer>
     </>
   );
