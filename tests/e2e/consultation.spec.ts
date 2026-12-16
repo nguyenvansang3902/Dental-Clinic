@@ -108,7 +108,9 @@ test("Điện thoại • chủ đề, soạn câu hỏi mẫu, đưa vào lịc
   await expect(dialog.getByRole("textbox")).toHaveValue(
     original.guide.topics[3].question,
   );
-  await expect(dialog).toContainText("Chưa có kết nối");
+  await expect(dialog).toContainText(
+    "Tư vấn qua chat không thay thế cho khám trực tiếp.",
+  );
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(
     violations

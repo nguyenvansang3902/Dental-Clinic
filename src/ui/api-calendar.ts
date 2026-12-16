@@ -10,7 +10,7 @@ export class RequestError extends Error {
 // Two simultaneous first reads must not install different browser cookies.
 // Discard the binding immediately after bootstrap, including after a failure.
 let starting: Promise<string> | undefined;
-function csrfForBrowser() {
+export function csrfForBrowser() {
   return (starting ??= fetch("/api/quan-tri", { cache: "no-store" })
     .then(async (res) => {
       if (!res.ok) throw new RequestError("unavailable");

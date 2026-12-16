@@ -278,7 +278,10 @@ export function QuickNav({ home = false }: { home?: boolean }) {
   // The home page places this same navigation in the introduction.
   if (!home && segment === null) return null;
   return (
-    <nav className="quick" aria-label={t("tools")}>
+    <nav
+      className={segment === "lich-hen" ? "quick lookup-chat" : "quick"}
+      aria-label={t("tools")}
+    >
       <Popup icon={<Phone />} title={t("phone")} body={t("pop.phone")} />
       <Chat quick />
       <Book />

@@ -1,10 +1,45 @@
 "use client";
 import * as Dialog from "@radix-ui/react-dialog";
-import { CalendarDays, MessageCircleMore, NotebookPen, X } from "lucide-react";
+import {
+  CalendarDays,
+  MessageCircleMore,
+  NotebookPen,
+  X,
+  Send,
+  PhoneCall,
+  ImagePlus,
+  Wallet,
+  Clock,
+  MapPin,
+  HeartPulse,
+  ShieldCheck,
+  Smile,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useRef,
+  type ReactNode,
+} from "react";
 
+import Image from "next/image";
+import { chatTopics, OutboxNotice } from "./chat-controls";
+import { useStream, useOutbox } from "./chat-client";
+import { ChatLog } from "./chat-log";
+import { contact } from "./demo";
+import { when } from "@/booking/rules";
+import type { Locale } from "@/i18n/locales";
+import {
+  policyVersion,
+  maxPhoto,
+  checkCallback,
+  type Send as Post,
+  type GuestView,
+  type Topic,
+} from "@/chat/contracts";
 import type primary from "@/i18n/original.json";
 export type Suggestion = (typeof primary.guide.topics)[number];
 type Consultation = {
@@ -48,18 +83,46 @@ export function Chat({ quick = false }: { quick?: boolean }) {
   const [draft, setDraft] = useState<{ source: string; text: string }>();
   const text = draft?.source === initial ? draft.text : initial;
   const edit = (text: string) => setDraft({ source: initial, text });
-  const ideas = c.raw("ideas") as string[];
+
+  const l = useTranslations("live");
+  const [active, activate] = useState(false),
+    [consent, agree] = useState(false);
+  const { data, error } = useStream<GuestView>(active ? locale : "");
+  const box = useOutbox(),
+    input = useRef<HTMLInputElement>(null);
+  const [photo, image] = useState<Post["photo"]>(),
+    [warning, warn] = useState(""),
+    [reading, read] = useState(false);
+  const [calling, call] = useState(false),
+    [number, phone] = useState(""),
+    [time, pick] = useState("");
+  const [topic, choose] = useState<Topic>();
+  const [seen, mark] = useState("");
+  const last = data?.lines.at(-1);
+  const hasNews = last?.sender === "clinic" && last.id !== seen && !open;
+  const hasText = !!text.trim();
+  const started = !!data?.started;
+  const ok =
+    (started || consent) &&
+    !box.held &&
+    !reading &&
+    !!data &&
+    !data.closed &&
+    (hasText || !!photo || calling);
+  const at = Date.parse(time + ":00+07:00");
+  const mode = data?.mode;
+  const answer = topic && data?.answers[topic];
   const requests = c.raw("requests") as string[];
-  const prompts = currentTopic
-    ? [
-        [currentTopic.name, currentTopic.question],
-        [ideas[1], requests[1]],
-      ]
-    : ideas.map((label, i) => [label, requests[i]]);
-  const selection = currentTopic?.choice;
-  const hasText = Boolean(text.trim());
+  const icons = {
+    pain: HeartPulse,
+    price: Wallet,
+    hours: Clock,
+    address: MapPin,
+    book: CalendarDays,
+  };
   function proceed() {
-    if (hasText) context?.setNote(text.trim());
+    const selection = currentTopic?.choice;
+    if (hasText) context?.setNote(text.trim().replace(/[\r\n]+/g, " "));
     setOpen(false);
     if (!booking) {
       context?.suggest(currentTopic);
@@ -71,15 +134,71 @@ export function Chat({ quick = false }: { quick?: boolean }) {
       );
     }
   }
+  function upload(file?: File) {
+    if (!file) return;
+    warn("");
+    if (
+      file.size > maxPhoto ||
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+    ) {
+      warn(l("image"));
+      return;
+    }
+    const reader = new FileReader();
+    read(true);
+    reader.onload = () =>
+      image({
+        data: String(reader.result).split(",")[1],
+        type: file.type as NonNullable<Post["photo"]>["type"],
+      });
+    reader.onerror = () => warn(l("image"));
+    reader.onloadend = () => read(false);
+    reader.readAsDataURL(file);
+  }
+  function send() {
+    if (!ok) return;
+    warn("");
+    const mobile = contact.shape.mobile.safeParse(number);
+    if (calling && !mobile.success) {
+      warn(t("booking.errors." + (number.trim() ? "invalidMobile" : "mobile")));
+      return;
+    }
+    if (calling && !checkCallback(at)) {
+      warn(l("date"));
+      return;
+    }
+    box.send(
+      {
+        action: "send",
+        key: crypto.randomUUID(),
+        locale: locale as Locale,
+        consent: policyVersion,
+        text: text.trim(),
+        photo,
+        call: calling ? { mobile: number, at } : undefined,
+      },
+      () => {
+        edit("");
+        call(false);
+        phone("");
+        pick("");
+        image(undefined);
+        choose(undefined);
+      },
+    );
+  }
   return (
     <Dialog.Root
       open={open}
       onOpenChange={(show) => {
-        if (show && booking) setDraft(undefined);
+        if (show) {
+          activate(true);
+          if (booking && !box.held) setDraft(undefined);
+        } else mark(last?.id ?? "");
         setOpen(show);
       }}
     >
-      <Dialog.Trigger className="btn">
+      <Dialog.Trigger className="btn chat-trigger">
         <MessageCircleMore aria-hidden />
         {quick ? (
           <>
@@ -89,82 +208,269 @@ export function Chat({ quick = false }: { quick?: boolean }) {
         ) : (
           t("chat")
         )}
+        {hasNews && <i title={l("new")} />}
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="veil" />
+        <Dialog.Overlay className="veil chat-veil" />
         <Dialog.Content
-          className="popup compose-note stack"
+          className="chat-window"
           lang="vi"
           onOpenAutoFocus={(e) => {
             e.preventDefault();
             if (e.currentTarget instanceof HTMLElement) e.currentTarget.focus();
           }}
         >
-          <div className="compose-heading">
-            <MessageCircleMore aria-hidden />
-            {t("chat")}
+          <div className="chat-top">
+            <div className="chat-brand">
+              <Smile aria-hidden />
+              <span className="sr-only">{t("brand")}</span>
+            </div>
+            <div>
+              <Dialog.Title>{l("title")}</Dialog.Title>
+              <Dialog.Description
+                role="status"
+                className="chat-shift"
+                data-mode={error ? "" : mode}
+              >
+                <i />
+                {l(error || mode || "connecting")}
+              </Dialog.Description>
+            </div>
+            <Dialog.Close className="icon" aria-label={t("close")}>
+              <X />
+            </Dialog.Close>
           </div>
-          <Dialog.Title>{c("heading")}</Dialog.Title>
-          <Dialog.Description className="hint">
-            {t("pop.chat")}
-          </Dialog.Description>
-          {currentTopic && <p className="guidance">{currentTopic.ask}</p>}
-          {(!booking || !currentTopic) && (
-            <div className="prompt-list" role="group" aria-label={c("draft")}>
-              {prompts.map(([label, question]) => (
-                <button
-                  key={label}
-                  type="button"
-                  aria-pressed={text === question}
-                  onClick={() => edit(question)}
-                >
-                  {label}
-                </button>
-              ))}
+          {!error && mode && (
+            <div className="chat-time">
+              {data.reply ||
+                l(
+                  mode === "ready"
+                    ? "online"
+                    : mode === "treating"
+                      ? "after"
+                      : "later",
+                )}
             </div>
           )}
-          <label className="full">
-            {c("prompt")}
-            <textarea
-              className="field"
-              autoComplete="off"
-              spellCheck={false}
-              placeholder={c("placeholder")}
-              rows={3}
-              maxLength={300}
-              value={text}
-              onChange={(e) => edit(e.target.value.replace(/[\r\n]+/g, " "))}
+          {data?.appointment && (
+            <div className="chat-visit">
+              <CalendarDays />
+              <div>
+                <b>{data.appointment.code}</b> ·{" "}
+                {t("calendar." + data.appointment.status)}
+                <br />
+                {when(data.appointment.start)}
+              </div>
+            </div>
+          )}
+          {started && data ? (
+            <ChatLog
+              page={data}
+              onCall={() => call(true)}
+              onLink={() => setOpen(false)}
             />
-          </label>
-          <div className="between">
-            <button
-              type="button"
-              className="action"
-              disabled={!text}
-              onClick={() => edit("")}
-            >
-              {c("erase")}
-            </button>
-            <span className="hint">{c("length", { n: text.length })}</span>
+          ) : (
+            <div className="chat-welcome" tabIndex={0}>
+              <h3>{l("intro")}</h3>
+              <p>{l("anon")}</p>
+              <div className="chat-topics" role="group" aria-label={c("draft")}>
+                {chatTopics.map((k) => {
+                  const Icon = icons[k];
+                  return (
+                    <button
+                      type="button"
+                      disabled={box.held}
+                      aria-pressed={topic === k}
+                      key={k}
+                      onClick={() => {
+                        choose(k);
+                        edit(
+                          k === "price"
+                            ? requests[1]
+                            : k === "pain"
+                              ? requests[0]
+                              : l("questions." + k),
+                        );
+                      }}
+                    >
+                      <Icon />
+                      {l("topics." + k)}
+                    </button>
+                  );
+                })}
+              </div>
+              {answer && (
+                <div className="chat-answer" role="status">
+                  <b>{l("approved")}</b>
+                  <p>{answer}</p>
+                </div>
+              )}
+              {currentTopic && !topic && (
+                <p className="guidance">{currentTopic.ask}</p>
+              )}
+              {topic === "pain" && (
+                <p className="warning">{t("guide.urgent")}</p>
+              )}
+            </div>
+          )}
+          {data?.closed ? (
+            <p className="chat-time">{l("closed")}</p>
+          ) : (
+            <div className="guest-write">
+              <div className="chat-tools">
+                <button
+                  className="action"
+                  disabled={box.held}
+                  aria-expanded={calling}
+                  onClick={() => {
+                    call(!calling);
+                    warn("");
+                  }}
+                >
+                  <PhoneCall />
+                  {l(calling ? "closeCall" : "requestCall")}
+                </button>
+                {(!booking || hasText) && text.trim().length <= 300 && (
+                  <button
+                    type="button"
+                    disabled={box.held}
+                    className="action"
+                    onClick={proceed}
+                  >
+                    {booking ? <NotebookPen /> : <CalendarDays />}
+                    {booking
+                      ? c(context?.note ? "replace" : "attach")
+                      : hasText
+                        ? c("save")
+                        : l("toBooking")}
+                  </button>
+                )}
+              </div>
+              {calling && (
+                <fieldset className="call-fields" disabled={box.held}>
+                  <legend>{l("pickCall")}</legend>
+                  <label>
+                    {t("booking.mobile")}
+                    <input
+                      type="tel"
+                      className="field"
+                      autoComplete="off"
+                      value={number}
+                      maxLength={30}
+                      onChange={(e) => phone(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    {l("callTime")}
+                    <input
+                      type="datetime-local"
+                      className="field"
+                      value={time}
+                      onChange={(e) => pick(e.target.value)}
+                    />
+                  </label>
+                  <p>{l("callHint")}</p>
+                </fieldset>
+              )}
+              {!started && (
+                <label className="chat-consent">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    required
+                    disabled={box.held}
+                    onChange={(e) => agree(e.target.checked)}
+                  />
+                  {l("privacy")}
+                </label>
+              )}
+              {photo && (
+                <div className="preview-pic">
+                  <Image
+                    unoptimized
+                    alt={l("photo")}
+                    src={"data:" + photo.type + ";base64," + photo.data}
+                    width={74}
+                    height={54}
+                  />
+                  <button
+                    className="icon"
+                    disabled={box.held}
+                    aria-label={l("removePhoto")}
+                    onClick={() => image(undefined)}
+                  >
+                    <X />
+                  </button>
+                </div>
+              )}
+              {warning && (
+                <p role="alert" className="error">
+                  {warning}
+                </p>
+              )}
+              <OutboxNotice box={box} />
+              <div className="chat-compose">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  ref={input}
+                  hidden
+                  onChange={(e) => {
+                    upload(e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+                <button
+                  className="icon"
+                  title={l("addPhoto")}
+                  aria-label={l("addPhoto")}
+                  disabled={box.held || reading}
+                  onClick={() => input.current?.click()}
+                >
+                  <ImagePlus />
+                </button>
+                <textarea
+                  rows={2}
+                  spellCheck={false}
+                  maxLength={1500}
+                  autoComplete="off"
+                  aria-label={l("prompt")}
+                  placeholder={l("placeholder")}
+                  value={text}
+                  disabled={box.held}
+                  onChange={(e) => edit(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (
+                      e.key === "Enter" &&
+                      !e.shiftKey &&
+                      !e.nativeEvent.isComposing &&
+                      window.matchMedia("(pointer:fine)").matches
+                    ) {
+                      e.preventDefault();
+                      send();
+                    }
+                  }}
+                />
+                <button
+                  className="icon send-chat"
+                  disabled={!ok}
+                  aria-label={l("send")}
+                  title={l("send")}
+                  onClick={send}
+                >
+                  <Send />
+                </button>
+              </div>
+            </div>
+          )}
+          <div className="chat-foot">
+            <ShieldCheck />
+            <div>
+              {t("disclaimer")}
+              <br />
+              {l("sample")}
+            </div>
           </div>
-          <button
-            className="btn primary full"
-            disabled={booking && !hasText}
-            onClick={proceed}
-          >
-            {booking ? <NotebookPen /> : <CalendarDays />}
-            {booking
-              ? c(context?.note ? "replace" : "attach")
-              : hasText
-                ? c("save")
-                : t("book")}
-          </button>
-          <p className="hint">
-            {c("local")} {t("disclaimer")}
-          </p>
-          <Dialog.Close aria-label={t("close")} className="icon dismiss">
-            <X />
-          </Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

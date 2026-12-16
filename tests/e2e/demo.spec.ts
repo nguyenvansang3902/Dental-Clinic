@@ -319,7 +319,7 @@ test("Bộ chọn quốc kỳ và phần người giám hộ", async ({ page }) 
   await layout(page);
   await audit(page);
 });
-test("Menu khách, hộp chat mẫu, FAQ và giảm chuyển động", async ({ page }) => {
+test("Menu khách, hộp chat, FAQ và giảm chuyển động", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/vi");
   await ready(page);
@@ -332,7 +332,9 @@ test("Menu khách, hộp chat mẫu, FAQ và giảm chuyển động", async ({ 
   await expect(page.getByText(/ở bước đầu tiên/)).toBeVisible();
   const chat = page.locator(".quick button").last();
   await chat.click();
-  await expect(page.getByRole("dialog")).toContainText("Chưa có kết nối");
+  await expect(page.getByRole("dialog")).toContainText(
+    "Tư vấn qua chat không thay thế cho khám trực tiếp.",
+  );
   await page.keyboard.press("Escape");
   await expect(chat).toBeFocused();
   await expect(page.locator(".quick a")).toHaveCSS("transition-duration", "0s");
