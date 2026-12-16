@@ -162,6 +162,15 @@ You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your p
 
 ## Đối chiếu GĐ4
 
+### Thông tin liên hệ và xác nhận
+
+Điều chỉnh ngày 16/12/2026 thay cho phương án ba ô ở bản mẫu GĐ1 và GĐ2. Lời nhắc dưới số điện thoại phân biệt ô trống, sai định dạng và số quốc tế bắt đầu bằng dấu +. Giữ số nội địa thông thường. Một ô duy nhất cho phép dùng thông tin để liên hệ và đặt lịch, không tích sẵn. Nút màu xám bị khóa cho đến khi khách chọn, lúc đó chuyển sang Deep Cyan. [Xem nút đang bật](gd4/ocean/san-sang-360.png) và [chính sách](gd4/ocean/chinh-sach-1280.png). Bỏ câu ưu tiên ngôn ngữ khỏi nội dung khách đọc. Chưa sửa các khung Figma lịch sử.
+
+| Màn hình | Điện thoại | Máy tính bảng | Máy tính |
+|---|---|---|---|
+| Thông tin liên hệ | [360 px](gd4/ocean/lien-lac-360.png) | [768 px](gd4/ocean/lien-lac-768.png) | [1280 px](gd4/ocean/lien-lac-1280.png) |
+| Xem lại và đồng ý | [360 px](gd4/ocean/dong-y-360.png) | [768 px](gd4/ocean/dong-y-768.png) | [1280 px](gd4/ocean/dong-y-1280.png) |
+
 ### Bản nâng cấp GĐ4
 
 Ngày 16/12/2026, người giao việc cho phép nâng cấp lớn trải nghiệm khách. Tham chiếu [Trang chủ 17:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=17-315) và [Đặt lịch 18:315](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=18-315). Giữ Concept B, Ocean Fresh Healthcare, phông, cờ ngôn ngữ và viền Aqua lệch. [Mở bộ ảnh](../XEM-GD4.html).

@@ -49,7 +49,7 @@ Trang chi tiết nêu đối tượng, lợi ích, quy trình, thời gian, số
 1. Chọn nhu cầu hoặc khám khi chưa rõ. Dịch vụ từ trang chi tiết được chọn trước. Ca lớn chỉ cho đặt khám tư vấn. Đặt ghi chú khẩn ở bước đầu theo mục 6.4, chờ bác sĩ duyệt nguyên văn trước khi phát hành.
 2. Xem 2–4 tuần, chuyển tuần đến giới hạn đặt trước. Có “Giờ trống sớm nhất”, bác sĩ mặc định “Phòng khám sắp xếp”. Hết giờ thì chuyển ngày hoặc liên hệ. Nếu mất chỗ khi gửi, giữ thông tin và cho chọn lại.
 3. Họ tên, điện thoại Việt Nam hoặc quốc tế, ngôn ngữ liên hệ. Email và mô tả ngắn tùy chọn. Nếu đặt hộ, phân biệt người khám và liên hệ. Trẻ em cần tên và quan hệ người giám hộ.
-4. Xem lại. Ba ô để trống ban đầu. Đồng ý xử lý dữ liệu cho việc đặt lịch là bắt buộc. Nhắc lịch và khuyến mãi tùy chọn, rút riêng từng mục. Giải thích thông báo cần thiết về xác nhận, đổi và hủy. Lỗi nằm cạnh trường, giữ dữ liệu. Không yêu cầu tài khoản.
+4. Xem lại. Một ô bắt buộc, để trống ban đầu, cho phép dùng thông tin để đặt lịch và liên hệ về buổi khám. Nút gửi chỉ bật khi khách đồng ý. Bỏ chọn, quay lại sửa hoặc thay ghi chú từ chat sẽ tắt nút. Nhân viên liên hệ xác nhận và nhắc khách trước buổi khám. Không đăng ký nhận tin hay khuyến mãi. Khách có đăng ký cũ có thể ngừng từng loại qua liên kết riêng.
 
 Sau khi gửi, hiển thị “Phòng khám sẽ xác nhận”, mã, tóm tắt, tải .ics, chỉ đường, liên kết riêng để xem/đổi/hủy, gửi email khi có. Mất liên kết cần nhân viên xác minh. Mã hoặc điện thoại riêng lẻ không mở được lịch. Mục tiêu dưới một phút chưa đo.
 

@@ -1,6 +1,15 @@
 # Kiểm tra đặt lịch · GĐ4
 
-16/12/2026 · Dữ liệu giả · [36 ảnh](../XEM-GD4.html) · [Cách bấm thử](../README.md) · [Phạm vi và giới hạn](HAN_CHE.md)
+16/12/2026 · Dữ liệu giả · [42 ảnh](../XEM-GD4.html) · [Cách bấm thử](../README.md) · [Phạm vi và giới hạn](HAN_CHE.md)
+
+## Kiểm lại bước nhập thông tin và đồng ý
+
+Mốc `2fc17e6`, ngày 16/12/2026. Đã tái hiện lỗi cũ bằng Playwright. Sau khi sửa, ô trống và khoảng trắng được nhắc nhập số. Kiểm riêng số sai, số quốc tế, ô đồng ý mặc định trống, khóa và mở nút gửi, sửa thông tin, đổi ghi chú từ chat, xem chính sách. Máy chủ từ chối thiếu đồng ý, không đồng ý và gửi kèm đăng ký nhận tin. Lịch mới có một sự kiện PROCESS theo GD4-local-2. Kiểm rút từng lựa chọn cũ bằng dữ liệu giả trong kho kiểm thử.
+
+- `npm.cmd run check` đạt 39/39, không có cảnh báo từ npm audit.
+- `npm.cmd run test:booking` đạt, 20 yêu cầu đồng thời cùng giờ chỉ một yêu cầu giữ được chỗ.
+- `npm.cmd run test:e2e` đạt 38/38 trong 51,3 giây. Đã xem các bước ở 360, 768 và 1280 px, kiểm chính sách trên ba đường dẫn ngôn ngữ, mở đủ 42 ảnh. Bản dịch chưa duyệt vẫn dùng tiếng Việt kèm thông báo.
+- `npm.cmd run build` và `npm.cmd run test:build` đạt. Dữ liệu thử trên máy. Chưa phát hành hay xác nhận tuân thủ pháp lý.
 
 ## Kiểm lại cụm tư vấn và đặt lịch
 

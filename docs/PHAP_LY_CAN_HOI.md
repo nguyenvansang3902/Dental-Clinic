@@ -12,4 +12,4 @@ GĐ1 · 15/12/2026 · Danh sách câu hỏi theo mục 12. Chưa kiểm hiệu l
 
 Các số hiệu do đặc tả cung cấp để tra cứu sau gồm Điều 9 Nghị định 342/2025/NĐ-CP, Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Chưa coi đây là kết luận. Trước khi phát hành phải lưu đường dẫn bản chính thức, ngày kiểm, điều khoản, phạm vi, ngày hiệu lực, văn bản sửa đổi/thay thế và người xác nhận. Chưa đủ bằng chứng thì tiếp tục chặn phát hành.
 
-Yêu cầu thiết kế từ đặc tả gồm tách các mục đồng ý, không tích sẵn, không đặt pixel theo dõi tại trang đặt lịch hoặc chat. Chỉ gắn UTM sau đồng ý đo lường. Chính sách, điều khoản và cảnh báo cần ghi bản tiếng Việt là bản có giá trị áp dụng.
+Mốc GĐ4 ngày 16/12/2026 chỉ xin phép dùng thông tin để đặt lịch và liên hệ về buổi khám, không tích sẵn. Không đăng ký nhận tin nhắc tự động hay quảng cáo. Vẫn cho rút từng lựa chọn cũ. Không đặt pixel theo dõi tại trang đặt lịch hoặc chat. Chỉ gắn UTM sau đồng ý đo lường. Tiếng Việt dùng để quản lý phiên bản dịch nội bộ. Nội dung chính sách, điều khoản và cảnh báo ở từng ngôn ngữ cần được duyệt trước khi công bố.

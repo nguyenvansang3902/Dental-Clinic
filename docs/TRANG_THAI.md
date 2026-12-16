@@ -2,9 +2,11 @@
 
 Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ3, mốc `gd3-xong` tại `9a8c9ae`, và yêu cầu tiếp tục GĐ4. Đã triển khai và kiểm tra trên máy phát triển. Chưa nghiệm thu GĐ4. Chưa có tag `gd4-xong`. Chưa triển khai GĐ5.
 
-[Cẩm nang](http://127.0.0.1:3105/vi#kien-thuc) · [Thử đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [36 ảnh](../XEM-GD4.html) · [Cách thử](../README.md) · [Kết quả](KIEM_TRA_GD4.md) · [Thiết kế](THIET_KE.md#đối-chiếu-gđ4)
+[Cẩm nang](http://127.0.0.1:3105/vi#kien-thuc) · [Thử đặt lịch](http://127.0.0.1:3105/vi/dat-lich) · [Hôm nay](http://127.0.0.1:3105/quan-tri) · [42 ảnh](../XEM-GD4.html) · [Cách thử](../README.md) · [Kết quả](KIEM_TRA_GD4.md) · [Thiết kế](THIET_KE.md#đối-chiếu-gđ4)
 
 ## Bản nâng cấp theo góp ý ngày 16/12/2026
+
+- Mốc `2fc17e6` phân biệt lỗi để trống và nhập sai số điện thoại. Xem lại có một ô đồng ý dùng thông tin cho lịch khám. Nút gửi bị khóa tới khi chọn, không đăng ký tin nhắc tự động hay quảng cáo. Nhân viên trực tiếp nhắc lịch. Khách vẫn rút được từng đăng ký cũ qua liên kết riêng. Bỏ câu ưu tiên bản tiếng Việt khỏi giao diện. [Ảnh hai bước](THIET_KE.md#thông-tin-liên-hệ-và-xác-nhận). Tiếp tục chờ duyệt chính sách, thời hạn lưu và các bản dịch trước khi phát hành.
 
 - Mốc `66b9eb0` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Câu hỏi về chi phí nằm trong khung tư vấn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
 - Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Chưa kết nối chat trực tiếp, cả hai bác sĩ sẽ được trực ở GĐ5.
