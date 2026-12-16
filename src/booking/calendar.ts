@@ -28,7 +28,11 @@ const team = {
     orderBy: { staff: { code: "asc" as const } },
   },
 };
-export async function catalog(): Promise<ServiceChoice[]> {
+// Stable staff code from prisma/scenario.ts. Never infer the lead from a name or sort order.
+const consultationLead = "LAB-A";
+export async function catalog(
+  audience: "office" | "guest" = "office",
+): Promise<ServiceChoice[]> {
   const rows = await calendarDb().service.findMany({
     where: offered,
     include: team,
@@ -38,8 +42,13 @@ export async function catalog(): Promise<ServiceChoice[]> {
     .map((s) => ({
       id: s.id,
       name: s.name_vi,
+      choice: /^lab-[012]$/.test(s.slug) ? Number(s.slug.slice(4)) : undefined,
       doctors: s.service_staff
-        .filter((x) => x.duty === "LEAD")
+        .filter(
+          (x) =>
+            x.duty === "LEAD" &&
+            (audience === "office" || x.staff.code === consultationLead),
+        )
         .map((x) => ({ id: x.staff.id, name: x.staff.display_name })),
     }))
     .filter((s) => s.doctors.length);
@@ -75,7 +84,12 @@ export async function planner(
   tx: Tx,
   c: Config,
   now: number,
-  selection: { service: string; doctor?: string; chair?: string },
+  selection: {
+    service: string;
+    doctor?: string;
+    chair?: string;
+    consultation?: boolean;
+  },
   old?: Appointment,
 ) {
   const service = await tx.service.findFirst({
@@ -92,8 +106,10 @@ export async function planner(
   const leads = teamRows.filter(
     (x) =>
       x.duty === "LEAD" &&
+      (!selection.consultation || x.staff.code === consultationLead) &&
       (!selection.doctor || selection.doctor === x.staff_id),
   );
+  if (selection.consultation && leads.length !== 1) reject("gone");
   const assistants = teamRows.filter((x) => x.duty === "ASSIST");
   const busy = await tx.appointmentSlot.findMany({
     where: {

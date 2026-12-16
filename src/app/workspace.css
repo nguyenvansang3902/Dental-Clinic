@@ -249,6 +249,48 @@ input[type="checkbox"] {
     padding: 12px;
   }
 }
+.first-slot {
+  display: flex;
+  position: relative;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  background: var(--color-deep);
+  color: var(--color-surface);
+  border-radius: var(--radius-control);
+  padding: 5px 10px;
+}
+.first-slot .btn {
+  min-height: 44px;
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  transform: none;
+  box-shadow: none;
+}
+.first-slot .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.first-slot:hover {
+  background: var(--dark);
+}
+.first-slot span {
+  font-weight: 500;
+}
+@container (max-width:380px) {
+  .first-slot {
+    gap: 0;
+    padding-bottom: 10px;
+  }
+  .first-slot .btn {
+    width: 100%;
+    font-size: 1rem;
+  }
+}
 .picker {
   container-type: inline-size;
 }

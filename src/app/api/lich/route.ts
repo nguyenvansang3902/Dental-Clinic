@@ -74,9 +74,15 @@ export async function POST(req: NextRequest) {
     if (actor === null) return error("denied", 403);
     const result = await booking(x, actor);
     if (
-      !["view", "slots", "choices", "options", "detail", "subscribe"].includes(
-        x.action,
-      )
+      ![
+        "view",
+        "slots",
+        "staffSlots",
+        "choices",
+        "options",
+        "detail",
+        "subscribe",
+      ].includes(x.action)
     )
       after(flush);
     return reply(result);

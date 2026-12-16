@@ -31,7 +31,8 @@ async function operate(tx: Tx, c: Config, x: Cmd, now: number, actor?: Actor) {
   const guest = isGuest(x.action);
   if (!guest && (!actor || (ownerOnly(x.action) && actor.role !== "OWNER")))
     reject();
-  if (x.action === "slots") return (await planner(tx, c, now, x)).list();
+  if (x.action === "slots" || x.action === "staffSlots")
+    return (await planner(tx, c, now, { ...x, consultation: guest })).list();
   if (x.action === "create" || x.action === "add")
     return create(tx, c, now, x, guest ? undefined : actor);
   if (x.action === "desk") return desk(tx, c, now, x.date, actor!);

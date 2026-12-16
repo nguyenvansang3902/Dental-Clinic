@@ -134,6 +134,7 @@ const comment = z.string().trim().min(2).max(200);
 const source = z.enum(["PHONE", "WALK_IN"]);
 export const command = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("slots"), ...choose }),
+  z.strictObject({ action: z.literal("staffSlots"), ...choose }),
   z.strictObject({ action: z.literal("create"), ...book }),
   z.strictObject({ action: z.literal("view"), ...own }),
   z.strictObject({ action: z.literal("cancel"), ...privateRef }),
@@ -213,6 +214,7 @@ export function reject(code = "denied"): never {
   throw new Problem(code);
 }
 export type ServiceChoice = {
+  choice?: number;
   id: string;
   name: string;
   doctors: { id: string; name: string }[];

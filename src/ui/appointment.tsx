@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   CalendarPlus,
@@ -30,7 +30,10 @@ export function Times({
   query,
   pick,
 }: {
-  query: Extract<Cmd, { action: "slots" | "choices" | "options" }>;
+  query: Extract<
+    Cmd,
+    { action: "slots" | "staffSlots" | "choices" | "options" }
+  >;
   pick: (v: number) => void;
 }) {
   const b = useTranslations("booking"),
@@ -40,6 +43,7 @@ export function Times({
     [index, select] = useState(0),
     [page, turn] = useState(0),
     [attempt, retry] = useState(0);
+  const earliestId = useId();
   const json = JSON.stringify(query);
   useEffect(() => {
     let live = true;
@@ -132,10 +136,19 @@ export function Times({
       </div>
       <p className="hint">{c("zone")}</p>
       {first && (
-        <button className="btn primary full" onClick={() => pick(first)}>
-          <Clock3 />
-          {b("soon")}
-        </button>
+        <div className="first-slot">
+          <button
+            className="btn primary"
+            onClick={() => pick(first)}
+            aria-describedby={earliestId}
+          >
+            <Clock3 />
+            {b("soon")}
+          </button>
+          <span id={earliestId}>
+            {b("timeExample", { hour: clock(first), date: shortDate(first) })}
+          </span>
+        </div>
       )}
       <div className="stack full" aria-live="polite">
         <h2>

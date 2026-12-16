@@ -47,10 +47,15 @@ async function run() {
   console.log("Quyền lịch tách riêng. Chỉ được nhả ô trên appointment_slots.");
   const [one, , double] = await catalog();
   const doc = one.doctors[0].id;
-  const times = async (service: string, doctor = doc) =>
-    (
-      await query<Availability>({ action: "slots", service, doctor })
-    ).days.flatMap((x) => x.times);
+  const times = async (service: string, doctor?: string) => {
+    const available = doctor
+      ? ((await booking(
+          { action: "staffSlots", service, doctor },
+          { id: randomUUID(), role: "ASSOCIATE" },
+        )) as Availability)
+      : await query<Availability>({ action: "slots", service });
+    return available.days.flatMap((x) => x.times);
+  };
   const possible = (await times(double.id)).filter(
     (t) => t > Date.now() + 2 * day,
   );
@@ -109,6 +114,35 @@ async function run() {
   assert.equal(a.consents.filter((x) => x.decision).length, 1);
   assert.equal(a.needs_notice, false);
   const helper = one.doctors[1].id;
+  const publicChoices = await catalog("guest");
+  assert(
+    publicChoices.length &&
+      publicChoices.every(
+        (s) => s.doctors.length === 1 && s.doctors[0].id === doc,
+      ),
+  );
+  assert.equal(a.lead_staff_id, doc);
+  await assert.rejects(
+    query({ action: "staffSlots", service: one.id }),
+    fault("denied"),
+  );
+  await assert.rejects(
+    query({ action: "slots", service: one.id, doctor: helper }),
+    fault("gone"),
+  );
+  await assert.rejects(
+    create({
+      ...base,
+      service: one.id,
+      doctor: helper,
+      start: starts[1],
+      key: randomUUID(),
+    }),
+    fault("gone"),
+  );
+  console.log(
+    "Tư vấn trực tiếp • chỉ bác sĩ chính, từ chối đổi bác sĩ từ máy khách.",
+  );
   const free = await times(one.id, helper);
   assert(!free.includes(start) && !free.includes(start + unit * 3));
   assert(

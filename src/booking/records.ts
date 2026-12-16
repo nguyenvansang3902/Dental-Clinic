@@ -186,7 +186,10 @@ export async function create(
       receipt: await receipt(tx, known.appointment, now),
     };
   }
-  const plan = await planner(tx, c, now, input);
+  const plan = await planner(tx, c, now, {
+    ...input,
+    consultation: input.action === "create",
+  });
   const slot = plan.fit(start);
   if (!slot) reject("gone");
   const phone = canonical(record.mobile),
