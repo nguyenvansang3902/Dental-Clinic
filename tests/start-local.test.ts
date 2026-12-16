@@ -1,9 +1,42 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { probe, startServices } from "../scripts/start-local";
+import { probe, startServices, stopServices } from "../scripts/start-local";
 
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+});
+test("Stop.cmd · chỉ dừng đúng hai dịch vụ, kể cả khi bấm lại", () => {
+  const run = vi
+    .fn<(args: string[], timeout: number) => boolean>()
+    .mockReturnValue(true);
+  stopServices(run);
+  stopServices(run);
+  const stop = [
+    "--context",
+    "desktop-linux",
+    "compose",
+    "-f",
+    "compose.yaml",
+    "-p",
+    "vts-gd2",
+    "stop",
+    "--timeout",
+    "30",
+    "mysql",
+    "mailbox",
+  ];
+  expect(
+    run.mock.calls
+      .map(([args]) => args)
+      .filter((args) => !args.includes("info")),
+  ).toEqual([stop, stop]);
+});
+test("Stop.cmd · bỏ qua Docker đã tắt, báo lỗi nếu chưa xác minh hoặc dừng không thành công", () => {
+  const run = vi.fn(() => false);
+  expect(() => stopServices(run, () => true)).not.toThrow();
+  expect(run).toHaveBeenCalledTimes(1);
+  expect(() => stopServices(run, () => false)).toThrow("Docker");
+  expect(() => stopServices((args) => args.includes("info"))).toThrow("MySQL");
 });
 test("Start.cmd · chờ Docker khởi động rồi mới mở MySQL và hộp thư thử", async () => {
   vi.spyOn(console, "log").mockImplementation(() => {});

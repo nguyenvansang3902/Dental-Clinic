@@ -1,12 +1,15 @@
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createServer } from "node:net";
+import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseEnv as parse } from "node:util";
 
 const origin = "http://127.0.0.1:3105";
 const next = "node_modules/next/dist/bin/next";
 const context = ["--context", "desktop-linux"];
+const compose = [...context, "compose", "-f", "compose.yaml", "-p", "vts-gd2"];
+const services = ["mysql", "mailbox"];
 
 function docker(args: string[], timeout: number) {
   const result = spawnSync("docker.exe", args, {
@@ -43,20 +46,14 @@ export async function startServices(
   if (
     !run(
       [
-        ...context,
-        "compose",
-        "-f",
-        "compose.yaml",
-        "-p",
-        "vts-gd2",
+        ...compose,
         "up",
         "-d",
         "--no-recreate",
         "--wait",
         "--wait-timeout",
         "150",
-        "mysql",
-        "mailbox",
+        ...services,
       ],
       180000,
     )
@@ -126,11 +123,105 @@ async function startSite() {
   );
 }
 
+// Next dev owns a separate HTTP worker. Its CLI exits when that worker exits.
+// Keep a handle open while checking its full script path, never kill by port alone.
+export function stopSite() {
+  const script = String.raw`
+    $ErrorActionPreference = 'Stop'
+    $binding = Get-NetTCPConnection -State Listen | Where-Object {
+      $_.LocalPort -eq 3105 -and $_.LocalAddress -eq '127.0.0.1'
+    }
+    if (!$binding) { exit 0 }
+    $worker = Get-Process -Id $binding.OwningProcess -ErrorAction SilentlyContinue
+    if (!$worker) { exit 0 }
+    $null = $worker.Handle
+    $info = Get-CimInstance Win32_Process -Filter "ProcessId = $($worker.Id)"
+    if ($worker.HasExited) { exit 0 }
+    $expected = Join-Path (Get-Location).Path 'node_modules\next\dist\server\lib\start-server.js'
+    $pattern = '^\s*(?:"[^"]+"|\S+)\s+"?' + [regex]::Escape($expected) + '"?\s*$'
+    if ($info.Name -ne 'node.exe' -or $info.CommandLine -notmatch $pattern) { exit 10 }
+    Stop-Process -InputObject $worker -ErrorAction Stop
+    if (!$worker.WaitForExit(10000)) { exit 11 }
+    $stillOpen = Get-NetTCPConnection -State Listen | Where-Object {
+      $_.LocalPort -eq 3105 -and $_.LocalAddress -eq '127.0.0.1'
+    }
+    if ($stillOpen) { exit 11 }
+    exit 0
+  `;
+  const shell = join(
+    process.env.SystemRoot ?? "C:\\Windows",
+    "System32",
+    "WindowsPowerShell",
+    "v1.0",
+    "powershell.exe",
+  );
+  const result = spawnSync(
+    shell,
+    ["-NoProfile", "-NonInteractive", "-Command", script],
+    {
+      windowsHide: true,
+      stdio: "ignore",
+      timeout: 30000,
+    },
+  );
+  if (result.status === 10) {
+    console.log(
+      "      Cổng 3105 thuộc chương trình khác. Đã giữ nguyên chương trình đó.",
+    );
+    return;
+  }
+  if (result.status !== 0)
+    throw Error("Chưa xác minh được website đã dừng. Hãy kiểm tra cổng 3105.");
+}
+
+function dockerStopped() {
+  const state = spawnSync(
+    "docker.exe",
+    ["desktop", "status", "--format", "json"],
+    {
+      windowsHide: true,
+      encoding: "utf8",
+      timeout: 10000,
+    },
+  );
+  return state.status === 0 && JSON.parse(state.stdout).Status === "stopped";
+}
+
+export function stopServices(run = docker, stopped = dockerStopped) {
+  if (!run([...context, "info", "--format", "{{.ServerVersion}}"], 5000)) {
+    if (stopped()) return;
+    throw Error(
+      "Chưa kết nối được với Docker để kiểm tra trạng thái hai dịch vụ.",
+    );
+  }
+  if (!run([...compose, "stop", "--timeout", "30", ...services], 90000)) {
+    throw Error(
+      "Chưa dừng được MySQL và hộp thư thử. Hãy kiểm tra Docker Desktop.",
+    );
+  }
+}
+
+function stopLocal() {
+  console.log("[1/2] Đang dừng website…");
+  stopSite();
+  console.log("[2/2] Đang dừng MySQL và hộp thư thử…");
+  stopServices();
+  console.log(
+    "\n  ĐÃ DỪNG DỰ ÁN\n  Mở lại bằng Start.cmd. Cửa sổ này sẽ tự đóng.\n",
+  );
+}
+
 async function main() {
-  console.log("\n  VƯƠN TẦM SMILE   ·   Khởi động trên máy này\n");
+  const stopping = process.argv[2] === "--stop";
+  console.log(
+    "\n  VƯƠN TẦM SMILE   ·   " +
+      (stopping ? "Dừng dự án" : "Khởi động trên máy này") +
+      "\n",
+  );
   if (!process.versions.node.startsWith("24."))
     throw Error("Cần Node.js 24 để chạy dự án.");
   if (
+    !stopping &&
     ![
       ".env",
       "compose.yaml",
@@ -142,23 +233,36 @@ async function main() {
     throw Error(
       "Thiếu tệp cài đặt dự án. Xem hướng dẫn cài lần đầu trong README.md.",
     );
-  if (parse(readFileSync(".env", "utf8")).VTS_ENV !== "local")
+  if (!stopping && parse(readFileSync(".env", "utf8")).VTS_ENV !== "local")
     throw Error("Start.cmd chỉ dùng cho bản chạy cục bộ.");
   // A named pipe is released by Windows even if the launcher is interrupted.
   const lock = createServer((socket) => socket.end());
   try {
-    const acquired = await new Promise<boolean>((resolve, reject) => {
-      lock.once("error", (e: NodeJS.ErrnoException) =>
-        e.code === "EADDRINUSE" ? resolve(false) : reject(e),
-      );
-      lock.listen(String.raw`\\.\pipe\vts-local-start-3105`, () =>
-        resolve(true),
-      );
-    });
-    if (!acquired) {
-      console.log(
-        "Một cửa sổ khác đang mở dự án. Hãy chờ cửa sổ đó báo sẵn sàng.",
-      );
+    const acquire = () =>
+      new Promise<boolean>((resolve, reject) => {
+        function onError(e: NodeJS.ErrnoException) {
+          lock.off("listening", onReady);
+          if (e.code === "EADDRINUSE") resolve(false);
+          else reject(e);
+        }
+        function onReady() {
+          lock.off("error", onError);
+          resolve(true);
+        }
+        lock.once("error", onError);
+        lock.listen(String.raw`\\.\pipe\vts-local-start-3105`, onReady);
+      });
+    if (!(await acquire())) {
+      console.log("Đang chờ cửa sổ khác hoàn tất thao tác…");
+      const until = Date.now() + 480000;
+      do {
+        if (Date.now() > until)
+          throw Error("Dự án vẫn đang bận. Hãy thử lại sau.");
+        await delay(1000);
+      } while (!(await acquire()));
+    }
+    if (stopping) {
+      stopLocal();
       return;
     }
     console.log("[1/3] Đang kiểm tra Docker…");
@@ -174,6 +278,7 @@ async function main() {
     );
   } finally {
     if (lock.listening) lock.close();
+    if (stopping) await delay(3000);
   }
   await delay(5000);
 }
@@ -184,7 +289,7 @@ if (import.meta.main)
       "\n" +
         (e instanceof Error && !("code" in e)
           ? e.message
-          : "Không thể khởi động. Hãy kiểm tra đường dẫn và quyền chạy dự án."),
+          : "Không thể hoàn tất thao tác. Hãy kiểm tra đường dẫn và quyền chạy dự án."),
     );
     process.exitCode = 1;
   });
