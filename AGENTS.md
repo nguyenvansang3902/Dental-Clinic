@@ -9,6 +9,8 @@
 
 ## Mục tiêu
 
+Riêng Bảng giá dành một ô hình chữ nhật dọc cho ảnh hoặc video của phòng khám. Hiển thị trọn nội dung, cạnh thẳng, không dùng khung lệch hoặc góc cong lớn ở đây. Không tự phát tiếng hay tạo quảng cáo giả.
+
 Điều chỉnh GĐ6 ngày 17/12/2026 áp dụng cho mọi trang khách và ngôn ngữ. Không viết hộ khách, không gợi ý câu nhắn, không tự điền chat hoặc ghi chú từ nội dung trang. Giữ bản nháp do khách viết, chỉ chuyển sang đặt lịch khi khách chủ động chọn. Không đưa nhãn thử nghiệm ra giao diện khách. Menu bắt đầu bằng Giới thiệu và có Tin tức cho tin y tế và ưu đãi. Giữ hồ sơ bác sĩ trong phần giới thiệu.
 Trang chủ chỉ có một cụm Chat tư vấn và Đặt lịch trên mỗi thiết bị. Ưu tiên chất lượng, cảm giác khi bấm và việc giữ đúng nhu cầu khách đã chọn. Không lặp hai nút ở từng phần hay đổi nhãn để tạo thêm lối trùng.
 
