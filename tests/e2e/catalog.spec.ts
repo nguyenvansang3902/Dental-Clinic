@@ -179,25 +179,72 @@ async function testPromotion(page: Page, guest: Page, staff: Page) {
       stream.getTracks().forEach((t) => t.stop());
       return Array.from(new Uint8Array(bytes));
     }, format);
-    await pick.setInputFiles({
-      name: "clip." + format,
-      mimeType: "video/" + format,
-      buffer: Buffer.from(video),
-    });
+    const fullSize = format === "mp4" && process.env.VTS_LARGE_PROMO === "yes";
+    if (fullSize) {
+      // A valid MP4 free-space box exercises the full upload path without a large fixture in git.
+      const selectSize = (size: number) =>
+        pick.evaluate(
+          (node, { video, size }) => {
+            const input = node as HTMLInputElement;
+            const data = new DataTransfer();
+            const padding = new Uint8Array(size - video.length);
+            new DataView(padding.buffer).setUint32(0, padding.length);
+            padding.set([102, 114, 101, 101], 4);
+            data.items.add(
+              new File([new Uint8Array(video), padding], "full.mp4", {
+                type: "video/mp4",
+              }),
+            );
+            input.files = data.files;
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+          },
+          { video, size },
+        );
+      await selectSize(120 * 1024 * 1024 + 1);
+      await expect(editor.getByRole("alert")).toContainText("120 MB");
+      await expect(submit).toHaveCount(0);
+      await selectSize(120 * 1024 * 1024);
+    } else {
+      await pick.setInputFiles({
+        name: "clip." + format,
+        mimeType: "video/" + format,
+        buffer: Buffer.from(video),
+      });
+    }
+    await expect(editor.locator("video")).toHaveJSProperty("paused", true);
     await editor.locator("textarea").fill(description);
     await submit.click();
-    await expect(btn(page, "Ẩn quảng cáo")).toBeVisible();
-    await guest.reload();
+    await expect(btn(page, "Ẩn quảng cáo")).toBeVisible({
+      timeout: fullSize ? 45000 : 10000,
+    });
+    await expect(editor.locator("video")).toHaveJSProperty("paused", true);
+    await guest.goto("/vi");
+    await guest
+      .locator(".bar nav")
+      .getByRole("link", { name: "Bảng giá" })
+      .click();
     const clip = guest.locator(".price-media video");
     await expect(clip).toBeVisible();
     await expect(clip).toHaveJSProperty("controls", true);
+    await expect(clip).toHaveJSProperty("muted", true);
+    await expect(clip).toHaveJSProperty("autoplay", true);
+    await expect(clip).toHaveJSProperty("loop", true);
+    await expect(clip).toHaveJSProperty("paused", false);
+    await expect
+      .poll(() => clip.evaluate((el: HTMLVideoElement) => el.currentTime))
+      .toBeGreaterThan(0);
+    await clip.evaluate((el: HTMLVideoElement) => el.pause());
     await expect(clip).toHaveJSProperty("paused", true);
-    await clip.evaluate((el: HTMLVideoElement) => el.play());
+    await guest.reload();
+    await expect(clip).toHaveJSProperty("paused", false);
+    await expect(clip).toHaveJSProperty("muted", true);
     const src = (await clip.getAttribute("src")) as string;
     const part = await guest.request.get(src, {
       headers: { range: "bytes=0-31" },
     });
     expect(part.status()).toBe(206);
+    if (fullSize)
+      expect(part.headers()["content-range"]).toBe("bytes 0-31/125829120");
     expect((await part.body()).length).toBe(32);
     expect((await guest.request.get(url)).status()).toBe(404);
     await btn(page, "Ẩn quảng cáo").click();

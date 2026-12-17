@@ -110,6 +110,8 @@ try {
       return img.naturalWidth > 0;
     }),
   );
+  const poster = await page.locator(".price-poster").boundingBox();
+  assert.ok(poster && Math.abs(poster.height / poster.width - 7 / 5) < 0.01);
   const chatRequests = [];
   page.on("request", (request) => {
     if (request.url().includes("/api/chat"))

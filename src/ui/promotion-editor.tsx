@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import {
   maxPromotionBytes,
+  maxPromotionMB,
   promotionTypes,
   type Desk,
   type Command,
@@ -37,11 +38,11 @@ export function PromotionEditor({
     setDescription("");
     setDraft(undefined);
     if (!file) return;
-    if (
-      !file.size ||
-      file.size > maxPromotionBytes ||
-      !promotionTypes.some((t) => t === file.type)
-    ) {
+    if (file.size > maxPromotionBytes) {
+      fail("promoTooLarge");
+      return;
+    }
+    if (!file.size || !promotionTypes.some((t) => t === file.type)) {
       fail("badMedia");
       return;
     }
@@ -73,7 +74,7 @@ export function PromotionEditor({
         }}
       >
         <h2>{t("promoHeading")}</h2>
-        <p>{t("promoFormat")}</p>
+        <p>{t("promoFormat", { limit: maxPromotionMB })}</p>
         {hidden && <p role="status">{t("promoHiddenPage")}</p>}
         <label>
           {t("promoPick")}
@@ -86,7 +87,7 @@ export function PromotionEditor({
         </label>
         {error && (
           <p className="error" role="alert">
-            {t(error)}
+            {t(error, { limit: maxPromotionMB })}
           </p>
         )}
         {draft && !error && (
@@ -185,7 +186,7 @@ export function PromotionEditor({
         ) : current && (!current.visible || hidden) ? (
           <p>{current.description}</p>
         ) : (
-          <PriceMedia promotion={current} />
+          <PriceMedia promotion={current} preview />
         )}
       </figure>
     </section>

@@ -408,7 +408,7 @@
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: min(72svh, 36rem);
+  max-height: min(80svh, 40rem);
   height: auto;
   border-radius: 6px;
   box-shadow: 0 8px 26px rgb(0 117 139/0.08);
@@ -416,8 +416,8 @@
 .price-poster {
   position: relative;
   width: 100%;
-  max-width: min(57.6svh, 23rem);
-  aspect-ratio: 4/5;
+  max-width: min(calc(80svh * 5 / 7), 23rem);
+  aspect-ratio: 5/7;
   overflow: hidden;
   background: var(--color-ice);
   isolation: isolate;

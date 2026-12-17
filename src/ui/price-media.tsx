@@ -4,7 +4,13 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Promotion } from "@/catalog/contracts";
 
-export function PriceMedia({ promotion }: { promotion?: Promotion | null }) {
+export function PriceMedia({
+  promotion,
+  preview = false,
+}: {
+  promotion?: Promotion | null;
+  preview?: boolean;
+}) {
   const t = useTranslations();
   const [broken, setBroken] = useState("");
   if (promotion === null) return null;
@@ -50,9 +56,12 @@ export function PriceMedia({ promotion }: { promotion?: Promotion | null }) {
           key={url}
           width={promotion.width}
           height={promotion.height}
+          autoPlay={!preview}
+          loop={!preview}
+          muted={!preview}
           playsInline
           controls
-          preload="metadata"
+          preload={preview ? "metadata" : "auto"}
           src={url}
           aria-label={promotion.description}
           onError={error}
