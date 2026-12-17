@@ -190,10 +190,11 @@
   "shortChat": "Chat",
   "phone": "Gọi",
   "links": {
+    "gioi-thieu": "Giới thiệu",
     "dich-vu": "Dịch vụ",
     "bang-gia": "Bảng giá",
-    "bac-si": "Bác sĩ",
     "kien-thuc": "Kiến thức",
+    "tin-tuc": "Tin tức",
     "lien-he": "Liên hệ"
   },
   "policy": "Chính sách dữ liệu",

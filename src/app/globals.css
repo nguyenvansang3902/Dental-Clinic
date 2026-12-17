@@ -188,7 +188,8 @@ svg {
   width: 33px;
 }
 .bar nav {
-  gap: clamp(16px, 2.6vw, 44px);
+  gap: clamp(16px, 1.85vw, 32px);
+  white-space: nowrap;
 }
 .bar nav a,
 .action,

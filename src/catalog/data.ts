@@ -6,6 +6,7 @@ import {
   emptyDetails,
   fee,
   sections,
+  postArea,
   type Visibility,
   type Treatment,
   type Price,
@@ -97,6 +98,7 @@ async function articles(tx: Tx, actor?: Actor) {
         id: p.id,
         slug: p.slug,
         visible: p.visible,
+        category: "knowledge",
         title: "",
         by: "",
         body: "",
@@ -197,7 +199,9 @@ export async function published(from: string): Promise<Published> {
         hidden,
         services,
         rates,
-        articles: hidden.includes("kien-thuc") ? [] : await articles(tx),
+        articles: (await articles(tx)).filter(
+          (p) => !hidden.includes(postArea(p.category)),
+        ),
         blocks: (await blocks(tx, true)).filter(
           (b) => !hidden.includes(b.page),
         ),
@@ -238,10 +242,21 @@ export async function addressAvailable(
       },
       select: { id: true },
     }));
-  if (section === "kien-thuc")
-    return !!(await db.post.findFirst({
+  if (section === "kien-thuc" || section === "tin-tuc") {
+    const row = await db.post.findFirst({
       where: { slug, visible: true, reviewed_utc: { not: null } },
-      select: { id: true },
-    }));
+      select: {
+        content_blocks: {
+          where: {
+            page_key: "article",
+            visible: true,
+            block_key: { endsWith: "-category" },
+          },
+          select: { vi_source: true },
+        },
+      },
+    });
+    return !!row && postArea(row.content_blocks[0]?.vi_source) === section;
+  }
   return false;
 }

@@ -1,9 +1,11 @@
 import { z } from "zod";
 export const sections = [
+  "gioi-thieu",
   "dich-vu",
   "bang-gia",
   "bac-si",
   "kien-thuc",
+  "tin-tuc",
   "lien-he",
   "chinh-sach",
   "dieu-khoan",
@@ -85,7 +87,14 @@ export const service = z
           s.name + " " + s.group,
         )),
   );
+export const categories = ["knowledge", "health", "offer"] as const;
+export function postArea(category: string | undefined) {
+  return category === "health" || category === "offer"
+    ? "tin-tuc"
+    : "kien-thuc";
+}
 export const article = z.strictObject({
+  category: z.enum(categories).default("knowledge"),
   id: id.optional(),
   slug,
   title,

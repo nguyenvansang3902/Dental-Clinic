@@ -157,7 +157,7 @@ async function savePost(tx: Tx, x: Article, actor: Actor) {
     : await tx.post.create({
         data: { ...data, slug: x.slug, author_id: actor.id },
       });
-  for (const key of ["title", "by", "body"] as const)
+  for (const key of ["title", "by", "body", "category"] as const)
     await content(tx, "article", p.id + "-" + key, x[key], x.visible, {
       post_id: p.id,
     });

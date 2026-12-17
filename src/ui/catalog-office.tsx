@@ -4,10 +4,12 @@ import { useTranslations } from "next-intl";
 import { PenLine, Plus, Eye, EyeOff, History } from "lucide-react";
 import {
   areas,
+  categories,
   sections,
   bookings,
   detailKeys,
   command,
+  type Article,
   type Command,
   type Desk,
   type Area,
@@ -173,7 +175,7 @@ export default function CatalogOffice({ owner }: { owner: boolean }) {
         ? data.articles.map((p) => ({
             key: p.id!,
             title: p.title,
-            caption: p.by,
+            caption: d("categories." + p.category) + " · " + p.by,
             visible: p.visible,
           }))
         : data.blocks.map((b) => ({
@@ -221,6 +223,7 @@ export default function CatalogOffice({ owner }: { owner: boolean }) {
           revision,
           value: {
             id: p?.id,
+            category: get("category") as Article["category"],
             slug,
             title: get("title"),
             by: get("by"),
@@ -317,7 +320,23 @@ export default function CatalogOffice({ owner }: { owner: boolean }) {
               {toggle("assistant", s?.assistant)}
             </>
           ) : posts ? (
-            field("by", "author", p?.by)
+            <>
+              <label>
+                {d("category")}
+                <select
+                  name="category"
+                  className="field"
+                  defaultValue={p?.category ?? "knowledge"}
+                >
+                  {categories.map((k) => (
+                    <option key={k} value={k}>
+                      {d("categories." + k)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {field("by", "author", p?.by)}
+            </>
           ) : (
             <label>
               {t("page")}

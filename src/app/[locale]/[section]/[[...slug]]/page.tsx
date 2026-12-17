@@ -1,12 +1,19 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { BookOpen, MapPin, Stethoscope } from "lucide-react";
+import { BookOpen, Newspaper, MapPin, Stethoscope } from "lucide-react";
 import { alternatives } from "@/i18n/locales";
-import { detailKeys, sections, type Section } from "@/catalog/contracts";
+import {
+  postArea,
+  detailKeys,
+  sections,
+  type Section,
+} from "@/catalog/contracts";
 import { directory } from "@/catalog/public";
 import { Rates, DirectoryList } from "@/ui/rates";
 import { QuickNav } from "@/ui/shared";
 type Params = {
+  searchParams: Promise<{ loai?: string }>;
   params: Promise<{ locale: string; section: string; slug?: string[] }>;
 };
 export const dynamic = "force-dynamic";
@@ -20,10 +27,8 @@ async function resolve(props: Params) {
     area === "dich-vu"
       ? data.services.find((v) => v.slug === slug[0])
       : undefined;
-  const article =
-    area === "kien-thuc"
-      ? data.articles.find((v) => v.slug === slug[0])
-      : undefined;
+  const posts = data.articles.filter((p) => postArea(p.category) === area);
+  const article = posts.find((p) => p.slug === slug[0]);
   if (slug.length && !service && !article) notFound();
   const t = await getTranslations("directory");
   return {
@@ -32,6 +37,7 @@ async function resolve(props: Params) {
     data,
     service,
     article,
+    posts,
     t,
     title: service?.name || article?.title || t("headers." + area),
   };
@@ -46,9 +52,13 @@ export async function generateMetadata(props: Params) {
   };
 }
 export default async function Page(props: Params) {
-  const { locale, area, data, service, article, t, title } =
+  const { locale, area, data, service, article, posts, t, title } =
     await resolve(props);
   const all = await getTranslations();
+  const topic =
+    area === "tin-tuc" ? (await props.searchParams).loai : undefined;
+  const filter = topic === "health" || topic === "offer" ? topic : "all";
+  const news = posts.filter((p) => filter === "all" || p.category === filter);
   const base = "/" + locale + "/",
     detail = !!(service || article),
     prices = area === "bang-gia";
@@ -85,6 +95,9 @@ export default async function Page(props: Params) {
             <div>
               {service && <p className="tag">{service.group}</p>}
               <h1>{title}</h1>
+              {article && area === "tin-tuc" && (
+                <p className="tag">{t("categories." + article.category)}</p>
+              )}
               {article && by(article.by, article.date)}
               {prices && <p>{t("reference")}</p>}
               {service && service.booking !== "DIRECT" && (
@@ -149,7 +162,7 @@ export default async function Page(props: Params) {
                     {t("guide")}
                   </a>
                 )}
-                {data.articles.map((p) => (
+                {posts.map((p) => (
                   <article key={p.slug} className="reading">
                     <h2>
                       <a href={base + area + "/" + p.slug}>{p.title}</a>
@@ -157,19 +170,97 @@ export default async function Page(props: Params) {
                     {by(p.by, p.date)}
                   </article>
                 ))}
-                {!data.articles.length && (
-                  <p className="hint">
-                    {all("pending", { field: t("reading") })}
-                  </p>
+                {!posts.length && data.hidden.includes("guide") && (
+                  <p>{t("newsNone")}</p>
                 )}
               </>
+            )}
+            {area === "gioi-thieu" && (
+              <section className="directory-empty about-clinic">
+                <div>
+                  {!blocks.length && (
+                    <>
+                      <h2>{t("aboutHeading")}</h2>
+                      <p>{t("aboutCopy")}</p>
+                    </>
+                  )}
+                  {!data.hidden.includes("bac-si") && (
+                    <div className="about-doctor">
+                      <span className="tag">{t("ownerLabel")}</span>
+                      <h2>{t("doctorTitle")}</h2>
+                      <a href={base + "bac-si"} className="action">
+                        <Stethoscope />
+                        {t("doctor")}
+                      </a>
+                    </div>
+                  )}
+                </div>
+                <div className="dental-still">
+                  <Image
+                    loading="eager"
+                    fill
+                    alt=""
+                    sizes="(max-width:767px) 92vw, 550px"
+                    src="/cham-soc.jpg"
+                  />
+                </div>
+              </section>
+            )}
+            {area === "tin-tuc" && (
+              <section className="news">
+                <nav aria-label={t("category")}>
+                  {["all", "health", "offer"].map((k) => (
+                    <a
+                      key={k}
+                      aria-current={filter === k ? "page" : undefined}
+                      href={base + area + (k === "all" ? "" : "?loai=" + k)}
+                    >
+                      {t(k === "all" ? k : "categories." + k)}
+                    </a>
+                  ))}
+                </nav>
+                {!news.length && (
+                  <div className="news-empty">
+                    <Newspaper aria-hidden="true" />
+                    <h2>{t("newsNone")}</h2>
+                    <p>
+                      {t(
+                        filter === "health"
+                          ? "noHealth"
+                          : filter === "offer"
+                            ? "noOffers"
+                            : "newsHint",
+                      )}
+                    </p>
+                  </div>
+                )}
+                {news.map((p) => (
+                  <article key={p.slug}>
+                    <div>
+                      <span className="tag">
+                        {t("categories." + p.category)}
+                      </span>
+                      {by(p.by, p.date)}
+                    </div>
+                    <div>
+                      <h2>
+                        <a href={base + area + "/" + p.slug}>{p.title}</a>
+                      </h2>
+                      <p>
+                        {p.body.length > 180
+                          ? p.body.slice(0, 180) + "…"
+                          : p.body}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </section>
             )}
             {!blocks.length && area === "bac-si" && (
               <section className="reading">
                 <Stethoscope />
                 <h2>{all("intro.owner", { clinic: all("brand") })}</h2>
                 <p>{all("intro.consultation")}</p>
-                <p>{all("pending", { field: t("profile") })}</p>
               </section>
             )}
             {!blocks.length && area === "lien-he" && (

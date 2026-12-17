@@ -320,10 +320,45 @@ test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đ
     await write("article", publish);
     await guest.goto(path);
     await expect(guest.locator(".byline")).toContainText(article.by);
-    await write("article", { ...publish, visible: false });
+    const news = "/vi/tin-tuc/" + slug;
+    await raw(guest.request, news, [article.body], 404);
+    await page.reload();
+    await btn(page, "Dịch vụ và giá").click();
+    await btn(page, "Bài viết").click();
+    const rowPost = page
+      .locator(".editor-row")
+      .filter({ hasText: article.title });
+    await expect(rowPost).toContainText("Kiến thức");
+    for (const category of ["health", "offer"]) {
+      await rowPost.getByRole("button").click();
+      await page.getByLabel("Chuyên mục").selectOption(category);
+      await btn(page, "Duyệt và đăng").click();
+      await expect(rowPost).toContainText(
+        category === "health" ? "Tin y tế" : "Ưu đãi",
+      );
+      data = await read();
+      await raw(guest.request, path, [article.body], 404);
+      await guest.goto("/vi/tin-tuc?loai=" + category);
+      await guest
+        .getByRole("link", { name: article.title, exact: true })
+        .click();
+      await expect(guest).toHaveURL(news);
+      await expect(guest.locator(".reading")).toContainText(article.body);
+      await guest.goto(
+        "/vi/tin-tuc?loai=" + (category === "offer" ? "health" : "offer"),
+      );
+      await expect(guest.locator(".news")).not.toContainText(article.title);
+    }
+    await show("tin-tuc", false);
+    await raw(guest.request, news, [article.body], 404);
+    await raw(guest.request, "/vi/tin-tuc", [article.body], 404);
+    await show("tin-tuc", true);
+    await write("article", { ...publish, category: "offer", visible: false });
+    await raw(guest.request, news, [article.body], 404);
     await raw(guest.request, path, [article.body], 404);
   } finally {
     data = await read();
+    if (data.hidden.includes("tin-tuc")) await show("tin-tuc", true);
     if (data.hidden.includes("dieu-khoan")) await show("dieu-khoan", true);
     const s = data.services.find((v) => v.slug === slug);
     if (s?.visible) await write("service", { ...s, visible: false });
@@ -343,5 +378,41 @@ test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đ
       });
     await guestContext.close();
     await staff.close();
+  }
+});
+
+test("Menu phòng khám và ô chat trống trên các trang khách", async ({
+  page,
+}) => {
+  for (const width of [360, 768, 1140, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/vi/gioi-thieu");
+    const mobile = width < 1140;
+    if (mobile) await page.locator(".burger").click();
+    const nav = page.locator(mobile ? ".mobile-links" : ".bar nav");
+    await expect(nav.locator("a")).toHaveText([
+      "Giới thiệu",
+      "Dịch vụ",
+      "Bảng giá",
+      "Kiến thức",
+      "Tin tức",
+      "Liên hệ",
+    ]);
+    await nav.getByRole("link", { name: "Tin tức" }).click();
+    await expect(page.locator(".news")).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(
+      /Gợi ý lời nhắn|Bản thử|Bản mẫu/,
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    if (width === 360) await audit(page);
+  }
+  for (const area of ["bang-gia", "dich-vu", "gioi-thieu", "tin-tuc"]) {
+    await page.goto("/vi/" + area);
+    await expect(page.locator(".directory-empty blockquote")).toHaveCount(0);
+    await page.locator(".catalog-quick .chat-trigger").click();
+    await expect(page.getByRole("dialog").locator("textarea")).toHaveValue("");
+    await page.keyboard.press("Escape");
   }
 });

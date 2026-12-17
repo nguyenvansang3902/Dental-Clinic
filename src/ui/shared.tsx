@@ -167,11 +167,13 @@ export function Header({ hidden = [] }: { hidden?: string[] }) {
     l = useLocale() as Locale;
   const [panel, setPanel] = useState<"menu" | "lookup" | null>(null);
   const desktop = useRef<HTMLButtonElement>(null);
+  const path = usePathname();
   const links = Object.keys(t.raw("links"))
     .filter((k) => !hidden.includes(k))
     .map((k) => (
       <Link
         key={k}
+        aria-current={path.split("/")[2] === k ? "page" : undefined}
         href={
           "/" +
           l +

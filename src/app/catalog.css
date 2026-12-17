@@ -181,6 +181,77 @@
     display: none;
   }
 }
+
+.about-clinic h2 {
+  max-width: 24ch;
+}
+.about-clinic .about-doctor {
+  margin-top: 1.6rem;
+}
+.about-doctor h2 {
+  font-size: 1.35rem;
+  margin-block: 0.55rem 0.2rem;
+}
+.news nav {
+  display: flex;
+  gap: clamp(1rem, 4vw, 3.2rem);
+  border-bottom: 1px solid var(--line);
+}
+.news nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--color-muted);
+  border-bottom: 3px solid transparent;
+  font-weight: 500;
+}
+.news nav a[aria-current] {
+  border-color: var(--color-aqua);
+  color: var(--color-deep);
+  font-weight: 600;
+}
+.news article {
+  padding-block: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 2.35fr;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.news article .byline {
+  font-size: 0.95rem;
+}
+.news article a {
+  color: var(--color-ink);
+}
+.news article a:hover {
+  color: var(--color-deep);
+}
+.news-empty {
+  padding: clamp(2rem, 5vw, 4rem) 0.4rem;
+  text-align: center;
+}
+.news-empty p {
+  max-width: 47ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.news-empty svg {
+  box-sizing: content-box;
+  margin: 0 auto 1rem;
+  color: var(--color-deep);
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 1.4;
+  background: var(--color-ice);
+  border-radius: 55% 45% 50% 22%;
+  padding: 1.15rem;
+}
+@media (max-width: 767px) {
+  .news article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 950px) {
   .directory-title {
     flex-direction: column;
