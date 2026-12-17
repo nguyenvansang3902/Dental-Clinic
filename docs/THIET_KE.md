@@ -2,12 +2,20 @@
 
 ## Đối chiếu GĐ6
 
-Tiếp tục Concept B và Ocean Fresh Healthcare, dùng các khung GĐ1 bên dưới làm tham chiếu. Không sửa Figma. Trang dịch vụ và bảng giá dùng tiêu đề trên nền xanh băng, đường cong mảnh và cùng một cụm chat, đặt lịch. Điện thoại giữ thanh Gọi, Chat, Đặt lịch ở đáy. Dòng **Nhận báo giá** mở ô chat đang có và điền tên gói, không gửi tự động. Khách không phải chọn bác sĩ. Tìm kiếm bỏ qua khác biệt dấu tiếng Việt. Khi chưa công bố giá, khách đọc được một gợi ý câu hỏi. Bấm Chat tư vấn để mở chính lời nhắn đó, có thể sửa trước khi gửi. Đã thử đóng và mở lại ô chat trên điện thoại mô phỏng, lời nhắn đã sửa còn nguyên.
+Tiếp tục Concept B và Ocean Fresh Healthcare, dùng các khung GĐ1 bên dưới làm tham chiếu. Không sửa Figma. Trang dịch vụ và bảng giá dùng tiêu đề trên nền xanh băng, đường cong mảnh và cùng một cụm chat, đặt lịch. Điện thoại giữ thanh Gọi, Chat, Đặt lịch ở đáy. Khách nhìn thấy gói đã chọn trong phần hẹn gọi lại khi bấm **Nhận báo giá**. Tên gói đi kèm yêu cầu gọi, tách khỏi nội dung khách viết. Thông tin phòng khám đã duyệt nằm trong mục thu gọn. Đổi chủ đề cẩm nang không tác động tới lời nhắn.
+
+Menu mới bắt đầu bằng Giới thiệu, giữ hồ sơ bác sĩ ở bên trong. Tin tức chia Tin y tế và Ưu đãi. Bảng giá chưa có dữ liệu hiển thị minh họa gương nha khoa vẽ bằng SVG trong dự án. Viền Aqua lệch và hai góc cong theo khung ảnh Concept B. Hai dòng ngắn giải thích đơn vị tính và phạm vi điều trị, không nêu mức giá chưa công bố.
+
+Ở 360 px, ảnh Bảng giá chuyển lên ngay dưới tiêu đề để thấy trọn hình trước thanh đáy. Từ 768 px, hình nằm bên phải phần giải thích. Đã kiểm tra trên Chromium ở 360, 414, 640, 768, 980, 1140 và 1280 px, không thấy tràn ngang trên ba trang. axe không phát hiện lỗi mức nghiêm trọng hoặc tới hạn ở 360 và 1280 px. Chưa thử trên thiết bị vật lý. Các ảnh GĐ4 và GĐ5 bên dưới là tư liệu lịch sử, quy tắc chat và menu hiện hành nằm ở GĐ6.
 
 Màn hình của chủ phòng khám dùng hàng có đường kẻ nhẹ, sửa ngay tại vị trí đã chọn. Trước khi ghi, hai cột hiện thông tin cũ và mới, xếp dọc trên điện thoại. Công tắc có biểu tượng mắt, nhãn chữ và trạng thái cho trình đọc màn hình. Trên điện thoại, đã giảm khoảng trống giữa đầu trang và thanh tìm để nhìn thấy khoảng giá trước thanh cố định.
 
 | Màn hình | 360 px | 768 px | 1280 px |
 | --- | --- | --- | --- |
+| Bảng giá khi chưa công bố | [360](gd6/du-tru-360.png) | [768](gd6/du-tru-768.png) | [1280](gd6/du-tru-1280.png) |
+| Khung chat | [360](gd6/chat-trong-360.png) | [768](gd6/chat-trong-768.png) | [1280](gd6/chat-trong-1280.png) |
+| Giới thiệu | [360](gd6/gioi-thieu-360.png) | [768](gd6/gioi-thieu-768.png) | [1280](gd6/gioi-thieu-1280.png) |
+| Tin tức | [360](gd6/tin-tuc-360.png) | [768](gd6/tin-tuc-768.png) | [1280](gd6/tin-tuc-1280.png) |
 | Bảng giá có dữ liệu giả | [Xem](gd6/bang-gia-360.png) | [Xem](gd6/bang-gia-768.png) | [Xem](gd6/bang-gia-1280.png) |
 | Đối chiếu giá trước khi lưu | [Xem](gd6/duyet-gia-360.png) | [Xem](gd6/duyet-gia-768.png) | [Xem](gd6/duyet-gia-1280.png) |
 | Bật tắt trang và từng phần | [Xem](gd6/hien-thi-360.png) | [Xem](gd6/hien-thi-768.png) | [Xem](gd6/hien-thi-1280.png) |
@@ -231,7 +239,7 @@ Ngày 16/12/2026, người giao việc cho phép nâng cấp lớn trải nghi�
 - Sau góp ý về năm cụm nút trùng nhau, trang chủ có **một cụm Chat tư vấn và Đặt lịch**. Từ 640 px, cụm nằm dưới lời giới thiệu rồi thu gọn trên thanh đầu màn hình khi cuộn qua. Cách này tránh đặt nút nổi trên phần câu hỏi thường gặp. Điện thoại dùng thanh đáy có thêm Gọi. Giữ hai nút theo cùng thứ tự, biểu tượng tin nhắn và lịch có dấu xác nhận, chữ và nền Deep Cyan theo vai trò. Chỉ chọn chủ đề khi khách bấm vào cẩm nang. Cuộn qua bài viết không tự gán triệu chứng.
 - Hình răng sứ và nước là minh họa tạo riêng bằng ImageGen, mã hóa WebP khoảng 114 KiB. Ảnh bàn chải có sẵn dùng ở [phần bác sĩ](gd4/ocean/bac-si-1280.png) trong lúc chờ ảnh thật. Gom [dịch vụ, giá và quy trình](gd4/ocean/dich-vu-1280.png) để rút ngắn đường cuộn. [Chân trang](gd4/ocean/lien-he-1280.png) dành cho thông tin phòng khám và liên hệ.
 - Bỏ dãy liên kết mũi tên. Tám hình nét riêng đi kèm tên chủ đề. Khung rộng đổi nội dung bên cạnh, dưới 760 px đưa tiêu điểm tới [phần đọc](gd4/ocean/doc-360.png) và cho quay lại lựa chọn. Hiện hướng dẫn khẩn trước hành động. Thanh di động giữ Gọi, Chat và Đặt lịch. Cỡ chữ lớn tự rút nhãn Chat tư vấn thành Chat.
-- Trong khung tư vấn, khách có thể sửa câu hỏi gợi ý theo chủ đề hoặc chọn Chi phí. Trên trang chủ, khi đóng rồi mở lại cùng chủ đề, bản nháp vẫn còn trong bộ nhớ tạm của trang. Tải lại trang sẽ xóa nháp. Chỉ đưa nội dung vào ghi chú khi khách chủ động chọn, không tự trả lời y khoa hay giả người trực. GĐ5 sẽ nối hộp chat cho cả hai bác sĩ.
+- Điều chỉnh từ GĐ6 cho khách tự viết hoàn toàn. Trên trang chủ, khi đóng rồi mở lại cùng chủ đề, bản nháp vẫn còn trong bộ nhớ tạm của trang. Tải lại trang sẽ xóa nháp. Chỉ đưa nội dung vào ghi chú khi khách chủ động chọn, không tự trả lời y khoa hay giả người trực. GĐ5 sẽ nối hộp chat cho cả hai bác sĩ.
 - Bốn bước đặt lịch có tên rõ ràng. Khách được tư vấn trực tiếp bởi bác sĩ Văn Thành Lâm. Trên điện thoại hiện mô tả cho lựa chọn đang bật và lối đọc khẩn ngay trước nút Chọn giờ. Ngày giờ sớm nhất có cả mô tả cho công nghệ trợ giúp. Cột phụ gợi ý theo chủ đề khi đi từ cẩm nang.
 - Đã kiểm bằng Playwright và axe, bàn phím, giảm chuyển động, cờ và chữ dài. Đã kiểm riêng chiều rộng trang chủ và bước một ở 360 px, tăng cỡ chữ đến 200%. [Kết quả](KIEM_TRA_GD4.md). Chưa duyệt nội dung y khoa và chưa nghiệm thu GĐ4.
 - Phiên đọc lại qua Figma MCP đã tạo được nhưng khung 18:315 vẫn bị giới hạn. Không thay đổi tệp thiết kế. Thông báo nguyên văn dưới đây.

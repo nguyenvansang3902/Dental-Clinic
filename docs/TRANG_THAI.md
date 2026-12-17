@@ -2,6 +2,12 @@
 
 Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã hoàn thành GĐ5. Đã chạy lại 3/3 bài kiểm thử chat trên mốc `c92d060`, đạt tiêu chí mục 15. Gắn `gd5-xong` theo điều kiện chuyển giai đoạn này. Chưa có xác nhận duyệt nội dung vận hành thật.
 
+## GĐ6 · Điều chỉnh theo phản hồi ngày 17/12/2026
+
+- `81c34ba` bỏ gợi ý lời nhắn trong chat, cẩm nang, đặt lịch và trang dịch vụ. Khách tự viết, nháp có hiệu lực trên cùng trang. Giữ lịch sử và thao tác chủ động chuyển ghi chú. Tên gói gắn riêng vào yêu cầu báo giá. Bảng giá khi chưa có giá công khai dùng minh họa gương nha khoa.
+- `4816e8d` đưa [Giới thiệu](http://127.0.0.1:3105/vi/gioi-thieu) lên đầu menu. Hồ sơ bác sĩ vẫn có đường dẫn riêng. [Tin tức](http://127.0.0.1:3105/vi/tin-tuc) gồm Tin y tế và Ưu đãi, dùng quy trình soạn nháp và duyệt của Bài viết. Bài cũ thuộc Kiến thức. Chờ nội dung chính thức từ phòng khám.
+- Đạt 44/44 Vitest và 44/44 Playwright. Sau khi chỉnh ảnh trên điện thoại và mở rộng kiểm thử duyệt đăng qua giao diện, chạy lại 2/2 bài danh mục, kiểm mã, build và kiểm tra bản đóng gói đều đạt. [Ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ6). GĐ6 chờ nghiệm thu, chưa chuyển GĐ7.
+
 ## Sửa lỗi mở trang đặt lịch ngày 17/12/2026
 
 - Tái hiện HTTP 500 tại `/vi/dat-lich?chon=1` trên cổng 3105. Máy chủ mở từ trước khi nâng cấp GĐ6 còn giữ Prisma Client cũ, báo `Unknown argument assigned`. Cùng truy vấn chạy được trong tiến trình mới. Đã bổ sung kiểm tra danh sách trường khi nạp lại mã trên máy phát triển và làm mới các kết nối cũ nếu danh sách thay đổi. Không đổi dữ liệu lịch.
@@ -9,7 +15,7 @@ Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã h
 
 ## GĐ6 · Dịch vụ, giá, hiển thị và nội dung
 
-- `fe77e93` bổ sung cấu trúc dữ liệu và quyền riêng cho nội dung, lọc ở máy chủ, trang khách và lựa chọn dịch vụ khi đặt lịch. `3344b26` thêm giao diện của chủ phòng khám và soạn nháp cho bác sĩ phụ. `9bbc662` chặn đường dẫn đã ẩn từ đầu yêu cầu và kiểm BR-10. `ea10318` nối gợi ý với ô chat. `8091156` và `86d752b` sửa nhãn cũ và thời điểm bật nút đăng xuất.
+- `fe77e93` bổ sung cấu trúc dữ liệu và quyền riêng cho nội dung, lọc ở máy chủ, trang khách và lựa chọn dịch vụ khi đặt lịch. `3344b26` thêm giao diện của chủ phòng khám và soạn nháp cho bác sĩ phụ. `9bbc662` chặn đường dẫn đã ẩn từ đầu yêu cầu và kiểm BR-10. Phần tự điền của `ea10318` đã được gỡ trong `81c34ba`. `8091156` và `86d752b` sửa nhãn cũ và thời điểm bật nút đăng xuất.
 - Đạt BR-10, 43/43 bài Vitest và 43/43 bài Playwright, kiểm tranh chấp lịch, kiểm mã và bản đóng gói. [Báo cáo và cách bấm thử](KIEM_TRA_GD6.md) · [Ảnh đối chiếu giao diện](THIET_KE.md#đối-chiếu-gđ6) · [Dịch vụ](http://127.0.0.1:3105/vi/dich-vu) · [Bảng giá](http://127.0.0.1:3105/vi/bang-gia) · [Quản trị](http://127.0.0.1:3105/quan-tri).
 - Trên máy phát triển giữ 15 dịch vụ chưa duyệt ở trạng thái ẩn. Chưa có giá thật. Chờ xác nhận danh mục, thời lượng, giá, hồ sơ và nội dung theo [danh sách cần điền](CAN_DIEN.md). Dữ liệu thử các bài tự động ở kho riêng. Chưa phát hành.
 - Chờ người giao việc nghiệm thu GĐ6. Chưa gắn mốc hoàn tất GĐ6, chưa bắt đầu GĐ7 về dịch và duyệt bản dịch.
@@ -33,7 +39,7 @@ Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ4 và yêu cầu bắ
 
 - Mốc `2fc17e6` phân biệt lỗi để trống và nhập sai số điện thoại. Xem lại có một ô đồng ý dùng thông tin cho lịch khám. Nút gửi bị khóa tới khi chọn, không đăng ký tin nhắc tự động hay quảng cáo. Nhân viên trực tiếp nhắc lịch. Khách vẫn rút được từng đăng ký cũ qua liên kết riêng. Bỏ câu ưu tiên bản tiếng Việt khỏi giao diện. [Ảnh hai bước](THIET_KE.md#thông-tin-liên-hệ-và-xác-nhận). Tiếp tục chờ duyệt chính sách, thời hạn lưu và các bản dịch trước khi phát hành.
 
-- Mốc `66b9eb0` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Câu hỏi về chi phí nằm trong khung tư vấn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
+- Mốc `66b9eb0` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Từ GĐ6 khách tự viết lời nhắn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
 - Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Đã kết nối hộp chat cho cả hai bác sĩ ở GĐ5.
 - Chỉ nhận lịch khách theo giờ bác sĩ Văn Thành Lâm, kể cả khi khách cố gửi mã người khác. Giữ lịch cũ, quyền phân công nội bộ và điều kiện ca cần phụ tá. Mốc `b0521e7` chờ tải đúng khoảng ngày trước khi cho kéo lịch.
 - Đạt 40 bài kiểm tra mã, 39 bài trình duyệt, 20 yêu cầu đặt đồng thời, kiểm hạn 14 ngày, đóng gói và thử bản đóng gói. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Đã nghiệm thu.
