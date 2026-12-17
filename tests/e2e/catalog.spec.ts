@@ -11,6 +11,7 @@ import {
   type Desk,
   type Price,
 } from "../../src/catalog/contracts";
+import sharp from "sharp";
 import { randomUUID } from "node:crypto";
 async function post(
   req: APIRequestContext,
@@ -79,6 +80,129 @@ async function raw(
     const text = await r.text();
     for (const token of forbidden)
       expect(text.includes(token), url + " " + token + " " + rsc).toBe(false);
+  }
+}
+async function testPromotion(page: Page, guest: Page, staff: Page) {
+  await btn(page, "Quảng cáo Bảng giá").click();
+  const editor = page.locator(".promo-editor");
+  const pick = editor.locator('input[type="file"]');
+  const submit = btn(page, "Đăng lên Bảng giá");
+  const photo = async (w: number, h: number) => ({
+    name: "poster.png",
+    mimeType: "image/png",
+    buffer: await sharp({
+      create: { width: w, height: h, channels: 3, background: "#20b8d0" },
+    })
+      .png()
+      .toBuffer(),
+  });
+  const upload = async (
+    req: APIRequestContext,
+    file: { name: string; mimeType: string; buffer: Buffer },
+  ) => {
+    const { csrf } = await (await req.get("/api/quan-tri")).json();
+    const { revision } = await post(page.request, { action: "read" });
+    return req.post("/api/noi-dung", {
+      multipart: { file, description: "Ảnh", revision: String(revision) },
+      headers: { origin: "http://127.0.0.1:3107", "x-vts-csrf": csrf },
+    });
+  };
+  const portrait = await photo(540, 675),
+    wide = await photo(400, 200);
+  expect((await upload(staff.request, portrait)).status()).toBe(403);
+  expect((await upload(page.request, wide)).status()).toBe(409);
+  expect(
+    (
+      await upload(page.request, {
+        ...portrait,
+        buffer: Buffer.from("invalid"),
+      })
+    ).status(),
+  ).toBe(409);
+  await pick.setInputFiles(wide);
+  await expect(editor.getByRole("alert")).toContainText("chiều cao");
+  await expect(submit).toHaveCount(0);
+  const description = "Nội dung " + randomUUID();
+  await pick.setInputFiles(portrait);
+  await audit(page);
+  await editor.locator("textarea").fill(description);
+  await expect(submit).toBeEnabled();
+  await submit.click();
+  await expect(btn(page, "Ẩn quảng cáo")).toBeVisible();
+  await guest.goto("/vi/bang-gia");
+  const img = guest.locator(".price-media img");
+  await expect(img).toHaveAttribute("alt", description);
+  await img.evaluate((e: HTMLImageElement) => e.decode());
+  await audit(guest);
+  const url = (await img.getAttribute("src")) as string;
+  expect((await guest.request.get(url)).headers()["content-type"]).toBe(
+    "image/webp",
+  );
+  await expect(guest.locator(".rate-groups")).toBeVisible();
+  for (const width of [360, 768, 1280]) {
+    await guest.setViewportSize({ width, height: 820 });
+    const rect = await img.boundingBox();
+    expect(rect!.width / rect!.height).toBeCloseTo(0.8, 2);
+    expect(
+      await guest.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+  await btn(page, "Ẩn quảng cáo").click();
+  await expect(btn(page, "Hiện lại quảng cáo")).toBeVisible();
+  await raw(guest.request, "/vi/bang-gia", [description, url]);
+  expect((await guest.request.get(url)).status()).toBe(404);
+  await btn(page, "Hiện lại quảng cáo").click();
+  await expect(btn(page, "Ẩn quảng cáo")).toBeVisible();
+  expect((await guest.request.get(url)).status()).toBe(200);
+  for (const format of ["mp4", "webm"]) {
+    const video = await page.evaluate(async (format) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 180;
+      canvas.height = 320;
+      const ctx = canvas.getContext("2d")!;
+      const stream = canvas.captureStream(15);
+      const recorder = new MediaRecorder(stream, {
+        mimeType:
+          format === "webm" ? "video/webm;codecs=vp8" : "video/mp4;codecs=vp9",
+      });
+      const recorded = new Promise<Blob>(
+        (resolve) => (recorder.ondataavailable = (e) => resolve(e.data)),
+      );
+      recorder.start();
+      for (const color of ["white", "cyan", "blue"]) {
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 180, 320);
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      recorder.stop();
+      const bytes = await (await recorded).arrayBuffer();
+      stream.getTracks().forEach((t) => t.stop());
+      return Array.from(new Uint8Array(bytes));
+    }, format);
+    await pick.setInputFiles({
+      name: "clip." + format,
+      mimeType: "video/" + format,
+      buffer: Buffer.from(video),
+    });
+    await editor.locator("textarea").fill(description);
+    await submit.click();
+    await expect(btn(page, "Ẩn quảng cáo")).toBeVisible();
+    await guest.reload();
+    const clip = guest.locator(".price-media video");
+    await expect(clip).toBeVisible();
+    await expect(clip).toHaveJSProperty("controls", true);
+    await expect(clip).toHaveJSProperty("paused", true);
+    await clip.evaluate((el: HTMLVideoElement) => el.play());
+    const src = (await clip.getAttribute("src")) as string;
+    const part = await guest.request.get(src, {
+      headers: { range: "bytes=0-31" },
+    });
+    expect(part.status()).toBe(206);
+    expect((await part.body()).length).toBe(32);
+    expect((await guest.request.get(url)).status()).toBe(404);
+    await btn(page, "Ẩn quảng cáo").click();
+    await expect(btn(page, "Hiện lại quảng cáo")).toBeVisible();
+    expect((await guest.request.get(src)).status()).toBe(404);
   }
 }
 test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đường dẫn trực tiếp", async ({
@@ -190,6 +314,7 @@ test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đ
     await expect(
       guest.locator(".rate-line").filter({ hasText: canary }),
     ).toContainText("420.000 VND");
+    await testPromotion(page, guest, staff);
     await btn(page, "Lịch sử giá").click();
     const latest = page.locator(".editor-history").first();
     await expect(latest).toContainText(owner.handle);
@@ -358,6 +483,12 @@ test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đ
     await raw(guest.request, path, [article.body], 404);
   } finally {
     data = await read();
+    if (data.promotion?.visible)
+      data = await post(req, {
+        action: "promoVisible",
+        revision: data.revision,
+        visible: false,
+      });
     if (data.hidden.includes("tin-tuc")) await show("tin-tuc", true);
     if (data.hidden.includes("dieu-khoan")) await show("dieu-khoan", true);
     const s = data.services.find((v) => v.slug === slug);

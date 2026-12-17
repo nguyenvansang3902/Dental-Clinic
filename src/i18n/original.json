@@ -1,6 +1,8 @@
 {
-  "version": 8,
+  "version": 9,
   "directory": {
+    "promotion": "Thông tin từ phòng khám",
+    "videoError": "Không thể phát video trên trình duyệt này.",
     "gone": "Trang này hiện không còn hiển thị.",
     "names": {
       "dich-vu": "Dịch vụ",

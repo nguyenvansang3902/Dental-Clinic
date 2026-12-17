@@ -94,6 +94,71 @@
     border-bottom: 3px solid var(--color-deep);
   }
 }
+
+.promo-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%);
+  gap: 2rem;
+  align-items: center;
+}
+.promo-editor form {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+}
+.promo-editor label {
+  min-width: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 500;
+}
+.promo-editor input[type="file"] {
+  font-size: 1rem;
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+.promo-editor input::file-selector-button {
+  border: 1px solid var(--color-deep);
+  border-radius: 10px;
+  background: white;
+  color: var(--color-deep);
+  min-height: 44px;
+  margin-right: 0.8rem;
+  cursor: pointer;
+  padding-inline: 1rem;
+}
+.promo-editor figure {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: center;
+  min-width: 0;
+}
+.promo-editor figure img,
+.promo-editor figure video {
+  max-height: 26rem;
+  max-width: 100%;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.promo-editor .price-media .price-poster img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .promo-editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .promo-editor figure {
+    max-width: 16rem;
+    justify-self: center;
+    width: 100%;
+  }
+}
 @media (max-width: 959px) {
   .admin .columns {
     grid-template-columns: minmax(0, 1fr);

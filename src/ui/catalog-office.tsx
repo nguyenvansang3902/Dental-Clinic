@@ -16,28 +16,45 @@ import {
   type Section,
 } from "@/catalog/contracts";
 import { csrfForBrowser } from "./api-calendar";
+import { PromotionEditor } from "./promotion-editor";
 import { PriceEditor } from "./price-editor";
 
 async function submit(data: Command) {
   const csrf = await csrfForBrowser();
-  const r = await fetch("/api/noi-dung", {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-vts-csrf": csrf },
-    body: JSON.stringify(data),
-  });
+  const headers = new Headers({ "x-vts-csrf": csrf });
+  let body: FormData | string;
+  if (data.action === "promotion") {
+    body = new FormData();
+    body.set("revision", String(data.revision));
+    body.set("description", data.description);
+    body.set("file", data.file);
+  } else {
+    headers.set("content-type", "application/json");
+    body = JSON.stringify(data);
+  }
+  const r = await fetch("/api/noi-dung", { method: "POST", headers, body });
   const result = await r.json();
   if (!r.ok) throw Error(result.error);
   return result as Desk;
 }
 const issue = (e: unknown) =>
   e instanceof Error &&
-  ["stale", "denied", "invalid", "unavailable", "exists"].includes(e.message)
+  [
+    "stale",
+    "denied",
+    "invalid",
+    "unavailable",
+    "exists",
+    "portraitOnly",
+    "badMedia",
+  ].includes(e.message)
     ? e.message
     : "offline";
 const tabs = [
   "services",
   "prices",
   "changes",
+  "promotion",
   "posts",
   "blocks",
   "show",
@@ -145,6 +162,8 @@ export default function CatalogOffice({ owner }: { owner: boolean }) {
     );
   }
   function content(data: Desk) {
+    if (tab === "promotion" && owner)
+      return <PromotionEditor key={data.revision} data={data} save={save} />;
     if (tab === "show")
       return (
         <div className="visibility-groups">

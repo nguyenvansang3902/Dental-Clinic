@@ -3,7 +3,8 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Search, BookOpen, Stethoscope, Layers, ScanLine } from "lucide-react";
-import type { Rate } from "@/catalog/contracts";
+import { PriceMedia } from "./price-media";
+import type { Rate, Promotion } from "@/catalog/contracts";
 import { useConsultation } from "./consultation";
 
 export function Rates({ rates, name }: { rates: Rate[]; name: string }) {
@@ -59,7 +60,9 @@ type Summary = {
 export function DirectoryList({
   items,
   prices,
+  promotion,
 }: {
+  promotion?: Promotion | null;
   items: Summary[];
   prices: boolean;
 }) {
@@ -77,7 +80,9 @@ export function DirectoryList({
   );
   if (!items.length)
     return (
-      <section className="directory-empty" data-prices={prices}>
+      <section
+        className={prices ? "directory-empty price-layout" : "directory-empty"}
+      >
         <div>
           <h2>{t(prices ? "before" : "waitingService")}</h2>
           <p>{t(prices ? "waitingPrice" : "empty")}</p>
@@ -100,18 +105,22 @@ export function DirectoryList({
             </dl>
           )}
         </div>
-        <div className="dental-still">
-          <Image
-            loading="eager"
-            fill
-            alt=""
-            src={prices ? "/guong-nha-khoa.svg" : "/cham-soc.jpg"}
-            sizes="(max-width:767px) 92vw, 550px"
-          />
-        </div>
+        {prices ? (
+          <PriceMedia promotion={promotion} />
+        ) : (
+          <div className="dental-still">
+            <Image
+              loading="eager"
+              fill
+              alt=""
+              src="/cham-soc.jpg"
+              sizes="(max-width:767px) 92vw, 550px"
+            />
+          </div>
+        )}
       </section>
     );
-  return (
+  const list = (
     <>
       <div className="directory-find">
         <label>
@@ -160,5 +169,13 @@ export function DirectoryList({
         ))}
       </div>
     </>
+  );
+  return prices && promotion !== null ? (
+    <div className="price-layout price-results">
+      <div className="price-content">{list}</div>
+      <PriceMedia promotion={promotion} />
+    </div>
+  ) : (
+    list
   );
 }

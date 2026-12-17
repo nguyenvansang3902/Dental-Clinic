@@ -152,7 +152,11 @@ export default async function Page(props: Params) {
               </article>
             ))}
             {(prices || area === "dich-vu") && (
-              <DirectoryList items={items} prices={prices} />
+              <DirectoryList
+                items={items}
+                prices={prices}
+                promotion={prices ? data.promotion : undefined}
+              />
             )}
             {area === "kien-thuc" && (
               <>
