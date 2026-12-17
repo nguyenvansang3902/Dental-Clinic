@@ -8,6 +8,8 @@
 - Có thể dùng Docker trên máy phát triển từ GĐ2 nếu hữu ích, chẳng hạn cho MySQL 8 và hộp thư giả. Không bắt buộc Docker, không đổi công nghệ hay tự phát hành dịch vụ ra Internet.
 
 ## Mục tiêu
+
+Điều chỉnh GĐ6 ngày 17/12/2026 áp dụng cho mọi trang khách và ngôn ngữ. Không viết hộ khách, không gợi ý câu nhắn, không tự điền chat hoặc ghi chú từ nội dung trang. Giữ bản nháp do khách viết, chỉ chuyển sang đặt lịch khi khách chủ động chọn. Không đưa nhãn thử nghiệm ra giao diện khách. Menu bắt đầu bằng Giới thiệu và có Tin tức cho tin y tế và ưu đãi. Giữ hồ sơ bác sĩ trong phần giới thiệu.
 Trang chủ chỉ có một cụm Chat tư vấn và Đặt lịch trên mỗi thiết bị. Ưu tiên chất lượng, cảm giác khi bấm và việc giữ đúng nhu cầu khách đã chọn. Không lặp hai nút ở từng phần hay đổi nhãn để tạo thêm lối trùng.
 
 Điều chỉnh GĐ4 ngày 16/12/2026 được phép nâng cấp lớn trang chủ và đặt lịch. Ưu tiên Chat tư vấn và Đặt lịch. Mở cẩm nang theo tình trạng tại chỗ, có hướng dẫn tự chăm sóc và thời điểm cần khám, chờ bác sĩ duyệt. Chỉ bác sĩ Văn Thành Lâm khám tư vấn với khách đặt trực tuyến, kiểm cả ở máy chủ. Hai bác sĩ đều có quyền trực chat ở GĐ5. Giữ nguyên phân công nội bộ và các mốc nghiệm thu.

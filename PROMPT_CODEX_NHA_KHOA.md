@@ -14,10 +14,16 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 8. GĐ1 dùng Design-first Development với Plugin Figma. Từ GĐ2 áp dụng Hybrid Development theo mục 10.1. Đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi. Figma đã duyệt là nền tảng tham khảo cho giao diện.
 9. GĐ1 có thể tạm dừng giữa chừng để tôi chọn concept; chọn concept không đồng nghĩa với nghiệm thu toàn GĐ1. Chỉ bắt đầu GĐ2 khi tôi đã duyệt thiết kế hoàn chỉnh và nghiệm thu GĐ1. Nếu Figma không khả dụng, ghi blocker và đề xuất phương án thay thế; chỉ dùng phương án thay thế sau khi tôi đồng ý.
 
+### Điều chỉnh GĐ6 ngày 17/12/2026
+
+- Khách tự viết nội dung. Bỏ mọi mẫu câu, gợi ý lời nhắn và tự điền từ cẩm nang, dịch vụ, bảng giá, đặt lịch, chat. Giữ lịch sử, bản nháp do khách viết và thao tác chuyển ghi chú có chủ đích. Báo giá hiển thị gói đã chọn riêng. Không ảnh hưởng kho trả lời nội bộ.
+- Bảng giá dùng hình nha khoa và thông tin chi phí, chỉ hiện giá đã công bố. Menu theo thứ tự Giới thiệu, Dịch vụ, Bảng giá, Kiến thức, Tin tức, Liên hệ. Trong Giới thiệu có đường dẫn đến hồ sơ bác sĩ khi được bật.
+- Phân biệt bài Kiến thức với Tin y tế và Ưu đãi trong Tin tức. Phòng khám biên tập và duyệt đăng qua quy trình hiện có. Không tạo tin, giá hay chương trình khuyến mãi giả.
+
 ### Điều chỉnh GĐ4 ngày 16/12/2026 theo yêu cầu mới
 
 - Được nâng cấp lớn trải nghiệm trang chủ và đặt lịch. Giữ Concept B, Ocean Fresh, nhận diện và phông chữ đã duyệt. Ưu tiên Chat tư vấn và Đặt lịch, bỏ dãy mũi tên lặp. Mỗi nhu cầu mở nội dung ngay trên trang, có lối sang tư vấn theo chủ đề hoặc đặt buổi khám thích hợp.
-- Trang chủ dùng duy nhất một cụm Chat tư vấn và Đặt lịch. Hai nút phải dễ nhận ra, dễ bấm và giữ ngữ cảnh người đọc đã chọn. Trên màn hình rộng, cụm ở phần mở đầu thu gọn khi cuộn qua. Điện thoại dùng thanh dưới cùng với Gọi. Không lặp cụm nút trong cẩm nang, phần bác sĩ, bảng giá hay chân trang. Gợi ý hỏi chi phí đặt trong khung tư vấn.
+- Trang chủ dùng duy nhất một cụm Chat tư vấn và Đặt lịch. Hai nút phải dễ nhận ra, dễ bấm và giữ ngữ cảnh người đọc đã chọn. Trên màn hình rộng, cụm ở phần mở đầu thu gọn khi cuộn qua. Điện thoại dùng thanh dưới cùng với Gọi. Không lặp cụm nút trong cẩm nang, phần bác sĩ, bảng giá hay chân trang.
 - Cẩm nang tóm tắt dấu hiệu, nguyên nhân có thể gặp, cách tự chăm sóc an toàn, lúc nên khám và tình huống cần đi cấp cứu. Có nguồn để đối chiếu và chờ bác sĩ duyệt trước khi phát hành. Không kết luận bệnh qua màn hình. Không đưa triệu chứng hay nội dung soạn vào đường dẫn, nhật ký hoặc tự gửi.
 - GĐ4 cho soạn câu hỏi theo ngữ cảnh, dùng lại trong ghi chú khi khách chủ động chọn. Hiển thị rõ giới hạn bản thử. Sang GĐ5 cả OWNER và ASSOCIATE đều được trực và trả lời khách, không buộc khách chọn người trực. Giữ mốc nghiệm thu và quy tắc mục 7.
 - Đặt lịch tư vấn trực tuyến chỉ nhận giờ bác sĩ chính Văn Thành Lâm có thể khám. Máy chủ áp dụng cùng điều kiện cho tìm giờ và giữ chỗ, kể cả khi khách sửa yêu cầu. Khi bác sĩ bận, không tự chuyển cho bác sĩ phụ. Giữ quyền xếp lịch nội bộ, khóa phụ tá khi cần và giữ phân công lịch đã có.
@@ -63,7 +69,7 @@ Từ chối mặc định. Mọi quyền kiểm ở **máy chủ** tại từng 
 **Khách** (mọi đường dẫn có tiền tố ngôn ngữ `/vi`, `/en`, `/zh`):
 1. **Trang chủ** có phần mở đầu với ảnh phòng khám hoặc bác sĩ, một câu giá trị và cụm **Chat tư vấn** và **Đặt lịch** dùng chung. Cẩm nang về ê buốt, đau, chảy máu chân răng, răng lệch, mất răng, răng ố và khám cho bé mở tại chỗ, **không chẩn đoán**. Các phần còn lại gồm dịch vụ, bác sĩ, quy trình một lần khám, cơ sở vật chất và vô trùng, bảng giá rút gọn, câu hỏi thường gặp, bản đồ và giờ mở cửa.
 2. **Dịch vụ** và trang chi tiết từng dịch vụ: dành cho ai, lợi ích, quy trình, thời gian dự kiến, số lần hẹn, chăm sóc sau điều trị, rủi ro và chống chỉ định, giá tham khảo, nút đặt lịch đã chọn sẵn dịch vụ.
-3. **Bác sĩ**: bằng cấp, chứng chỉ hành nghề, phạm vi chuyên môn, triết lý điều trị.
+3. **Hồ sơ bác sĩ trong Giới thiệu** gồm bằng cấp, chứng chỉ hành nghề, phạm vi chuyên môn, triết lý điều trị.
 4. **Bảng giá**, 5. **Kiến thức răng miệng** (bài viết, có tác giả và ngày duyệt), 6. **Liên hệ**, 7. **Đặt lịch**, 8. **Lịch hẹn của tôi**, 9. **Chính sách bảo vệ dữ liệu**, **Điều khoản**.
 
 Trên điện thoại: thanh dưới cố định 3 nút **Gọi · Chat · Đặt lịch**. Không dùng popup tự bật che nội dung.
@@ -116,7 +122,7 @@ Ngay bước 1 có ghi chú: sưng lan ở mặt hoặc cổ, khó thở, khó n
 
 - Nút chat ở mọi trang. Trước khi chat: tên + số điện thoại **hoặc** cho chat ẩn danh rồi xin số khi cần; hiển thị thông báo ngắn về việc lưu tin để tư vấn. Khách chủ động gửi trực tiếp mà không phải tick ô đồng ý trong chat. Lưu thời điểm và phiên bản thông báo tại lần gửi đầu. Hướng dẫn dùng dữ liệu giả nằm trong tài liệu kiểm thử. Không hiện banner bản mẫu hoặc nút điền dữ liệu giả trên giao diện. Giữ một ô bắt buộc ở bước cuối đặt lịch.
 - **Không giả vờ có người trực.** Người trực cũng phụ tá ca lớn nên có công tắc 3 trạng thái: "đang trực", "đang trong ca điều trị, sẽ trả lời sau", "ngoài giờ". Khách thấy đúng trạng thái đó; ngoài giờ thì nhận tin nhắn, hẹn thời gian trả lời, mời đặt lịch hoặc gọi.
-- Câu hỏi nhanh bấm sẵn (giá, giờ làm, địa chỉ, đặt lịch, đang đau) trả lời bằng nội dung Admin đã duyệt, **không dùng AI sinh câu trả lời y khoa**.
+- Thông tin tra cứu trong chat chỉ hiện câu trả lời Admin đã duyệt và giữ nguyên ô soạn tin, **không dùng AI sinh câu trả lời y khoa**.
 - Nhân viên: hộp thư có chưa đọc, gắn nhãn, ghi chú nội bộ (khách không thấy), câu trả lời mẫu theo 3 ngôn ngữ, **tạo lịch hẹn ngay trong khung chat**, gửi liên kết dịch vụ/giá, đóng và mở lại hội thoại.
 - Khách quay lại trong cùng trình duyệt thì thấy hội thoại cũ (token phiên, có hạn). Mất mạng thì tự nối lại và không mất, không nhân đôi tin.
 - Ảnh khách gửi: chỉ JPG/PNG/WebP, giới hạn dung lượng, kiểm nội dung file thật, mã hóa lại ảnh để xóa EXIF, lưu **ngoài thư mục công khai**, chỉ nhân viên và đúng khách đó xem được.
