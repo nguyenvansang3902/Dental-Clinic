@@ -130,7 +130,7 @@ export async function management(tx: Tx, actor: Actor): Promise<Desk> {
     posts = await articles(tx, actor);
   if (actor.role !== "OWNER")
     return {
-      ...state,
+      revision: state.revision,
       hidden: [],
       articles: posts,
       blocks: [],
@@ -165,7 +165,7 @@ export async function published(from: string): Promise<Published> {
     return { hidden: [], articles: [], services: [], rates: [], blocks: [] };
   return contentDb().$transaction(
     async (tx) => {
-      const { hidden } = await visibility(tx);
+      const { hidden, promotion } = await visibility(tx);
       const services = hidden.includes("dich-vu")
         ? []
         : await treatments(tx, true);
@@ -197,6 +197,10 @@ export async function published(from: string): Promise<Published> {
       }));
       return {
         hidden,
+        promotion:
+          hidden.includes("bang-gia") || promotion?.visible === false
+            ? null
+            : promotion,
         services,
         rates,
         articles: (await articles(tx)).filter(

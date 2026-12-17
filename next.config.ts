@@ -7,9 +7,9 @@ const config: NextConfig = {
         typescript: { tsconfigPath: "tsconfig.checks.json" },
       }
     : {}),
-  serverExternalPackages: ["argon2", "@prisma/adapter-mariadb"],
+  serverExternalPackages: ["argon2", "@prisma/adapter-mariadb", "mediabunny"],
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: { agentUpgrade: false, proxyClientMaxBodySize: "21mb" },
   devIndicators: false,
   poweredByHeader: false,
   images: {

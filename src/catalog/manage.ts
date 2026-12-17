@@ -12,6 +12,7 @@ import {
   type Treatment,
   type Article,
 } from "./contracts";
+import { preparePromotion, storePromotion } from "./promotion";
 import { management, visibility, readPrice } from "./data";
 
 async function content(
@@ -173,12 +174,16 @@ export async function manage(x: Command, actor: Actor) {
           ? "visibility"
           : x.action === "service"
             ? "services"
-            : x.action === "block"
+            : x.action === "block" ||
+                x.action === "promotion" ||
+                x.action === "promoVisible"
               ? "publish"
               : "prices",
     )
   )
     reject();
+  const prepared =
+    x.action === "promotion" ? await preparePromotion(x.file) : undefined;
   return contentDb().$transaction(
     async (tx) => {
       if (x.action === "read") return management(tx, actor);
@@ -187,6 +192,26 @@ export async function manage(x: Command, actor: Actor) {
       if (state.revision !== x.revision) reject("stale");
       let resource: string;
       switch (x.action) {
+        case "promotion": {
+          if (!prepared) reject("invalid");
+          const id = randomUUID();
+          await storePromotion(id, prepared.bytes);
+          state.promotion = {
+            id,
+            mime: prepared.mime,
+            width: prepared.width,
+            height: prepared.height,
+            description: x.description,
+            visible: true,
+          };
+          resource = id;
+          break;
+        }
+        case "promoVisible":
+          if (!state.promotion) reject("invalid");
+          state.promotion.visible = x.visible;
+          resource = state.promotion.id;
+          break;
         case "price":
           resource = await savePrice(tx, x.value, actor);
           break;
@@ -241,7 +266,8 @@ export async function manage(x: Command, actor: Actor) {
             resource_id: resource,
             action:
               "CATALOG_" +
-              (x.action === "show" && !x.visible
+              ((x.action === "show" || x.action === "promoVisible") &&
+              !x.visible
                 ? "HIDE"
                 : x.action.toUpperCase()),
           },

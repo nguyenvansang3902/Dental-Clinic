@@ -5,7 +5,7 @@ import { origin } from "@/auth/db";
 import { matches } from "@/auth/crypto";
 import { staffForContent } from "@/auth/service";
 import { Problem } from "@/booking/rules";
-import { command } from "@/catalog/contracts";
+import { command, maxPromotionBytes } from "@/catalog/contracts";
 import { manage } from "@/catalog/manage";
 import { local } from "@/catalog/data";
 import { Prisma } from "@/generated/prisma/client";
@@ -14,6 +14,32 @@ const respond = (data: unknown, status = 200) =>
     status,
     headers: { "Cache-Control": "private, no-store" },
   });
+async function upload(req: NextRequest) {
+  const limit = maxPromotionBytes + 16384;
+  if (!req.body || Number(req.headers.get("content-length")) > limit)
+    return null;
+  let size = 0;
+  const capped = req.body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        size += chunk.byteLength;
+        if (size > limit) throw Error("invalid");
+        controller.enqueue(chunk);
+      },
+    }),
+  );
+  const form = await new Response(capped, {
+    headers: { "content-type": req.headers.get("content-type")! },
+  }).formData();
+  const revision = form.get("revision");
+  if (typeof revision !== "string" || !/^\d+$/.test(revision)) return null;
+  return {
+    action: "promotion",
+    revision: Number(revision),
+    description: form.get("description"),
+    file: form.get("file"),
+  };
+}
 export async function POST(req: NextRequest) {
   const browser = read(req, "browser");
   if (
@@ -24,13 +50,19 @@ export async function POST(req: NextRequest) {
     !matches(req.headers.get("x-vts-csrf") ?? "", bound(req, browser))
   )
     return respond({ error: "denied" }, 403);
-  if (req.headers.get("content-type")?.split(";")[0] !== "application/json")
+  const type = req.headers.get("content-type")?.split(";")[0];
+  const media = type === "multipart/form-data";
+  if (!media && type !== "application/json")
     return respond({ error: "invalid" }, 415);
   try {
-    const parsed = command.safeParse(await body(req, 65536).catch(() => null));
-    if (!parsed.success) return respond({ error: "invalid" }, 400);
     const actor = await staffForContent(read(req, "session"));
-    if (!actor) return respond({ error: "denied" }, 403);
+    if (!actor || (media && actor.role !== "OWNER"))
+      return respond({ error: "denied" }, 403);
+    const parsed = command.safeParse(
+      await (media ? upload(req) : body(req, 65536)).catch(() => null),
+    );
+    if (!parsed.success)
+      return respond({ error: media ? "badMedia" : "invalid" }, 400);
     const result = await manage(parsed.data, actor);
     if (parsed.data.action !== "read") revalidatePath("/[locale]", "layout");
     return respond(result);

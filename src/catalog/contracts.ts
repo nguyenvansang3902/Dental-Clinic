@@ -109,8 +109,39 @@ export const block = z.strictObject({
   text: z.string().trim().min(1).max(10000),
   visible: z.boolean(),
 });
+export const maxPromotionBytes = 20 * 1024 * 1024;
+export const promotionTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "video/mp4",
+  "video/webm",
+] as const;
+export type Promotion = {
+  id: string;
+  width: number;
+  height: number;
+  mime: "image/webp" | "video/mp4" | "video/webm";
+  description: string;
+  visible: boolean;
+};
 export const command = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("read") }),
+  z.strictObject({
+    action: z.literal("promotion"),
+    revision,
+    description: z.string().trim().min(1).max(220),
+    file: z
+      .file()
+      .min(1)
+      .max(maxPromotionBytes)
+      .mime([...promotionTypes]),
+  }),
+  z.strictObject({
+    action: z.literal("promoVisible"),
+    revision,
+    visible: z.boolean(),
+  }),
   z.strictObject({ action: z.literal("price"), revision, value: price }),
   z.strictObject({ action: z.literal("undo"), revision, id }),
   z.strictObject({ action: z.literal("service"), revision, value: service }),
@@ -128,7 +159,11 @@ export type Price = z.infer<typeof price>;
 export type Treatment = z.infer<typeof service>;
 export type Article = z.infer<typeof article>;
 export type Block = z.infer<typeof block>;
-export type Visibility = { revision: number; hidden: Area[] };
+export type Visibility = {
+  revision: number;
+  hidden: Area[];
+  promotion?: Promotion;
+};
 export type Desk = Visibility & {
   services: Treatment[];
   prices: Price[];
@@ -147,6 +182,7 @@ export type Rate = Omit<
   "low" | "high" | "note" | "warranty" | "kind" | "date"
 > & { amount?: string; note?: string; warranty?: string; date?: string };
 export type Published = {
+  promotion?: Promotion | null;
   hidden: Area[];
   services: Treatment[];
   rates: Rate[];
