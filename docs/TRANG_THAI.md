@@ -4,6 +4,8 @@ Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã h
 
 ## GĐ6 · Quảng cáo dọc trên Bảng giá
 
+- `83a6f1f` và `e56b10d` nâng giới hạn lên 120 MB mỗi tệp, tăng chiều cao áp phích mặc định 12% ở cùng chiều rộng để ảnh dọc có thêm chỗ. Khi khách mở Bảng giá, video tự phát lặp lại, mặc định tắt tiếng. Quản trị viên bấm phát khi muốn xem trước. Đã thử MP4 đúng giới hạn trên kho riêng, tệp vượt 1 byte và cả hai định dạng video trên Chromium. Đã kiểm tra lại 9 chiều rộng, 44/44 Vitest và 44/44 Playwright, kiểm mã và bản đóng gói đều đạt. Xem [cách kiểm tra](KIEM_TRA_GD6.md#bằng-chứng-kiểm-tra) và [ảnh mới](THIET_KE.md#đối-chiếu-gđ6).
+
 - `fa407a4` và `50525a2` thay minh họa gương bằng một ô chữ nhật dọc. Chủ phòng khám có thể xem trước, đăng, thay hoặc ẩn ảnh và video trong **Dịch vụ và giá**, mục **Quảng cáo Bảng giá**. Tệp đặt tại kho riêng, không thay lược đồ dữ liệu. Xem [hướng dẫn](../README.md#ảnh-và-video-trên-bảng-giá) và [ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ6).
 - Ngày 17/12/2026 đã đạt 44/44 Vitest, 44/44 Playwright, lint, kiểm kiểu, audit, build và kiểm bản đóng gói. Đã kiểm tra ảnh và phát cả video MP4 lẫn WebM trên Chromium. Chưa dùng quảng cáo thật. Kho cục bộ không mở ở bản đóng gói. Chờ chủ phòng khám cung cấp tệp nếu muốn thay hình mặc định và chốt thời hạn lưu tệp cũ trước khi phát hành. GĐ6 chờ nghiệm thu.
 

@@ -17,7 +17,7 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 ### Điều chỉnh GĐ6 ngày 17/12/2026
 
 - Khách tự viết nội dung. Bỏ mọi mẫu câu, gợi ý lời nhắn và tự điền từ cẩm nang, dịch vụ, bảng giá, đặt lịch, chat. Giữ lịch sử, bản nháp do khách viết và thao tác chuyển ghi chú có chủ đích. Báo giá hiển thị gói đã chọn riêng. Không ảnh hưởng kho trả lời nội bộ.
-- Trên Bảng giá dành một ô chữ nhật dọc cho ảnh hoặc video quảng cáo, cạnh phần chi phí, kể cả khi đã có giá công khai. Giữ trọn nội dung, không cắt góc chéo hay dùng viền lệch. Trên điện thoại ưu tiên tra giá. Chủ phòng khám được xem trước, đăng, thay và ẩn nội dung. Khi chưa có quảng cáo, dùng hình thương hiệu trung tính. Chỉ hiện giá đã công bố. Menu theo thứ tự Giới thiệu, Dịch vụ, Bảng giá, Kiến thức, Tin tức, Liên hệ. Trong Giới thiệu có đường dẫn đến hồ sơ bác sĩ khi được bật.
+- Trên Bảng giá dành một ô chữ nhật dọc cho ảnh hoặc video quảng cáo, cạnh phần chi phí, kể cả khi đã có giá công khai. Giữ trọn nội dung, không cắt góc chéo hay dùng viền lệch. Trên điện thoại ưu tiên tra giá. Chủ phòng khám được xem trước, đăng, thay và ẩn nội dung. Khung mặc định 5:7. Nhận tối đa 120 MB mỗi tệp. Trên Bảng giá của khách, video tự phát lặp lại trong trang, mặc định tắt tiếng, có nút điều khiển. Khung xem trước khi quản trị chỉ phát khi người dùng chọn. Khi chưa có quảng cáo, dùng hình thương hiệu trung tính. Chỉ hiện giá đã công bố. Menu theo thứ tự Giới thiệu, Dịch vụ, Bảng giá, Kiến thức, Tin tức, Liên hệ. Trong Giới thiệu có đường dẫn đến hồ sơ bác sĩ khi được bật.
 - Phân biệt bài Kiến thức với Tin y tế và Ưu đãi trong Tin tức. Phòng khám biên tập và duyệt đăng qua quy trình hiện có. Không tạo tin, giá hay chương trình khuyến mãi giả.
 
 ### Điều chỉnh GĐ4 ngày 16/12/2026 theo yêu cầu mới

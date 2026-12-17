@@ -16,8 +16,8 @@ Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muố
 ## Ảnh và video trên Bảng giá
 
 1. Tài khoản chủ phòng khám vào [Quản trị](http://127.0.0.1:3105/quan-tri), chọn **Dịch vụ và giá** rồi **Quảng cáo Bảng giá**.
-2. Chọn một tệp dọc JPG, PNG, WebP, MP4 hoặc WebM tối đa 20 MB. Nên dùng ảnh 1080 × 1350 hoặc video 1080 × 1920. Ảnh tĩnh tối đa 32 triệu điểm ảnh, video tối đa 4096 px mỗi chiều. Dùng bản video đã loại thông tin riêng tư và có phụ đề nếu có lời thoại. Chỉ dùng nội dung có quyền đăng.
-3. Xem trước, nhập mô tả và chọn **Đăng lên Bảng giá**. Tải lại [trang Bảng giá](http://127.0.0.1:3105/vi/bang-gia). Có thể **Ẩn quảng cáo**, **Hiện lại quảng cáo** hoặc thay tệp mới. Khách tự bấm phát video.
+2. Chọn một tệp dọc JPG, PNG, WebP, MP4 hoặc WebM tối đa 120 MB mỗi tệp. Nên dùng ảnh 1080 × 1512 hoặc video 1080 × 1920. Ảnh tĩnh tối đa 32 triệu điểm ảnh, video tối đa 4096 px mỗi chiều. Dùng bản video đã loại thông tin riêng tư và có phụ đề nếu có lời thoại. Chỉ dùng nội dung có quyền đăng.
+3. Xem trước, nhập mô tả và chọn **Đăng lên Bảng giá**. Tải lại [trang Bảng giá](http://127.0.0.1:3105/vi/bang-gia). Có thể **Ẩn quảng cáo**, **Hiện lại quảng cáo** hoặc thay tệp mới. Video tự phát lặp lại và mặc định tắt tiếng khi khách mở Bảng giá. Khách có thể bật tiếng, tạm dừng hoặc bấm phát nếu trình duyệt chặn tự phát. Trong trang quản trị, video chỉ chạy khi bấm xem.
 
 Trang dùng hình thương hiệu trước lần đăng đầu tiên. Khi ẩn quảng cáo, ô cũng được ẩn. Trang đã mở cần tải lại để nhận thay đổi. Đường dẫn cũ ngừng hoạt động khi thay tệp. Nếu chỉ ẩn rồi hiện lại, đường dẫn của tệp sẽ hoạt động trở lại. Bản sao khách đã tải về vẫn còn trên thiết bị của họ.
 
