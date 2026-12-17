@@ -1,3 +1,10 @@
+# Phạm vi GĐ6 · 17/12/2026
+
+- Chỉ dùng trên máy phát triển. Trang khách có thể không có dịch vụ hoặc giá do danh mục ban đầu đang ẩn. Bản đóng gói không kết nối kho nội dung thử và không gửi tin. Chat trực tiếp, yêu cầu gọi lại và tạo lịch hoạt động trên máy phát triển với dữ liệu giả. Tên mẫu, số tiền trong ảnh và các con số thời lượng không phải thông tin phòng khám đã duyệt.
+- Giá áp dụng cho từng dòng. Nếu chọn ngày trong tương lai khi sửa, dòng sẽ tạm vắng, không tự duy trì song song hai phiên bản. Chỉ sửa từng dòng. Các thông tin đã đọc, tải, sao chép hay gửi qua tin nhắn trước khi ẩn không thể thu hồi. Tải lại trang đang mở để lấy dữ liệu mới.
+- Bài và khối dùng văn bản thuần. Quy trình dịch thuộc GĐ7. SEO, sitemap và dữ liệu cấu trúc thuộc GĐ8. Bản này vẫn chặn lập chỉ mục. Việc bảo vệ nội dung ẩn tại GĐ6 áp dụng ngay trên các trang và luồng dữ liệu đã có.
+- Thời điểm duyệt bài là lần chủ phòng khám bấm duyệt đăng gần nhất. Lưu nháp một bài đang hiển thị sẽ gỡ bài khỏi trang công khai. Dữ liệu liên hệ, hồ sơ chuyên môn, nội dung y khoa và chính sách cần được duyệt trước vận hành.
+
 # Phạm vi GĐ5 · 16/12/2026
 
 - GĐ5 kết nối chat trên máy phát triển. Chỉ dùng dữ liệu giả, kể cả ảnh. Chưa dùng cho bệnh nhân. Khách có thể xem lại trên trình duyệt giữ cookie phiên trong tối đa 7 ngày, không dùng chung máy. Hạn truy cập khác với hạn lưu trong cơ sở dữ liệu. Chưa chốt thời hạn xóa, hồ sơ chính sách, cách yêu cầu xem, sửa, xóa hoặc xác minh người giám hộ. Cần rà soát quy trình thông báo và đồng ý trước vận hành.

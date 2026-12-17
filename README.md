@@ -1,4 +1,4 @@
-# Vươn Tầm Smile · Chat tư vấn GĐ5
+# Vươn Tầm Smile · Dịch vụ, giá và nội dung GĐ6
 
 **Chỉ bấm thử trên máy này. Chỉ dùng tên, số điện thoại, ảnh và nội dung giả.** MySQL lưu lịch và hội thoại. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
 
@@ -12,6 +12,14 @@ Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Do
 **Khi dùng xong**, nhấp đúp [Stop.cmd](Stop.cmd) và chờ **ĐÃ DỪNG DỰ ÁN**. Cửa sổ tự đóng sau 3 giây. Tệp dừng website, MySQL và Mailpit của NhaKhoa. Docker Desktop và các dự án khác vẫn chạy. Lịch hẹn và hội thoại được giữ trong MySQL. Thư thử trong Mailpit có thể mất khi dừng. Muốn mở lại, nhấp đúp [Start.cmd](Start.cmd).
 
 Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muốn mở hoặc dừng từ màn hình nền, hãy tạo lối tắt đến từng tệp. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
+
+## Dịch vụ, giá và nội dung
+
+- Vào [quản trị](http://127.0.0.1:3105/quan-tri) bằng tài khoản chủ phòng khám, chọn **Dịch vụ và giá**. Kiểm tra từng dịch vụ, phạm vi, người thực hiện, ghế và thời gian dọn trước khi bật **Hiện trên website**. Danh mục ban đầu có 15 mục ẩn. Mục cần tư vấn trước chỉ nhận lịch khám tư vấn.
+- Trong **Bảng giá**, chọn dịch vụ, nhập từng gói bằng VND, ngày bắt đầu và cách hiển thị. Chọn **Xem trước** rồi **Xác nhận lưu**. Mở **Lịch sử giá** để đối chiếu người sửa và hoàn tác. Hoàn tác dòng vừa tạo sẽ ẩn dòng này. Ngày ở tương lai khiến dòng chưa hiện cho đến ngày đã chọn theo giờ Việt Nam. Khi sửa trực tiếp, giá cũ chỉ còn trong lịch sử.
+- **Công khai** hiện giá, đơn vị, ghi chú và bảo hành. **Yêu cầu** chỉ hiện tên gói và nút **Nhận báo giá**. Giữ số tiền ngoài tên gói, bài viết và phần mô tả. Khách xác nhận lời nhắn qua chat sau khi điền số điện thoại và giờ gọi. Cách này chỉ hạn chế việc lấy giá hàng loạt. Đối thủ vẫn có thể hỏi giá như khách và ẩn giá có thể làm giảm lượt đặt lịch. **Ẩn** gỡ dòng khỏi trang khách.
+- **Bài viết** dành cho cả hai người. Bác sĩ phụ soạn nháp trong mục **Nội dung**, chủ phòng khám kiểm tra tác giả và duyệt đăng. **Nội dung trang** dùng cho từng khối văn bản. **Hiển thị** bật hoặc tắt cả trang hay một phần của trang chủ. Khi đổi, hãy tải lại trang khách để xem kết quả.
+- [Bấm thử GĐ6 và xem ảnh](docs/KIEM_TRA_GD6.md) · [Dịch vụ](http://127.0.0.1:3105/vi/dich-vu) · [Bảng giá](http://127.0.0.1:3105/vi/bang-gia). Khi nâng cấp từ GĐ5, chạy `npm run db:migrate` một lần để cấp quyền riêng cho nội dung. Máy phát triển hiện tại đã chạy bước này.
 
 ## Chat tư vấn
 

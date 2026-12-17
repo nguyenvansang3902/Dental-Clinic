@@ -1,5 +1,20 @@
 # Vươn Tầm Smile · Thiết kế và đối chiếu giao diện
 
+## Đối chiếu GĐ6
+
+Tiếp tục Concept B và Ocean Fresh Healthcare, dùng các khung GĐ1 bên dưới làm tham chiếu. Không sửa Figma. Trang dịch vụ và bảng giá dùng tiêu đề trên nền xanh băng, đường cong mảnh và cùng một cụm chat, đặt lịch. Điện thoại giữ thanh Gọi, Chat, Đặt lịch ở đáy. Dòng **Nhận báo giá** mở ô chat đang có và điền tên gói, không gửi tự động. Khách không phải chọn bác sĩ. Tìm kiếm bỏ qua khác biệt dấu tiếng Việt. Khi chưa công bố giá, khách đọc được một gợi ý câu hỏi. Bấm Chat tư vấn để mở chính lời nhắn đó, có thể sửa trước khi gửi. Đã thử đóng và mở lại ô chat trên điện thoại mô phỏng, lời nhắn đã sửa còn nguyên.
+
+Màn hình của chủ phòng khám dùng hàng có đường kẻ nhẹ, sửa ngay tại vị trí đã chọn. Trước khi ghi, hai cột hiện thông tin cũ và mới, xếp dọc trên điện thoại. Công tắc có biểu tượng mắt, nhãn chữ và trạng thái cho trình đọc màn hình. Trên điện thoại, đã giảm khoảng trống giữa đầu trang và thanh tìm để nhìn thấy khoảng giá trước thanh cố định.
+
+| Màn hình | 360 px | 768 px | 1280 px |
+| --- | --- | --- | --- |
+| Bảng giá có dữ liệu giả | [Xem](gd6/bang-gia-360.png) | [Xem](gd6/bang-gia-768.png) | [Xem](gd6/bang-gia-1280.png) |
+| Đối chiếu giá trước khi lưu | [Xem](gd6/duyet-gia-360.png) | [Xem](gd6/duyet-gia-768.png) | [Xem](gd6/duyet-gia-1280.png) |
+| Bật tắt trang và từng phần | [Xem](gd6/hien-thi-360.png) | [Xem](gd6/hien-thi-768.png) | [Xem](gd6/hien-thi-1280.png) |
+| Chưa công bố giá trên máy phát triển | [Xem](gd6/chua-cong-bo-360.png) | | [Xem](gd6/chua-cong-bo-1280.png) |
+
+Đã kiểm thêm 680 và 1030 px, thao tác Enter mở yêu cầu báo giá, Escape đóng hộp thoại. axe không báo lỗi nghiêm trọng hoặc tới hạn trên bảng giá ở cả ba đường dẫn ngôn ngữ, khi xem trước giá và khi bật tắt trang. Bản dịch chính thức chờ GĐ7. Chưa kiểm thủ công bằng trình đọc màn hình và thiết bị thật. Ảnh có hậu tố ngẫu nhiên để phân biệt dữ liệu thử qua nhiều lần chạy. [Chi tiết kiểm tra](KIEM_TRA_GD6.md).
+
 ## Đối chiếu GĐ5
 
 Dùng [Chat khách](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=21-315) và [Hộp chat bác sĩ](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=23-315) đã duyệt làm tham chiếu. Giữ Concept B, Ocean Fresh Healthcare, biểu tượng răng và Be Vietnam Pro. Các thay đổi dưới đây được làm trong mã nguồn, không sửa file Figma.

@@ -1,6 +1,13 @@
-# Vươn Tầm Smile · GĐ6 đang triển khai
+# Vươn Tầm Smile · GĐ6 chờ nghiệm thu
 
 Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã hoàn thành GĐ5. Đã chạy lại 3/3 bài kiểm thử chat trên mốc `c92d060`, đạt tiêu chí mục 15. Gắn `gd5-xong` theo điều kiện chuyển giai đoạn này. Chưa có xác nhận duyệt nội dung vận hành thật.
+
+## GĐ6 · Dịch vụ, giá, hiển thị và nội dung
+
+- `fe77e93` bổ sung cấu trúc dữ liệu và quyền riêng cho nội dung, lọc ở máy chủ, trang khách và lựa chọn dịch vụ khi đặt lịch. `3344b26` thêm giao diện của chủ phòng khám và soạn nháp cho bác sĩ phụ. `9bbc662` chặn đường dẫn đã ẩn từ đầu yêu cầu và kiểm BR-10. `ea10318` nối gợi ý với ô chat. `8091156` và `86d752b` sửa nhãn cũ và thời điểm bật nút đăng xuất.
+- Đạt BR-10, 43/43 bài Vitest và 43/43 bài Playwright, kiểm tranh chấp lịch, kiểm mã và bản đóng gói. [Báo cáo và cách bấm thử](KIEM_TRA_GD6.md) · [Ảnh đối chiếu giao diện](THIET_KE.md#đối-chiếu-gđ6) · [Dịch vụ](http://127.0.0.1:3105/vi/dich-vu) · [Bảng giá](http://127.0.0.1:3105/vi/bang-gia) · [Quản trị](http://127.0.0.1:3105/quan-tri).
+- Trên máy phát triển giữ 15 dịch vụ chưa duyệt ở trạng thái ẩn. Chưa có giá thật. Chờ xác nhận danh mục, thời lượng, giá, hồ sơ và nội dung theo [danh sách cần điền](CAN_DIEN.md). Dữ liệu thử các bài tự động ở kho riêng. Chưa phát hành.
+- Chờ người giao việc nghiệm thu GĐ6. Chưa gắn mốc hoàn tất GĐ6, chưa bắt đầu GĐ7 về dịch và duyệt bản dịch.
 
 ## Mốc GĐ5
 

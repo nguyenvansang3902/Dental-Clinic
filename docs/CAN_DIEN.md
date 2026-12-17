@@ -1,5 +1,10 @@
 # Những việc cần chốt
 
+## Trước khi công bố danh mục GĐ6
+
+- Đối chiếu 15 dịch vụ và các trường còn thiếu trong danh sách bên dưới. Chưa có giá chính thức. Không dùng giá trong ảnh kiểm thử. Bác sĩ cần duyệt từng nội dung và phạm vi cung cấp.
+- Xác nhận người xử lý yêu cầu báo giá qua chat, lịch gọi lại, tên tác giả và nội dung được phép công bố trên từng trang. Kiểm tra danh sách trang và khối đang bật trong mục Hiển thị.
+
 ## Trước khi mở chat cho khách thật
 
 - Xác nhận giờ phản hồi, số tiếp nhận, cách xử lý yêu cầu gọi lại, thời gian trực và quy tắc mở lại hội thoại. Bản hiện tại dùng chung trạng thái, tự về ngoài giờ sau 1 giờ trực và nhận hẹn gọi trong 7 ngày tới theo giờ Việt Nam.
