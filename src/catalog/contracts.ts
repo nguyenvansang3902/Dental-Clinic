@@ -109,7 +109,8 @@ export const block = z.strictObject({
   text: z.string().trim().min(1).max(10000),
   visible: z.boolean(),
 });
-export const maxPromotionBytes = 20 * 1024 * 1024;
+export const maxPromotionMB = 120;
+export const maxPromotionBytes = maxPromotionMB * 1024 * 1024;
 export const promotionTypes = [
   "image/jpeg",
   "image/png",

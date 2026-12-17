@@ -14,18 +14,23 @@ export function promotionPath(id: string) {
   if (!/^[a-f0-9-]{36}$/.test(id)) reject("invalid");
   return join(folder, id);
 }
-export async function storePromotion(id: string, bytes: Buffer) {
+export async function storePromotion(id: string, bytes: Buffer | File) {
   await mkdir(folder, { recursive: true });
-  await writeFile(promotionPath(id), bytes, { flag: "wx" });
+  await writeFile(
+    promotionPath(id),
+    Buffer.isBuffer(bytes) ? bytes : bytes.stream(),
+    { flag: "wx" },
+  );
 }
 
 export async function preparePromotion(
   file: File,
-): Promise<Pick<Promotion, "mime" | "width" | "height"> & { bytes: Buffer }> {
-  const bytes = Buffer.from(await file.arrayBuffer());
+): Promise<
+  Pick<Promotion, "mime" | "width" | "height"> & { bytes: Buffer | File }
+> {
   try {
     if (file.type.startsWith("image/")) {
-      const photo = sharp(bytes, {
+      const photo = sharp(Buffer.from(await file.arrayBuffer()), {
         limitInputPixels: 32_000_000,
         failOn: "warning",
       });
@@ -50,11 +55,11 @@ export async function preparePromotion(
         height: result.info.height,
       };
     }
-    const { Input, BufferSource, MP4, WEBM, EncodedPacketSink } =
+    const { Input, BlobSource, MP4, WEBM, EncodedPacketSink } =
       await import("mediabunny");
     const mime = file.type === "video/mp4" ? "video/mp4" : "video/webm";
     const input = new Input({
-      source: new BufferSource(bytes),
+      source: new BlobSource(file),
       formats: [mime === "video/mp4" ? MP4 : WEBM],
     });
     try {
@@ -69,7 +74,7 @@ export async function preparePromotion(
         h = await video.getDisplayHeight();
       if (!(w > 0 && h > 0 && w <= 4096 && h <= 4096)) reject("badMedia");
       if (w >= h) reject("portraitOnly");
-      return { mime, bytes, width: w, height: h };
+      return { mime, bytes: file, width: w, height: h };
     } finally {
       input.dispose();
     }

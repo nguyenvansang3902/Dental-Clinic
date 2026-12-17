@@ -9,7 +9,7 @@ const config: NextConfig = {
     : {}),
   serverExternalPackages: ["argon2", "@prisma/adapter-mariadb", "mediabunny"],
   agentRules: false,
-  experimental: { agentUpgrade: false, proxyClientMaxBodySize: "21mb" },
+  experimental: { agentUpgrade: false, proxyClientMaxBodySize: "121mb" },
   devIndicators: false,
   poweredByHeader: false,
   images: {
