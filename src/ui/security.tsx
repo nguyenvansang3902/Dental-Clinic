@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, useEffect, useSyncExternalStore, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
@@ -70,13 +70,17 @@ function useExpiry(expires: number) {
     };
   }, [expires]);
 }
+const subscribe = () => () => {};
 function Logout() {
+  // Don't offer a clickable sign-out control before its handler is attached.
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const t = useTranslations("auth"),
     [error, fail] = useState<ErrorName>();
   return (
     <>
       <button
         className="action"
+        disabled={!ready}
         onClick={async () => {
           const r = await send({ action: "logout" });
           if (r.error && r.error !== "expired") fail(r.error);
