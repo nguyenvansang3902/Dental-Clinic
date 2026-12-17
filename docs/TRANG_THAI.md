@@ -2,6 +2,11 @@
 
 Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã hoàn thành GĐ5. Đã chạy lại 3/3 bài kiểm thử chat trên mốc `c92d060`, đạt tiêu chí mục 15. Gắn `gd5-xong` theo điều kiện chuyển giai đoạn này. Chưa có xác nhận duyệt nội dung vận hành thật.
 
+## Sửa lỗi mở trang đặt lịch ngày 17/12/2026
+
+- Tái hiện HTTP 500 tại `/vi/dat-lich?chon=1` trên cổng 3105. Máy chủ mở từ trước khi nâng cấp GĐ6 còn giữ Prisma Client cũ, báo `Unknown argument assigned`. Cùng truy vấn chạy được trong tiến trình mới. Đã bổ sung kiểm tra danh sách trường khi nạp lại mã trên máy phát triển và làm mới các kết nối cũ nếu danh sách thay đổi. Không đổi dữ liệu lịch.
+- Đã thử lại trên chính máy chủ đang chạy, HTTP 200. Cả 360 và 1280 px chọn sẵn Khám và tư vấn, mở được bước chọn giờ với 14 ngày. Bài kiểm tra hồi quy thất bại trước khi sửa và đạt sau khi sửa. Tổng 44/44 Vitest và 43/43 Playwright đạt, kiểm đồng thời, build và kiểm bản đóng gói đạt. GĐ6 vẫn chờ nghiệm thu.
+
 ## GĐ6 · Dịch vụ, giá, hiển thị và nội dung
 
 - `fe77e93` bổ sung cấu trúc dữ liệu và quyền riêng cho nội dung, lọc ở máy chủ, trang khách và lựa chọn dịch vụ khi đặt lịch. `3344b26` thêm giao diện của chủ phòng khám và soạn nháp cho bác sĩ phụ. `9bbc662` chặn đường dẫn đã ẩn từ đầu yêu cầu và kiểm BR-10. `ea10318` nối gợi ý với ô chat. `8091156` và `86d752b` sửa nhãn cũ và thời điểm bật nút đăng xuất.

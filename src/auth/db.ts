@@ -1,5 +1,5 @@
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
-import { PrismaClient, type Prisma } from "../generated/prisma/client";
+import { PrismaClient, Prisma } from "../generated/prisma/client";
 export type Tx = Prisma.TransactionClient;
 const local = () =>
   process.env.VTS_ENV === "local" && process.env.NODE_ENV !== "production";
@@ -70,11 +70,36 @@ function create(booking = false, chat = false, content = false) {
   return new PrismaClient({ adapter: new PrismaMariaDb(options) });
 }
 const pool = globalThis as typeof globalThis & {
+  vtsSchema?: string;
   vtsIdentity?: PrismaClient;
   vtsBooking?: PrismaClient;
   vtsContent?: PrismaClient;
   vtsChat?: PrismaClient;
 };
+// Next dev keeps globalThis across module reloads, even after prisma generate.
+// Invalidate old clients only when the generated field list changes.
+if (local()) {
+  const fields = Object.keys(Prisma)
+    .filter((key) => key.endsWith("ScalarFieldEnum"))
+    .sort()
+    .map((key) => [key, Prisma[key as keyof typeof Prisma]]);
+  const schema = JSON.stringify(fields);
+  if (pool.vtsSchema !== schema) {
+    for (const key of [
+      "vtsIdentity",
+      "vtsBooking",
+      "vtsChat",
+      "vtsContent",
+    ] as const) {
+      const previous = pool[key];
+      delete pool[key];
+      void previous?.$disconnect().catch(() => {
+        console.warn("Prisma client cleanup failed");
+      });
+    }
+    pool.vtsSchema = schema;
+  }
+}
 export function chatDb() {
   if (!local()) throw Error("Not configured");
   return (pool.vtsChat ??= create(false, true));
