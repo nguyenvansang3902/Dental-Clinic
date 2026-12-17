@@ -753,14 +753,7 @@ export default function Booking({
             )}
             {!office && (
               <div className="panel ask-first stack">
-                <h2>
-                  {draft?.suggestion && draft.suggestion.choice !== 0
-                    ? t("consult.topic", {
-                        topic: draft.suggestion.name.toLocaleLowerCase("vi"),
-                      })
-                    : t("consult.chatLead")}
-                </h2>
-                <p>{draft?.suggestion?.ask ?? b("tip")}</p>
+                <h2>{t("consult.chatLead")}</h2>
                 <Chat />
               </div>
             )}

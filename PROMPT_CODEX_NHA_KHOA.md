@@ -25,7 +25,7 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 - Được nâng cấp lớn trải nghiệm trang chủ và đặt lịch. Giữ Concept B, Ocean Fresh, nhận diện và phông chữ đã duyệt. Ưu tiên Chat tư vấn và Đặt lịch, bỏ dãy mũi tên lặp. Mỗi nhu cầu mở nội dung ngay trên trang, có lối sang tư vấn theo chủ đề hoặc đặt buổi khám thích hợp.
 - Trang chủ dùng duy nhất một cụm Chat tư vấn và Đặt lịch. Hai nút phải dễ nhận ra, dễ bấm và giữ ngữ cảnh người đọc đã chọn. Trên màn hình rộng, cụm ở phần mở đầu thu gọn khi cuộn qua. Điện thoại dùng thanh dưới cùng với Gọi. Không lặp cụm nút trong cẩm nang, phần bác sĩ, bảng giá hay chân trang.
 - Cẩm nang tóm tắt dấu hiệu, nguyên nhân có thể gặp, cách tự chăm sóc an toàn, lúc nên khám và tình huống cần đi cấp cứu. Có nguồn để đối chiếu và chờ bác sĩ duyệt trước khi phát hành. Không kết luận bệnh qua màn hình. Không đưa triệu chứng hay nội dung soạn vào đường dẫn, nhật ký hoặc tự gửi.
-- GĐ4 cho soạn câu hỏi theo ngữ cảnh, dùng lại trong ghi chú khi khách chủ động chọn. Hiển thị rõ giới hạn bản thử. Sang GĐ5 cả OWNER và ASSOCIATE đều được trực và trả lời khách, không buộc khách chọn người trực. Giữ mốc nghiệm thu và quy tắc mục 7.
+- Khách tự soạn lời nhắn, dùng lại trong ghi chú khi chủ động chọn. Ghi giới hạn môi trường thử trong tài liệu nội bộ. Sang GĐ5 cả OWNER và ASSOCIATE đều được trực và trả lời khách, không buộc khách chọn người trực. Giữ mốc nghiệm thu và quy tắc mục 7.
 - Đặt lịch tư vấn trực tuyến chỉ nhận giờ bác sĩ chính Văn Thành Lâm có thể khám. Máy chủ áp dụng cùng điều kiện cho tìm giờ và giữ chỗ, kể cả khi khách sửa yêu cầu. Khi bác sĩ bận, không tự chuyển cho bác sĩ phụ. Giữ quyền xếp lịch nội bộ, khóa phụ tá khi cần và giữ phân công lịch đã có.
 
 ## 1. Bối cảnh và mục tiêu

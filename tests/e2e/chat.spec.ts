@@ -78,7 +78,9 @@ test("GĐ5 • trao đổi, ảnh, ghi chú riêng, nối lại, đặt lịch t
     await width(page, 360);
     await axe(page);
     await expect(send).toBeDisabled();
-    await btn(page, "Chi phí").click();
+    const ownMessage = "Chi phí khám định kỳ là bao nhiêu?";
+    await expect(page.getByRole("dialog").locator("textarea")).toHaveValue("");
+    await page.getByRole("dialog").locator("textarea").fill(ownMessage);
     await expect(send).toBeEnabled();
     await expect(page.getByRole("dialog").getByRole("checkbox")).toHaveCount(0);
     await expect(page.getByRole("dialog")).not.toContainText(
@@ -99,9 +101,7 @@ test("GĐ5 • trao đổi, ảnh, ghi chú riêng, nối lại, đặt lịch t
     const row = staff.locator('.thread[data-id="' + conversation_id + '"]');
     await expect(row.locator(".chat-unread")).toHaveCount(1);
     await row.click();
-    await expect(staff.getByRole("log")).toContainText(
-      original.consult.requests[1],
-    );
+    await expect(staff.getByRole("log")).toContainText(ownMessage);
     await expect(row.locator(".chat-unread")).toHaveCount(0);
     await staff.getByLabel("Nhãn", { exact: true }).selectOption("price");
     await btn(staff, "Ghi chú nội bộ").click();
@@ -237,7 +237,10 @@ test("GĐ5 • duyệt nguồn, cờ và mẫu vi/en/zh riêng, hẹn gọi khô
       await width(page, lang === "en" ? 630 : 414);
       await page.goto("/" + lang);
       await page.locator(".quick button").last().click();
+      await page.locator(".clinic-info summary").click();
+      await page.getByRole("textbox").fill("Bản nháp riêng");
       await btn(page, "Giờ làm việc").click();
+      await expect(page.getByRole("textbox")).toHaveValue("Bản nháp riêng");
       await expect(page.locator(".chat-answer")).toContainText(
         responses[lang] + k,
       );

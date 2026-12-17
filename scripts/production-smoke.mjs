@@ -103,9 +103,13 @@ try {
   await page.goto(base + "/vi/bang-gia");
   await page.locator(".directory-empty").waitFor();
   assert.equal(await page.locator(".rate-line").count(), 0);
-  const example = await page
-    .locator(".directory-empty blockquote p")
-    .innerText();
+  assert.equal(await page.locator(".directory-empty blockquote").count(), 0);
+  assert.ok(
+    await page.locator(".directory-empty img").evaluate(async (img) => {
+      await img.decode();
+      return img.naturalWidth > 0;
+    }),
+  );
   const chatRequests = [];
   page.on("request", (request) => {
     if (request.url().includes("/api/chat"))
@@ -114,7 +118,7 @@ try {
   await page.locator(".catalog-quick .chat-trigger").click();
   assert.equal(
     await page.getByRole("dialog").locator("textarea").inputValue(),
-    example.slice(1, -1),
+    "",
   );
   assert.equal(await page.locator(".send-chat").count(), 0);
   await page.keyboard.press("Escape");

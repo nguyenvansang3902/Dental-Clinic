@@ -290,12 +290,10 @@ function Book({ service }: { service?: string }) {
 export function QuickNav({
   home = false,
   directory = false,
-  prompt,
   service,
 }: {
   home?: boolean;
   directory?: boolean;
-  prompt?: string;
   service?: string;
 }) {
   const t = useTranslations();
@@ -315,7 +313,7 @@ export function QuickNav({
       aria-label={t("tools")}
     >
       <Popup icon={<Phone />} title={t("phone")} body={t("pop.phone")} />
-      <Chat quick prompt={prompt} />
+      <Chat quick />
       <Book service={service} />
     </nav>
   );

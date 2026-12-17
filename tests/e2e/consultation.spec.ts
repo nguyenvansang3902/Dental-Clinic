@@ -40,16 +40,15 @@ for (const width of [360, 768, 1280]) {
     await expect(book).toHaveAttribute("href", "/vi/dat-lich?chon=2");
     await chat.click();
     const dialog = page.getByRole("dialog");
-    await expect(dialog.getByRole("textbox")).toHaveValue(
-      original.guide.topics[3].question,
-    );
-    await dialog.getByRole("button", { name: "Chi phí", exact: true }).click();
-    await expect(dialog.getByRole("textbox")).toHaveValue(
-      original.consult.requests[1],
-    );
+    await expect(dialog.getByRole("textbox")).toHaveValue("");
+    await expect(dialog).not.toContainText(/gợi ý|lời nhắn mẫu/i);
     await dialog.getByRole("textbox").fill("Câu hỏi mẫu đang viết");
     await page.keyboard.press("Escape");
     await expect(chat).toBeFocused();
+    await page.getByRole("button", { name: "Đau răng", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Răng mọc lệch", exact: true })
+      .click();
     await chat.click();
     await expect(dialog.getByRole("textbox")).toHaveValue(
       "Câu hỏi mẫu đang viết",
@@ -105,9 +104,7 @@ test("Điện thoại • chủ đề, soạn câu hỏi mẫu, đưa vào lịc
   const chat = page.locator(".quick button").last();
   await chat.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("textbox")).toHaveValue(
-    original.guide.topics[3].question,
-  );
+  await expect(dialog.getByRole("textbox")).toHaveValue("");
   await expect(dialog).toContainText(
     "Tư vấn qua chat không thay thế cho khám trực tiếp.",
   );
@@ -135,7 +132,7 @@ test("Điện thoại • chủ đề, soạn câu hỏi mẫu, đưa vào lịc
   await expect(page.locator("#note")).toHaveValue(question);
   await page.locator("#note").fill("Ghi chú mới");
   await chat.click();
-  await expect(dialog.getByRole("textbox")).toHaveValue("Ghi chú mới");
+  await expect(dialog.getByRole("textbox")).toHaveValue("");
   await page.keyboard.press("Escape");
   await expect(chat).toBeFocused();
   await expect(page.locator("#note")).toHaveValue("Ghi chú mới");

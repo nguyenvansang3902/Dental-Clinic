@@ -224,9 +224,8 @@ test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đ
     await capture(guest, "bang-gia");
     await guest.getByRole("searchbox").fill("kham dinh ky");
     await btn(guest, "Nhận báo giá").first().press("Enter");
-    await expect(guest.getByRole("dialog").locator("textarea")).toHaveValue(
-      new RegExp(canary),
-    );
+    await expect(guest.getByRole("dialog").locator("textarea")).toHaveValue("");
+    await expect(guest.locator(".quote-for")).toContainText(canary);
     await expect(
       guest.getByRole("dialog").locator('input[type="tel"]'),
     ).toBeVisible();

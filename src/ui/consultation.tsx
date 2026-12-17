@@ -44,7 +44,7 @@ import {
 import type primary from "@/i18n/original.json";
 export type Suggestion = (typeof primary.guide.topics)[number];
 type Consultation = {
-  quote: { current: ((message: string) => void) | null };
+  quote: { current: ((packageName: string) => void) | null };
   note: string;
   setNote: (text: string) => void;
   suggestion?: Suggestion;
@@ -56,7 +56,7 @@ export const useConsultation = () => useContext(Draft);
 // One in-memory handoff across routes. A reload or leaving the booking clears the note.
 export function ConsultationProvider({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const quote = useRef<((message: string) => void) | null>(null);
+  const quote = useRef<((packageName: string) => void) | null>(null);
   const [from, setFrom] = useState(path);
   const [note, setNote] = useState("");
   const [suggestion, suggest] = useState<Suggestion>();
@@ -110,13 +110,7 @@ function ChatVisit({
 function revealPhone(el: HTMLInputElement | null) {
   if (el) el.scrollIntoView({ block: "center" });
 }
-export function Chat({
-  quick = false,
-  prompt,
-}: {
-  quick?: boolean;
-  prompt?: string;
-}) {
+export function Chat({ quick = false }: { quick?: boolean }) {
   const t = useTranslations(),
     c = useTranslations("consult"),
     locale = useLocale();
@@ -131,11 +125,8 @@ export function Chat({
   const context = useConsultation();
   const [open, setOpen] = useState(false);
   const currentTopic = context?.suggestion;
-  const initial = context?.note || currentTopic?.question || prompt || "";
-  const [draft, setDraft] = useState<{ source: string; text: string }>();
-  const text = draft?.source === initial ? draft.text : initial;
-  const edit = (text: string) => setDraft({ source: initial, text });
-
+  const [text, edit] = useState("");
+  const [quoteFor, setQuoteFor] = useState<string>();
   const l = useTranslations("live");
   const [active, activate] = useState(false);
   const { data, error } = useStream<GuestView>(
@@ -165,21 +156,21 @@ export function Chat({
   const quote = context?.quote;
   useImperativeHandle(
     quick ? quote : null,
-    () => (message: string) => {
+    () => (packageName: string) => {
       if (box.held) return;
       activate(true);
       choose(undefined);
-      setDraft({ source: initial, text: message });
+      setQuoteFor(packageName);
       call(true);
       warn("");
       setOpen(true);
     },
-    [box.held, initial],
+    [box.held],
   );
   const at = Date.parse(time + ":00+07:00");
   const mode = data?.mode;
   const answer = topic && data?.answers[topic];
-  const requests = c.raw("requests") as string[];
+  const available = chatTopics.filter((k) => data?.answers[k]?.trim());
   const icons = {
     pain: HeartPulse,
     price: Wallet,
@@ -242,11 +233,12 @@ export function Chat({
         notice: policyVersion,
         text: text.trim(),
         photo,
-        call: calling ? { mobile: number, at } : undefined,
+        call: calling ? { mobile: number, at, quote: quoteFor } : undefined,
       },
       () => {
         edit("");
         call(false);
+        setQuoteFor(undefined);
         phone("");
         pick("");
         image(undefined);
@@ -260,7 +252,6 @@ export function Chat({
       onOpenChange={(show) => {
         if (show) {
           activate(true);
-          if (booking && !box.held) setDraft(undefined);
         } else mark(last?.id ?? "");
         setOpen(show);
       }}
@@ -352,69 +343,60 @@ export function Chat({
             <div className="chat-welcome">
               <h3>{l("intro")}</h3>
               <p>{l("anon")}</p>
-              <div className="chat-topics" role="group" aria-label={c("draft")}>
-                {chatTopics.map((k) => {
-                  const Icon = icons[k];
-                  return (
-                    <button
-                      type="button"
-                      disabled={box.held}
-                      aria-pressed={topic === k}
-                      key={k}
-                      onClick={() => {
-                        choose(k);
-                        edit(
-                          k === "price"
-                            ? requests[1]
-                            : k === "pain"
-                              ? requests[0]
-                              : l("questions." + k),
-                        );
-                      }}
-                    >
-                      <Icon />
-                      {l("topics." + k)}
-                    </button>
-                  );
-                })}
+              {!!available.length && (
+                <details className="clinic-info">
+                  <summary>{l("info")}</summary>
+                  <div className="chat-topics">
+                    {available.map((k) => {
+                      const Icon = icons[k];
+                      return (
+                        <button
+                          type="button"
+                          disabled={box.held}
+                          aria-pressed={topic === k}
+                          key={k}
+                          onClick={() => choose(k)}
+                        >
+                          <Icon />
+                          {l("topics." + k)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {answer && (
+                    <div className="chat-answer" role="status">
+                      <b>{l("approved")}</b>
+                      <p>{answer}</p>
+                    </div>
+                  )}
+                  {topic === "pain" && (
+                    <p className="warning">{t("guide.urgent")}</p>
+                  )}
+                </details>
+              )}
+              <div className="chat-water" aria-hidden>
+                <svg
+                  viewBox="0 0 440 115"
+                  preserveAspectRatio="none"
+                  fill="none"
+                >
+                  <path
+                    d="M0 38C130 155 310 17 440 60V115H0Z"
+                    fill="var(--color-ice)"
+                  />
+                  <path
+                    d="M0 66C236 155 317 -35 440 45V115H0Z"
+                    fill="var(--line)"
+                    opacity=".48"
+                  />
+                  <path
+                    d="M0 46C178 175 279 -6 440 39"
+                    stroke="var(--color-aqua)"
+                    strokeWidth="1.5"
+                    opacity=".52"
+                  />
+                </svg>
               </div>
-              {answer && (
-                <div className="chat-answer" role="status">
-                  <b>{l("approved")}</b>
-                  <p>{answer}</p>
-                </div>
-              )}
-              {currentTopic && !topic && (
-                <p className="guidance">{currentTopic.ask}</p>
-              )}
-              {!calling && !topic && !currentTopic && (
-                <div className="chat-water" aria-hidden>
-                  <svg
-                    viewBox="0 0 440 115"
-                    preserveAspectRatio="none"
-                    fill="none"
-                  >
-                    <path
-                      d="M0 38C130 155 310 17 440 60V115H0Z"
-                      fill="var(--color-ice)"
-                    />
-                    <path
-                      d="M0 66C236 155 317 -35 440 45V115H0Z"
-                      fill="var(--line)"
-                      opacity=".48"
-                    />
-                    <path
-                      d="M0 46C178 175 279 -6 440 39"
-                      stroke="var(--color-aqua)"
-                      strokeWidth="1.5"
-                      opacity=".52"
-                    />
-                  </svg>
-                </div>
-              )}
-              {topic === "pain" && (
-                <p className="warning">{t("guide.urgent")}</p>
-              )}
             </div>
           )}
           {data?.closed ? (
@@ -428,6 +410,7 @@ export function Chat({
                     disabled={box.held}
                     aria-expanded={calling}
                     onClick={() => {
+                      setQuoteFor(undefined);
                       call(!calling);
                       warn("");
                     }}
@@ -457,6 +440,7 @@ export function Chat({
               {calling && (
                 <fieldset className="call-fields" disabled={box.held}>
                   <legend>{l("pickCall")}</legend>
+                  {quoteFor && <p className="quote-for">{quoteFor}</p>}
                   <label>
                     {t("booking.mobile")}
                     <input

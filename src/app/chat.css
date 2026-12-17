@@ -28,6 +28,22 @@
     display: none;
   }
 }
+
+.clinic-info summary {
+  cursor: pointer;
+  color: var(--color-deep);
+  font-weight: 500;
+  padding-block: 0.85rem;
+}
+.clinic-info .chat-topics {
+  margin-block: 0 0.65rem;
+}
+.call-fields .quote-for {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+  color: var(--color-deep);
+  font-weight: 600;
+}
 .chat-veil {
   backdrop-filter: blur(4px);
 }

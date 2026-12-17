@@ -219,6 +219,12 @@ export function ChatLog({
                   <p className="call-line">
                     <CalendarDays />
                     {t("callSent")}
+                    {line.call.quote && (
+                      <>
+                        <br />
+                        {line.call.quote}
+                      </>
+                    )}
                     <br />
                     {when(line.call.at)}
                     <br />

@@ -95,11 +95,6 @@ export default async function Page(props: Params) {
             </div>
             <QuickNav
               directory
-              prompt={
-                !detail && !items.length && (prices || area === "dich-vu")
-                  ? t(prices ? "examplePrice" : "exampleService")
-                  : undefined
-              }
               service={
                 service && service.booking !== "OFFLINE"
                   ? service.slug

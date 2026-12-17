@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "directory": {
     "gone": "Trang này hiện không còn hiển thị.",
     "names": {
@@ -9,7 +9,9 @@
       "kien-thuc": "Kiến thức",
       "lien-he": "Liên hệ",
       "chinh-sach": "Chính sách dữ liệu",
-      "dieu-khoan": "Điều khoản"
+      "dieu-khoan": "Điều khoản",
+      "gioi-thieu": "Giới thiệu",
+      "tin-tuc": "Tin tức"
     },
     "headers": {
       "dich-vu": "Bạn muốn tìm hiểu dịch vụ nào?",
@@ -18,22 +20,21 @@
       "kien-thuc": "Kiến thức răng miệng",
       "lien-he": "Liên hệ phòng khám",
       "chinh-sach": "Chính sách bảo vệ dữ liệu",
-      "dieu-khoan": "Điều khoản sử dụng"
+      "dieu-khoan": "Điều khoản sử dụng",
+      "gioi-thieu": "Nha khoa Vươn Tầm Smile",
+      "tin-tuc": "Tin tức và ưu đãi"
     },
-    "empty": "Bạn chưa cần biết tên dịch vụ. Hãy kể điều khiến bạn khó chịu và bạn đã gặp tình trạng đó bao lâu.",
-    "before": "Bạn có thể hỏi gì trước khi đến?",
-    "waitingPrice": "Phòng khám chưa đăng bảng giá. Bạn có thể hỏi qua chat để biết khoản cần chuẩn bị cho buổi khám.",
-    "waitingService": "Bạn cần hỗ trợ chọn dịch vụ?",
-    "example": "Gợi ý lời nhắn",
-    "examplePrice": "Tôi muốn đi khám lần đầu. Chi phí khám gồm những gì và trường hợp nào có thể phát sinh thêm phí?",
-    "exampleService": "Tôi hơi lo khi đi khám lần đầu. Phòng khám có thể hướng dẫn tôi nên chuẩn bị gì không?",
+    "empty": "Bác sĩ Văn Thành Lâm sẽ trao đổi với bạn về tình trạng răng miệng và các lựa chọn điều trị.",
+    "before": "Dự trù chi phí khám răng",
+    "waitingPrice": "Phòng khám chưa công bố bảng giá. Chi phí phụ thuộc vào dịch vụ và phạm vi điều trị.",
+    "waitingService": "Khám và tư vấn trực tiếp",
     "search": "Tìm dịch vụ",
     "none": "Chưa tìm thấy dịch vụ phù hợp. Hãy thử một từ khác.",
     "all": "Tất cả",
     "priceTitle": "Chi phí tham khảo",
     "reference": "Giá tham khảo, giá chính xác sau khi bác sĩ khám",
     "request": "Nhận báo giá",
-    "ask": "Tôi muốn nhận báo giá cho {service} · {name}.",
+    "ask": "Báo giá · {service} · {name}",
     "from": "Từ",
     "since": "Áp dụng từ {date}",
     "warranty": "Bảo hành · {text}",
@@ -67,13 +68,31 @@
     "directions": "Đường đi",
     "facilities": "Cơ sở vật chất và vô trùng",
     "reading": "Bài viết đã duyệt",
-    "guide": "Xem cẩm nang tại trang chủ"
+    "guide": "Xem cẩm nang tại trang chủ",
+    "unitHeading": "Đơn vị tính",
+    "units": "Theo răng, hàm, lần khám hoặc liệu trình.",
+    "scopeHeading": "Phạm vi điều trị",
+    "scope": "Cùng một dịch vụ, tổng chi phí có thể khác nhau tùy số răng cần điều trị.",
+    "category": "Chuyên mục",
+    "categories": {
+      "knowledge": "Kiến thức",
+      "health": "Tin y tế",
+      "offer": "Ưu đãi"
+    },
+    "newsNone": "Chưa có tin mới",
+    "newsHint": "Các tin y tế và chương trình ưu đãi của Vươn Tầm Smile sẽ được đăng tại đây.",
+    "noOffers": "Hiện chưa có ưu đãi nào được đăng.",
+    "noHealth": "Hiện chưa có tin y tế nào được đăng.",
+    "aboutHeading": "Buổi khám bắt đầu từ việc lắng nghe",
+    "aboutCopy": "Dù bạn đến khám định kỳ hay có điều khiến mình lo lắng, buổi khám là dịp để trao đổi trực tiếp về tình trạng răng miệng, các phương án và chi phí trước khi quyết định điều trị.",
+    "ownerLabel": "Chủ phòng khám",
+    "doctorTitle": "Bác sĩ Văn Thành Lâm"
   },
   "live": {
     "alert": "Có tin nhắn mới trong hộp tư vấn",
     "title": "Vươn Tầm Smile",
-    "intro": "Bạn muốn hỏi điều gì?",
-    "anon": "Bạn có thể hỏi ẩn danh. Chọn gợi ý bên dưới hoặc viết lời nhắn riêng.",
+    "intro": "Chào bạn!",
+    "anon": "Bạn có thể trò chuyện với phòng khám mà không cần cung cấp họ tên.",
     "privacy": "Phòng khám lưu tin bạn gửi để hỗ trợ tư vấn.",
     "sendShort": "Gửi",
     "away": "Ngoài giờ",
@@ -121,11 +140,6 @@
       "book": "Hỏi giờ trống",
       "call": "Hẹn gọi lại"
     },
-    "questions": {
-      "hours": "Phòng khám mở cửa vào những giờ nào?",
-      "address": "Phòng khám ở đâu và có chỉ dẫn đường đi không?",
-      "book": "Tôi muốn đặt lịch khám. Phòng khám còn giờ nào phù hợp?"
-    },
     "approved": "Thông tin từ phòng khám",
     "requestCall": "Nhờ gọi lại",
     "pickCall": "Chọn giờ bạn muốn được gọi",
@@ -140,7 +154,8 @@
     "toBooking": "Đặt lịch khám",
     "propose": "Để lại số và giờ bạn muốn bác sĩ gọi lại.",
     "hide": "Thu gọn",
-    "more": "Thêm lựa chọn"
+    "more": "Thêm lựa chọn",
+    "info": "Thông tin phòng khám"
   },
   "brand": "Vươn Tầm Smile",
   "doctor": "Văn Thành Lâm",
@@ -336,7 +351,6 @@
       "Chỉnh nha, implant hoặc phục hình lớn."
     ],
     "withDoctor": "Khám trực tiếp với bác sĩ",
-    "tip": "Bạn có thể hỏi về chi phí, cách chuẩn bị hoặc điều khiến bạn lo lắng.",
     "timeExample": "{hour} · {date}"
   },
   "calendar": {
@@ -416,72 +430,56 @@
         "sign": "Bạn thấy nhói khi uống lạnh, ăn nóng hoặc chải răng? Mòn men, lộ chân răng, sâu răng hay vết nứt đều có thể gây ê buốt.",
         "care": "Dùng bàn chải lông mềm, chải nhẹ và thử kem đánh răng cho răng nhạy cảm. Tạm tránh thức ăn quá nóng hoặc quá lạnh.",
         "visit": "Nếu răng hay ê, bạn nên hẹn khám để tìm nguyên nhân. Đi khám sớm nếu cơn đau kéo dài sau khi ăn uống hoặc đau khi cắn.",
-        "question": "Tôi thấy ê răng khi ăn uống. Trường hợp nào cần đi khám sớm?",
-        "choice": 1,
-        "ask": "Hãy cho biết răng ê khi gặp nóng hay lạnh và cảm giác ê kéo dài bao lâu."
+        "choice": 1
       },
       {
         "name": "Đau răng",
         "sign": "Răng có thể đau âm ỉ, nhói từng cơn hoặc đau khi cắn. Sâu răng, răng nứt và nhiễm trùng đều có thể gây đau.",
         "care": "Ăn mềm, nhai bên không đau và dùng bàn chải mềm. Tránh đồ ngọt, quá nóng hoặc quá lạnh trong lúc chờ khám.",
         "visit": "Khám sớm nếu đau khi cắn, có vị lạ trong miệng hoặc đau quá hai ngày. Nếu sưng má hay sốt, cần được khám khẩn.",
-        "question": "Tôi đang đau răng. Tôi nên mô tả vị trí và thời gian đau như thế nào?",
-        "choice": 1,
-        "ask": "Hãy mô tả vị trí đau, thời điểm bắt đầu và cảm giác khi ăn nhai."
+        "choice": 1
       },
       {
         "name": "Chảy máu chân răng",
         "sign": "Nướu có thể đỏ, sưng hoặc chảy máu khi chải răng. Mảng bám tích tụ có thể làm nướu bị viêm.",
         "care": "Tiếp tục chải răng nhẹ nhàng với kem có fluor. Làm sạch kẽ răng mỗi ngày bằng chỉ nha khoa hoặc bàn chải kẽ phù hợp.",
         "visit": "Hẹn khám khi nướu chảy máu. Nếu nướu sưng đau nhiều hoặc răng lung lay, hãy tìm nơi khám khẩn.",
-        "question": "Tôi thấy nướu chảy máu. Tôi nên chăm sóc thế nào trước khi đi khám?",
-        "choice": 1,
-        "ask": "Nướu chảy máu lúc đánh răng hay cả khi không chạm vào? Bạn có thấy đau hoặc sưng không?"
+        "choice": 1
       },
       {
         "name": "Răng mọc lệch",
         "sign": "Răng có thể xoay, chen chúc hay không khớp khi cắn. Vùng răng chồng lên nhau thường khó làm sạch.",
         "care": "Chải kỹ từng mặt răng và làm sạch kẽ răng mỗi ngày. Hãy để bác sĩ kiểm tra trước khi dùng dụng cụ chỉnh răng.",
         "visit": "Nếu khó nhai hoặc khó vệ sinh, hãy đặt buổi khám để bác sĩ kiểm tra khớp cắn và trao đổi về chỉnh nha.",
-        "question": "Răng của tôi mọc lệch. Buổi đầu kiểm tra khớp cắn diễn ra thế nào?",
-        "choice": 2,
-        "ask": "Bạn thấy khó nhai, khó vệ sinh hay đang băn khoăn về cách chỉnh răng?"
+        "choice": 2
       },
       {
         "name": "Mất răng",
         "sign": "Răng đã mất từ lâu có thể để lại khoảng trống khi nhai. Nếu vừa bị bật răng do va đập, cần xử trí ngay.",
         "care": "Với răng vĩnh viễn vừa bật ra, chỉ cầm phần thân trắng, tránh chạm vào chân răng. Giữ răng trong sữa và mang theo ngay. Không cắm lại răng sữa.",
         "visit": "Răng vừa bật ra cần cấp cứu nha khoa ngay, đừng chờ chat hay lịch hẹn. Nếu mất răng đã lâu, bạn có thể hẹn khám để bàn cách phục hồi.",
-        "question": "Tôi đã mất răng một thời gian và muốn hỏi về buổi khám phục hồi răng.",
-        "choice": 2,
-        "ask": "Nếu răng vừa bị bật ra, hãy đến cơ sở cấp cứu nha khoa ngay. Nếu đã mất răng từ lâu, bạn có thể hỏi về cách phục hồi."
+        "choice": 2
       },
       {
         "name": "Răng ố màu",
         "sign": "Trà và cà phê có thể để lại vết ố trên nhiều răng. Một răng sẫm màu đột ngột có thể liên quan đến sâu răng hoặc chấn thương.",
         "care": "Súc miệng bằng nước sau khi uống trà hay cà phê. Chải răng đều với kem có fluor. Hỏi nha sĩ trước khi tẩy trắng.",
         "visit": "Nên khám sớm nếu chỉ một răng đổi màu, nhất là sau va đập hoặc khi kèm đau. Bác sĩ sẽ kiểm tra nguyên nhân trước khi tư vấn làm trắng.",
-        "question": "Tôi nhận thấy răng đổi màu. Tôi có cần kiểm tra trước khi làm trắng không?",
-        "choice": 1,
-        "ask": "Bạn thấy một răng hay nhiều răng đổi màu? Màu răng thay đổi từ khi nào?"
+        "choice": 1
       },
       {
         "name": "Khám cho bé",
         "sign": "Ngay khi bé mọc răng sữa đầu tiên, cha mẹ đã có thể cho bé làm quen với nha sĩ. Đốm trắng, nâu hoặc đen trên răng có thể là dấu hiệu sâu răng.",
         "care": "Giúp bé chải răng hai lần mỗi ngày với kem có fluor phù hợp độ tuổi, nhất là trước khi đi ngủ. Hạn chế đồ ngọt giữa các bữa.",
         "visit": "Đưa bé đi khám sớm nếu thấy đốm lạ hoặc bé kêu đau. Khi bé sốt kèm sưng mặt, hãy đưa bé đến bệnh viện ngay.",
-        "question": "Tôi muốn đưa bé đi khám răng. Gia đình nên chuẩn bị những gì?",
-        "choice": 1,
-        "ask": "Bạn có thể cho biết tuổi của bé và điều bạn nhận thấy khi bé ăn hoặc chải răng."
+        "choice": 1
       },
       {
         "name": "Tôi chưa rõ, cần khám",
         "sign": "Bạn chỉ cần cho biết cảm giác khó chịu nằm ở đâu, bắt đầu khi nào và có thay đổi lúc ăn nhai hay không.",
         "care": "Ghi lại điều làm bạn khó chịu và lúc cơn đau xuất hiện. Nếu đau khi nhai, tạm chọn món mềm và tránh nhai bên đau.",
         "visit": "Nếu khó chịu kéo dài hoặc tái diễn, hãy hẹn khám. Bác sĩ sẽ kiểm tra trước khi cùng bạn chọn cách xử lý.",
-        "question": "Tôi chưa rõ vấn đề nằm ở răng hay nướu. Tôi muốn hỏi bác sĩ trước khi đặt lịch.",
-        "choice": 0,
-        "ask": "Bạn có thể mô tả cảm giác khó chịu bằng lời của mình. Không cần biết tên dịch vụ."
+        "choice": 0
       }
     ],
     "sign": "Dấu hiệu thường gặp",
@@ -498,23 +496,13 @@
   "consult": {
     "heading": "Bạn muốn hỏi điều gì?",
     "prompt": "Câu hỏi của bạn",
-    "ideas": ["Đau răng", "Chi phí", "Khám lần đầu"],
-    "requests": [
-      "Tôi đang đau răng. Tôi nên mô tả vị trí và thời gian đau như thế nào?",
-      "Tôi nên chuẩn bị khoảng bao nhiêu cho lần khám đầu?",
-      "Lần đầu đến khám, tôi cần chuẩn bị những gì?"
-    ],
-    "placeholder": "Ví dụ, tôi thấy ê răng khi uống nước lạnh…",
     "save": "Dùng câu hỏi khi đặt lịch",
     "attach": "Thêm vào ghi chú đặt lịch",
     "replace": "Thay ghi chú bằng câu hỏi này",
     "attached": "Đã thêm ghi chú. Bạn có thể sửa ở bước 3.",
     "remove": "Bỏ ghi chú",
     "local": "Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý.",
-    "topic": "Hỏi về {topic}",
     "chatLead": "Bạn còn băn khoăn?",
-    "draft": "Chọn câu hỏi gợi ý",
-    "erase": "Xóa câu hỏi",
     "length": "{n}/300 ký tự"
   }
 }

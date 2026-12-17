@@ -1,7 +1,8 @@
 "use client";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { Search, BookOpen, Stethoscope } from "lucide-react";
+import { Search, BookOpen, Stethoscope, Layers, ScanLine } from "lucide-react";
 import type { Rate } from "@/catalog/contracts";
 import { useConsultation } from "./consultation";
 
@@ -76,15 +77,38 @@ export function DirectoryList({
   );
   if (!items.length)
     return (
-      <section className="directory-empty">
+      <section className="directory-empty" data-prices={prices}>
         <div>
           <h2>{t(prices ? "before" : "waitingService")}</h2>
           <p>{t(prices ? "waitingPrice" : "empty")}</p>
+          {prices && (
+            <dl className="fee-notes">
+              <div>
+                <dt>
+                  <Layers />
+                  {t("unitHeading")}
+                </dt>
+                <dd>{t("units")}</dd>
+              </div>
+              <div>
+                <dt>
+                  <ScanLine />
+                  {t("scopeHeading")}
+                </dt>
+                <dd>{t("scope")}</dd>
+              </div>
+            </dl>
+          )}
         </div>
-        <blockquote>
-          <span className="tag">{t("example")}</span>
-          <p>“{t(prices ? "examplePrice" : "exampleService")}”</p>
-        </blockquote>
+        <div className="dental-still">
+          <Image
+            loading="eager"
+            fill
+            alt=""
+            src={prices ? "/guong-nha-khoa.svg" : "/cham-soc.jpg"}
+            sizes="(max-width:767px) 92vw, 550px"
+          />
+        </div>
       </section>
     );
   return (

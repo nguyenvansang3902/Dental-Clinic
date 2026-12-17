@@ -30,6 +30,7 @@ const photo = z.strictObject({
 });
 const call = z.strictObject({
   mobile: contact.shape.mobile,
+  quote: z.string().trim().min(1).max(300).optional(),
   at: z.int().positive(),
 });
 export const chatCommand = z.discriminatedUnion("action", [
@@ -94,7 +95,7 @@ export type Send = Extract<ChatCommand, { action: "send" }>;
 export type Payload = {
   text: string;
   link?: "dich-vu" | "bang-gia" | "call";
-  call?: { at: number; mobile: string };
+  call?: z.infer<typeof call>;
 };
 export type Line = Payload & {
   id: string;

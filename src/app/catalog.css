@@ -228,20 +228,57 @@
   margin-top: 1rem;
   font-size: 1.0625rem;
 }
-.directory-empty blockquote {
-  background: var(--color-ice);
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  border-radius: 28px 28px 28px 4px;
-  border-bottom: 4px solid var(--color-aqua);
+.dental-still {
+  position: relative;
+  aspect-ratio: 1.47;
+  isolation: isolate;
 }
-.directory-empty blockquote p {
-  color: var(--color-ink);
+.dental-still img,
+.dental-still::before {
+  object-fit: cover;
+  border-radius: 34% 1.5rem 34% 1.5rem / 50% 1.5rem 50% 1.5rem;
+}
+.dental-still::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(-0.45rem, 0.45rem);
+  background: var(--color-aqua);
+  z-index: -1;
+}
+.fee-notes {
+  margin-top: 1.4rem;
+}
+.fee-notes div {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+.fee-notes dt {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  font-weight: 600;
+}
+.fee-notes svg {
+  color: var(--color-deep);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.fee-notes dd {
+  margin: 0.25rem 0 0 2.05rem;
+  color: var(--color-muted);
+  line-height: 1.6;
 }
 @media (max-width: 767px) {
   .directory-empty {
     grid-template-columns: minmax(0, 1fr);
     margin: 0;
     gap: 1.25rem;
+  }
+  .directory-empty[data-prices="true"] .dental-still {
+    grid-row: 1;
+    width: min(100%, 25rem);
+    margin: 0 auto 0.65rem;
   }
   .directory-empty p {
     font-size: 1rem;
