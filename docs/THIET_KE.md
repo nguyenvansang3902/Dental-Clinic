@@ -4,15 +4,15 @@
 
 Tiếp tục Concept B và Ocean Fresh Healthcare, dùng các khung GĐ1 bên dưới làm tham chiếu. Không sửa Figma. Trang dịch vụ và bảng giá dùng tiêu đề trên nền xanh băng, đường cong mảnh và cùng một cụm chat, đặt lịch. Điện thoại giữ thanh Gọi, Chat, Đặt lịch ở đáy. Khách nhìn thấy gói đã chọn trong phần hẹn gọi lại khi bấm **Nhận báo giá**. Tên gói đi kèm yêu cầu gọi, tách khỏi nội dung khách viết. Thông tin phòng khám đã duyệt nằm trong mục thu gọn. Đổi chủ đề cẩm nang không tác động tới lời nhắn.
 
-Menu mới bắt đầu bằng Giới thiệu, giữ hồ sơ bác sĩ ở bên trong. Tin tức chia Tin y tế và Ưu đãi. Bảng giá chưa có dữ liệu hiển thị minh họa gương nha khoa vẽ bằng SVG trong dự án. Viền Aqua lệch và hai góc cong theo khung ảnh Concept B. Hai dòng ngắn giải thích đơn vị tính và phạm vi điều trị, không nêu mức giá chưa công bố.
+Menu mới bắt đầu bằng Giới thiệu, giữ hồ sơ bác sĩ ở bên trong. Tin tức chia Tin y tế và Ưu đãi. Theo yêu cầu mới, bỏ minh họa gương và viền lệch ở Bảng giá. Một ô quảng cáo có cạnh thẳng, góc 6 px nằm ở cột phải khi đủ rộng. Trước lần đăng đầu tiên, hình răng và nước của dự án được dàn thành áp phích dọc 4:5 có tên phòng khám. Khi đăng, tệp của phòng khám hiện trọn vẹn, giữ tỷ lệ gốc và không bị chèn logo lên trên. Khách chủ động phát video.
 
-Ở 360 px, ảnh Bảng giá chuyển lên ngay dưới tiêu đề để thấy trọn hình trước thanh đáy. Từ 768 px, hình nằm bên phải phần giải thích. Đã kiểm tra trên Chromium ở 360, 414, 640, 768, 980, 1140 và 1280 px, không thấy tràn ngang trên ba trang. axe không phát hiện lỗi mức nghiêm trọng hoặc tới hạn ở 360 và 1280 px. Chưa thử trên thiết bị vật lý. Các ảnh GĐ4 và GĐ5 bên dưới là tư liệu lịch sử, quy tắc chat và menu hiện hành nằm ở GĐ6.
+Ở 360 px, phần chi phí được đọc trước quảng cáo. Khi có danh sách giá, giữ cả tìm kiếm và giá phía trên hình ở màn hình hẹp hơn 960 px. Đã kiểm tra trên Chromium với các độ rộng 360, 414, 640, 767, 768, 960, 1140, 1280 và 1707 px. Không thấy tràn ngang. axe không phát hiện lỗi nghiêm trọng hoặc tới hạn ở 360, 768 và 1280 px. Chưa thử trên thiết bị vật lý. Ảnh cũ trong tài liệu là tư liệu theo từng mốc.
 
 Màn hình của chủ phòng khám dùng hàng có đường kẻ nhẹ, sửa ngay tại vị trí đã chọn. Trước khi ghi, hai cột hiện thông tin cũ và mới, xếp dọc trên điện thoại. Công tắc có biểu tượng mắt, nhãn chữ và trạng thái cho trình đọc màn hình. Trên điện thoại, đã giảm khoảng trống giữa đầu trang và thanh tìm để nhìn thấy khoảng giá trước thanh cố định.
 
 | Màn hình | 360 px | 768 px | 1280 px |
 | --- | --- | --- | --- |
-| Bảng giá khi chưa công bố | [360](gd6/du-tru-360.png) | [768](gd6/du-tru-768.png) | [1280](gd6/du-tru-1280.png) |
+| Khung quảng cáo dọc trên Bảng giá | [360](gd6/quang-cao-360.png) | [768](gd6/quang-cao-768.png) | [1280](gd6/quang-cao-1280.png) |
 | Khung chat | [360](gd6/chat-trong-360.png) | [768](gd6/chat-trong-768.png) | [1280](gd6/chat-trong-1280.png) |
 | Giới thiệu | [360](gd6/gioi-thieu-360.png) | [768](gd6/gioi-thieu-768.png) | [1280](gd6/gioi-thieu-1280.png) |
 | Tin tức | [360](gd6/tin-tuc-360.png) | [768](gd6/tin-tuc-768.png) | [1280](gd6/tin-tuc-1280.png) |

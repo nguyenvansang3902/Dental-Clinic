@@ -2,6 +2,8 @@
 
 ## Trước khi công bố danh mục GĐ6
 
+- [CẦN ĐIỀN] Ảnh hoặc video dọc và mô tả đã được chủ phòng khám duyệt nếu chạy quảng cáo trên Bảng giá. Chốt cách sao lưu và thời hạn giữ tệp cũ trước khi phát hành.
+
 - Đối chiếu 15 dịch vụ và các trường còn thiếu trong danh sách bên dưới. Chưa có giá chính thức. Không dùng giá trong ảnh kiểm thử. Bác sĩ cần duyệt từng nội dung và phạm vi cung cấp.
 - Xác nhận người xử lý yêu cầu báo giá qua chat, lịch gọi lại, tên tác giả và nội dung được phép công bố trên từng trang. Kiểm tra danh sách trang và khối đang bật trong mục Hiển thị.
 
