@@ -79,6 +79,12 @@ try {
   await page
     .getByRole("heading", { name: "Chọn giờ khám" })
     .waitFor({ timeout: 5000 });
+  for (const lang of ["en", "zh"]) {
+    await page.goto(base + "/" + lang);
+    assert.equal(await page.locator(".guest").getAttribute("lang"), "vi");
+    assert.equal(await page.locator(".translation").count(), 1);
+    assert.match(await page.locator("h1").innerText(), /Bạn đang lo gì/);
+  }
   assert.deepEqual(errors, []);
   const admin = await fetch(base + "/quan-tri");
   const html = await admin.text();

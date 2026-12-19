@@ -1,4 +1,6 @@
 import { cache } from "react";
+import { headers } from "next/headers";
+import { bundledCopy, previewEnabled } from "./preview";
 import { contentDb } from "../auth/db";
 import {
   uiFields,
@@ -14,6 +16,23 @@ import original from "./original.json";
 const active = cache(async (locale: string) => {
   const result = new Map<string, { source: string; text: string }>();
   if (!local() || (locale !== "en" && locale !== "zh")) return result;
+  if (previewEnabled((await headers()).get("host"))) {
+    const authored = await contentDb().contentBlock.findMany({
+      where: {
+        page_key: "language",
+        block_key: { startsWith: "ui." },
+        translations: { some: { locale } },
+      },
+      select: { block_key: true },
+    });
+    const exclude = new Set(authored.map((block) => block.block_key));
+    const copy = await bundledCopy(locale);
+    uiFields(({ key, source }) => {
+      const text = copy[key.slice(3)];
+      if (text && !exclude.has(key)) result.set(key, { source, text });
+      return source;
+    });
+  }
   const rows = await contentDb().translation.findMany({
     where: {
       locale,

@@ -890,3 +890,20 @@
     padding-inline: 6px;
   }
 }
+
+@container dock (max-width: 24rem) {
+  .guest[lang="en"] .quick .mini-chat {
+    display: inline;
+  }
+  .guest[lang="en"] .quick .full-chat {
+    display: none;
+  }
+  .guest[lang="en"] .quick .action {
+    flex-shrink: 0;
+  }
+}
+@container dock (max-width: 19rem) {
+  .guest[lang="en"] .quick .lucide {
+    display: none;
+  }
+}

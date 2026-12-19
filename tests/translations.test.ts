@@ -1,4 +1,5 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+import { previewEnabled } from "../src/i18n/preview";
 import {
   uiFields,
   template,
@@ -60,5 +61,29 @@ test("CSV cách ly công thức, dấu ngoặc kép và xuống dòng", () => {
     );
     expect(csv).toContain("\"'" + s + '"');
     expect(csv).toContain('"x"",\ny"');
+  }
+});
+
+test("Bản xem trước chỉ bật cho máy phát triển đã chọn, đúng cổng và môi trường", () => {
+  try {
+    const host = "127.0.0.1:3105";
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("VTS_ENV", "local");
+    vi.stubEnv("VTS_TEST", undefined);
+    vi.stubEnv("VTS_UI_PREVIEW", undefined);
+    expect(previewEnabled(host)).toBe(false);
+    vi.stubEnv("VTS_UI_PREVIEW", "1");
+    expect(previewEnabled(host)).toBe(true);
+    expect(previewEnabled("localhost:3105")).toBe(true);
+    for (const other of [null, "127.0.0.1:3107", "example.org:3105"]) {
+      expect(previewEnabled(other)).toBe(false);
+    }
+    vi.stubEnv("VTS_TEST", "1");
+    expect(previewEnabled(host)).toBe(false);
+    vi.stubEnv("VTS_TEST", undefined);
+    vi.stubEnv("NODE_ENV", "production");
+    expect(previewEnabled(host)).toBe(false);
+  } finally {
+    vi.unstubAllEnvs();
   }
 });
