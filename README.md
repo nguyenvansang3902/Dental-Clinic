@@ -1,4 +1,4 @@
-# Vươn Tầm Smile · Dịch vụ, giá và nội dung GĐ6
+# Vươn Tầm Smile · Đa ngôn ngữ và duyệt bản dịch GĐ7
 
 **Chỉ bấm thử trên máy này. Chỉ dùng tên, số điện thoại, ảnh và nội dung giả.** MySQL lưu lịch và hội thoại. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
 
@@ -12,6 +12,14 @@ Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Do
 **Khi dùng xong**, nhấp đúp [Stop.cmd](Stop.cmd) và chờ **ĐÃ DỪNG DỰ ÁN**. Cửa sổ tự đóng sau 3 giây. Tệp dừng website, MySQL và Mailpit của NhaKhoa. Docker Desktop và các dự án khác vẫn chạy. Lịch hẹn và hội thoại được giữ trong MySQL. Thư thử trong Mailpit có thể mất khi dừng. Muốn mở lại, nhấp đúp [Start.cmd](Start.cmd).
 
 Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muốn mở hoặc dừng từ màn hình nền, hãy tạo lối tắt đến từng tệp. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
+
+## Duyệt bản dịch
+
+Máy hiện tại đã cập nhật quyền cho kho bản dịch. Nếu nâng cấp một máy GĐ6 khác, chạy `node scripts/auth-db.mjs` một lần sau khi Docker của dự án đã sẵn sàng.
+
+1. Trong [Quản trị](http://127.0.0.1:3105/quan-tri), dùng tài khoản chủ phòng khám, mở **Dịch vụ và giá** rồi **Bản dịch**. Chọn English hoặc 简体中文. Lọc theo nhóm và tìm một đoạn tiếng Việt. Có thể tìm không dấu.
+2. So sánh hai cột. Giữ nguyên các ký hiệu trong ngoặc nhọn để hệ thống lấy đúng số liệu hoặc tên. **Lưu nháp** giữ bản tiếng Việt trên trang khách. Chỉ chọn **Duyệt bản dịch** khi đã kiểm tra nội dung. Nếu sửa bản gốc, tìm trong **Cần duyệt lại**. Khi dùng **Xuất CSV**, xác nhận bằng mật khẩu và mã xác thực mới. Bảng tải về gồm nội dung biên tập, kể cả bản nháp và nội dung ẩn, chỉ đưa cho người được phép kiểm tra.
+3. Tải lại [trang tiếng Anh](http://127.0.0.1:3105/en) hoặc [trang tiếng Trung](http://127.0.0.1:3105/zh) để xem các phần đã duyệt. Tham khảo [bảng thuật ngữ](docs/THUAT_NGU.md) và [kịch bản GĐ7](docs/KIEM_TRA_GD7.md).
 
 ## Ảnh và video trên Bảng giá
 
@@ -43,7 +51,7 @@ Tệp quảng cáo nằm trong `private/local/promotions`, tách khỏi tệp c�
 
 Trang chủ dùng một cụm **Chat tư vấn** và **Đặt lịch**. Trên máy tính, cụm này thu gọn ở mép trên màn hình khi bạn cuộn qua phần mở đầu. Trên điện thoại, dùng thanh dưới cùng.
 
-Mở [cẩm nang](http://127.0.0.1:3105/vi#kien-thuc), bấm **Răng ê buốt** rồi **Chat tư vấn**. Thử chọn **Chi phí** hoặc sửa câu hỏi mẫu, đóng và mở lại khung để viết tiếp. Chọn **Dùng câu hỏi khi đặt lịch** nếu muốn đưa câu hỏi vào ghi chú. Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý và bấm gửi. Khách không cần chọn bác sĩ, chỉ thấy giờ trống của bác sĩ Văn Thành Lâm.
+Mở [cẩm nang](http://127.0.0.1:3105/vi#kien-thuc), bấm **Răng ê buốt** rồi **Chat tư vấn**. Tự nhập câu hỏi của bạn, đóng và mở lại khung để viết tiếp. Chọn **Dùng câu hỏi khi đặt lịch** nếu muốn đưa câu hỏi vào ghi chú. Ghi chú chỉ đi kèm yêu cầu đặt lịch khi bạn đồng ý và bấm gửi. Khách không cần chọn bác sĩ, chỉ thấy giờ trống của bác sĩ Văn Thành Lâm.
 
 1. [Đặt lịch](http://127.0.0.1:3105/vi/dat-lich) → **Tôi chưa rõ, cần khám** → **Chọn giờ** → **Giờ trống sớm nhất** → nhập tên Khách Mẫu, số 0000000021 → **Xem lại**. Kiểm tra nút **Gửi yêu cầu** còn màu xám. Đánh dấu ô đồng ý cho phòng khám dùng thông tin để đặt lịch và liên hệ về buổi khám, sau đó bấm nút đã chuyển xanh. Ghi nhận trạng thái “Phòng khám sẽ xác nhận”. Bấm **Sao chép mã** và lưu mã ở nơi riêng tư. Nếu muốn đổi giờ hoặc hủy, lưu thêm liên kết riêng. Để thử tự hủy, chọn một giờ ngày mai cách hiện tại ít nhất 3 giờ.
 2. Mở [Lịch hẹn của tôi](http://127.0.0.1:3105/vi/lich-hen) từ đầu trang hoặc trong trình đơn trên điện thoại. Dán mã rồi bấm **Tra cứu**. Có thể gõ không dấu gạch nối hoặc dùng chữ thường. Bạn sẽ thấy giờ, bác sĩ và trạng thái **Chờ xác nhận**. Ai giữ mã đều xem được ba thông tin này.

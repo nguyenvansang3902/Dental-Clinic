@@ -41,3 +41,8 @@
 - [CẦN ĐIỀN: nội dung dịch vụ, quy trình, vô trùng, cảnh báo khẩn mục 6.4, chăm sóc, chống chỉ định, bài viết, câu hỏi và mẫu tư vấn đã được duyệt].
 - [CẦN ĐIỀN: người trực, thời gian phản hồi, lịch nhắc, mẫu thông báo và quy trình xác minh người giám hộ]. Xác nhận mặc định đặt từ 2 giờ đến 60 ngày, cảnh báo chờ 4 giờ làm việc, tối đa hai lịch chờ mỗi số, gọi khi hủy dưới 3 giờ.
 - [CẦN ĐIỀN: chính sách, điều khoản, phiên bản và mục đích đồng ý, thời hạn lưu từng loại dữ liệu, đầu mối tiếp nhận yêu cầu, nội dung ba ngôn ngữ đã duyệt]. Xem [các việc pháp lý cần hỏi](PHAP_LY_CAN_HOI.md).
+
+## GĐ7 · Bản dịch
+
+- Chủ phòng khám cần xác nhận người kiểm tiếng Anh, tiếng Trung giản thể và người đối chiếu chuyên môn. Kiểm tra [thuật ngữ](THUAT_NGU.md) cùng nội dung cẩm nang, cảnh báo khẩn, đặt lịch và chính sách trước khi duyệt từng bản. Chưa có phê duyệt từ người thật cho các bản nháp soạn trong GĐ7.
+- Với dịch vụ, giá, bài viết, hồ sơ, khối nội dung và mô tả ảnh hoặc video mới, kiểm tra cả tiếng Việt lẫn hai bản dịch. Khi thay nội dung, rà soát mục **Cần duyệt lại**.

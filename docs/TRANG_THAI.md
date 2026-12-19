@@ -1,4 +1,13 @@
-# Vươn Tầm Smile · Đã nghiệm thu GĐ6
+# Vươn Tầm Smile · GĐ7 chờ nghiệm thu
+
+Ngày 19/12/2026 · Đã nghiệm thu 6/9 giai đoạn. Đã hoàn thành phần phát triển và kiểm thử GĐ7 trên máy. Chờ người giao việc nghiệm thu trước khi bắt đầu GĐ8. Chưa triển khai công khai.
+
+- `966189e` và `5a32a44` bổ sung bản nháp tiếng Anh và Trung giản thể cho 437 chuỗi giao diện mỗi ngôn ngữ, quản lý phiên bản, so sánh, duyệt từng mục, lưu người duyệt và xuất CSV. Tạm giới hạn quyền duyệt và xuất cho chủ phòng khám.
+- `25eb3f6` giữ trang khi đổi ngôn ngữ. Khách chỉ thấy bản dịch đã duyệt đúng phiên bản. Nội dung còn thiếu hoặc đã thay đổi dùng tiếng Việt kèm thông báo. Chưa duyệt thay phòng khám bất kỳ bản dịch nào trong kho bấm thử.
+- Đạt 47/47 Vitest, 45/45 Playwright, kiểm mã, đóng gói và kiểm bản đóng gói. Vẫn cần người biết tiếng và bác sĩ kiểm nội dung trước khi dùng thực tế. Chưa thử điện thoại vật lý.
+- [Cách bấm thử](KIEM_TRA_GD7.md) · [Ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ7) · [Thuật ngữ](THUAT_NGU.md) · [Hạn chế](HAN_CHE.md)
+
+## Nghiệm thu GĐ6
 
 Ngày 19/12/2026, người giao việc xác nhận nghiệm thu GĐ6 và yêu cầu bắt đầu GĐ7. Đã kiểm tra lại BR-10 trên `a71fc5b`, đạt 1/1 trong 1,6 phút. Gắn mốc `gd6-xong`. Các ghi chú chờ nghiệm thu bên dưới là lịch sử. GĐ7 tập trung vào tiếng Anh, tiếng Trung giản thể và duyệt bản dịch theo mục 8. Chưa duyệt dữ liệu vận hành, chưa mở công khai.
 

@@ -1,5 +1,16 @@
 # Vươn Tầm Smile · Thiết kế và đối chiếu giao diện
 
+## Đối chiếu GĐ7
+
+Tiếp tục Concept B và Ocean Fresh Healthcare. Dùng lại kiểu chữ, quốc kỳ, điều hướng của [khung GĐ1](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524) và trang quản trị GĐ6. Màn hình duyệt được phát triển trong mã nguồn, không sửa Figma. Nền xanh băng đánh dấu bản gốc chỉ đọc, nền trắng dành cho ô dịch. Hai cột xếp dọc trên điện thoại. Thông báo cập nhật bản dịch dùng chữ nhỏ hơn nội dung chính, tự cân bằng dòng. Chữ Trung dùng Noto Sans SC và khoảng cách ký tự tự nhiên ở tiêu đề.
+
+| Cảnh kiểm tra | 360 px | 768 px | 1280 px |
+|---|---|---|---|
+| Đối chiếu bản dịch | [Điện thoại](gd7/duyet-360.png) | [Máy tính bảng](gd7/duyet-768.png) | [Máy tính](gd7/duyet-1280.png) |
+| Một tiêu đề đã duyệt trong kho thử | [Điện thoại](gd7/trung-360.png) | [Máy tính bảng](gd7/trung-768.png) | [Máy tính](gd7/trung-1280.png) |
+
+Chromium ở 360, 640, 768, 1024 và 1280 px không tràn ngang trong hai cảnh trên. axe không phát hiện lỗi mức serious hoặc critical ở ba kích thước có ảnh. Chưa thử điện thoại vật lý. [Cách kiểm tra](KIEM_TRA_GD7.md).
+
 ## Đối chiếu GĐ6
 
 Tiếp tục Concept B và Ocean Fresh Healthcare, dùng các khung GĐ1 bên dưới làm tham chiếu. Không sửa Figma. Trang dịch vụ và bảng giá dùng tiêu đề trên nền xanh băng, đường cong mảnh và cùng một cụm chat, đặt lịch. Điện thoại giữ thanh Gọi, Chat, Đặt lịch ở đáy. Khách nhìn thấy gói đã chọn trong phần hẹn gọi lại khi bấm **Nhận báo giá**. Tên gói đi kèm yêu cầu gọi, tách khỏi nội dung khách viết. Thông tin phòng khám đã duyệt nằm trong mục thu gọn. Đổi chủ đề cẩm nang không tác động tới lời nhắn.
