@@ -1,4 +1,6 @@
 "use client";
+import { TranslationOffice } from "./translation-office";
+
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { PenLine, Plus, Eye, EyeOff, History } from "lucide-react";
@@ -57,6 +59,7 @@ const tabs = [
   "promotion",
   "posts",
   "blocks",
+  "translations",
   "show",
 ] as const;
 type Tab = (typeof tabs)[number];
@@ -162,6 +165,7 @@ export default function CatalogOffice({ owner }: { owner: boolean }) {
     );
   }
   function content(data: Desk) {
+    if (tab === "translations" && owner) return <TranslationOffice />;
     if (tab === "promotion" && owner)
       return <PromotionEditor key={data.revision} data={data} save={save} />;
     if (tab === "show")
