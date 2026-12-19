@@ -2,6 +2,13 @@
 
 ## Đối chiếu GĐ7
 
+Cập nhật theo phản hồi ngày 19/12/2026. Kiểm lại toàn bộ giao diện trang chủ trên máy phát triển bằng bộ câu tiếng Anh và Trung giản thể. Ở 360 px, chữ Call bị xuống dòng. Thu gọn Chat with us thành Chat trên thanh hẹp và giữ nguyên vùng bấm. Tiêu đề hiển thị hai dòng ở 360, 390, 640, 768, 1024 và 1280 px. Không đổi bố cục hoặc luồng đặt lịch.
+
+| Xem trước | 360 px | 768 px | 1280 px |
+|---|---|---|---|
+| English | [Điện thoại](gd7/home-en-360.png) | [Máy tính bảng](gd7/home-en-768.png) | [Máy tính](gd7/home-en-1280.png) |
+| 简体中文 | [Điện thoại](gd7/home-zh-360.png) | [Máy tính bảng](gd7/home-zh-768.png) | [Máy tính](gd7/home-zh-1280.png) |
+
 Tiếp tục Concept B và Ocean Fresh Healthcare. Dùng lại kiểu chữ, quốc kỳ, điều hướng của [khung GĐ1](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524) và trang quản trị GĐ6. Màn hình duyệt được phát triển trong mã nguồn, không sửa Figma. Nền xanh băng đánh dấu bản gốc chỉ đọc, nền trắng dành cho ô dịch. Hai cột xếp dọc trên điện thoại. Thông báo cập nhật bản dịch dùng chữ nhỏ hơn nội dung chính, tự cân bằng dòng. Chữ Trung dùng Noto Sans SC và khoảng cách ký tự tự nhiên ở tiêu đề.
 
 | Cảnh kiểm tra | 360 px | 768 px | 1280 px |

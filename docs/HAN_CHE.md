@@ -1,5 +1,7 @@
 # Phạm vi GĐ7 · 19/12/2026
 
+- Từ 19/12/2026, riêng máy phát triển này có chế độ xem trước các câu giao diện soạn sẵn tại cổng 3105. Không dùng để tư vấn thực tế. Mọi bản dịch giữ nguyên trạng thái. Các mục đã biên tập và nội dung phòng khám tự đăng vẫn cần duyệt. Xem [hướng dẫn](../README.md#xem-trước-giao-diện-trên-máy).
+
 - Các bản dịch soạn sẵn là nháp. Khi còn nội dung chưa duyệt, trang khách có thể xuất hiện hai ngôn ngữ cùng thông báo cập nhật. Kiểm bản dịch theo từng câu và trường nội dung. Duyệt bản dịch độc lập với quyền hiển thị nội dung. Tải lại trang đã mở để nhận thay đổi.
 - Quản trị bằng tiếng Việt. CSV chỉ xuất bản dịch và nội dung nguồn để đối chiếu, không nhập tự động. Chưa xác nhận chất lượng chuyên môn, pháp lý hoặc ngôn ngữ. Chưa có dữ liệu vận hành thật. Dữ liệu thử cục bộ vẫn bị chặn ở bản đóng gói.
 - Đổi ngôn ngữ giữ đường dẫn trang, bộ lọc trên địa chỉ và vị trí neo. Thông tin cá nhân trong biểu mẫu chưa gửi có thể cần nhập lại sau khi chuyển trang. Không tự dịch hội thoại. Chưa thử trên điện thoại vật lý.

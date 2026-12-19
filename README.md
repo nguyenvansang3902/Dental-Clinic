@@ -13,6 +13,12 @@ Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Do
 
 Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muốn mở hoặc dừng từ màn hình nền, hãy tạo lối tắt đến từng tệp. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
 
+## Xem trước giao diện trên máy
+
+Trên máy này, khi chạy bằng Start.cmd, chọn [English](http://127.0.0.1:3105/en) hoặc [简体中文](http://127.0.0.1:3105/zh) để xem cả giao diện, gồm menu, chat và đặt lịch. Có thể kiểm tra bằng `node scripts/preview-languages.mjs`.
+
+Tùy chọn `VTS_UI_PREVIEW=1` trong `.env.development.local` chỉ dành cho máy phát triển trên cổng 3105. Đặt thành `0` rồi chạy lại để đối chiếu chế độ chỉ dùng bản đã duyệt. Máy khác mặc định tắt. Chỉ xem trước các câu giao diện đóng gói cùng bản gốc v9 chưa có bản ghi biên tập cho ngôn ngữ đó. Khi đã biên tập, chỉ bản được duyệt đúng phiên bản mới được dùng. Không hiển thị nháp lưu trong quản trị, không đổi trạng thái duyệt, không tự dịch tin tức hoặc hội thoại.
+
 ## Duyệt bản dịch
 
 Máy hiện tại đã cập nhật quyền cho kho bản dịch. Nếu nâng cấp một máy GĐ6 khác, chạy `node scripts/auth-db.mjs` một lần sau khi Docker của dự án đã sẵn sàng.

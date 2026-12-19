@@ -1,6 +1,10 @@
 # Bấm thử GĐ7 · Duyệt bản dịch
 
-Dùng dữ liệu giả trên máy phát triển. Không nhập thông tin cá nhân hay nội dung chưa được phép công bố. Các ảnh ở [hồ sơ thiết kế](THIET_KE.md#đối-chiếu-gđ7) chụp từ kho kiểm thử riêng.
+Dùng dữ liệu giả trên máy phát triển. Không nhập thông tin cá nhân hay nội dung chưa được phép công bố. Các ảnh ở [hồ sơ thiết kế](THIET_KE.md#đối-chiếu-gđ7) gồm trang chủ chụp tại cổng 3105 và các cảnh duyệt chụp từ kho kiểm thử riêng.
+
+## Kiểm tra thao tác đổi ngôn ngữ tại cổng 3105
+
+Từ [trang chủ](http://127.0.0.1:3105/vi), chọn English hoặc 简体中文. Kiểm tiêu đề, menu, ô nhập chat, lịch hẹn và các bước chọn giờ. Máy phát triển đã bật [xem trước](../README.md#xem-trước-giao-diện-trên-máy) cho câu giao diện chưa qua biên tập. Tắt xem trước khi cần kiểm tra đúng quy tắc duyệt của bản phát hành.
 
 ## Ba bước kiểm tra
 
@@ -14,6 +18,29 @@ Dùng dữ liệu giả trên máy phát triển. Không nhập thông tin cá n
 - Trong kiểm thử riêng, đã lưu nháp, kiểm tra HTML và dữ liệu điều hướng không chứa câu nháp, duyệt qua giao diện, đối chiếu chữ Trung và tên người duyệt, đưa về nháp rồi kiểm lại. Đã thử chặn khách và bác sĩ phụ, chặn lưu khi dữ liệu thay đổi, chặn mất biến định dạng, thử xuất bảng và chặn mã xác thực dùng lại.
 - BR-10 kiểm riêng khối Điều khoản bằng tiếng Anh. Bản dịch đã duyệt xuất hiện. Sửa bản gốc làm tăng số phiên bản, chuyển bản dịch sang OUTDATED và dùng lại nguyên văn tiếng Việt. Hoàn tác văn bản gốc cũng không tự khôi phục trạng thái duyệt cũ.
 - Dữ liệu kiểm thử ở vts_checks, tách khỏi kho bấm thử vts_demo. Duyệt trong kiểm thử chỉ để xác minh luồng. Kho vận hành cần người biết tiếng và bác sĩ kiểm nội dung trước khi đưa vào sử dụng.
+
+## Kiểm lại sau phản hồi về nút đổi ngôn ngữ · d4daa50
+
+Chạy bằng Chromium tại cổng 3105 sau khi bật xem trước. Kiểm chữ sau khi chọn ngôn ngữ, mở chat, tra cứu, bước đầu đặt lịch, chọn giờ và đổi lại tiếng Việt trên trang Bảng giá. Không gửi tin và không tạo lịch. Kiểm tra 6 độ rộng từ 360 đến 1280 px, axe không có lỗi serious hoặc critical tại 360, 768 và 1280 px. Bản đóng gói không dùng bộ câu xem trước. Bộ Playwright có 4 bài gián đoạn khi trình duyệt báo ERR_NETWORK_IO_SUSPENDED. Chạy lại đủ 4 bài đều đạt.
+
+```text
+node scripts/preview-languages.mjs
+en OK
+zh OK
+npm run check
+Tests  48 passed (48)
+found 0 vulnerabilities
+npm run test:e2e
+4 failed
+41 passed (9.5m)
+npm run test:e2e -- --last-failed
+4 passed (24.3s)
+npm run build
+✓ Compiled successfully in 849ms
+npm run test:build
+Trang chủ • 360px • localhost { lcp: 192, cls: 0, KB: 453, external: 0 }
+Đạt • CSP, trang chủ, đặt lịch mẫu, chặn Admin ở bản build
+```
 
 ## Kết quả chạy ngày 19/12/2026
 

@@ -1,5 +1,12 @@
 # Vươn Tầm Smile · GĐ7 chờ nghiệm thu
 
+### Điều chỉnh sau phản hồi về chuyển ngôn ngữ · 19/12/2026
+
+- `d4daa50` đã tái hiện giao diện tiếng Việt trên cả /en và /zh khi chưa có nội dung được duyệt. Bật [xem trước cục bộ](../README.md#xem-trước-giao-diện-trên-máy) trên máy này cho bộ câu giao diện chưa biên tập. Không tự duyệt, không đưa bản nháp lưu tại quản trị ra ngoài. Bản đóng gói giữ quy tắc mục 8.
+- Đã kiểm chữ hiển thị trên trang chủ, tra lịch, chat, đặt lịch và bảng giá bằng cả hai ngôn ngữ. Điều chỉnh thanh nút tiếng Anh trên điện thoại. [Ảnh thực tế](THIET_KE.md#đối-chiếu-gđ7) · [Bằng chứng](KIEM_TRA_GD7.md). Đạt 48/48 Vitest, 41 bài Playwright trong lượt đầu và 4/4 bài chạy lại sau gián đoạn, kiểm mã và bản đóng gói đạt. GĐ7 vẫn chờ nghiệm thu.
+
+### Lần bàn giao đầu
+
 Ngày 19/12/2026 · Đã nghiệm thu 6/9 giai đoạn. Đã hoàn thành phần phát triển và kiểm thử GĐ7 trên máy. Chờ người giao việc nghiệm thu trước khi bắt đầu GĐ8. Chưa triển khai công khai.
 
 - `966189e` và `5a32a44` bổ sung bản nháp tiếng Anh và Trung giản thể cho 437 chuỗi giao diện mỗi ngôn ngữ, quản lý phiên bản, so sánh, duyệt từng mục, lưu người duyệt và xuất CSV. Tạm giới hạn quyền duyệt và xuất cho chủ phòng khám.
