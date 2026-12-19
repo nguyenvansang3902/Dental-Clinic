@@ -1,0 +1,64 @@
+import { expect, test } from "vitest";
+import {
+  uiFields,
+  template,
+  validText,
+  spreadsheet,
+  type Row,
+} from "../src/i18n/entries";
+import en from "../src/i18n/draft-en.json";
+import zh from "../src/i18n/draft-zh.json";
+import original from "../src/i18n/original.json";
+
+test("GĐ7 • mọi chuỗi, kể cả mảng và biến định dạng đều có bản nháp ở cả hai ngôn ngữ", () => {
+  const keys: string[] = [];
+  expect(
+    uiFields(({ source, key }) => {
+      const name = key.slice(3);
+      keys.push(name);
+      for (const draft of [en, zh]) {
+        const text = (draft as Record<string, string>)[name];
+        expect(text, name).toBeTruthy();
+        expect(validText(template(source).pattern, text), name).toBe(true);
+      }
+      return source;
+    }),
+  ).toEqual(original);
+  for (const draft of [en, zh])
+    expect(Object.keys(draft).sort()).toEqual(keys.sort());
+});
+test("Giữ nguyên số liệu và biến nguồn", () => {
+  const { pattern, fill } = template("Ngày {date}, 25 mg, 2 lần");
+  expect(pattern).toBe("Ngày {date}, {num0}, {num1} lần");
+  expect(fill("{num1} times, {num0} on {date}")).toBe(
+    "2 times, 25 mg on {date}",
+  );
+  for (const bad of [
+    "{date}",
+    "{date}{num0}{num1}1",
+    "{date}{num0}{num1}{other}",
+    "{date}{num0}{num1}<b>",
+  ])
+    expect(validText(pattern, bad)).toBe(false);
+});
+test("CSV cách ly công thức, dấu ngoặc kép và xuống dòng", () => {
+  for (const s of ["=SUM(A1)", "+2", " -5", "@name", "\t=1", "\n+5", "＝5"]) {
+    const csv = spreadsheet(
+      [
+        {
+          key: "a",
+          label: "",
+          source: s,
+          text: 'x",\ny',
+          version: 1,
+          status: "DRAFT",
+          by: "",
+          at: "",
+        } as Row,
+      ],
+      "en",
+    );
+    expect(csv).toContain("\"'" + s + '"');
+    expect(csv).toContain('"x"",\ny"');
+  }
+});

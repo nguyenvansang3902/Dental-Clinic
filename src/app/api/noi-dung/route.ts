@@ -1,3 +1,5 @@
+import { operation, review } from "@/i18n/review";
+import { authorizeExport } from "@/auth/service";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { valid, read, body, bound } from "@/auth/http";
@@ -58,9 +60,24 @@ export async function POST(req: NextRequest) {
     const actor = await staffForContent(read(req, "session"));
     if (!actor || (media && actor.role !== "OWNER"))
       return respond({ error: "denied" }, 403);
-    const parsed = command.safeParse(
-      await (media ? upload(req) : body(req, 65536)).catch(() => null),
+    const input = await (media ? upload(req) : body(req, 65536)).catch(
+      () => null,
     );
+    const request = operation.safeParse(input);
+    if (request.success) {
+      const job = request.data;
+      if (actor.role !== "OWNER") return respond({ error: "denied" }, 403);
+      if (
+        job.action === "export" &&
+        !(await authorizeExport(read(req, "session"), job.password, job.code))
+      )
+        return respond({ error: "proof" }, 403);
+      const result = await review(job, actor);
+      if (job.action === "review" || job.action === "save")
+        revalidatePath("/[locale]", "layout");
+      return respond(result);
+    }
+    const parsed = command.safeParse(input);
     if (!parsed.success)
       return respond({ error: media ? "badMedia" : "invalid" }, 400);
     const result = await manage(parsed.data, actor);

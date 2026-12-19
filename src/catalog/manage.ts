@@ -1,3 +1,4 @@
+import { refreshSources } from "../i18n/review";
 import { randomUUID } from "node:crypto";
 import { contentDb, type Tx } from "../auth/db";
 import { permits } from "../auth/policy";
@@ -258,6 +259,8 @@ export async function manage(x: Command, actor: Actor) {
           value: { ...state, revision: state.revision + 1 },
         },
       });
+      if (x.action !== "show" && x.action !== "promoVisible")
+        await refreshSources(tx);
       await tx.auditLog.createMany({
         data: [
           {

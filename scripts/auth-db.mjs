@@ -167,8 +167,7 @@ for (const [schema, user, key] of [
  GRANT SELECT (id,handle) ON ${schema}.users TO ${a};
  GRANT SELECT (id,code,active) ON ${schema}.staff TO ${a};
  GRANT SELECT, UPDATE (value,actor_id,updated_utc) ON ${schema}.settings TO ${a};
- GRANT UPDATE (status) ON ${schema}.translations TO ${a};
- GRANT SELECT (block_id,status) ON ${schema}.translations TO ${a};
+ GRANT SELECT, INSERT, UPDATE ON ${schema}.translations TO ${a};
  GRANT INSERT ON ${schema}.audit_logs TO ${a};`);
 }
 if (!env.VTS_SMTP_PORT)

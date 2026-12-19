@@ -1,0 +1,162 @@
+{
+  "Khám và tư vấn": {
+    "en": "Check-up and consultation",
+    "zh": "检查与咨询"
+  },
+  "Cạo vôi, đánh bóng": {
+    "en": "Scaling and polishing",
+    "zh": "洁牙与抛光"
+  },
+  "Trám răng thẩm mỹ": {
+    "en": "Tooth-coloured filling",
+    "zh": "美学补牙"
+  },
+  "Điều trị tủy": {
+    "en": "Root canal treatment",
+    "zh": "根管治疗"
+  },
+  "Nhổ răng thường": {
+    "en": "Simple tooth extraction",
+    "zh": "普通拔牙"
+  },
+  "Nhổ răng khôn": {
+    "en": "Wisdom tooth removal",
+    "zh": "拔除智齿"
+  },
+  "Điều trị nha chu": {
+    "en": "Periodontal treatment",
+    "zh": "牙周治疗"
+  },
+  "Tẩy trắng": {
+    "en": "Teeth whitening",
+    "zh": "牙齿美白"
+  },
+  "Bọc răng sứ, dán sứ": {
+    "en": "Ceramic crowns and veneers",
+    "zh": "瓷冠与瓷贴面"
+  },
+  "Cầu răng": {
+    "en": "Dental bridge",
+    "zh": "固定桥"
+  },
+  "Hàm tháo lắp": {
+    "en": "Removable denture",
+    "zh": "活动义齿"
+  },
+  "Implant": {
+    "en": "Dental implant",
+    "zh": "种植牙"
+  },
+  "Chỉnh nha (mắc cài, khay trong)": {
+    "en": "Orthodontics (braces, clear aligners)",
+    "zh": "正畸（托槽、透明矫治器）"
+  },
+  "Nha khoa trẻ em (trám phòng ngừa, fluor)": {
+    "en": "Children’s dentistry (preventive fillings, fluoride)",
+    "zh": "儿童牙科（预防性充填、涂氟）"
+  },
+  "Xử trí đau cấp": {
+    "en": "Urgent pain management",
+    "zh": "急性疼痛处理"
+  },
+  "Khám": {
+    "en": "Examination",
+    "zh": "检查"
+  },
+  "Dự phòng": {
+    "en": "Prevention",
+    "zh": "预防"
+  },
+  "Bảo tồn": {
+    "en": "Restorative care",
+    "zh": "牙体保存治疗"
+  },
+  "Tiểu phẫu": {
+    "en": "Minor surgery",
+    "zh": "小手术"
+  },
+  "Nha chu": {
+    "en": "Periodontics",
+    "zh": "牙周科"
+  },
+  "Thẩm mỹ": {
+    "en": "Cosmetic dentistry",
+    "zh": "牙齿美容"
+  },
+  "Phục hình": {
+    "en": "Prosthodontics",
+    "zh": "口腔修复"
+  },
+  "Chỉnh nha": {
+    "en": "Orthodontics",
+    "zh": "正畸"
+  },
+  "Khẩn": {
+    "en": "Urgent care",
+    "zh": "急诊"
+  },
+  "Chăm sóc sau điều trị": {
+    "en": "Aftercare",
+    "zh": "治疗后护理"
+  },
+  "Chăm sóc tại nhà": {
+    "en": "Home care",
+    "zh": "居家护理"
+  },
+  "Ê buốt": {
+    "en": "Tooth sensitivity",
+    "zh": "牙齿敏感"
+  },
+  "Chảy máu chân răng": {
+    "en": "Bleeding gums",
+    "zh": "牙龈出血"
+  },
+  "Sưng": {
+    "en": "Swelling",
+    "zh": "肿胀"
+  },
+  "Tái khám": {
+    "en": "Follow-up visit",
+    "zh": "复诊"
+  },
+  "Dấu hiệu cần đi cấp cứu": {
+    "en": "Emergency warning signs",
+    "zh": "急诊警示症状"
+  },
+  "Hướng dẫn dùng thuốc": {
+    "en": "Medication instructions",
+    "zh": "用药说明"
+  },
+  "Liều lượng": {
+    "en": "Dosage",
+    "zh": "剂量"
+  },
+  "Chính sách dữ liệu": {
+    "en": "Privacy policy",
+    "zh": "隐私政策"
+  },
+  "Đồng ý sử dụng thông tin để đặt lịch và liên hệ": {
+    "en": "Consent to use details to arrange a visit and contact the patient",
+    "zh": "同意使用信息安排就诊并联系患者"
+  },
+  "Người giám hộ": {
+    "en": "Guardian",
+    "zh": "监护人"
+  },
+  "Mã lịch hẹn": {
+    "en": "Appointment code",
+    "zh": "预约码"
+  },
+  "Liên kết riêng": {
+    "en": "Private link",
+    "zh": "私人链接"
+  },
+  "Hẹn gọi lại": {
+    "en": "Callback",
+    "zh": "预约回电"
+  },
+  "Ghi chú đặt lịch": {
+    "en": "Booking notes",
+    "zh": "预约备注"
+  }
+}

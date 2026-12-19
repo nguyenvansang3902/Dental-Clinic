@@ -37,7 +37,7 @@ export function readPrice(p: PriceItem): Price {
     date: p.valid_from.toISOString().slice(0, 10),
   };
 }
-async function treatments(tx: Tx, onlyVisible: boolean) {
+export async function treatments(tx: Tx, onlyVisible: boolean) {
   const rows = await tx.service.findMany({
     where: {
       NOT: { slug: { startsWith: "lab-" } },
@@ -78,7 +78,7 @@ async function treatments(tx: Tx, onlyVisible: boolean) {
     },
   }));
 }
-async function articles(tx: Tx, actor?: Actor) {
+export async function articles(tx: Tx, actor?: Actor) {
   const rows = await tx.post.findMany({
     where: actor
       ? actor.role === "OWNER"
@@ -110,7 +110,7 @@ async function articles(tx: Tx, actor?: Actor) {
       }) satisfies Article & { date: string; own: boolean },
   );
 }
-async function blocks(tx: Tx, publicOnly: boolean) {
+export async function blocks(tx: Tx, publicOnly: boolean) {
   const rows = await tx.contentBlock.findMany({
     where: {
       page_key: { in: [...sections] },

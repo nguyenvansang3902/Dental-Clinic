@@ -80,6 +80,28 @@ export function staffForContent(raw: string) {
     return { id: auth.user.id, role: auth.user.role };
   });
 }
+export function authorizeExport(raw: string, password: string, code: string) {
+  return atomic(async (tx) => {
+    const auth = await current(tx, raw);
+    if (!auth || !permits(auth.user.role, "export")) return false;
+    const u = auth.user;
+    if (locked(u) || !u.totp_enc) return false;
+    const step = (await correct(u.password_hash, password))
+      ? verifiedStep(open(u.id, u.totp_enc), code)
+      : null;
+    if (step === null) {
+      await wrong(tx, u);
+      return false;
+    }
+    if (!mayApplySensitiveChange(u.role, "export", step > u.totp_step))
+      return false;
+    await tx.user.update({
+      where: { id: u.id },
+      data: { totp_step: step, failed: 0 },
+    });
+    return true;
+  });
+}
 async function issue(tx: Tx, u: User, setup: boolean) {
   const grant = token(),
     seed = setup ? factor(u.handle).secret.base32 : undefined;
