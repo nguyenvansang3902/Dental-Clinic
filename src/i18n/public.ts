@@ -1,0 +1,69 @@
+import { cache } from "react";
+import { contentDb } from "../auth/db";
+import {
+  uiFields,
+  catalogFields,
+  template,
+  validText,
+  type Source,
+} from "./entries";
+import type { Published } from "../catalog/contracts";
+import { local } from "../catalog/data";
+import original from "./original.json";
+
+const active = cache(async (locale: string) => {
+  const result = new Map<string, { source: string; text: string }>();
+  if (!local() || (locale !== "en" && locale !== "zh")) return result;
+  const rows = await contentDb().translation.findMany({
+    where: {
+      locale,
+      status: "REVIEWED",
+      reviewer_id: { not: null },
+      reviewed_utc: { not: null },
+      block: { page_key: "language" },
+    },
+    select: {
+      source_version: true,
+      translated_text: true,
+      block: { select: { block_key: true, vi_version: true, vi_source: true } },
+    },
+  });
+  for (const { block, source_version, translated_text } of rows)
+    if (source_version === block.vi_version)
+      result.set(block.block_key, {
+        source: block.vi_source,
+        text: translated_text,
+      });
+  return result;
+});
+async function reader(locale: string) {
+  const entries = await active(locale);
+  let missing = false,
+    used = false;
+  function resolve({ key, source }: Source) {
+    const match = entries.get(key);
+    if (match?.source === source) {
+      const { pattern, fill } = template(source);
+      if (validText(pattern, match.text)) {
+        used = true;
+        return fill(match.text);
+      }
+    }
+    missing = true;
+    return source;
+  }
+  return { resolve, flags: () => ({ missing, used }) };
+}
+export const guestCopy = cache(async (locale: string) => {
+  if (locale === "vi")
+    return { messages: original, missing: false, used: false };
+  const r = await reader(locale);
+  const messages = uiFields(r.resolve);
+  return { messages, ...r.flags() };
+});
+export async function localizeCatalog(data: Published, locale: string) {
+  if (locale === "vi") return false;
+  const r = await reader(locale);
+  catalogFields(data, r.resolve);
+  return r.flags().missing;
+}

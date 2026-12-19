@@ -90,7 +90,6 @@ export function LanguageChoice({
           align="end"
           sideOffset={6}
           collisionPadding={12}
-          lang="vi"
         >
           <Menu.Label>{t("language")}</Menu.Label>
           {locales.map((l) => (
@@ -109,9 +108,21 @@ export function LanguageChoice({
                   className="choice"
                   aria-current={selected === l}
                   onClick={(e) => {
-                    if (path.endsWith("/lich-hen") && location.hash) {
+                    if (
+                      !e.ctrlKey &&
+                      !e.metaKey &&
+                      !e.shiftKey &&
+                      !e.altKey &&
+                      (location.search || location.hash)
+                    ) {
                       e.preventDefault();
-                      router.push("/" + l + path.slice(3) + location.hash);
+                      router.push(
+                        "/" +
+                          l +
+                          path.slice(3) +
+                          location.search +
+                          location.hash,
+                      );
                     }
                   }}
                   href={"/" + l + path.slice(3)}
@@ -150,7 +161,7 @@ export function Popup({
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="veil" />
-        <Dialog.Content lang="vi" className="popup stack">
+        <Dialog.Content className="popup stack">
           <Dialog.Title>{title}</Dialog.Title>
           <Dialog.Description>{body}</Dialog.Description>
           {children}
@@ -217,7 +228,6 @@ export function Header({ hidden = [] }: { hidden?: string[] }) {
               <Dialog.Overlay className="veil" />
               <Dialog.Content
                 aria-describedby={undefined}
-                lang="vi"
                 className={
                   lookup ? "popup stack lookup-popup" : "popup mobile-links"
                 }

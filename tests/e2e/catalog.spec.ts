@@ -446,6 +446,44 @@ test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đ
       visible: true,
     };
     await write("block", block);
+    // Verify the whole publication cycle against a real, mutable CMS field.
+    const translatedKey = "block.dieu-khoan.noi-dung.text";
+    const getSource = async () => {
+      const result = (await post(req, {
+        action: "list",
+        locale: "en",
+      })) as unknown as { rows: import("../../src/i18n/entries").Row[] };
+      return result.rows.find((row) => row.key === translatedKey)!;
+    };
+    const edit = {
+      action: "review",
+      key: translatedKey,
+      locale: "en",
+      text: "Clinic terms",
+    };
+    const source = await getSource();
+    const approve = {
+      ...edit,
+      text: source.pattern.replace("Nội dung", "Clinic terms"),
+      stamp: source.stamp,
+    };
+    await post(req, approve);
+    const checkTitle = async (expected: string) => {
+      const reply = await guest.request.get("/en/dieu-khoan");
+      expect(reply.status()).toBe(200);
+      expect((await reply.text()).includes(expected)).toBe(true);
+    };
+    await checkTitle("Clinic terms " + suffix);
+    const changed = "Nội dung mới " + suffix;
+    await write("block", { ...block, text: changed });
+    const outdated = await getSource();
+    expect(outdated.status).toBe("OUTDATED");
+    expect(outdated.version).toBe(source.version + 1);
+    await post(req, approve, 409);
+    await raw(guest.request, "/en/dieu-khoan", ["Clinic terms " + suffix]);
+    await checkTitle(changed);
+    await write("block", block);
+    await raw(guest.request, "/en/dieu-khoan", ["Clinic terms " + suffix]);
     expect(
       (await (await guest.request.get("/vi/dieu-khoan")).text()).includes(
         block.title,
@@ -584,6 +622,7 @@ test("Menu phòng khám và ô chat trống trên các trang khách", async ({
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    await expect(page).toHaveTitle(/Tin tức và ưu đãi/);
     if (width === 360) await audit(page);
   }
   for (const area of ["bang-gia", "dich-vu", "gioi-thieu", "tin-tuc"]) {

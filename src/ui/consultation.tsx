@@ -272,7 +272,6 @@ export function Chat({ quick = false }: { quick?: boolean }) {
         <Dialog.Overlay className="veil chat-veil" />
         <Dialog.Content
           className="chat-window"
-          lang="vi"
           onOpenAutoFocus={(e) => {
             e.preventDefault();
             if (e.currentTarget instanceof HTMLElement) e.currentTarget.focus();

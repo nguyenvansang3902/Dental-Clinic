@@ -43,6 +43,7 @@ export function Times({
     [index, select] = useState(0),
     [page, turn] = useState(0),
     [attempt, retry] = useState(0);
+  const locale = useLocale();
   const earliestId = useId();
   const json = JSON.stringify(query);
   useEffect(() => {
@@ -124,7 +125,16 @@ export function Times({
               data-empty={!x.times.length}
               onClick={() => select(i + page * 7)}
             >
-              <span>{n === 7 ? c("sunday") : b("weekday", { n: n + 1 })}</span>
+              <span>
+                {locale !== "vi" && b.raw("weekday") === "{n}"
+                  ? new Intl.DateTimeFormat(locale, {
+                      weekday: "short",
+                      timeZone: "Asia/Ho_Chi_Minh",
+                    }).format(t)
+                  : n === 7
+                    ? c("sunday")
+                    : b("weekday", { n: n + 1 })}
+              </span>
               <strong>
                 {x.date.slice(-2)}
                 <span className="sr-only">/{x.date.slice(5, 7)}</span>

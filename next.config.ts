@@ -10,6 +10,8 @@ const config: NextConfig = {
   serverExternalPackages: ["argon2", "@prisma/adapter-mariadb", "mediabunny"],
   agentRules: false,
   experimental: { agentUpgrade: false, proxyClientMaxBodySize: "121mb" },
+  // Deliver the translated title and language links with the first render.
+  htmlLimitedBots: /.*/,
   devIndicators: false,
   poweredByHeader: false,
   images: {

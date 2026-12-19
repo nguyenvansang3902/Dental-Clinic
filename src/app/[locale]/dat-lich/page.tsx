@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
 import { catalog } from "@/booking/calendar";
 import { alternatives } from "@/i18n/locales";
-import original from "@/i18n/original.json";
+import { getTranslations } from "next-intl/server";
+import { directory } from "@/catalog/public";
 import Booking from "@/ui/booking";
-export const metadata = {
-  title: original.book,
-  alternates: alternatives("/dat-lich"),
-};
+export async function generateMetadata() {
+  return {
+    title: (await getTranslations())("book"),
+    alternates: alternatives("/dat-lich"),
+  };
+}
 export default async function Page({
   searchParams,
 }: {
@@ -18,6 +21,15 @@ export default async function Page({
     process.env.VTS_ENV === "local" &&
     mau !== "gd2";
   const services = live ? await catalog("guest") : undefined;
+  if (services) {
+    const { services: list } = await directory();
+    const needs = (await getTranslations("booking")).raw("needs") as string[];
+    for (const s of services)
+      s.name =
+        s.choice === undefined
+          ? (list.find((item) => item.id === s.id)?.name ?? s.name)
+          : (needs[s.choice] ?? s.name);
+  }
   if (dichVu && !services?.some((s) => s.slug === dichVu)) notFound();
   return (
     <Booking

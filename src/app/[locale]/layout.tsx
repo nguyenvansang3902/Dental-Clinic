@@ -1,3 +1,4 @@
+import { guestCopy } from "@/i18n/public";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { isLocale, labels, language } from "@/i18n/locales";
@@ -15,7 +16,8 @@ export default async function Layout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { hidden } = await directory();
+  const { hidden, missing } = await directory();
+  const ui = await guestCopy(locale);
   const messages = structuredClone(await getMessages());
   const intro = messages.intro as Record<string, string[]>;
   const omit = (...keys: string[]) => keys.forEach((k) => delete intro[k]);
@@ -42,9 +44,9 @@ export default async function Layout({
   return (
     <NextIntlClientProvider messages={messages}>
       <ConsultationProvider>
-        <div lang="vi" className="guest">
+        <div lang={ui.used ? language[locale] : "vi"} className="guest">
           <Header hidden={hidden} />
-          {locale !== "vi" && (
+          {locale !== "vi" && (ui.missing || missing) && (
             <p className="translation" lang={language[locale]}>
               {labels[locale].notice}
             </p>

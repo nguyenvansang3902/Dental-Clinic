@@ -35,9 +35,17 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
 }
+html[lang="zh-CN"] body,
 [lang="zh-CN"]:not(html) {
   font-family: "Noto Sans SC", sans-serif;
   font-weight: 400;
+}
+html[lang="zh-CN"] .guest[lang="vi"] {
+  font-family: var(--font-sans);
+}
+html[lang="zh-CN"] .guest[lang="zh-CN"] {
+  letter-spacing: normal;
+  line-break: strict;
 }
 h1,
 h2,
@@ -321,7 +329,13 @@ svg {
 .mobile-links h2 {
   margin-bottom: 12px;
 }
+.guest[lang="zh-CN"] :is(h1, h2, h3) {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
 .translation {
+  text-wrap: balance;
+  font-size: 0.93rem;
   background: var(--color-surface);
   padding: 12px 5%;
   text-align: center;
