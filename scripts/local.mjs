@@ -1,6 +1,6 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { createPublicKey, randomBytes } from "node:crypto";
 import { parse } from "dotenv";
 import { readFileSync } from "node:fs";
 const secret = () => randomBytes(32).toString("hex");
@@ -33,17 +33,37 @@ const pass = env.DATABASE_URL?.match(
 )?.[1];
 if (!pass || env.VTS_ENV !== "local")
   throw Error("Chưa xác định cấu hình mẫu. Giữ nguyên .env hiện có.");
-function compose(args, sql) {
+function compose(args, sql, capture = false) {
   const r = spawnSync("docker", ["compose", ...args], {
-    stdio: sql ? ["pipe", "inherit", "pipe"] : "inherit",
+    stdio: capture
+      ? ["ignore", "pipe", "pipe"]
+      : sql
+        ? ["pipe", "inherit", "pipe"]
+        : "inherit",
     input: sql,
     env: { ...process.env, ...env },
   });
   if (r.status !== 0)
     throw Error("Kiểm tra Docker Desktop và cấu hình máy phát triển.");
+  return r.stdout;
 }
 compose(["up", "-d", "--wait", "mysql", "mailbox"]);
-compose(["cp", "mysql:/var/lib/mysql/public_key.pem", "./mysql-public.pem"]);
+// Read from the running container, including when MySQL lives on tmpfs.
+const pem = compose(
+  ["exec", "-T", "mysql", "cat", "/var/lib/mysql/public_key.pem"],
+  undefined,
+  true,
+);
+const path = "mysql-public.pem";
+if (
+  !pem.toString().startsWith("-----BEGIN PUBLIC KEY-----") ||
+  createPublicKey(pem).asymmetricKeyType !== "rsa"
+)
+  throw Error("Khóa công khai MySQL không hợp lệ.");
+if (existsSync(path)) {
+  if (!createPublicKey(readFileSync(path)).equals(createPublicKey(pem)))
+    throw Error("Khóa MySQL khác với lần cài trước. Đã giữ nguyên tệp cũ.");
+} else writeFileSync(path, pem, { flag: "wx" });
 compose(
   [
     "exec",
