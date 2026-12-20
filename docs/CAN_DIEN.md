@@ -1,5 +1,11 @@
 # Những việc cần chốt
 
+## Điều kiện vận hành sau GĐ8
+
+- [CẦN ĐIỀN] Tên miền thật và HTTPS, địa chỉ chính thức, điện thoại, giờ mở cửa, quyền quản lý Google Business Profile và thông tin phòng khám được phép công bố. Chỉ mở lập chỉ mục khi duyệt phát hành.
+- [CẦN ĐIỀN] Nơi giữ bản sao ngoài máy đã được cấp quyền, nơi giữ khóa độc lập, người giữ và người duyệt, thời hạn lưu và dọn bản cũ, thời gian gián đoạn và mức mất dữ liệu tối đa chấp nhận được. Kiểm tra phục hồi khi mất cả máy trước khi nhận dữ liệu thật.
+- [CẦN ĐIỀN] Thiết bị thật để kiểm iOS và Android, người kiểm ngôn ngữ, nội dung chuyên môn và hồ sơ pháp lý. Giao diện đổi ngôn ngữ thành công không đồng nghĩa đã duyệt xuất bản.
+
 ## Trước khi công bố danh mục GĐ6
 
 - [CẦN ĐIỀN] Ảnh hoặc video dọc và mô tả đã được chủ phòng khám duyệt nếu chạy quảng cáo trên Bảng giá. Chốt cách sao lưu và thời hạn giữ tệp cũ trước khi phát hành.

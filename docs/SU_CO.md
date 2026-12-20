@@ -1,5 +1,17 @@
 # Khi nghi tài khoản hoặc dữ liệu có vấn đề
 
+## Sao lưu, giữ khóa và khôi phục · GĐ8
+
+Trên máy Windows phát triển, mỗi môi trường `demo` và `checks` có ba khóa V1 riêng cho mã hóa nội dung, HMAC và sao lưu. Không dùng những khóa này ở môi trường khác. Tệp cấu hình cục bộ chứa bí mật phục vụ ứng dụng, tuyệt đối không gửi tệp này hoặc đưa vào Git, nhật ký hay bản sao lưu. Người vận hành cần giới hạn quyền đọc bằng ACL của Windows. Khi sao lưu lần đầu, công cụ lưu bản phục hồi khóa qua DPAPI CurrentUser tại `%LOCALAPPDATA%\VTS-Keyring`, bên ngoài kho mã và hai thư mục sao lưu. Dừng nếu phát hiện khóa V1 không khớp. DPAPI ở đây lệ thuộc tài khoản Windows hiện tại. Mất máy hoặc tài khoản có thể khiến cả hai bản dữ liệu không đọc được.
+
+1. Đối chiếu ngày và trạng thái ở `private/backup-status.txt`. Nếu báo lỗi, giữ nguyên bản tốt gần nhất. Kiểm tra dung lượng, Docker và quyền tài khoản. Chỉ lưu tên bước lỗi, không in biến môi trường hay dữ liệu.
+2. Với dữ liệu giả, dùng `npm run db:restore -- --replica` để thử bản thứ hai hoặc thêm `--checks` cho kho kiểm thử và mã thư mục để chỉ rõ mốc. Công cụ đọc khóa khôi phục, xác thực bản sao, nạp vào MySQL tạm không nối mạng, kiểm tra lại dữ liệu và đối chiếu tệp. Mặc định dừng và gỡ container tạm sau khi kiểm. Không ghi đè kho đang chạy. Muốn kiểm tra lâu hơn, thêm `--keep`, sau đó dùng `docker stop` với đúng tên container cô lập được in ra. Không trỏ website vào dữ liệu khôi phục.
+3. Với sự cố thực tế, chủ phòng khám chỉ định người xử lý và quyết định thời điểm phục hồi. Cô lập môi trường lỗi, bảo toàn bằng chứng, xác định bản sạch và thử phục hồi riêng. Đối chiếu số lịch, trạng thái, tin, ảnh, quyền và dữ liệu phát sinh sau mốc sao lưu. Chỉ chuyển hệ thống sau khi có phê duyệt và kế hoạch quay lui. Không tự ghi đè hay xóa dữ liệu.
+4. Trước vận hành thật, dùng kho khóa riêng có phân quyền và nhật ký, có đường phục hồi độc lập nếu mất máy. Khi đổi khóa, lập phiên bản mới theo từng mục đích. Cho phép đọc phiên bản cũ trong quá trình chuyển, ghi mới bằng khóa mới, tái mã hóa dữ liệu và lập lại chỉ mục HMAC có kiểm tra. Thử phục hồi cả bản mới lẫn bản cũ trước khi chuyển. Giữ khóa cũ cho tới khi không còn dữ liệu phụ thuộc và được duyệt xử lý. Công cụ cục bộ hiện chỉ hỗ trợ V1.
+5. Khi nghi lộ khóa, khóa ngay quyền truy cập bị ảnh hưởng, ngừng ghi bằng khóa nghi lộ, thu hồi phiên liên quan, kiểm kê dữ liệu và bản sao có thể bị ảnh hưởng. Chủ phòng khám phê duyệt thay khóa theo phạm vi, xử lý thông báo và ghi nhận sự cố. Không thay hoặc hủy khóa thật tự động.
+
+Tham khảo [quản lý khóa của OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html) và [tài liệu mysqldump của MySQL](https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html).
+
 ## Việc cần làm ngay
 
 1. Ngừng dùng thiết bị bị nghi ngờ. Báo trực tiếp cho chủ phòng khám qua một kênh đã biết. Chỉ ghi thời gian, tài khoản, thao tác bất thường và người tiếp nhận. Không gửi dữ liệu bệnh nhân, mật khẩu, mã xác thực, mã QR, tệp cấu hình hoặc mã khôi phục vào chat.

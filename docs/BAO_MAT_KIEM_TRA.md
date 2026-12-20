@@ -1,3 +1,18 @@
+# Kiểm tra bảo mật · GĐ8
+
+20/12/2026 · [Bằng chứng kiểm thử](KIEM_TRA_GD8.md) · [Khôi phục và giữ khóa](SU_CO.md)
+
+Đối chiếu một số nhóm kiểm soát áp dụng theo mục tiêu OWASP ASVS mức 2. Phạm vi là mã nguồn và môi trường cục bộ. Chưa có đánh giá độc lập hay chứng nhận.
+
+| Phạm vi | Bằng chứng | Giới hạn |
+|---|---|---|
+| Phiên và yêu cầu | Kiểm nguồn Host, chặn yêu cầu ghi chéo trang, cookie quản trị có tiền tố __Host-, HttpOnly, Secure và SameSite Strict. Kiểm lại đăng nhập, quyền, CSRF và hết phiên qua bộ thử. | Cần kiểm lại sau proxy HTTPS thật. |
+| Trình duyệt | Nonce riêng từng phản hồi, chặn nhúng khung, script nội tuyến theo thuộc tính và đọc sai kiểu nội dung. Bản đóng gói không cho unsafe-eval. Kiểm nonce trên script, tương tác đặt lịch và Console. | CSS còn cho phép kiểu nội tuyến. Máy phát triển dùng unsafe-eval cho Next. [HSTS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security) chỉ đặt trên HTTPS ngoài môi trường phát triển, chưa kiểm TLS, CDN hay WAF. |
+| Quyền riêng tư | Kiểm no-store ở lịch và API, no-referrer, URL chuẩn bỏ tham số, trang riêng vắng trong sitemap. BR-10 so sánh dịch vụ trước và sau khi ẩn. | Chưa gửi dữ liệu đến công cụ đo lường. Quyền máy chủ vẫn là kiểm soát chính, độc lập với robots. |
+| Phục hồi | Hai bản mã hóa với khóa sao lưu riêng, xác thực từng tệp, thử phục hồi SQL và tệp đa phương tiện, đọc lại dữ liệu giả cùng khóa. | Cùng máy, còn phụ thuộc tài khoản Windows. Chưa kiểm thảm họa mất máy hoặc luân chuyển khóa. |
+
+Khi thử bản đóng gói phát hiện thứ tự chỉ thị CSP khiến Next không gắn nonce cho mã tương tác. Đã đặt `script-src` trước `script-src-attr`, giữ lệnh cấm trình xử lý sự kiện trong thuộc tính HTML. Có kiểm thử hồi quy ở [production-smoke.mjs](../scripts/production-smoke.mjs) và [hardening.spec.ts](../tests/e2e/hardening.spec.ts).
+
 # Kiểm tra bảo mật · GĐ4
 
 16/12/2026 · [Bằng chứng thực chạy](KIEM_TRA_GD4.md) · [Giới hạn](HAN_CHE.md)

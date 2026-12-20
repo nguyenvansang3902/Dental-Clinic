@@ -1,4 +1,10 @@
-# Phạm vi GĐ7 · 19/12/2026
+# Phạm vi GĐ8 · 20/12/2026
+
+- [Kết quả GĐ8](KIEM_TRA_GD8.md) áp dụng cho máy phát triển. Chưa phát hành, chưa có kết quả trên điện thoại vật lý, chưa kiểm hạ tầng HTTPS công khai và công cụ đọc màn hình thật. Tiếp tục chặn lập chỉ mục. Không có mã theo dõi hay ghi UTM.
+- Hai bản sao mã hóa nằm trên cùng máy. Tác vụ chạy theo Start.cmd và cần website hoạt động. Mốc giữ 30 ngày đã có trong mã, chưa bật tự xóa. DPAPI phụ thuộc tài khoản Windows. Chưa xác minh mất cả máy, khả năng phục hồi ở nơi khác hay chuyển khóa V2. Tệp SQL và từng tệp truyền qua bộ nhớ giới hạn 256 MiB. Ảnh và video quảng cáo vẫn giới hạn tải lên 120 MB. Chưa có quy trình sao lưu liên tục cho máy chủ thật.
+- Tên bác sĩ ở giao diện Anh và Trung dùng Van Thanh Lam. Tên thương hiệu giữ Vươn Tầm Smile. Quy tắc xem trước tại cổng 3105 và duyệt bản dịch trước khi công bố tiếp tục áp dụng.
+
+## Phạm vi GĐ7 · 19/12/2026
 
 - Từ 19/12/2026, riêng máy phát triển này có chế độ xem trước các câu giao diện soạn sẵn tại cổng 3105. Không dùng để tư vấn thực tế. Mọi bản dịch giữ nguyên trạng thái. Các mục đã biên tập và nội dung phòng khám tự đăng vẫn cần duyệt. Xem [hướng dẫn](../README.md#xem-trước-giao-diện-trên-máy).
 

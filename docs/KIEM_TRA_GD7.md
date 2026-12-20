@@ -4,7 +4,13 @@ Dùng dữ liệu giả trên máy phát triển. Không nhập thông tin cá n
 
 ## Kiểm tra thao tác đổi ngôn ngữ tại cổng 3105
 
-Từ [trang chủ](http://127.0.0.1:3105/vi), chọn English hoặc 简体中文. Kiểm tiêu đề, menu, ô nhập chat, lịch hẹn và các bước chọn giờ. Máy phát triển đã bật [xem trước](../README.md#xem-trước-giao-diện-trên-máy) cho câu giao diện chưa qua biên tập. Tắt xem trước khi cần kiểm tra đúng quy tắc duyệt của bản phát hành.
+Từ [trang chủ](http://127.0.0.1:3105/vi), chọn English (US) hoặc 简体中文. Kiểm tiêu đề, menu, ô nhập chat, lịch hẹn và các bước chọn giờ. Máy phát triển đã bật [xem trước](../README.md#xem-trước-giao-diện-trên-máy) cho câu giao diện chưa qua biên tập. Tắt xem trước khi cần kiểm tra đúng quy tắc duyệt của bản phát hành.
+
+## Bổ sung ngày 20/12/2026
+
+- Trên cổng 3105, kiểm trực tiếp khi đổi từ tiếng Việt sang English (US) có cờ Mỹ và 简体中文 có cờ Trung Quốc. Kiểm tên Van Thanh Lam trong phần mở đầu, hồ sơ, giới thiệu, đặt và tra lịch. Khi quay về tiếng Việt, hồ sơ vẫn mang tên Văn Thành Lâm. Không chuyển tên do khách nhập hay nội dung hội thoại.
+- `node scripts/preview-languages.mjs` kiểm 360, 390, 640, 768, 1024 và 1280 px, gồm ô chat, nút đặt, trang giá, tiêu đề, giờ AM/PM và phản hồi 404 cho dịch vụ không hiển thị. Phần tra mã ở cổng này dùng phản hồi giả. Kho kiểm thử độc lập kiểm cả luồng có ghi MySQL.
+- Đối chiếu [ảnh các khổ màn hình](THIET_KE.md#đối-chiếu-gđ7) và [kết quả tích hợp](KIEM_TRA_GD8.md).
 
 ## Ba bước kiểm tra
 

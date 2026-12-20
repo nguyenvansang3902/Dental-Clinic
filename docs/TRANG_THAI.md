@@ -1,4 +1,16 @@
-# Vươn Tầm Smile · GĐ7 chờ nghiệm thu
+# Vươn Tầm Smile · GĐ8 đã kiểm tra trên máy
+
+## Cập nhật 20/12/2026
+
+Người giao việc đã nghiệm thu GĐ1–6 và yêu cầu chuyển thẳng sang GĐ8 sau khi sửa GĐ7. Nghiệm thu các phần còn lại khi toàn bộ dự án hoàn tất. Các mốc chờ nghiệm thu riêng dưới đây là lịch sử. Chưa tự duyệt bản dịch, chưa gắn thẻ nghiệm thu GĐ7 hoặc GĐ8, chưa triển khai công khai.
+
+- `76c8d39` và `6ab37c0` chuyển tiếng Anh sang English (US), cờ Mỹ, giờ 12 tiếng và ngày kiểu Mỹ. Giao diện Anh và Trung dùng Van Thanh Lam. Bản Việt, dữ liệu gốc và thương hiệu giữ nguyên. [Kiểm tra GĐ7](KIEM_TRA_GD7.md) · [Ảnh và thiết kế](THIET_KE.md#đối-chiếu-gđ7) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524).
+- `25a3ea4` và `9c79818` bổ sung sao lưu mã hóa và khôi phục có đối chiếu trong MySQL cô lập. `2a610fd` và `2c688db` bổ sung bảo vệ HTTP, sửa nonce, bản dịch 404, tối ưu phông, ảnh và metadata, kiểm sitemap khi ẩn nội dung.
+- [Bằng chứng GĐ8](KIEM_TRA_GD8.md) gồm 51/51 bài Vitest, 48/48 bài Playwright, kiểm mã, bản đóng gói, đổi ngôn ngữ trên cổng 3105 và khôi phục bản sao thứ hai. Lighthouse di động đạt 90–91 điểm hiệu năng và 100 điểm tiếp cận. SEO 69 do chặn lập chỉ mục trên máy thử.
+- Còn thiếu nơi lưu ngoài máy và khóa độc lập, phê duyệt dọn sau 30 ngày, đo khi phát hành, xác minh nội dung và thử thiết bị thật. [Giới hạn](HAN_CHE.md) · [Việc cần chốt](CAN_DIEN.md). Tệp Stop.cmd vắng trong thư mục làm việc từ trước lượt này. Chưa thay đổi trạng thái tệp đó.
+- GĐ9 tiếp theo gồm hướng dẫn hai vai trò, tài liệu triển khai, dự toán tháng và kiểm cài từ đầu. Chưa thực hiện GĐ9.
+
+## Lịch sử GĐ7
 
 ### Điều chỉnh sau phản hồi về chuyển ngôn ngữ · 19/12/2026
 

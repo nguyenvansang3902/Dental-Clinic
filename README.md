@@ -1,4 +1,4 @@
-# Vươn Tầm Smile · Đa ngôn ngữ và duyệt bản dịch GĐ7
+# Vươn Tầm Smile · Kiểm tra và khôi phục trên máy GĐ8
 
 **Chỉ bấm thử trên máy này. Chỉ dùng tên, số điện thoại, ảnh và nội dung giả.** MySQL lưu lịch và hội thoại. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
 
@@ -13,9 +13,19 @@ Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Do
 
 Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muốn mở hoặc dừng từ màn hình nền, hãy tạo lối tắt đến từng tệp. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
 
+Nếu thiếu tệp dừng, mở PowerShell trong thư mục dự án và chạy `node scripts/start-local.ts --stop`.
+
+## Sao lưu và khôi phục trên Windows
+
+Start.cmd khởi chạy tác vụ sao lưu mỗi ngày theo giờ Việt Nam khi website hoạt động. Xem ngày và kết quả trong `private/backup-status.txt`. Máy tắt hoặc website ngừng thì tác vụ không chạy. Khởi động lại bằng Start.cmd để kiểm tra ngày hiện tại. Chỉ dùng dữ liệu giả.
+
+- `npm run db:backup` tạo bản sao ngay. Hai nơi lưu là `backups` và `%LOCALAPPDATA%\VuonTamSmile\replica` trên cùng máy.
+- `npm run db:restore -- --replica` thử đọc lại bản gần nhất ở thư mục thứ hai trong MySQL tạm. Thêm mã thư mục sau tùy chọn để chọn một bản cụ thể. Không thay thế cơ sở dữ liệu đang dùng.
+- Thêm `--checks` sau dấu `--` của mỗi lệnh để dùng kho kiểm thử riêng. Tác vụ tự dọn bản cũ đang tắt. Xem [giữ khóa và xử lý sự cố](docs/SU_CO.md) và [bằng chứng GĐ8](docs/KIEM_TRA_GD8.md).
+
 ## Xem trước giao diện trên máy
 
-Trên máy này, khi chạy bằng Start.cmd, chọn [English](http://127.0.0.1:3105/en) hoặc [简体中文](http://127.0.0.1:3105/zh) để xem cả giao diện, gồm menu, chat và đặt lịch. Có thể kiểm tra bằng `node scripts/preview-languages.mjs`.
+Trên máy này, khi chạy bằng Start.cmd, chọn [English (US)](http://127.0.0.1:3105/en) hoặc [简体中文](http://127.0.0.1:3105/zh) để xem cả giao diện, gồm menu, chat và đặt lịch. Tên bác sĩ hiển thị là **Van Thanh Lam** trong cả hai bản, vẫn là **Văn Thành Lâm** ở bản Việt. Tiếng Anh dùng cờ Hoa Kỳ và giờ AM/PM. Múi giờ luôn theo phòng khám. Có thể kiểm tra bằng `node scripts/preview-languages.mjs`.
 
 Tùy chọn `VTS_UI_PREVIEW=1` trong `.env.development.local` chỉ dành cho máy phát triển trên cổng 3105. Đặt thành `0` rồi chạy lại để đối chiếu chế độ chỉ dùng bản đã duyệt. Máy khác mặc định tắt. Chỉ xem trước các câu giao diện đóng gói cùng bản gốc v9 chưa có bản ghi biên tập cho ngôn ngữ đó. Khi đã biên tập, chỉ bản được duyệt đúng phiên bản mới được dùng. Không hiển thị nháp lưu trong quản trị, không đổi trạng thái duyệt, không tự dịch tin tức hoặc hội thoại.
 
@@ -23,7 +33,7 @@ Tùy chọn `VTS_UI_PREVIEW=1` trong `.env.development.local` chỉ dành cho m�
 
 Máy hiện tại đã cập nhật quyền cho kho bản dịch. Nếu nâng cấp một máy GĐ6 khác, chạy `node scripts/auth-db.mjs` một lần sau khi Docker của dự án đã sẵn sàng.
 
-1. Trong [Quản trị](http://127.0.0.1:3105/quan-tri), dùng tài khoản chủ phòng khám, mở **Dịch vụ và giá** rồi **Bản dịch**. Chọn English hoặc 简体中文. Lọc theo nhóm và tìm một đoạn tiếng Việt. Có thể tìm không dấu.
+1. Trong [Quản trị](http://127.0.0.1:3105/quan-tri), dùng tài khoản chủ phòng khám, mở **Dịch vụ và giá** rồi **Bản dịch**. Chọn English (US) hoặc 简体中文. Lọc theo nhóm và tìm một đoạn tiếng Việt. Có thể tìm không dấu.
 2. So sánh hai cột. Giữ nguyên các ký hiệu trong ngoặc nhọn để hệ thống lấy đúng số liệu hoặc tên. **Lưu nháp** giữ bản tiếng Việt trên trang khách. Chỉ chọn **Duyệt bản dịch** khi đã kiểm tra nội dung. Nếu sửa bản gốc, tìm trong **Cần duyệt lại**. Khi dùng **Xuất CSV**, xác nhận bằng mật khẩu và mã xác thực mới. Bảng tải về gồm nội dung biên tập, kể cả bản nháp và nội dung ẩn, chỉ đưa cho người được phép kiểm tra.
 3. Tải lại [trang tiếng Anh](http://127.0.0.1:3105/en) hoặc [trang tiếng Trung](http://127.0.0.1:3105/zh) để xem các phần đã duyệt. Tham khảo [bảng thuật ngữ](docs/THUAT_NGU.md) và [kịch bản GĐ7](docs/KIEM_TRA_GD7.md).
 
