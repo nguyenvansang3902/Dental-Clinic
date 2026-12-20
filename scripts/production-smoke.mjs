@@ -118,6 +118,12 @@ try {
   });
   assert.equal(blocked.status(), 404);
   console.log("API lịch local HTTP", blocked.status());
+  const notices = await page.request.get(base + "/api/quan-tri/canh-bao", {
+    headers: { "x-vts-notices": "1" },
+  });
+  assert.equal(notices.status(), 404);
+  assert.match(notices.headers()["cache-control"], /no-store/);
+  console.log("API cảnh báo HTTP", notices.status());
   const content = await page.request.post(base + "/api/noi-dung", {
     data: { action: "read" },
   });

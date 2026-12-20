@@ -1,6 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useState, useEffect, useSyncExternalStore, type FormEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
@@ -73,7 +78,11 @@ function useExpiry(expires: number) {
 const subscribe = () => () => {};
 function Logout() {
   // Don't offer a clickable sign-out control before its handler is attached.
-  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const t = useTranslations("auth"),
     [error, fail] = useState<ErrorName>();
   return (
@@ -94,7 +103,49 @@ function Logout() {
     </>
   );
 }
+type Notices = Pick<Dashboard, "handle" | "warnings" | "surge" | "backup">;
+function useNotices(data: Dashboard) {
+  const [latest, setLatest] = useState<Notices>(data);
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    if (data.view !== "sessions" && data.view !== "today") return;
+    let running = false;
+    const abort = new AbortController();
+    async function refresh() {
+      if (document.hidden || running) return;
+      running = true;
+      try {
+        const res = await fetch("/api/quan-tri/canh-bao", {
+          cache: "no-store",
+          headers: { "x-vts-notices": "1" },
+          signal: AbortSignal.any([abort.signal, AbortSignal.timeout(10000)]),
+        });
+        if (res.status === 401 || res.status === 403) return leave();
+        if (!res.ok) throw Error();
+        const item: Notices = await res.json();
+        if (item.handle !== data.handle) return leave();
+        if (!abort.signal.aborted) {
+          setLatest(item);
+          setOffline(false);
+        }
+      } catch {
+        if (!abort.signal.aborted) setOffline(true);
+      } finally {
+        running = false;
+      }
+    }
+    const timer = setInterval(refresh, 45000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      abort.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [data.handle, data.view]);
+  return { ...latest, offline };
+}
 export function StaffBar({ data }: Data) {
+  const notices = useNotices(data);
   const t = useTranslations("auth");
   useExpiry(data.expires);
   return (
@@ -102,7 +153,10 @@ export function StaffBar({ data }: Data) {
       <Link prefetch={false} className="action" href={path.sessions}>
         <ShieldCheck />
         {t("own")}
-        {data.warnings.length > 0 && (
+        {(notices.offline ||
+          notices.surge ||
+          notices.warnings.length > 0 ||
+          (notices.backup && notices.backup.state !== "verified")) && (
           <span className="bell" role="img" aria-label={t("alert")}>
             !
           </span>
@@ -233,6 +287,7 @@ export default function Security({ data }: Data) {
   const [task, start] = useState<Task>(),
     [error, fail] = useState<ErrorName>();
   const view = data.view;
+  const notices = useNotices(data);
   useExpiry(data.expires);
   async function end(id: string) {
     const r = await send({ action: "revoke", id });
@@ -292,13 +347,48 @@ export default function Security({ data }: Data) {
               {view === "sessions" && (
                 <>
                   <p>{t("timeout")}</p>
-                  {data.warnings.length > 0 && (
+                  <div role="status" className="security-health">
+                    {notices.offline && <p>{t("paused")}</p>}
+                    {notices.surge && (
+                      <p className="notices attention">
+                        <strong>{t("surge")}</strong> {t("checkAccess")}
+                      </p>
+                    )}
+                    {notices.backup && !notices.offline && (
+                      <div
+                        className={
+                          notices.backup.state === "verified"
+                            ? "notices backup-ok"
+                            : "notices attention"
+                        }
+                      >
+                        <h2>
+                          {notices.backup.state === "verified" ? (
+                            <ShieldCheck aria-hidden="true" />
+                          ) : (
+                            <AlertCircle aria-hidden="true" />
+                          )}
+                          {t("backup.title")}
+                        </h2>
+                        <p>{t("backup." + notices.backup.state)}</p>
+                        {notices.backup.time && (
+                          <p className="hint">
+                            {t("backup.time")}{" "}
+                            <time dateTime={notices.backup.time}>
+                              {time(notices.backup.time)}
+                            </time>
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  {notices.warnings.length > 0 && (
                     <section className="notices">
                       <h2>
                         <AlertCircle />
                         {t("notice")}
                       </h2>
-                      <Activity events={data.warnings} />
+                      <Activity events={notices.warnings} />
                       <p className="hint">{t("tips")}</p>
                     </section>
                   )}

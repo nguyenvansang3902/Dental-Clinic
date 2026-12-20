@@ -1,5 +1,6 @@
 import type { User } from "../generated/prisma/client";
-import { atomic, type Tx } from "./db";
+import { localBackup } from "./health";
+import { atomic, testing, type Tx } from "./db";
 import {
   challenge,
   idle,
@@ -399,6 +400,65 @@ export function execute(
     return manage(tx, command, session);
   });
 }
+async function notices(tx: Tx, user: User, now: number) {
+  const owner = user.role === "OWNER";
+  const filter = owner ? {} : { actor_id: user.id };
+  const warnings = await tx.auditLog.findMany({
+    where: {
+      ...filter,
+      action: {
+        in: [
+          "NEW_DEVICE",
+          "LOCKED",
+          "RECOVERED",
+          "PASSWORD_CHANGED",
+          "DISABLED",
+          "REISSUED",
+        ],
+      },
+      created_utc: { gt: new Date(now - 86400000) },
+    },
+    orderBy: { created_utc: "desc" },
+    take: 5,
+    select: {
+      action: true,
+      created_utc: true,
+      actor: { select: { handle: true } },
+    },
+  });
+  const failed = await tx.auditLog.findMany({
+    where: {
+      ...filter,
+      action: { in: ["AUTH_FAILED", "LOCKED"] },
+      created_utc: { gt: new Date(now - 600000) },
+    },
+    select: { id: true },
+    take: 5,
+  });
+  const backup =
+    owner &&
+    process.env.VTS_ENV === "local" &&
+    process.env.NODE_ENV !== "production"
+      ? localBackup(testing())
+      : null;
+  return { warnings, surge: failed.length >= 5, backup };
+}
+export function securityNotices(raw: string) {
+  return atomic(async (tx) => {
+    const auth = await current(tx, raw, false);
+    if (!auth || !permits(auth.user.role, "sessions")) return null;
+    const { warnings, ...details } = await notices(tx, auth.user, Date.now());
+    return {
+      ...details,
+      handle: auth.user.handle,
+      warnings: warnings.map((e) => ({
+        time: e.created_utc.toISOString(),
+        action: e.action,
+        actor: e.actor?.handle,
+      })),
+    };
+  });
+}
 export async function dashboard(raw: string, view: View) {
   return atomic(async (tx) => {
     const auth = await current(tx, raw);
@@ -409,20 +469,7 @@ export async function dashboard(raw: string, view: View) {
       return { denied: true as const };
     }
     const now = Date.now();
-    const warnings = await tx.auditLog.findMany({
-      where: {
-        ...(user.role === "OWNER" ? {} : { actor_id: user.id }),
-        action: { in: ["NEW_DEVICE", "LOCKED", "RECOVERED"] },
-        created_utc: { gt: new Date(now - 86400000) },
-      },
-      orderBy: { created_utc: "desc" },
-      take: 3,
-      select: {
-        action: true,
-        created_utc: true,
-        actor: { select: { handle: true } },
-      },
-    });
+    const { warnings, surge, backup } = await notices(tx, user, now);
     const sessions =
       view === "sessions"
         ? await tx.session.findMany({
@@ -488,6 +535,8 @@ export async function dashboard(raw: string, view: View) {
       handle: user.handle,
       expires: Math.min(+session.expires_utc, now + idle),
       warnings: warnings.map(event),
+      surge,
+      backup,
       sessions: sessions.map((s) => ({
         id: s.id,
         current: s.id === session.id,

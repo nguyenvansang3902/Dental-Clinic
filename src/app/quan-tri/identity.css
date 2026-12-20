@@ -419,3 +419,19 @@
     gap: 4px;
   }
 }
+
+.security-health:not(:empty) { display:grid; gap:12px; }
+.security-health:empty { display:none; }
+.security-health .notices > * + * { margin-block-start: 6px; }
+
+.security-health .attention {
+  background: color-mix(in srgb, var(--color-warning) 7%, var(--color-surface));
+  border-color: var(--color-warning);
+}
+.security-health .attention svg { color: var(--color-warning); }
+.security-health .backup-ok {
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+}
+.security-health .backup-ok svg { color: var(--color-success); }
