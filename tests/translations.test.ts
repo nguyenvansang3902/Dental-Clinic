@@ -10,6 +10,23 @@ import {
 import en from "../src/i18n/draft-en.json";
 import zh from "../src/i18n/draft-zh.json";
 import original from "../src/i18n/original.json";
+import { dentistDisplay, displayVisit } from "../src/i18n/display";
+
+test("GĐ7 • tên bác sĩ và lịch qua nửa đêm theo giờ phòng khám", () => {
+  const instant = Date.UTC(2026, 11, 31, 17, 15);
+  expect(displayVisit(instant, "vi")).toBe("00:15 · 01/01/2027");
+  expect(displayVisit(instant, "en")).toBe("12:15 AM · Jan 1, 2027");
+  expect(displayVisit(instant, "zh")).toBe("00:15 · 2027/01/01");
+  expect(dentistDisplay(original.doctor, "vi")).toBe("Văn Thành Lâm");
+  for (const lang of ["en", "zh"]) {
+    expect(dentistDisplay("Văn\u00a0Thành\u00a0Lâm", lang)).toBe(
+      "Van Thanh Lam",
+    );
+    expect(dentistDisplay("Văn Thành Lâm tại Vươn Tầm Smile", lang)).toBe(
+      "Van Thanh Lam tại Vươn Tầm Smile",
+    );
+  }
+});
 
 test("GĐ7 • mọi chuỗi, kể cả mảng và biến định dạng đều có bản nháp ở cả hai ngôn ngữ", () => {
   const keys: string[] = [];

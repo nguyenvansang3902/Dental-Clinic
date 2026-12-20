@@ -31,7 +31,7 @@ import { chatTopics, OutboxNotice } from "./chat-controls";
 import { useStream, useOutbox } from "./chat-client";
 import { ChatLog } from "./chat-log";
 import { contact } from "./demo";
-import { when } from "@/booking/rules";
+import { displayVisit } from "@/i18n/display";
 import type { Locale } from "@/i18n/locales";
 import {
   policyVersion,
@@ -78,6 +78,7 @@ function ChatVisit({
   visit: NonNullable<GuestView["appointment"]>;
 }) {
   const t = useTranslations(),
+    locale = useLocale(),
     [state, set] = useState("copy");
   async function copy() {
     try {
@@ -93,7 +94,7 @@ function ChatVisit({
       <div>
         <strong>{visit.code}</strong> · {t("calendar." + visit.status)}
         <br />
-        {when(visit.start)}
+        {displayVisit(visit.start, locale)}
         {state === "manual" && <p>{t("lookup.manual")}</p>}
       </div>
       <button

@@ -212,7 +212,19 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
     await expect(page.getByRole("checkbox")).toHaveCount(0);
     const latest = await page.locator(".booked-time").innerText();
     await button(guest, "Cập nhật").click();
-    await expect(guest.locator(".lookup-result")).toContainText(latest);
+    // The English lookup and Vietnamese booking must refer to the same clinic time.
+    const [time, date] = latest.split(" · ");
+    const [d, m, y] = date.split("/");
+    const [hours, minutes] = time.split(":");
+    const month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[
+      Number(m) - 1
+    ];
+    const us = `${Number(hours) % 12 || 12}:${minutes} ${Number(hours) < 12 ? "AM" : "PM"} · ${month} ${Number(d)}, ${y}`;
+    await expect(guest.locator(".lookup-result")).toContainText(us);
+    await expect(guest.locator(".lookup-result")).toContainText(
+      "Van Thanh Lam",
+    );
+    await expect(page.locator("main")).toContainText("Văn Thành Lâm");
     await button(admin, "Cập nhật").click();
     await expect(row.first()).toContainText(latest);
     const clickRow = async () => {
@@ -228,7 +240,6 @@ test("GĐ4 • điện thoại • khách đặt, bác sĩ phụ xác nhận, kh
     await clickRow();
     await check(admin, "xu-ly");
     await perform("Đã báo khách");
-    const [d, m, y] = latest.split(" · ")[1].split("/");
     await button(admin, "Lịch hẹn").click();
     await admin.getByLabel("Ngày bắt đầu").fill([y, m, d].join("-"));
     await expect(row.first()).toBeVisible();
