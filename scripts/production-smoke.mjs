@@ -52,6 +52,23 @@ try {
       csp.includes("'nonce-") &&
       !csp.includes("unsafe-eval"),
   );
+  const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
+  assert.ok(nonce);
+  assert.ok(
+    await page.evaluate(
+      (token) =>
+        Array.from(document.scripts)
+          .filter((s) => s.src || s.type === "application/ld+json")
+          .every((s) => s.nonce === token),
+      nonce,
+    ),
+  );
+  assert.equal(
+    JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent(),
+    )["@type"],
+    "Dentist",
+  );
   await page.evaluate(() =>
     Promise.all([...document.images].map((i) => i.decode())),
   );

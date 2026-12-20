@@ -14,10 +14,10 @@ import { local } from "../catalog/data";
 import { dentistDisplay } from "./display";
 import original from "./original.json";
 
-const active = cache(async (locale: string) => {
+const active = cache(async (locale: string, host?: string) => {
   const result = new Map<string, { source: string; text: string }>();
   if (!local() || (locale !== "en" && locale !== "zh")) return result;
-  if (previewEnabled((await headers()).get("host"))) {
+  if (previewEnabled(host ?? (await headers()).get("host"))) {
     const authored = await contentDb().contentBlock.findMany({
       where: {
         page_key: "language",
@@ -56,8 +56,8 @@ const active = cache(async (locale: string) => {
       });
   return result;
 });
-async function reader(locale: string) {
-  const entries = await active(locale);
+async function reader(locale: string, host?: string) {
+  const entries = await active(locale, host);
   let missing = false,
     used = false;
   function resolve({ key, source }: Source) {
@@ -74,10 +74,10 @@ async function reader(locale: string) {
   }
   return { resolve, flags: () => ({ missing, used }) };
 }
-export const guestCopy = cache(async (locale: string) => {
+export const guestCopy = cache(async (locale: string, host?: string) => {
   if (locale === "vi")
     return { messages: original, missing: false, used: false };
-  const r = await reader(locale);
+  const r = await reader(locale, host);
   const messages = uiFields(r.resolve);
   return { messages, ...r.flags() };
 });

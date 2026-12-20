@@ -22,6 +22,8 @@ export function write(
 export function valid(req: NextRequest) {
   return (
     authEnabled() &&
+    (req.method === "GET" ||
+      req.headers.get("sec-fetch-site") !== "cross-site") &&
     req.headers.get("host") === new URL(origin()).host &&
     !req.nextUrl.search
   );

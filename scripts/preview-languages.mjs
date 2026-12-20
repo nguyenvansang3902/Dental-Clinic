@@ -37,6 +37,13 @@ try {
       locale === "en" ? "/us.svg" : "/cn.svg",
     );
     await expect(page.locator(".welcome .lead")).toContainText("Van Thanh Lam");
+    if (locale === "zh")
+      await page.waitForFunction(() =>
+        Array.from(document.fonts).some(
+          (font) =>
+            font.family.includes("Noto Sans SC") && font.status === "loaded",
+        ),
+      );
     await expect(page.locator("#bac-si h2")).toHaveText("Van Thanh Lam");
     await expect(page.locator("h1")).toContainText(copy["intro.line1"]);
     await expect(page.locator("h1 span")).toHaveText(copy["intro.line2"]);
@@ -158,6 +165,13 @@ try {
     await select("Tiếng Việt");
     await expect(page).toHaveURL("/vi/bang-gia");
     await expect(page.locator("h1")).toHaveText("Chi phí theo dịch vụ");
+    const gone = await page.request.get(
+      "/" + locale + "/dich-vu/lab-unavailable",
+    );
+    expect(gone.status()).toBe(404);
+    expect(await gone.text()).toContain(copy["directory.gone"]);
+    await page.goto("/vi");
+    await expect(page.locator("#bac-si h2")).toHaveText("Văn Thành Lâm");
     console.log(locale, "OK");
   }
   expect(errors).toEqual([]);
