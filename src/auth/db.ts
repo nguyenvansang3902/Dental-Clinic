@@ -19,6 +19,40 @@ export function origin() {
     ? "http://127.0.0.1:" + (testing() ? "3107" : "3105")
     : process.env.AUTH_ORIGIN!;
 }
+export function productionPool(
+  role: "identity" | "booking" | "chat" | "content",
+  env: Record<string, string | undefined> = process.env,
+) {
+  const urls = {
+    identity: env.AUTH_DATABASE_URL,
+    booking: env.BOOKING_DATABASE_URL,
+    chat: env.CHAT_DATABASE_URL,
+    content: env.CONTENT_DATABASE_URL,
+  };
+  const url = urls[role];
+  if (!url) throw Error("Missing database role");
+  const seen = new Set<string>();
+  for (const value of Object.values(urls)) {
+    if (!value) continue;
+    let parsed: URL;
+    try {
+      parsed = new URL(value);
+    } catch {
+      throw Error("Invalid database configuration");
+    }
+    const user = decodeURIComponent(parsed.username).toLowerCase();
+    if (
+      parsed.protocol !== "mysql:" ||
+      !user ||
+      !parsed.password ||
+      user === "root" ||
+      seen.has(user)
+    )
+      throw Error("Separate database roles required");
+    seen.add(user);
+  }
+  return url;
+}
 function create(booking = false, chat = false, content = false) {
   if (!authEnabled()) throw Error("Not configured");
   const qa = testing();
@@ -64,9 +98,9 @@ function create(booking = false, chat = false, content = false) {
         timezone: "Z",
         connectionLimit: 6,
       }
-    : booking
-      ? process.env.BOOKING_DATABASE_URL!
-      : process.env.AUTH_DATABASE_URL!;
+    : productionPool(
+        content ? "content" : chat ? "chat" : booking ? "booking" : "identity",
+      );
   return new PrismaClient({ adapter: new PrismaMariaDb(options) });
 }
 const pool = globalThis as typeof globalThis & {
@@ -108,7 +142,11 @@ export function db() {
   return (pool.vtsIdentity ??= create());
 }
 export async function disconnect() {
-  await pool.vtsIdentity?.$disconnect();
+  await Promise.all(
+    [pool.vtsIdentity, pool.vtsBooking, pool.vtsChat, pool.vtsContent].map(
+      (client) => client?.$disconnect(),
+    ),
+  );
 }
 export function atomic<T>(fn: (tx: Tx) => Promise<T>) {
   return db().$transaction(fn, {

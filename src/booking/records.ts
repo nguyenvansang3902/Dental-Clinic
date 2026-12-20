@@ -25,7 +25,7 @@ export const hashLink = (key: string) => digest("appointment-link", key);
 export const linkFor = (locale: string, key: string) =>
   "/" + locale + "/lich-hen#" + key;
 export const audit = (tx: Tx, action: string, actor?: Actor, id?: string) =>
-  tx.auditLog.create({
+  tx.auditLog.createMany({
     data: {
       actor_id: actor?.id,
       action,

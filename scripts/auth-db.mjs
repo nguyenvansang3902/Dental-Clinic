@@ -95,9 +95,9 @@ for (const [schema, user, key] of [
       "contacts",
       "consents",
       "booking_requests",
-      "audit_logs",
       "appointment_events",
     ],
+    ["INSERT", "audit_logs"],
     ["SELECT, INSERT, DELETE", "appointment_slots"],
     ["SELECT, INSERT, UPDATE (revoked_utc, expires_utc)", "appointment_links"],
     ["SELECT, INSERT, UPDATE (attempts, delivered_utc)", "deliveries"],
@@ -176,6 +176,8 @@ if (!env.VTS_SMTP_PORT)
     ".env",
     "\nVTS_SMTP_HOST=127.0.0.1\nVTS_SMTP_PORT=3109\nVTS_TEAM=owner@example.invalid,assistant@example.invalid\n",
   );
+// Previous installations could also read the entire audit trail from booking.
+await import("./booking-grants.mjs");
 // Replace the old demo-wide reader grant with the tables used by db:verify.
 runSql(`
 SET @allowed=(SELECT COUNT(*) FROM information_schema.schema_privileges WHERE grantee=CONCAT(CHAR(39),'vts_app',CHAR(39),'@',CHAR(39),'%',CHAR(39)) AND table_schema='vts_demo' AND privilege_type='SELECT');
