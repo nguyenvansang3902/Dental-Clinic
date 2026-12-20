@@ -1,3 +1,11 @@
+# SmileHarbor · Vươn Tầm Smile · GĐ9
+
+Ngày 20/12/2026. Đã hoàn tất phần bàn giao bản phát triển trên Windows. Người giao việc đã nghiệm thu GĐ1–6 và sẽ nghiệm thu chung các phần còn lại. Chưa gắn thẻ nghiệm thu GĐ7–9, chưa phát hành website. Các mốc trước dưới đây là lịch sử.
+
+- [README](../README.md) gồm tổng quan, cài mới, mở hằng ngày, dừng bằng Start.cmd --stop và đăng nhập quản trị. Đã ghi nhận chủ dự án tự xóa tệp dừng riêng. Các thay đổi ở `868dc5e`, `55546f5` và [sổ tay 2 vai trò](../HUONG-DAN.html) tại `204fd75`.
+- [Kiểm tra GĐ9](KIEM_TRA_GD9.md) gồm cài sạch, kiểm lại trên bản làm việc, ba ngôn ngữ và bản in. [Thiết kế](THIET_KE.md) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524). GĐ9 không đổi giao diện website.
+- [Kế hoạch triển khai](TRIEN_KHAI.md) và [ước tính chi phí](CHI_PHI.md) giả định một máy chủ và kho sao lưu ngoài máy. Chưa mua dịch vụ. Cần thử thiết bị thật, duyệt [các mục còn thiếu](CAN_DIEN.md), hoàn thiện cấu hình sản xuất, kiểm phục hồi độc lập và chốt quyền phát hành. [Giới hạn](HAN_CHE.md).
+
 # Vươn Tầm Smile · GĐ8 đã kiểm tra trên máy
 
 ## Cập nhật 20/12/2026

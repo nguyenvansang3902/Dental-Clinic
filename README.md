@@ -1,19 +1,35 @@
-# Vươn Tầm Smile · Kiểm tra và khôi phục trên máy GĐ8
+# SmileHarbor
 
-**Chỉ bấm thử trên máy này. Chỉ dùng tên, số điện thoại, ảnh và nội dung giả.** MySQL lưu lịch và hội thoại. Mailpit nhận thư thử trên cùng máy. Không gọi điện hoặc chuyển tiếp liên kết thử ra ngoài.
+**Nền tảng đặt lịch, tư vấn và quản lý phòng khám nha khoa Vươn Tầm Smile**
+
+SmileHarbor kết nối hành trình của khách với công việc trong phòng khám. Khách có thể hỏi trước qua chat, đặt giờ khám với bác sĩ Văn Thành Lâm và tra trạng thái bằng mã hẹn. Hai bác sĩ cùng xử lý hội thoại, lịch và yêu cầu gọi lại. Chủ phòng khám phụ trách quyền truy cập, giờ làm việc, giá, nội dung và duyệt bản dịch.
+
+| Khu vực | Chức năng |
+| --- | --- |
+| Website cho khách | Tiếng Việt, tiếng Anh Mỹ, tiếng Trung giản thể. Cẩm nang, dịch vụ, bảng giá, tin tức và ưu đãi |
+| Chat tư vấn | Trò chuyện ẩn danh, gửi ảnh, hẹn gọi lại, ghi chú riêng cho bác sĩ và chuyển sang đặt lịch |
+| Lịch hẹn | Kiểm tra chỗ trống theo người và ghế, xác nhận, đổi giờ, hủy, tiếp nhận, hoàn tất, nhắc tái khám |
+| Quản trị tiếng Việt | Xác thực hai bước, phân quyền, nhật ký, biên tập, ảnh và video dọc cho bảng giá |
+
+Ứng dụng dùng Next.js, TypeScript, Prisma, MySQL 8.4 và Docker Desktop. Mailpit nhận thư thử tại máy. Đây là bản bàn giao để kiểm tra nội bộ trên Windows. **Chỉ dùng dữ liệu giả.** Bản cài trên máy mới có kho dữ liệu và tài khoản riêng. GitHub chỉ lưu mã nguồn, tài liệu và tài nguyên của dự án.
+
+[Hướng dẫn chủ phòng khám · PDF](output/pdf/Chu-phong-kham.pdf) · [Bác sĩ phụ · PDF](output/pdf/Bac-si-phu.pdf) · [Kết quả kiểm tra](docs/KIEM_TRA_GD9.md) · [Kế hoạch triển khai](docs/TRIEN_KHAI.md) · [Chi phí](docs/CHI_PHI.md)
 
 ## Mở và dừng dự án trên Windows
 
-1. Trong thư mục `<project-root>`, nhấp đúp [Start.cmd](Start.cmd).
-2. Chờ **ĐÃ SẴN SÀNG**. Cửa sổ tự đóng sau 5 giây. Mở [trang chủ](http://127.0.0.1:3105/vi) hoặc [trang quản trị](http://127.0.0.1:3105/quan-tri) trong trình duyệt.
+**Máy mới** cần [cài lần đầu](#cài-lần-đầu-trên-máy-windows-khác). Nếu đã cài, mỗi ngày chỉ cần làm như sau.
 
-Sau khi khởi động lại máy, chỉ cần lặp lại hai bước trên. Docker Desktop vẫn cần được cài đặt. Tệp khởi động sẽ tự bật Docker khi cần, chờ MySQL và Mailpit sẵn sàng rồi chạy website ở nền. Nếu máy chủ đã chạy, tệp dùng lại máy chủ đó. Nếu có lỗi, cửa sổ giữ thông báo để bạn đọc.
+1. Mở thư mục `<project-root>` và nhấp đúp [Start.cmd](Start.cmd). Tệp tự bật Docker Desktop, chờ MySQL và Mailpit rồi mở website ở nền. Chờ thông báo **ĐÃ SẴN SÀNG**. Cửa sổ sẽ tự đóng.
+2. Mở [trang chủ](http://127.0.0.1:3105/vi) hoặc [đăng nhập Admin](http://127.0.0.1:3105/quan-tri/dang-nhap). Khi chưa có tài khoản, xem [cách cấp lần đầu](#mở-trang-quản-trị). Nhấp đúp [HUONG-DAN.html](HUONG-DAN.html) trong thư mục sau khi giải nén để xem sổ tay theo vai trò và phóng to ảnh ngoại tuyến.
+3. Khi muốn dừng, mở đúng thư mục dự án trong File Explorer, gõ `powershell` vào thanh địa chỉ, nhấn Enter và chạy lệnh sau.
 
-**Khi dùng xong**, nhấp đúp [Stop.cmd](Stop.cmd) và chờ **ĐÃ DỪNG DỰ ÁN**. Cửa sổ tự đóng sau 3 giây. Tệp dừng website, MySQL và Mailpit của NhaKhoa. Docker Desktop và các dự án khác vẫn chạy. Lịch hẹn và hội thoại được giữ trong MySQL. Thư thử trong Mailpit có thể mất khi dừng. Muốn mở lại, nhấp đúp [Start.cmd](Start.cmd).
+```powershell
+.\Start.cmd --stop
+```
 
-Giữ cả hai tệp trong thư mục dự án cùng thư mục `scripts`. Muốn mở hoặc dừng từ màn hình nền, hãy tạo lối tắt đến từng tệp. Nếu chuyển sang máy mới, xem hướng dẫn cài lần đầu bên dưới.
+Chờ **ĐÃ DỪNG DỰ ÁN**. Việc đóng cửa sổ khởi động sau khi sẵn sàng vẫn để dịch vụ chạy nền. Lệnh trên dừng website, MySQL và Mailpit của dự án. Docker Desktop và các dự án khác vẫn chạy. Lịch và hội thoại vẫn lưu trong MySQL, thư thử có thể mất.
 
-Nếu thiếu tệp dừng, mở PowerShell trong thư mục dự án và chạy `node scripts/start-local.ts --stop`.
+![Hộp chat quản trị với dữ liệu minh họa](docs/gd9/chat.png)
 
 ## Sao lưu và khôi phục trên Windows
 
@@ -27,7 +43,7 @@ Start.cmd khởi chạy tác vụ sao lưu mỗi ngày theo giờ Việt Nam khi
 
 Trên máy này, khi chạy bằng Start.cmd, chọn [English (US)](http://127.0.0.1:3105/en) hoặc [简体中文](http://127.0.0.1:3105/zh) để xem cả giao diện, gồm menu, chat và đặt lịch. Tên bác sĩ hiển thị là **Van Thanh Lam** trong cả hai bản, vẫn là **Văn Thành Lâm** ở bản Việt. Tiếng Anh dùng cờ Hoa Kỳ và giờ AM/PM. Múi giờ luôn theo phòng khám. Có thể kiểm tra bằng `node scripts/preview-languages.mjs`.
 
-Tùy chọn `VTS_UI_PREVIEW=1` trong `.env.development.local` chỉ dành cho máy phát triển trên cổng 3105. Đặt thành `0` rồi chạy lại để đối chiếu chế độ chỉ dùng bản đã duyệt. Máy khác mặc định tắt. Chỉ xem trước các câu giao diện đóng gói cùng bản gốc v9 chưa có bản ghi biên tập cho ngôn ngữ đó. Khi đã biên tập, chỉ bản được duyệt đúng phiên bản mới được dùng. Không hiển thị nháp lưu trong quản trị, không đổi trạng thái duyệt, không tự dịch tin tức hoặc hội thoại.
+Tùy chọn `VTS_UI_PREVIEW=1` trong `.env.development.local` chỉ dành cho máy phát triển trên cổng 3105. Đặt thành `0` rồi chạy lại để đối chiếu chế độ chỉ dùng bản đã duyệt. Trình cài Windows bật sẵn chế độ này. Nếu cài thủ công mà không đặt biến trên thì mặc định tắt. Chỉ xem trước các câu giao diện đóng gói cùng bản gốc v9 chưa có bản ghi biên tập cho ngôn ngữ đó. Khi đã biên tập, chỉ bản được duyệt đúng phiên bản mới được dùng. Không hiển thị nháp lưu trong quản trị, không đổi trạng thái duyệt, không tự dịch tin tức hoặc hội thoại.
 
 ## Duyệt bản dịch
 
@@ -74,13 +90,13 @@ Mở [cẩm nang](http://127.0.0.1:3105/vi#kien-thuc), bấm **Răng ê buốt**
 3. Xem [Bộ ảnh từ trình duyệt](XEM-GD4.html) hoặc mở [Hôm nay](http://127.0.0.1:3105/quan-tri) trong thẻ khác. Đăng nhập theo hướng dẫn bên dưới nếu đã có tài khoản. Bấm **Xác nhận**, mở lịch theo mã và xem việc **Đã báo khách**. Có thể kiểm tra [hộp thư giả](http://127.0.0.1:3108) trên máy này. Hộp thư cũng có thư của bài kiểm tự động, liên kết dùng cổng 3107 chỉ phục vụ bài kiểm. Lịch bạn thao tác dùng cổng 3105.
 4. Trong bảng tra cứu, bấm **Cập nhật** để xem trạng thái **Đã xác nhận**. Để đổi giờ, quay về trang nhận mã, mở **Xem, đổi hoặc hủy lịch** → **Cập nhật** → **Đổi giờ** → chọn giờ khác → **Xác nhận đổi giờ**. Mã vẫn giữ nguyên. Bác sĩ vào **Lịch hẹn**, chọn đúng ngày, mở theo mã để tiếp nhận, hoàn tất khám và chọn ngày nhắc. Khách tra lại sẽ thấy **Đã hoàn thành** và hạn tra cứu. Đủ 14 ngày từ lúc hoàn tất, mã báo hết hạn hoặc không tồn tại. Lịch nội bộ vẫn được giữ. Tại **7 ngày**, có thể kéo lịch sang ngày có giờ trống rồi chọn giờ mới. Dùng bàn phím bằng cách mở dòng lịch và chọn **Đổi giờ**.
 
-Các giờ và ca làm đều là giả định. Chưa có địa chỉ hoặc số phòng khám để chỉ đường và gọi thật. Thông báo cục bộ cần chủ động bật trên trình duyệt. Để thử lịch nhập từ nhân viên, dùng **Thêm lịch**. Chỉ chủ có **Giờ làm việc** và **Khóa giờ**. Xem [các giới hạn](docs/HAN_CHE.md) và [báo cáo GĐ4](docs/KIEM_TRA_GD4.md).
+Các giờ và ca làm đều là giả định. Chưa có địa chỉ hoặc số phòng khám để chỉ đường và gọi thật. Thông báo cục bộ cần chủ động bật trên trình duyệt. Để thử lịch nhập từ nhân viên, dùng **Thêm lịch**. Chỉ chủ có **Giờ làm việc** và **Khóa giờ**. Xem [các giới hạn](docs/HAN_CHE.md) và [báo cáo GĐ4](docs/KIEM_TRA_GD9.md).
 
 ## Mở trang quản trị
 
 [Ảnh chụp và hướng dẫn GĐ3](XEM-GD3.html) · [Đăng nhập](http://127.0.0.1:3105/quan-tri/dang-nhap) · [Bảo mật](http://127.0.0.1:3105/quan-tri/bao-mat)
 
-1. Chủ phòng khám mở `TAO-CHU-PHONG-KHAM.cmd` bằng cách nhấp đúp trong thư mục NhaKhoa. Có thể dùng `npm.cmd run create-owner` từ PowerShell tại thư mục đó. Thư mục này cần được bảo vệ bằng quyền truy cập Windows. Lệnh chỉ cấp tài khoản chủ đầu tiên. Tên và mật khẩu tạm xuất hiện trong cửa sổ riêng. Đóng cửa sổ sau khi dùng. Nếu mật khẩu tạm đã hết 15 phút và chủ chưa kích hoạt, mở lại tệp để cấp mã mới.
+1. Chủ phòng khám mở `TAO-CHU-PHONG-KHAM.cmd` bằng cách nhấp đúp trong thư mục NhaKhoa. Có thể dùng `npm.cmd run create-owner` từ PowerShell tại thư mục đó. Thư mục này cần được bảo vệ bằng quyền truy cập Windows. Lệnh chỉ cấp tài khoản chủ đầu tiên. Tên tài khoản **chu-phong-kham** và mật khẩu tạm ngẫu nhiên xuất hiện trong cửa sổ riêng. Đóng cửa sổ sau khi dùng. Nếu mật khẩu tạm đã hết 15 phút và chủ chưa kích hoạt, mở lại tệp để cấp mã mới.
 2. Dùng [trang đăng nhập](http://127.0.0.1:3105/quan-tri/dang-nhap) trên chính máy này. Mở ứng dụng xác thực trên điện thoại, thêm tài khoản bằng QR hoặc khóa thủ công. Chọn mật khẩu riêng từ 12 ký tự, nhập lại và điền mã 6 số. Cất 8 mã khôi phục tách khỏi điện thoại. Không gửi các thông tin này qua chat. Không cần tài khoản chủ để xem bộ ảnh.
 3. Sau khi đăng nhập, bấm **Tài khoản của tôi**. Trong **Tài khoản**, bác sĩ chủ có thể thêm bác sĩ phụ và chuyển riêng mật khẩu tạm cho đúng người. Khi xác nhận lại, dùng mật khẩu của người đang thao tác và mã 6 số mới. Bác sĩ phụ tự kết nối ứng dụng trên máy của mình. Chỉ chủ được quản lý tài khoản và đọc **Nhật ký**.
 
@@ -97,21 +113,29 @@ Nếu cần thu hồi phiên, mở **Bảo mật** và chọn **Kết thúc phi�
 
 ## Cài lần đầu trên máy Windows khác
 
-Sử dụng Node.js 24 LTS, npm và Docker Desktop chạy Linux containers. Mở Docker Desktop và đợi sẵn sàng. Dự án đã thử với Node 24.21.0, npm 11.19.0 và MySQL 8.4.11. Trong PowerShell tại thư mục NhaKhoa, chạy lần lượt.
+1. Cài [Node.js 24 LTS cho Windows](https://nodejs.org/en/download) kèm npm và [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/). Hoàn tất thiết lập Windows theo trình cài, khởi động lại nếu được yêu cầu. Mở Docker Desktop ở chế độ Linux containers và đợi máy Docker sẵn sàng. Cần Internet để tải thư viện và ảnh container.
+2. Đăng nhập GitHub bằng tài khoản có quyền vào [SmileHarbor](https://github.com/nguyenvansang3902/SmileHarbor). Chọn **Code → Download ZIP**. Giải nén, đặt tên thư mục chứa `Start.cmd` là `NhaKhoa`. Không chép đè thư mục cũ. Không sao chép `.env`, khóa, mật khẩu hay dữ liệu từ máy khác.
+3. Nhấp đúp [CAI-DAT.cmd](CAI-DAT.cmd) một lần. Đợi đủ 7 bước và thông báo **ĐÃ SẴN SÀNG**. Tệp cài thư viện, tạo cấu hình riêng, chạy MySQL và Mailpit, tạo bảng, cấp quyền, nạp dữ liệu giả và bật xem trước ba ngôn ngữ. Không cần tự tạo database trong MySQL. Tài khoản bác sĩ không được tạo sẵn.
+4. Mở [trang chủ](http://127.0.0.1:3105/vi), đổi sang English (US), sau đó 简体中文. Thử [đặt lịch](http://127.0.0.1:3105/vi/dat-lich) rồi [cấp tài khoản quản trị](#mở-trang-quản-trị). Từ lần sau chỉ mở `Start.cmd`.
+
+### Nếu cài bị ngắt
+
+- Ở bước 1, kiểm tra Node 24, Docker Desktop, các cổng 3105, 3108, 3109, 33169 và đường dẫn. Khi phát hiện dữ liệu, khóa hoặc container cũ, trình cài sẽ dừng. Nếu đã cài thành công, dùng Start.cmd. Không xóa volume, khóa hay cấu hình để vượt kiểm tra.
+- Nếu bị ngắt giữa các bước trên **bản cài mới chưa sử dụng**, giữ nguyên thư mục và ghi lại bước lỗi. Khắc phục nguyên nhân rồi mở PowerShell trong thư mục. Chạy từ lệnh tương ứng đến cuối, từng dòng, dừng ngay khi gặp lỗi. Nếu đã có dữ liệu cần giữ, liên hệ người phụ trách trước khi chạy tiếp. Không nạp lại dữ liệu giả lên kho đang sử dụng.
 
 ```powershell
-npm.cmd ci
-npm.cmd run db:setup
-npm.cmd run db:migrate
-npm.cmd run db:seed
-npm.cmd run db:verify
+$env:DOCKER_CONTEXT="desktop-linux"
+npm.cmd ci                         # 2
+npm.cmd run db:setup               # 3
+npm.cmd run db:migrate             # 4
+npm.cmd run db:seed                # 5
+npm.cmd run db:verify              # 6
 npm.cmd run db:identity
-npm.cmd run dev
+node scripts/first-install.mjs --preview  # 7, chỉ nếu chưa có .env.development.local
+.\Start.cmd
 ```
 
-- Lệnh setup tạo `.env` tại máy nếu chưa có, tạo riêng cơ sở dữ liệu `vts_demo` trên cổng 33169 và cấp quyền chỉ đọc cho tài khoản ứng dụng. GĐ3 bổ sung các khóa riêng cho đăng nhập và kiểm thử nếu còn thiếu, giữ nguyên giá trị đã có. Giữ kín tệp này, không đưa vào Git hay gửi cho người khác. Không chép cấu hình từ máy khác. Khóa công khai `mysql-public.pem` được lấy từ container để xác thực cục bộ.
-- Lệnh migrate tạo các bảng, sinh mã Prisma và cấp quyền hạn chế trong 5 bảng xác thực. Dữ liệu thử tự động dùng riêng `vts_checks`. Seed chỉ dùng cho cơ sở dữ liệu mẫu. 15 dịch vụ cũ vẫn ẩn. GĐ4 có kịch bản riêng gồm 3 lựa chọn đặt lịch, 2 người và 2 ghế. Tài khoản MySQL đặt lịch, chat và xác thực có quyền riêng. GĐ5 thêm cấu hình trực, quyền và khóa kết nối chat khi chạy `npm run db:migrate`. Mailpit chỉ mở trên máy này, giao diện ở cổng 3108 và SMTP ở 3109. Nếu máy báo bận cổng hoặc thông tin kết nối không đúng, dừng cài đặt và kiểm tra cấu hình. Không xóa volume hay tự tạo lại khóa khi đã có dữ liệu.
-- Để dừng riêng hai container MySQL và Mailpit, chạy `docker compose stop mysql mailbox`. Để dừng cả website, nhấp đúp [Stop.cmd](Stop.cmd).
+Kho `vts_demo` chạy ở cổng 33169. Kiểm thử tự động dùng riêng `vts_checks`. Tài khoản MySQL cho lịch, chat và xác thực có quyền riêng. Mailpit dùng [giao diện cổng 3108](http://127.0.0.1:3108) và SMTP 3109. Giữ nguyên khóa công khai MySQL do bước thiết lập lấy từ container. Không đưa tệp cấu hình hoặc bản sao dữ liệu lên Git.
 
 ## Kiểm tra lại
 
@@ -128,4 +152,4 @@ npm.cmd run test:build
 
 `check` gồm quy tắc mã nguồn, TypeScript, kiểm thử đơn vị và kiểm tra thư viện. Playwright khởi động máy chủ thử riêng tại cổng 3107 và tạo tài khoản giả ngẫu nhiên trong `vts_checks`. Để trống cổng này trước khi chạy. Muốn làm mới ảnh, đặt `$env:VTS_CAPTURE_GD4='yes'` trước khi chạy E2E. Lệnh cuối mở tạm bản build tại 127.0.0.1 trên cổng 3106, kiểm tra trang khách và xác minh trang bác sĩ bị chặn rồi tắt tiến trình đó.
 
-[Đối chiếu giao diện](docs/THIET_KE.md) · [Kết quả chạy thật](docs/KIEM_TRA_GD4.md) · [Giới hạn](docs/HAN_CHE.md) · [Thông tin còn thiếu](docs/CAN_DIEN.md) · [Trạng thái](docs/TRANG_THAI.md)
+[Đối chiếu giao diện](docs/THIET_KE.md) · [Kết quả chạy thật](docs/KIEM_TRA_GD9.md) · [Giới hạn](docs/HAN_CHE.md) · [Thông tin còn thiếu](docs/CAN_DIEN.md) · [Trạng thái](docs/TRANG_THAI.md)

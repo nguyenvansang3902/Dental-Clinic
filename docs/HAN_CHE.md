@@ -1,3 +1,8 @@
+# Phạm vi GĐ9 · 20/12/2026
+
+- Bàn giao [bản cài Windows](KIEM_TRA_GD9.md) và tài liệu. Chưa kiểm cài trên một máy Windows vật lý khác. Docker Desktop cần chạy Linux containers. Tệp khởi động mở tiến trình nền. Bản cài mới tách khỏi dữ liệu hiện có.
+- Kho mã nguồn không chứa dữ liệu, tài khoản kích hoạt sẵn hay khóa khôi phục của máy phát triển. Chưa thể dùng bản dựng hiện tại để vận hành toàn bộ nghiệp vụ công khai. Các kết nối chat, thư, phân quyền dữ liệu và xác thực ngoài môi trường local phải hoàn thiện và kiểm riêng theo [kế hoạch triển khai](TRIEN_KHAI.md).
+
 # Phạm vi GĐ8 · 20/12/2026
 
 - [Kết quả GĐ8](KIEM_TRA_GD8.md) áp dụng cho máy phát triển. Chưa phát hành, chưa có kết quả trên điện thoại vật lý, chưa kiểm hạ tầng HTTPS công khai và công cụ đọc màn hình thật. Tiếp tục chặn lập chỉ mục. Không có mã theo dõi hay ghi UTM.
