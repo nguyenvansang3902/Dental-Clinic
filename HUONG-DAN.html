@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmileHarbor · Sổ tay Vươn Tầm Smile</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122f3b;--sea:#006a7b;--ice:#e9f8fb;--line:#c6e5e9;--faded:#415d69}
+body{margin:0;background:#f3fafb;color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
+a{color:var(--sea);text-underline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #b35a08;outline-offset:3px}
+header{display:flex;gap:16px;align-items:center;padding:16px max(4vw,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:700;display:flex;gap:9px;align-items:center;margin-right:auto}
+header select,header button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white;font-weight:600}
+header button{background:var(--sea);color:white}
+main{display:grid;grid-template-columns:248px minmax(0,1fr);gap:42px;max-width:1240px;margin:28px auto;padding:0 20px}
+nav{position:sticky;top:14px;align-self:start;max-height:95vh;overflow:auto}
+nav a{display:flex;gap:12px;padding:8px 10px;text-decoration:none;font-size:15px;line-height:1.25;border-radius:8px}
+nav a:hover,nav a[aria-current]{background:#cfeff3;color:var(--ink)}
+nav small{font-variant-numeric:tabular-nums;font-weight:700;color:var(--sea)}
+nav p,aside{color:var(--faded);font-size:14px;margin:15px 10px}
+article{padding:clamp(18px,4vw,46px);border:1px solid var(--line);background:white;border-radius:20px;margin:0 0 20px;scroll-margin-top:14px}
+.row,footer{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;font-size:14px;font-weight:600;color:var(--sea)}
+.row span:first-child{letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+.row svg{width:46px;flex-shrink:0}
+h1{font-size:clamp(26px,3.5vw,38px);line-height:1.15;letter-spacing:-.035em;margin:20px 0 8px;text-wrap:balance}
+.lead{margin:0 0 16px;color:var(--faded);font-size:18px}
+figure{margin:0 auto 16px}
+img{display:block;width:100%;max-height:510px;object-fit:contain;object-position:left top;border-radius:9px;background:var(--ice)}
+figcaption{margin-top:6px;color:var(--faded);font-size:14px}
+ol{counter-reset:step;list-style:none;margin:0;padding:0}
+li{counter-increment:step;display:grid;grid-template-columns:28px 1fr;gap:10px;margin-top:12px}
+li:before{content:counter(step);background:var(--ice);border-radius:50%;color:var(--sea);font-weight:700;line-height:28px;height:28px;text-align:center}
+aside{margin:20px 0;padding:12px 16px;background:var(--ice);border-left:3px solid #20b8d0;color:var(--ink);font-size:16px}
+footer{border:0;border-top:1px solid var(--line);padding:12px 0 0;color:var(--faded);font-weight:400}
+@media(max-width:840px){main{display:block;padding:0 12px;margin:12px auto}nav{position:static;margin-bottom:20px;max-height:none}header{gap:10px}.brand{width:100%}nav a{min-height:44px;align-items:center}header select{max-width:100%}footer,.row{flex-wrap:wrap}.lead{font-size:16px}header a{padding:10px}}
+@page{size:A4;margin:0}
+@media print{
+*{print-color-adjust:exact}
+body{background:white;font:11.6pt/1.42 "Segoe UI",Arial,sans-serif}
+nav,header{display:none}
+main{display:block;margin:0;padding:0}
+article{display:flex;flex-direction:column;break-after:page;width:210mm;height:296mm;margin:0;padding:12mm 15mm 10mm;border-radius:0;border:0}
+article:last-child{break-after:auto}
+.row{padding-bottom:9px}h1{font-size:23pt;margin:16px 0 6px}.lead{font-size:12pt;margin-bottom:13px}
+figure{width:100%;margin:0 0 4px}img{height:auto;max-height:132mm;object-position:center}
+figcaption,footer{font-size:9.4pt}footer{margin-top:auto}
+li{margin-top:10px}aside{font-size:11.2pt;margin:13px 0;padding:11px 14px}
+}
+</style>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M25 11C19 8 15 2 9 4C2 6 3 14 5 20L10 34Q12 39 15 34L19 28Q21 25 24 29L28 35Q30 38 32 33L36 18C40 4 30 0 20 7" fill="none" stroke="#009fc4" stroke-width="2.3"/></svg>Vươn Tầm Smile</div>
+<select id="role" aria-label="Vai trò"><option value="owner">Chủ phòng khám</option><option value="staff">Bác sĩ phụ</option></select>
+<button type="button" onclick="print()">In sổ tay</button>
+<a href="http://127.0.0.1:3105/quan-tri/dang-nhap">Mở quản trị</a></header>
+<main><nav aria-label="Mục lục"></nav><div id="book"></div></main>
+<noscript>Mở bản PDF trong thư mục output/pdf nếu trình duyệt đang tắt JavaScript.</noscript>
+<script>
+const role=document.querySelector("#role"),nav=document.querySelector("nav"),book=document.querySelector("#book");
+role.value=location.search==="?staff"?"staff":"owner";
+const chapters=[
+["*","dang-nhap","Đăng nhập lần đầu","Mỗi người dùng một tài khoản để phòng khám biết ai đã trả lời hoặc sửa lịch.","Hai ô đầu tiên dành cho tên tài khoản và mật khẩu.",
+"Chạy <b>Start.cmd</b>. Khi thấy Đã sẵn sàng, mở <b>127.0.0.1:3105/quan-tri</b> trên chính máy đó.",
+"OWNER",
+"Đặt mật khẩu riêng từ 12 ký tự. Quét mã QR bằng ứng dụng xác thực trên điện thoại, nhập mã 6 số. Cất 8 mã khôi phục riêng, ngoài điện thoại.",
+"Lần sau dùng mật khẩu đã đặt và mã 6 số mới. Tên có tiền tố qa- trong ảnh là tài khoản thử. Không chia sẻ mật khẩu, ảnh QR hay mã khôi phục."],
+["o","tai-khoan","Cấp tài khoản cho bác sĩ phụ","Tạo tài khoản riêng trước khi bàn giao ca trực đầu tiên.","Mục Tài khoản có nút Thêm bác sĩ phụ và trạng thái của từng người.",
+"Mở <b>Tài khoản của tôi</b>, chọn <b>Tài khoản</b> rồi <b>Thêm bác sĩ phụ</b>.",
+"Điền thông tin theo biểu mẫu. Khi cần xác nhận lại, nhập mật khẩu của chính bạn và mã xác thực mới.",
+"Chuyển tên đăng nhập và mật khẩu tạm trực tiếp cho đúng người. Bác sĩ phụ tự đặt mật khẩu và quét QR trên điện thoại của mình.",
+"Khi dừng phân công, kiểm tra đúng tài khoản trước khi chọn Tạm khóa. Kiểm tra Nhật ký nếu có thao tác lạ."],
+["*","ca","Nhận ca tư vấn","Trạng thái trực dùng chung cho cả phòng khám. Thống nhất người trả lời trước khi bắt đầu.","Nút trạng thái ở góc phải Hộp chat mở bảng đổi ca.",
+"Mở <b>Hộp chat</b> rồi bấm trạng thái hiện tại. Chọn <b>Đang trực</b> khi có người trả lời.",
+"Nếu đang khám, chọn <b>Đang trong ca điều trị</b>. Khi nghỉ chọn <b>Ngoài giờ</b>. Điền thời điểm dự kiến phản hồi nếu biết, rồi <b>Lưu trạng thái</b>.",
+"Xem lần lượt các mục <b>Chờ trả lời</b>, <b>Chưa đọc</b> và <b>Hẹn gọi</b>. Kiểm tra cả tin đã mở nhưng chưa được trả lời.",
+"Sau một giờ, trạng thái đang trực hoặc đang trong ca tự về ngoài giờ. Kiểm tra lại khi tiếp tục trực. Lời nhắn ngoài giờ có hiệu lực 24 giờ."],
+["*","chat","Trả lời và ghi chú riêng","Kiểm tra thẻ đang chọn trước khi gõ. Khách chỉ thấy phần trả lời gửi cho họ.","Thẻ Ghi chú nội bộ có nền vàng và biểu tượng khóa.",
+"Mở đúng hội thoại. Đọc tin gần nhất và kiểm tra đồng nghiệp đã trả lời chưa. Khách có thể trò chuyện ẩn danh.",
+"Chọn <b>Trả lời khách</b>. Viết câu trả lời, chọn <b>Gắn liên kết</b> nếu cần gửi bảng giá hoặc đường dẫn phù hợp. Đọc lại trước khi gửi.",
+"Để bàn giao, chọn <b>Ghi chú nội bộ</b>, ghi việc còn thiếu rồi <b>Lưu ghi chú</b>. Chuyển lại <b>Trả lời khách</b> trước khi viết tin tiếp theo.",
+"Nếu có cảnh báo khẩn, áp dụng quy trình xử trí của phòng khám ngay. Không để khách chờ tin nhắn hoặc lịch hẹn. Không chuyển ảnh hay tin của khách sang dịch vụ dịch bên ngoài."],
+["*","hop","Xử lý yêu cầu gọi lại","Một khách muốn được gọi có thể chưa muốn đặt lịch.","Dòng hẹn gọi hiển thị giờ và nút Đã gọi trong hội thoại.",
+"Lọc theo <b>Hẹn gọi</b>. Mở đúng khách, kiểm tra giờ khách chọn và lý do họ muốn trao đổi.",
+"Liên hệ qua kênh của phòng khám vào giờ đã hẹn. Chỉ đánh dấu <b>Đã gọi</b> sau khi thực sự gọi. Ghi lại kết quả và người phụ trách nếu cần liên hệ tiếp.",
+"Nếu khách muốn đến khám, hỏi rõ nhu cầu và xin phép dùng thông tin của họ trước khi chọn <b>Tạo lịch</b>.",
+"Dùng Đóng hội thoại khi công việc đã xong. Nếu cần tiếp tục trao đổi, tìm trong Đã đóng rồi bấm Mở lại. Khi thực hành trên máy, không gọi đến số trong ảnh."],
+["*","tao-lich","Đặt lịch từ cuộc trò chuyện","Tạo yêu cầu ngay trong cuộc trò chuyện để khách nhận được mã tại đây.","Màn hình chọn nhu cầu có lối Về hộp chat ở phía trên.",
+"Trong <b>Hộp chat</b>, chọn <b>Tạo lịch</b>. Chọn nhu cầu, bấm <b>Chọn giờ</b>, chọn ngày và một giờ trống. Đọc lại ngày giờ cho khách theo giờ Việt Nam.",
+"Kiểm tra tên người khám, số liên hệ và ngôn ngữ. Nếu khách đặt cho trẻ, điền thông tin người giám hộ khi biểu mẫu yêu cầu.",
+"Bấm <b>Xem lại</b>, kiểm tra thông tin và sự đồng ý của khách rồi <b>Gửi yêu cầu</b>. Về hộp chat, đối chiếu mã và trạng thái với khách.",
+"Mã xuất hiện khi yêu cầu được ghi nhận. Nếu vẫn Chờ xác nhận, hãy xử lý tiếp tại Hôm nay. Nếu giờ đã có người giữ, thỏa thuận giờ khác với khách."],
+["*","hom-nay","Xác nhận và báo cho khách","Phân biệt việc giữ chỗ trong hệ thống và việc khách đã nhận thông báo.","Khối Việc cần làm hiển thị lịch ưu tiên xác nhận.",
+"Mở <b>Hôm nay</b>. So mã lịch, giờ khám và nhu cầu. Chọn <b>Xác nhận</b> khi phòng khám nhận được ca này.",
+"Mở lịch theo mã, liên hệ khách để báo giờ, địa điểm đã xác minh và những thay đổi nếu có. Chỉ chọn <b>Đã báo khách</b> sau khi liên hệ.",
+"Với khách gọi điện trực tiếp, dùng <b>Thêm lịch</b>. Kiểm tra nguồn, ngày và giờ trước khi gửi. Tìm lịch cũ trước để tránh tạo hai lần.",
+"Khách có thể nhập mã vào Lịch hẹn của tôi rồi bấm Cập nhật. Để tự đổi hoặc hủy, khách cần liên kết riêng. Không gửi liên kết cho người chưa được xác minh."],
+["*","xu-ly","Đổi giờ và hoàn tất khám","Theo dõi cùng một mã hẹn từ lúc tiếp nhận đến lần nhắc tiếp theo.","Bấm vào một lịch để mở các thao tác phù hợp với trạng thái hiện tại.",
+"Trong <b>Lịch hẹn</b>, chọn <b>Ngày bắt đầu</b> hoặc <b>7 ngày</b>. Mở đúng mã. Khi khách muốn đổi, chọn <b>Đổi giờ</b>, chọn giờ trống, xác nhận và báo lại khách.",
+"Khi khách đến, chọn <b>Tiếp nhận</b>. Sau buổi khám, chọn <b>Hoàn tất khám</b>. Lịch vắng hoặc hủy phải dùng đúng trạng thái tương ứng.",
+"Để theo dõi lần sau, điền <b>Nhắc tái khám</b> rồi <b>Lưu ngày nhắc</b>. Người trực kiểm tra danh sách cần gọi. Ghi ngày nhắc không tự đặt buổi khám mới.",
+"Khách tra được mã trong 14 ngày kể từ khi hoàn tất khám. Hết hạn tra cứu, lịch vẫn còn trong nội bộ. Khi hủy từ phòng khám, kiểm tra lý do và liên hệ khách."],
+
+["s","nhap","Soạn bài để chủ phòng khám duyệt","Bác sĩ phụ có thể chuẩn bị bài trong lúc trực và bàn giao bản nháp.","Chọn đúng chuyên mục trước khi lưu.",
+"Mở <b>Nội dung</b>, chọn <b>Soạn bài</b>. Nhập tên bài viết và tác giả hiển thị.",
+"Chọn <b>Tin y tế</b>, <b>Ưu đãi</b> hoặc <b>Kiến thức</b>. Kiểm tra nội dung, nguồn và thời gian áp dụng nếu có.",
+"Bấm <b>Lưu bản nháp</b>. Báo tên bài cho chủ phòng khám để duyệt và đăng.",
+"Tài khoản bác sĩ phụ không có quyền xuất bản, sửa bảng giá, quản lý tài khoản hoặc đọc nhật ký quản trị."],
+["o","gio-lam","Điều chỉnh giờ làm việc","Đối chiếu giờ phòng khám với lịch trực trước khi mở thêm chỗ.","Màn hình giờ làm việc theo ngày trong tuần.",
+"Chọn <b>Giờ làm việc</b>. Kiểm tra ngày và các khoảng giờ hiện có.",
+"Chỉnh các khoảng làm việc, tránh giờ nghỉ và những khoảng chồng nhau. Lưu rồi mở lại để kiểm tra.",
+"Mở trang đặt lịch, chọn ngày vừa sửa. Đối chiếu các giờ trống với thời lượng dịch vụ và lịch đã có.",
+"Nếu chỉ nghỉ một buổi, dùng Khóa giờ. Kiểm tra các lịch đang giữ chỗ trước khi đổi lịch làm việc."],
+["o","khoa-gio","Khóa giờ nghỉ hoặc bảo trì","Giới hạn đúng người, ghế hoặc khoảng thời gian cần ngừng nhận lịch.","Màn hình Khóa giờ giúp khoanh vùng thời gian bị ảnh hưởng.",
+"Trong <b>Khóa giờ</b>, chọn đối tượng cần khóa. Kiểm tra phạm vi trước khi lưu.",
+"Đặt ngày, giờ bắt đầu và kết thúc. Ghi lý do ngắn gọn, không ghi thông tin khách.",
+"Kiểm tra lại lịch trong khoảng đã khóa. Liên hệ từng khách bị ảnh hưởng để thống nhất cách xử lý.",
+"Khóa giờ không tự hủy những lịch đã đặt. Khi mở lại, kiểm tra ngày và đối tượng trước khi bỏ khóa."],
+["o","dich-vu","Cập nhật dịch vụ","Thời lượng và nhân sự quyết định giờ nào có thể nhận khách.","Chọn đúng dịch vụ trong danh sách để chỉnh sửa.",
+"Vào <b>Dịch vụ và giá</b>, mở <b>Dịch vụ</b> rồi chọn <b>Chỉnh sửa</b>.",
+"Kiểm tra tên, thời lượng, ghế và nhu cầu phụ tá. Đối chiếu phân công với lịch của bác sĩ Văn Thành Lâm.",
+"Chọn <b>Hiện trên website</b> khi đã được phép công bố, sau đó <b>Lưu thay đổi</b>. Kiểm tra lại ở trang khách.",
+"Kiểm tra cả mục Hiển thị nếu dịch vụ chưa xuất hiện. Chỉ đưa lên website các dịch vụ đã được phòng khám duyệt."],
+["o","bang-gia","Thêm một dòng giá","Mỗi mức giá cần đi cùng đơn vị và ngày áp dụng.","Bảng giá trong quản trị liệt kê các dòng giá để chỉnh sửa.",
+"Chọn <b>Dịch vụ và giá</b> rồi <b>Bảng giá</b>. Tìm dịch vụ trước khi thêm dòng mới.",
+"Bấm <b>Thêm dòng giá</b> hoặc <b>Sửa giá</b>. Đối chiếu đơn vị, mức tiền bằng đồng Việt Nam và ngày áp dụng.",
+"Chọn cách hiển thị phù hợp. Kiểm tra lại điều kiện áp dụng, ghi chú và bảo hành nếu có.",
+"Số tiền trong các ảnh dùng để minh họa thao tác. Luôn lấy giá từ bảng đã được phòng khám phê duyệt."],
+["o","duyet-gia","Kiểm tra giá trước khi lưu","Đối chiếu hai cột để phát hiện sai đơn vị hoặc thừa một chữ số.","Bản xem trước so sánh mức cũ và mức sắp lưu.",
+"Ở <b>Xem trước</b>, so sánh tên dịch vụ, số tiền, đơn vị, ngày và quyền hiển thị.",
+"Chọn <b>Xác nhận lưu</b> sau khi soát xong. Mở Bảng giá phía khách và kiểm tra lại.",
+"Nếu sai, mở <b>Lịch sử giá</b>, kiểm tra đúng thay đổi rồi dùng <b>Hoàn tác</b> nếu có thể. Soát lại trang khách lần nữa.",
+"Không sửa giá để thử trên môi trường đang đón khách. Dùng bản cài riêng với dữ liệu giả để tập thao tác."],
+["o","quang-cao","Thay ảnh hoặc video Bảng giá","Chuẩn bị ảnh hoặc video dọc có quyền sử dụng, tối đa 120 MB mỗi tệp.","Ô quảng cáo đặt cạnh phần thông tin chi phí.",
+"Mở <b>Quảng cáo Bảng giá</b>. Chọn ảnh JPG, PNG, WebP, chẳng hạn 1080 × 1512, hoặc video MP4, WebM dọc.",
+"Nhập mô tả ảnh hoặc thông tin video và phụ đề phù hợp. Xem lại nội dung, thời hạn ưu đãi và quyền sử dụng.",
+"Chọn <b>Đăng lên Bảng giá</b>. Kiểm tra khung 5:7 trên cả điện thoại và máy tính. Khi hết chương trình, ẩn quảng cáo.",
+"Video mặc định phát lặp, tắt tiếng nếu trình duyệt cho phép. Đảm bảo khách vẫn hiểu nội dung khi chưa bật âm thanh."],
+["o","bai-viet","Duyệt và đăng tin","Bài nháp của bác sĩ phụ cần được chủ phòng khám kiểm tra trước khi xuất bản.","Danh sách Bài viết cho phép xem lại từng bài.",
+"Mở <b>Bài viết</b> trong <b>Dịch vụ và giá</b>. Tìm bài theo tên và kiểm tra tác giả.",
+"Soát nội dung, nguồn, ngày và phạm vi áp dụng. Tin y tế và Ưu đãi nằm trong Tin tức. Kiến thức có mục riêng.",
+"Chọn <b>Duyệt và đăng</b> khi hoàn tất. Vào trang khách theo đúng chuyên mục rồi mở bài để kiểm tra.",
+"Nếu còn thiếu nguồn, quyền hình ảnh hoặc xác nhận chuyên môn, hãy giữ bài ở dạng nháp."],
+["o","trang","Cập nhật nội dung trang","Dùng khối nội dung khi cần bổ sung thông tin cố định của phòng khám.","Mục Nội dung trang cho phép quản lý từng khối.",
+"Chọn <b>Nội dung trang</b> rồi xác định đúng vị trí cần thay đổi.",
+"Chọn khối hiện có hoặc <b>Thêm khối</b>. Kiểm tra tiêu đề và phần nội dung trước khi lưu.",
+"Mở lại trang tương ứng. Đọc trên màn hình hẹp và kiểm tra lại các bản dịch sau khi sửa nguồn tiếng Việt.",
+"Đối chiếu giờ, địa chỉ và số liên hệ với thông tin được chủ phòng khám xác nhận."],
+["o","hien-thi","Ẩn hoặc mở lại nội dung","Dùng khi cần tạm ngừng hiển thị một phần của website.","Màn hình Hiển thị quản lý trạng thái của các mục.",
+"Chọn <b>Hiển thị</b> trong <b>Dịch vụ và giá</b>. Đọc đúng tên mục và trạng thái hiện tại.",
+"Chọn hành động ẩn hoặc hiện. Đọc phạm vi ảnh hưởng trước khi xác nhận.",
+"Tải lại trang khách, kiểm tra cả menu và liên kết cũ. Khi mở lại, kiểm tra lần nữa trên cả ba ngôn ngữ.",
+"Ẩn nội dung không thay thế thao tác khóa giờ. Kiểm tra các lịch đã nhận nếu phòng khám ngừng cung cấp một dịch vụ."],
+["o","duyet","Duyệt bản dịch","Soát riêng tiếng Anh Mỹ và tiếng Trung giản thể sau mỗi lần thay đổi nội dung.","Bản tiếng Việt ở trái, bản cần kiểm tra ở phải.",
+"Chọn <b>Bản dịch</b>. Chọn ngôn ngữ, lọc <b>Cần duyệt lại</b> hoặc tìm theo nội dung tiếng Việt.",
+"Đối chiếu tên, ngày, đơn vị và ý nghĩa. Dùng <b>Lưu nháp</b> khi còn cần người đọc lại. Có thể xuất CSV để đối chiếu.",
+"Sau kiểm tra, chọn <b>Duyệt bản dịch</b>. Mở đúng trang khách, đổi ngôn ngữ rồi đọc lại cả trên điện thoại.",
+"Bản xem trước trên máy có thể hiện cả câu chưa duyệt. Không coi việc nhìn thấy bản dịch là đã phê duyệt."],
+["*","bao-mat","Kết thúc ca an toàn","Bàn giao hội thoại và các lịch cần xử lý trước khi đăng xuất.","Bảo mật hiển thị các phiên đang mở và thông báo gần đây.",
+"Cập nhật trạng thái trực. Bàn giao các việc chưa xử lý qua ghi chú nội bộ.",
+"Vào <b>Tài khoản của tôi</b>, chọn <b>Bảo mật</b>. Kết thúc phiên trên thiết bị khác nếu cần. Bấm <b>Đăng xuất</b> trên máy đang dùng.",
+"Khi mất điện thoại, nhập mật khẩu và chọn <b>Tôi không dùng được ứng dụng xác thực</b>. Dùng một mã khôi phục chưa sử dụng, kết nối lại ứng dụng và cất bộ mã mới.",
+"Nếu có truy cập lạ, báo chủ phòng khám ngay và làm theo tài liệu SU_CO.md trong thư mục docs. Không gửi mật khẩu, mã hoặc ảnh màn hình cho người khác."]
+];
+const items=chapters.filter(c=>c[0]==="*"||c[0]===role.value[0]);
+const label=role.selectedOptions[0].textContent;
+document.title+=" · "+label;
+const first=role.value==="staff"?"Nhận tài khoản và mật khẩu tạm từ chủ phòng khám. Nhập cả hai rồi chọn <b>Tiếp tục</b>.":"Lần đầu, chạy <b>TAO-CHU-PHONG-KHAM.cmd</b>. Nhập <b>chu-phong-kham</b> và mật khẩu tạm hiện trên máy trong 15 phút rồi chọn <b>Tiếp tục</b>.";
+nav.innerHTML="<p>Bấm ảnh để phóng to</p>";
+for(const [index,[,id,title,lead,caption,a,b,c,note]] of items.entries()){
+ const n=String(index+1).padStart(2,"0"),src="docs/gd9/"+id+".png";
+ nav.insertAdjacentHTML("beforeend",'<a href="#'+id+'"><small>'+n+'</small>'+title+'</a>');
+ book.insertAdjacentHTML("beforeend",'<article tabindex="-1" id="'+id+'"><div class="row"><span>SmileHarbor</span><span>'+label+'</span></div><h1>'+title+'</h1><p class="lead">'+lead+'</p><figure><a href="'+src+'"><img alt="'+caption+'" src="'+src+'"></a><figcaption>'+caption+'</figcaption></figure><ol>'+[a,b==="OWNER"?first:b,c].map(s=>"<li><div>"+s+"</div></li>").join("")+"</ol><aside>"+note+"</aside><footer><span>Vươn Tầm Smile · Dữ liệu minh họa</span><span>"+n+" / "+items.length+"</span></footer></article>");
+}
+function current(){
+ for(const link of nav.querySelectorAll("a")){
+ if(link.hash===location.hash)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+ }
+}
+current();
+addEventListener("hashchange",current);
+role.onchange=()=>location.href=location.href.split(/[?#]/)[0]+(role.value==="staff"?"?staff":"");
+</script>
+</html>
