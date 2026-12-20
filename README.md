@@ -13,7 +13,7 @@ Hệ thống kết nối hành trình của khách với công việc trong phò
 
 Ứng dụng dùng Next.js, TypeScript, Prisma, MySQL 8.4 và Docker Desktop. Mailpit nhận thư thử tại máy. Đây là bản bàn giao để kiểm tra nội bộ trên Windows. **Chỉ dùng dữ liệu giả.** Bản cài trên máy mới có kho dữ liệu và tài khoản riêng. GitHub chỉ lưu mã nguồn, tài liệu và tài nguyên của dự án.
 
-[Hướng dẫn chủ phòng khám · PDF](output/pdf/Chu-phong-kham.pdf) · [Bác sĩ phụ · PDF](output/pdf/Bac-si-phu.pdf) · [Kết quả kiểm tra](docs/KIEM_TRA_GD9.md) · [Kế hoạch triển khai](docs/TRIEN_KHAI.md) · [Chi phí](docs/CHI_PHI.md)
+[Hướng dẫn chủ phòng khám · PDF](output/pdf/Chu-phong-kham.pdf) · [Bác sĩ phụ · PDF](output/pdf/Bac-si-phu.pdf) · [Kiểm tra bảo mật](docs/KIEM_TRA_GD10A.md) · [Bàn giao GĐ9](docs/KIEM_TRA_GD9.md) · [Kế hoạch triển khai](docs/TRIEN_KHAI.md) · [Chi phí](docs/CHI_PHI.md)
 
 ## Mở và dừng dự án trên Windows
 
@@ -30,6 +30,14 @@ Hệ thống kết nối hành trình của khách với công việc trong phò
 Chờ **ĐÃ DỪNG DỰ ÁN**. Việc đóng cửa sổ khởi động sau khi sẵn sàng vẫn để dịch vụ chạy nền. Lệnh trên dừng website, MySQL và Mailpit của dự án. Docker Desktop và các dự án khác vẫn chạy. Lịch và hội thoại vẫn lưu trong MySQL, thư thử có thể mất.
 
 ![Hộp chat quản trị với dữ liệu minh họa](docs/gd9/chat.png)
+
+## Kiểm tra bảo mật trên máy
+
+Sau khi đăng nhập, chọn **Tài khoản của tôi → [Bảo mật](http://127.0.0.1:3105/quan-tri/bao-mat)**. Trang cập nhật mỗi 45 giây khi đang hiển thị. Chủ phòng khám thấy cảnh báo của cả nhóm và kết quả kiểm tra hai bản sao. Bác sĩ phụ chỉ thấy cảnh báo tài khoản của mình. Xem [cách xử lý](docs/SU_CO.md) và [kết quả GĐ10A](docs/KIEM_TRA_GD10A.md).
+
+- Máy cài mới đã được phân quyền trong bước khởi tạo. Nếu nâng cấp từ GĐ9, sau khi mở Start.cmd hãy chạy một lần `node scripts/booking-grants.mjs` để bỏ quyền đọc nhật ký của tài khoản lịch. Máy phát triển hiện tại đã thực hiện bước này.
+- Chạy `npm.cmd run db:identity` để kiểm quyền của bốn tài khoản MySQL. Nếu sai, giữ nguyên dữ liệu, kiểm tra cấu hình trước khi sử dụng tiếp.
+- Chạy `npm.cmd run db:verify-backup` để kiểm lại hai bản sao mới nhất trong ngày và khóa Windows. Lệnh chỉ cập nhật kết quả kiểm tra, không khôi phục đè dữ liệu. Start.cmd tự kiểm tra lúc khởi động tác vụ và mỗi giờ khi tác vụ hoạt động.
 
 ## Sao lưu và khôi phục trên Windows
 
@@ -135,7 +143,7 @@ node scripts/first-install.mjs --preview  # 7, chỉ nếu chưa có .env.develo
 .\Start.cmd
 ```
 
-Kho `vts_demo` chạy ở cổng 33169. Kiểm thử tự động dùng riêng `vts_checks`. Tài khoản MySQL cho lịch, chat và xác thực có quyền riêng. Mailpit dùng [giao diện cổng 3108](http://127.0.0.1:3108) và SMTP 3109. Giữ nguyên khóa công khai MySQL do bước thiết lập lấy từ container. Không đưa tệp cấu hình hoặc bản sao dữ liệu lên Git.
+Kho `vts_demo` chạy ở cổng 33169. Kiểm thử tự động dùng riêng `vts_checks`. Tài khoản MySQL cho lịch, chat, nội dung và xác thực có quyền riêng. Mailpit dùng [giao diện cổng 3108](http://127.0.0.1:3108) và SMTP 3109. Giữ nguyên khóa công khai MySQL do bước thiết lập lấy từ container. Không đưa tệp cấu hình hoặc bản sao dữ liệu lên Git.
 
 ## Kiểm tra lại
 

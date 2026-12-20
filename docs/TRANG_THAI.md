@@ -1,3 +1,11 @@
+# Phong Kham Nha Khoa · GĐ10A · 21/12/2026
+
+Đã hoàn tất phạm vi tăng bảo mật cục bộ với chi phí dịch vụ bổ sung 0 đồng. Đã áp dụng quyền MySQL mới và khởi chạy lại tác vụ kiểm tra sao lưu trên máy Windows hiện tại. Không thay khóa, không mua dịch vụ, chưa triển khai lên Internet. Chủ dự án sẽ nghiệm thu chung sau.
+
+- [Kết quả GĐ10A](KIEM_TRA_GD10A.md) gồm kiểm tra quyền, chống quá tải, cảnh báo theo vai trò, diễn tập khôi phục và đối chiếu một phần ASVS. Đã đạt 57 kiểm thử tự động cấp mã và 49 kiểm thử trình duyệt.
+- [Sổ tay chủ phòng khám, trang 19](../output/pdf/Chu-phong-kham.pdf#page=19) và [hướng dẫn xử lý](SU_CO.md). [Thiết kế](THIET_KE.md) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524).
+- Tiếp tục dùng dữ liệu giả. Còn [giới hạn](HAN_CHE.md) về môi trường vận hành, sao lưu ngoài máy, thiết bị thật và kiểm định độc lập. Chờ làm việc với doanh nghiệp trước khi phát sinh chi phí.
+
 # Phong Kham Nha Khoa · Vươn Tầm Smile · GĐ9
 
 Ngày 21/12/2026. Theo yêu cầu của chủ dự án, đổi tên [kho GitHub riêng tư](https://github.com/nguyenvansang3902/Phong-Kham-Nha-Khoa) thành `Phong-Kham-Nha-Khoa`. Giữ nguyên thương hiệu Vươn Tầm Smile và thư mục NhaKhoa.
@@ -104,7 +112,7 @@ Ngày 16/12/2026 đã bổ sung [Start.cmd](../Start.cmd) tại thư mục gốc
 
 Đã thử khi máy chủ và MySQL dừng, xác nhận sử dụng lại đúng container. Sau khi cửa sổ đóng, trang chủ, đặt lịch và đăng nhập đều phản hồi. Đã thử bấm lại khi máy chủ đang chạy. Mô phỏng Docker chưa bật bằng kiểm thử tự động, chưa thử khởi động lại toàn bộ Windows hoặc tắt hẳn Docker Desktop trong lần kiểm này. `npm.cmd run check` đạt 37/37 bài. GĐ4 vẫn chờ nghiệm thu.
 
-Ngày 16/12/2026 đã bổ sung [Stop.cmd](../Stop.cmd). Tệp kiểm tra đường dẫn tiến trình Next.js của dự án trên cổng 3105 trước khi dừng website, rồi dừng hai dịch vụ `mysql` và `mailbox` thuộc `vts-gd2`. Giữ nguyên Docker Desktop và dữ liệu MySQL. Thư thử trong Mailpit có thể mất khi dừng.
+Ngày 16/12/2026 đã bổ sung `Stop.cmd` (đã bỏ theo quyết định của chủ dự án, hiện dùng `Start.cmd --stop`). Tệp kiểm tra đường dẫn tiến trình Next.js của dự án trên cổng 3105 trước khi dừng website, rồi dừng hai dịch vụ `mysql` và `mailbox` thuộc `vts-gd2`. Giữ nguyên Docker Desktop và dữ liệu MySQL. Thư thử trong Mailpit có thể mất khi dừng.
 
 Đã thử trên cổng 3107 với hai container tạm đóng vai trò hai dịch vụ. Đã kiểm tra dừng, bấm dừng lần nữa, mở lại đúng hai container, tải trang chủ thành công và giữ nguyên chương trình khác chiếm cổng thử. Phiên trên cổng 3105 và hai container đang dùng vẫn chạy. `npm.cmd run check` đạt 39/39 bài.
 

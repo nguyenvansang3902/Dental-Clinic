@@ -287,3 +287,9 @@ Ngày 16/12/2026 · [Đặt lịch 18:315](https://www.figma.com/design/OXxbeZMT
 - **Tinh chỉnh trong mã.** Mỗi tuần một hàng ở 360 px với vùng chạm ít nhất 44 px. Khi không đủ chỗ, chuyển sang lưới 4 cột. Sáng và chiều chia nhóm, giờ sớm nhất ở trước danh sách. Giảm cỡ chữ mã hẹn trên điện thoại để đọc liền mạch. Nút chọn ngày đọc đủ ngày tháng cùng thứ hiển thị. Hai thao tác xác nhận và đã báo khách tách riêng. Màu trạng thái đi kèm chữ.
 - **Theo nghiệp vụ mục 6.** Thêm trang liên kết riêng, lịch tuần, cửa sổ xử lý, khóa giờ và ca làm. Trong GĐ4 ô việc thứ hai hiển thị số lịch cần báo khách. Hộp chat và số tin chưa trả lời chờ GĐ5, không tạo số giả. Bàn phím mở từng dòng bằng Enter, chọn Đổi giờ và xác nhận thay cho thao tác kéo.
 - **Bằng chứng.** Ảnh thật của Chromium trên dữ liệu giả ở kho kiểm thử. Lịch giữa các ảnh có thể khác do các bài chạy đồng thời. Thử tự động thêm 320, 390, 640, 960 px ở màn chọn giờ, kiểm tràn ngang, vùng chạm, axe và mở lại bộ ảnh. Chưa thử thiết bị vật lý. Xem [kết quả, giới hạn](KIEM_TRA_GD4.md). Đang chờ người giao việc xem và nghiệm thu GĐ4.
+
+## Đối chiếu GĐ10A · 21/12/2026
+
+Giữ Concept B và Ocean Fresh Healthcare từ [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524). Tinh chỉnh trực tiếp bằng CSS và biểu tượng trong trang Bảo mật. Cảnh báo đăng nhập dùng nền vàng nhạt, kết quả tốt có khiên xanh và mốc kiểm tra, các sự kiện gần đây nằm trên nền xanh biển nhạt. Luôn kèm chữ để phân biệt trạng thái. Thông tin sao lưu chỉ dành cho chủ phòng khám. Không đổi luồng của khách.
+
+Ảnh kiểm tra trình duyệt với tài khoản giả ở [360 px](gd10a/bao-mat-360.png), [768 px](gd10a/bao-mat-768.png), [940 px](gd10a/bao-mat-940.png) và [1280 px](gd9/canh-bao.png). Ảnh cuối cũng dùng ở trang 19 sổ tay chủ phòng khám.

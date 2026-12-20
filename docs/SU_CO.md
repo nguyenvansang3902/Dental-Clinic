@@ -1,5 +1,16 @@
 # Khi nghi tài khoản hoặc dữ liệu có vấn đề
 
+## Đọc cảnh báo trong quản trị · GĐ10A
+
+Đăng nhập và mở **Tài khoản của tôi → Bảo mật**. Khi trang hiển thị, hệ thống kiểm tra lại mỗi 45 giây. Tác vụ đọc thông báo không gia hạn phiên. Không có người mở trang thì không có thông báo gửi ra ngoài.
+
+1. **Nhiều lần xác thực sai.** Có ít nhất 5 sự kiện sai hoặc khóa trong 10 phút. Với chủ phòng khám, con số có thể đến từ nhiều tài khoản. Xem Nhật ký để đối chiếu thời điểm và người trực. Cảnh báo này chưa đủ để kết luận tài khoản bị chiếm.
+2. **Thiết bị hoặc thao tác lạ.** Xem 5 thông báo gần nhất trong 24 giờ, kiểm tra các phiên đang mở. Kết thúc phiên lạ của mình và đổi mật khẩu trên thiết bị tin cậy. Báo trực tiếp cho chủ phòng khám nếu tài khoản phụ có vấn đề để tạm khóa và xác minh. Không gửi mã xác thực.
+3. **Kết quả sao lưu đã cũ.** Nếu thiếu kết quả hôm nay theo giờ Việt Nam, kết quả quá 90 phút hoặc đồng hồ sai, kiểm tra giờ máy, mở lại Start.cmd và kiểm tra lại sau khi tác vụ chạy. Có thể chạy `npm.cmd run db:verify-backup` để xác minh ngay.
+4. **Kiểm tra sao lưu thất bại.** Giữ nguyên cả hai thư mục, tệp `.env` và kho khóa Windows. Không tạo khóa thay thế hoặc xóa bản cũ để hết cảnh báo. Kiểm tra dung lượng, quyền đọc và tài khoản Windows. Nếu khóa không khớp, dừng và báo kỹ thuật. Chỉ thử phục hồi trong môi trường cô lập.
+
+Khiên xanh cho biết hai bản cùng ngày đã qua kiểm tra tệp ở thời điểm hiển thị. Đó không phải thời điểm sao lưu mới hoặc bằng chứng đã phục hồi thành công. Cần diễn tập riêng như dưới đây.
+
 ## Sao lưu, giữ khóa và khôi phục · GĐ8
 
 Trên máy Windows phát triển, mỗi môi trường `demo` và `checks` có ba khóa V1 riêng cho mã hóa nội dung, HMAC và sao lưu. Không dùng những khóa này ở môi trường khác. Tệp cấu hình cục bộ chứa bí mật phục vụ ứng dụng, tuyệt đối không gửi tệp này hoặc đưa vào Git, nhật ký hay bản sao lưu. Người vận hành cần giới hạn quyền đọc bằng ACL của Windows. Khi sao lưu lần đầu, công cụ lưu bản phục hồi khóa qua DPAPI CurrentUser tại `%LOCALAPPDATA%\VTS-Keyring`, bên ngoài kho mã và hai thư mục sao lưu. Dừng nếu phát hiện khóa V1 không khớp. DPAPI ở đây lệ thuộc tài khoản Windows hiện tại. Mất máy hoặc tài khoản có thể khiến cả hai bản dữ liệu không đọc được.

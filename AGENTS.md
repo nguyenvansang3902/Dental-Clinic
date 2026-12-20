@@ -26,6 +26,10 @@ Người giao việc **không rành code**. Trả lời bằng tiếng Việt, l
 3. Đọc `docs/THIET_KE.md` nếu đã có: kiểm tra liên kết Figma, concept và phiên bản đã duyệt.
 4. Nói kế hoạch tối đa 10 dòng, rồi làm.
 
+### GĐ10A · 21/12/2026
+
+Theo yêu cầu của chủ dự án, tăng bảo mật bản chạy trên Windows bằng công cụ hiện có, chi phí dịch vụ bổ sung 0 đồng. Củng cố đăng nhập, chat, lịch hẹn, phân quyền MySQL, quản lý khóa và phục hồi. Cảnh báo ngay trong quản trị, chỉ dùng dữ liệu giả để thử, đối chiếu các yêu cầu OWASP ASVS áp dụng và ghi giới hạn. Không phát hành, không mua dịch vụ, không tự thay khóa hay xóa dữ liệu. Việc vận hành thương mại, kiểm định độc lập và dịch vụ ngoài máy để sau.
+
 ### Bàn giao GĐ9 ngày 20/12/2026
 
 Người giao việc đã chủ động bỏ Stop.cmd. Không tạo lại tệp này. Giữ Start.cmd để mở dự án, ghi rõ cách dừng bằng chính tệp đó và cách phân biệt cửa sổ khởi động với dịch vụ chạy nền. Hướng dẫn cài mới Windows tách khỏi việc mở hằng ngày, không cài lại trên dữ liệu hiện có. Người giao việc sẽ nghiệm thu chung khi dự án hoàn tất.

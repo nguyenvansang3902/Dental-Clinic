@@ -14,6 +14,10 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 8. GĐ1 dùng Design-first Development với Plugin Figma. Từ GĐ2 áp dụng Hybrid Development theo mục 10.1. Đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi. Figma đã duyệt là nền tảng tham khảo cho giao diện.
 9. GĐ1 có thể tạm dừng giữa chừng để tôi chọn concept; chọn concept không đồng nghĩa với nghiệm thu toàn GĐ1. Chỉ bắt đầu GĐ2 khi tôi đã duyệt thiết kế hoàn chỉnh và nghiệm thu GĐ1. Nếu Figma không khả dụng, ghi blocker và đề xuất phương án thay thế; chỉ dùng phương án thay thế sau khi tôi đồng ý.
 
+### GĐ10A · 21/12/2026
+
+Theo yêu cầu của chủ dự án, tăng bảo mật bản chạy trên Windows bằng công cụ hiện có, chi phí dịch vụ bổ sung 0 đồng. Củng cố đăng nhập, chat, lịch hẹn, phân quyền MySQL, quản lý khóa và phục hồi. Cảnh báo ngay trong quản trị, chỉ dùng dữ liệu giả để thử, đối chiếu các yêu cầu OWASP ASVS áp dụng và ghi giới hạn. Không phát hành, không mua dịch vụ, không tự thay khóa hay xóa dữ liệu. Việc vận hành thương mại, kiểm định độc lập và dịch vụ ngoài máy để sau.
+
 ### Bàn giao GĐ9 ngày 20/12/2026
 
 Người giao việc đã chủ động bỏ Stop.cmd. Không tạo lại tệp này. Giữ Start.cmd để mở dự án, ghi rõ cách dừng bằng chính tệp đó và cách phân biệt cửa sổ khởi động với dịch vụ chạy nền. Hướng dẫn cài mới Windows tách khỏi việc mở hằng ngày, không cài lại trên dữ liệu hiện có. Người giao việc sẽ nghiệm thu chung khi dự án hoàn tất.

@@ -16,6 +16,7 @@ try {
     });
     assert.equal(await page.locator("#nhap").count(), query ? 1 : 0);
     assert.equal(await page.locator("#tai-khoan").count(), query ? 0 : 1);
+    assert.equal(await page.locator("#canh-bao").count(), query ? 0 : 1);
     const count = await page.locator("article").count();
     assert.equal(count, await page.locator("nav a").count());
     assert.equal(count, await page.locator("article img").count());

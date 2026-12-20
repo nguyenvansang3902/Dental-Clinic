@@ -1,3 +1,7 @@
+# Phạm vi GĐ10A · 21/12/2026
+
+Đã thử trên Windows với dữ liệu giả. Hai bản sao vẫn phụ thuộc cùng máy và tài khoản Windows. Kết quả kiểm tra tệp không bảo đảm phục hồi khi mất máy. Bộ đếm chống quá tải nằm trong từng tiến trình, được đặt lại khi khởi động. Cảnh báo chỉ hiện trong quản trị khi có người mở trang. Tệp cấu hình phát triển vẫn chứa khóa. Chưa có kho khóa độc lập, giám sát từ ngoài, kiểm định độc lập hay nghiệm thu vận hành. [Kết quả và giới hạn từng nhóm](KIEM_TRA_GD10A.md).
+
 # Phạm vi GĐ9 · 20/12/2026
 
 - Bàn giao [bản cài Windows](KIEM_TRA_GD9.md) và tài liệu. Chưa kiểm cài trên một máy Windows vật lý khác. Docker Desktop cần chạy Linux containers. Tệp khởi động mở tiến trình nền. Bản cài mới tách khỏi dữ liệu hiện có.
