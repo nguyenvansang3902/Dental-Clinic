@@ -67,8 +67,9 @@ function list(base) {
   checkDir(base);
   return readdirSync(base)
     .filter((id) => backupId.test(id) && id.startsWith(scope + "-"))
-    .sort()
-    .reverse();
+    .map((id) => ({ id, created: lstatSync(join(base, id)).mtimeMs }))
+    .sort((a, b) => b.created - a.created)
+    .map(({ id }) => id);
 }
 function verify(base, id, key, partial = false) {
   const dir = join(base, id + (partial ? ".partial" : ""));
