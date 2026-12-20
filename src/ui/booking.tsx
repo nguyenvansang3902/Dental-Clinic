@@ -1,4 +1,5 @@
 "use client";
+import { dentistDisplay, displayVisit } from "@/i18n/display";
 import { useEffect, useState, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
@@ -25,7 +26,7 @@ import { useConsultation } from "./consultation";
 import { Times, ReceiptLink, CalendarButton } from "./appointment";
 import { BookingCode } from "./appointment-lookup";
 import { request, issue, RequestError } from "./api-calendar";
-import { when, type Receipt, type ServiceChoice } from "@/booking/rules";
+import { type Receipt, type ServiceChoice } from "@/booking/rules";
 import { sample, sampleSlots, contact } from "./demo";
 
 const blank = {
@@ -306,7 +307,7 @@ export default function Booking({
           <dt>{b("time")}</dt>
           <dd>
             {services
-              ? when(start)
+              ? displayVisit(start, locale)
               : time +
                 " · " +
                 (21 + Math.floor(index / 4) * 7 + (index % 4)) +
@@ -315,7 +316,11 @@ export default function Booking({
         </>
       )}
       <dt>{b("dentist")}</dt>
-      <dd>{step === 4 && result ? result.receipt.doctor : doctorName}</dd>
+      <dd>
+        {step === 4 && result
+          ? dentistDisplay(result.receipt.doctor, locale)
+          : doctorName}
+      </dd>
     </dl>
   );
   return (

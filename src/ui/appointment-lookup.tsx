@@ -1,6 +1,7 @@
 "use client";
+import { dentistDisplay, displayVisit } from "@/i18n/display";
 import { useEffect, useId, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   CalendarCheck2,
   Check,
@@ -14,7 +15,6 @@ import {
   day,
   lookupCode,
   mutable,
-  when,
   type AppointmentSummary,
 } from "@/booking/rules";
 import { request, issue } from "./api-calendar";
@@ -83,6 +83,7 @@ export function AppointmentLookup({ focus = false }: { focus?: boolean }) {
   const t = useTranslations("lookup"),
     b = useTranslations("booking"),
     c = useTranslations("calendar");
+  const locale = useLocale();
   const field = useRef<HTMLInputElement>(null),
     output = useRef<HTMLDivElement>(null);
   const id = useId();
@@ -195,16 +196,16 @@ export function AppointmentLookup({ focus = false }: { focus?: boolean }) {
         </div>
         <dl className="details">
           <dt>{b("time")}</dt>
-          <dd>{when(a.start)}</dd>
+          <dd>{displayVisit(a.start, locale)}</dd>
           <dt>{b("dentist")}</dt>
-          <dd>{a.doctor}</dd>
+          <dd>{dentistDisplay(a.doctor, locale)}</dd>
           <dt>{b("code")}</dt>
           <dd>{a.code}</dd>
         </dl>
       </div>
       <p className="hint">
         {a.status === "COMPLETED"
-          ? t("until", { time: when(a.expiresAt) })
+          ? t("until", { time: displayVisit(a.expiresAt, locale) })
           : mutable(a.status)
             ? t("manage")
             : a.status === "ARRIVED"

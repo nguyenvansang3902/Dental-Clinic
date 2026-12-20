@@ -21,13 +21,23 @@ try {
     await page.getByRole("menuitem", { name: language }).click();
   }
   for (const [locale, name, copy] of [
-    ["en", "English", en],
+    ["en", "English (US)", en],
     ["zh", "简体中文", zh],
   ]) {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/vi");
     await select(name);
     await expect(page).toHaveURL("/" + locale);
+    await expect(page.locator("html")).toHaveAttribute(
+      "lang",
+      locale === "en" ? "en-US" : "zh-CN",
+    );
+    await expect(page.locator("header .language img")).toHaveAttribute(
+      "src",
+      locale === "en" ? "/us.svg" : "/cn.svg",
+    );
+    await expect(page.locator(".welcome .lead")).toContainText("Van Thanh Lam");
+    await expect(page.locator("#bac-si h2")).toHaveText("Van Thanh Lam");
     await expect(page.locator("h1")).toContainText(copy["intro.line1"]);
     await expect(page.locator("h1 span")).toHaveText(copy["intro.line2"]);
     await expect(page.locator("header nav")).toContainText(
@@ -87,21 +97,60 @@ try {
         ).toEqual([]);
       }
     }
+    await page.route(
+      "**/api/lich",
+      (route) =>
+        route.fulfill({
+          json: {
+            code: "ABC-234-DEF",
+            doctor: "Văn Thành Lâm",
+            start: Date.UTC(2026, 11, 20, 7),
+            status: "CONFIRMED",
+            expiresAt: Date.now() + 3600000,
+          },
+        }),
+      { times: 1 },
+    );
     await page.locator(".mine button").click();
     await expect(
       page.getByPlaceholder(copy["lookup.placeholder"]),
     ).toBeVisible();
+    await page.getByPlaceholder(copy["lookup.placeholder"]).fill("ABC234DEF");
+    await page.locator(".lookup button[type=submit]").click();
+    await expect(page.locator(".lookup-result")).toContainText("Van Thanh Lam");
+    if (locale === "en")
+      await expect(page.locator(".lookup-result")).toContainText(
+        "2:00 PM · Dec 20, 2026",
+      );
     await page.keyboard.press("Escape");
     await page.locator(".home-actions .chat-trigger").click();
     await expect(page.getByPlaceholder(copy["live.placeholder"])).toBeVisible();
     await page.keyboard.press("Escape");
     await page.locator(".home-actions a.primary").click();
     await expect(page.locator("h1")).toHaveText(copy["booking.steps.0"]);
+    await expect(page.locator(".with-doctor")).toContainText("Van Thanh Lam");
     await page.getByRole("radio").first().check();
     await page
       .getByRole("button", { name: copy["booking.pickTime"], exact: true })
       .click();
     await expect(page.locator("h1")).toHaveText(copy["booking.steps.1"]);
+    await page.setViewportSize({ width: 360, height: 840 });
+    await page.locator(".picker").waitFor();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    if (locale === "en" && (await page.locator(".picks button").count()))
+      await expect(page.locator(".picks button").first()).toHaveText(
+        /(AM|PM)$/,
+      );
+    await page.setViewportSize({ width: 1280, height: 840 });
+    for (const section of ["bac-si", "gioi-thieu"]) {
+      await page.goto("/" + locale + "/" + section);
+      await expect(page.locator("main")).toContainText("Van Thanh Lam");
+      await expect(page.locator("main")).not.toContainText("Văn Thành Lâm");
+    }
     await page.goto("/" + locale + "/bang-gia");
     await expect(page.locator("h1")).toHaveText(
       copy["directory.headers.bang-gia"],

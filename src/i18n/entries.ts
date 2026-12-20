@@ -140,7 +140,7 @@ export function spreadsheet(rows: Row[], locale: Target) {
         "Nội dung",
         "Phiên bản",
         "Tiếng Việt",
-        locale === "en" ? "English" : "简体中文",
+        locale === "en" ? "English (US)" : "简体中文",
         "Trạng thái",
         "Người duyệt",
         "Thời điểm (UTC)",

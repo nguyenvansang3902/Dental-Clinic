@@ -1,4 +1,5 @@
 "use client";
+import { displayDate } from "@/i18n/display";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -9,6 +10,7 @@ import { useConsultation } from "./consultation";
 
 export function Rates({ rates, name }: { rates: Rate[]; name: string }) {
   const t = useTranslations("directory"),
+    dateLocale = useLocale(),
     ctx = useConsultation();
   return (
     <div className="rate-lines">
@@ -20,7 +22,7 @@ export function Rates({ rates, name }: { rates: Rate[]; name: string }) {
             {r.warranty && <p>{t("warranty", { text: r.warranty })}</p>}
             {r.date && (
               <p className="hint">
-                {t("since", { date: r.date.split("-").reverse().join("/") })}
+                {t("since", { date: displayDate(r.date, dateLocale) })}
               </p>
             )}
           </div>

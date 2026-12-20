@@ -4,9 +4,9 @@ Bản nháp để đối chiếu. Danh mục dưới đây gồm 15 dịch vụ 
 
 | Tiếng Việt | English | 简体中文 |
 |---|---|---|
-| Khám và tư vấn | Check-up and consultation | 检查与咨询 |
+| Khám và tư vấn | Checkup and consultation | 检查与咨询 |
 | Cạo vôi, đánh bóng | Scaling and polishing | 洁牙与抛光 |
-| Trám răng thẩm mỹ | Tooth-coloured filling | 美学补牙 |
+| Trám răng thẩm mỹ | Tooth-colored filling | 美学补牙 |
 | Điều trị tủy | Root canal treatment | 根管治疗 |
 | Nhổ răng thường | Simple tooth extraction | 普通拔牙 |
 | Nhổ răng khôn | Wisdom tooth removal | 拔除智齿 |

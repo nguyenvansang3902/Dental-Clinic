@@ -892,18 +892,22 @@
 }
 
 @container dock (max-width: 24rem) {
-  .guest[lang="en"] .quick .mini-chat {
+  .guest[lang="en-US"] .quick .mini-chat {
     display: inline;
   }
-  .guest[lang="en"] .quick .full-chat {
+  .guest[lang="en-US"] .quick .full-chat {
     display: none;
   }
-  .guest[lang="en"] .quick .action {
+  .guest[lang="en-US"] .quick .action {
     flex-shrink: 0;
   }
 }
 @container dock (max-width: 19rem) {
-  .guest[lang="en"] .quick .lucide {
+  .guest[lang="en-US"] .quick .lucide {
     display: none;
   }
+}
+
+.guest[lang="en-US"] .picker .picks {
+  grid-template-columns: repeat(auto-fit, minmax(6.75rem, 1fr));
 }

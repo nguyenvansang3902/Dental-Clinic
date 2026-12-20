@@ -11,6 +11,7 @@ import {
 } from "./entries";
 import type { Published } from "../catalog/contracts";
 import { local } from "../catalog/data";
+import { dentistDisplay } from "./display";
 import original from "./original.json";
 
 const active = cache(async (locale: string) => {
@@ -65,11 +66,11 @@ async function reader(locale: string) {
       const { pattern, fill } = template(source);
       if (validText(pattern, match.text)) {
         used = true;
-        return fill(match.text);
+        return dentistDisplay(fill(match.text), locale);
       }
     }
     missing = true;
-    return source;
+    return dentistDisplay(source, locale);
   }
   return { resolve, flags: () => ({ missing, used }) };
 }

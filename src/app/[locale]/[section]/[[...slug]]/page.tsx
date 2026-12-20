@@ -1,3 +1,4 @@
+import {displayDate} from "@/i18n/display";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -76,7 +77,7 @@ export default async function Page(props: Params) {
   const by = (name: string, date: string) => (
     <p className="byline">
       {t("author", { name })} ·{" "}
-      {t("review", { date: date.split("-").reverse().join("/") })}
+      {t("review", { date: displayDate(date,locale) })}
     </p>
   );
   return (

@@ -1,4 +1,10 @@
 "use client";
+import {
+  dentistDisplay,
+  displayVisit,
+  displayDate,
+  displayTime,
+} from "@/i18n/display";
 import { useEffect, useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -14,11 +20,10 @@ import {
 } from "lucide-react";
 import {
   clock,
+  dateKey,
   midnight,
   mutable,
-  shortDate,
   weekday,
-  when,
   type Availability,
   type Cmd,
   type Receipt,
@@ -99,8 +104,8 @@ export function Times({
         </button>
         <strong>
           {c("range", {
-            from: shortDate(midnight(slice[0].date)),
-            to: shortDate(midnight(slice[slice.length - 1].date)),
+            from: displayDate(slice[0].date, locale, true),
+            to: displayDate(slice[slice.length - 1].date, locale, true),
           })}
         </strong>
         <button
@@ -156,13 +161,16 @@ export function Times({
             {b("soon")}
           </button>
           <span id={earliestId}>
-            {b("timeExample", { hour: clock(first), date: shortDate(first) })}
+            {b("timeExample", {
+              hour: displayTime(first, locale),
+              date: displayDate(dateKey(first), locale, true),
+            })}
           </span>
         </div>
       )}
       <div className="stack full" aria-live="polite">
         <h2>
-          {c("pickDay")} · {active.date.split("-").reverse().join("/")}
+          {c("pickDay")} · {displayDate(active.date, locale)}
         </h2>
         {!active.times.length && (
           <p className="warning">{first ? b("empty") : c("unready")}</p>
@@ -178,7 +186,7 @@ export function Times({
               <div className="picks">
                 {times.map((t) => (
                   <button className="btn" key={t} onClick={() => pick(t)}>
-                    {clock(t)}
+                    {displayTime(t, locale)}
                   </button>
                 ))}
               </div>
@@ -280,6 +288,7 @@ function CopyLink({ path }: { path: string }) {
   return <CopyText title={t("copy")} value={window.location.origin + path} />;
 }
 export default function OwnAppointment() {
+  const locale = useLocale();
   const t = useTranslations(),
     c = useTranslations("calendar"),
     b = useTranslations("booking");
@@ -372,19 +381,21 @@ export default function OwnAppointment() {
                       {c("refresh")}
                     </button>
                   </div>
-                  <h2 className="booked-time">{when(a.start)}</h2>
+                  <h2 className="booked-time">
+                    {displayVisit(a.start, locale)}
+                  </h2>
                   <dl className="details">
                     <dt>{b("code")}</dt>
                     <dd>{a.code}</dd>
                     <dt>{b("need")}</dt>
                     <dd>{a.service}</dd>
                     <dt>{b("dentist")}</dt>
-                    <dd>{a.doctor}</dd>
+                    <dd>{dentistDisplay(a.doctor, locale)}</dd>
                   </dl>
                   {a.reason && <p>{a.reason}</p>}
                   {a.alternative && (
                     <p>
-                      {c("suggestion")} · {when(a.alternative)}
+                      {c("suggestion")} · {displayVisit(a.alternative, locale)}
                     </p>
                   )}
                   {mutable(a.status) && (
@@ -403,7 +414,7 @@ export default function OwnAppointment() {
                           </button>
                           {start ? (
                             <div className="stack sample">
-                              <strong>{when(start)}</strong>
+                              <strong>{displayVisit(start, locale)}</strong>
                               <button
                                 className="btn primary"
                                 disabled={busy}
@@ -477,7 +488,11 @@ export default function OwnAppointment() {
             {a && (
               <aside className="panel stack">
                 {a.completedUntil ? (
-                  <p>{t("lookup.until", { time: when(a.completedUntil) })}</p>
+                  <p>
+                    {t("lookup.until", {
+                      time: displayVisit(a.completedUntil, locale),
+                    })}
+                  </p>
                 ) : (
                   <>
                     <h2>{b("keep")}</h2>

@@ -14,6 +14,11 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 8. GĐ1 dùng Design-first Development với Plugin Figma. Từ GĐ2 áp dụng Hybrid Development theo mục 10.1. Đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi. Figma đã duyệt là nền tảng tham khảo cho giao diện.
 9. GĐ1 có thể tạm dừng giữa chừng để tôi chọn concept; chọn concept không đồng nghĩa với nghiệm thu toàn GĐ1. Chỉ bắt đầu GĐ2 khi tôi đã duyệt thiết kế hoàn chỉnh và nghiệm thu GĐ1. Nếu Figma không khả dụng, ghi blocker và đề xuất phương án thay thế; chỉ dùng phương án thay thế sau khi tôi đồng ý.
 
+### Điều chỉnh ngày 20/12/2026 theo yêu cầu của người giao việc
+
+- Giữ đường dẫn /en và mã lưu en. Dùng English (US), en-US và quốc kỳ Hoa Kỳ. Tên hiển thị của bác sĩ trên trang tiếng Anh và Trung giản thể là Van Thanh Lam. Giữ Văn Thành Lâm trong tiếng Việt và dữ liệu gốc. Không sửa tên thương hiệu, tên khách hoặc lời nhắn của họ.
+- Chuyển từ GĐ7 sang GĐ8 ngay sau khi kiểm tra thay đổi, không đợi nghiệm thu riêng. Người giao việc nghiệm thu một lần khi toàn bộ dự án hoàn tất. Quyết định này thay các mốc chờ nghiệm thu từng giai đoạn còn lại. Không tự ghi đã nghiệm thu, duyệt bản dịch hay phát hành.
+
 ### Điều chỉnh GĐ6 ngày 17/12/2026
 
 - Khách tự viết nội dung. Bỏ mọi mẫu câu, gợi ý lời nhắn và tự điền từ cẩm nang, dịch vụ, bảng giá, đặt lịch, chat. Giữ lịch sử, bản nháp do khách viết và thao tác chuyển ghi chú có chủ đích. Báo giá hiển thị gói đã chọn riêng. Không ảnh hưởng kho trả lời nội bộ.
@@ -131,7 +136,7 @@ Ngay bước 1 có ghi chú: sưng lan ở mặt hoặc cổ, khó thở, khó n
 
 ## 8. Đa ngôn ngữ (vi, en, zh)
 
-- Bộ chọn ngôn ngữ luôn ghép quốc kỳ với nhãn chữ. Dùng cờ Việt Nam cho Tiếng Việt, cờ Vương quốc Anh cho English, cờ Trung Quốc cho 简体中文. Nút gọn vẫn có VI, EN hoặc 中文. Giữ tên đầy đủ trong danh sách, hỗ trợ bàn phím, tên truy cập và trạng thái đang chọn. Cờ là hình trang trí, không quyết định ngôn ngữ, quốc tịch hay cách tính giá.
+- Bộ chọn ngôn ngữ luôn ghép quốc kỳ với nhãn chữ. Dùng cờ Việt Nam cho Tiếng Việt, cờ Hoa Kỳ cho English (US), cờ Trung Quốc cho 简体中文. Nút gọn vẫn có VI, EN hoặc 中文. Giữ tên đầy đủ trong danh sách, hỗ trợ bàn phím, tên truy cập và trạng thái đang chọn. Cờ là hình trang trí, không quyết định ngôn ngữ, quốc tịch hay cách tính giá.
 
 Tiếng Việt là **bản gốc**. Tiếng Trung dùng **giản thể** (`zh-CN`), cấu trúc sẵn để thêm phồn thể.
 

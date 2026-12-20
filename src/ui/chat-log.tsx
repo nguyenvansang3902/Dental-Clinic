@@ -1,4 +1,5 @@
 "use client";
+import { displayTime, displayVisit, displayDate } from "@/i18n/display";
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -11,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { clock, dateKey, shortDate, when } from "@/booking/rules";
+import { dateKey } from "@/booking/rules";
 import type { Page } from "@/chat/contracts";
 import { chatRequest, mergeLines } from "./chat-client";
 import { issue } from "./api-calendar";
@@ -183,8 +184,7 @@ export function ChatLog({
             <div className="chat-entry" key={line.id}>
               {first && (
                 <p className="chat-day">
-                  {shortDate(line.at)} ·{" "}
-                  {new Date(line.at + 7 * 3600000).getUTCFullYear()}
+                  {displayDate(dateKey(line.at), lang)}
                 </p>
               )}
               <div
@@ -226,7 +226,7 @@ export function ChatLog({
                       </>
                     )}
                     <br />
-                    {when(line.call.at)}
+                    {displayVisit(line.call.at, lang)}
                     <br />
                     {staffId
                       ? line.call.mobile
@@ -235,7 +235,7 @@ export function ChatLog({
                 )}
                 <small>
                   <span className="sr-only">{author}</span>
-                  {clock(line.at)}
+                  {displayTime(line.at, lang)}
                   {self && (
                     <>
                       <CheckCheck aria-hidden />

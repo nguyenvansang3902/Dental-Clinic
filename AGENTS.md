@@ -4,7 +4,7 @@
 - Tên hiển thị **Vươn Tầm Smile**. Bác sĩ chính kiêm chủ phòng khám là **Văn Thành Lâm**. Người giao việc cung cấp hai thông tin này để dùng cho dự án. Tên pháp lý, phạm vi hành nghề, ảnh và giấy phép vẫn chờ đối chiếu.
 - Đã duyệt bảng màu **Ocean Fresh Healthcare** và chọn **B · Human-centered Boutique** tại GĐ1. Giữ bố cục gần gũi với khách lần đầu, khung ảnh lệch viền Aqua, nội dung dễ đọc và hai lối Đặt lịch, Chat tư vấn. Không cần chọn lại A/B/C. Ngày 15/12/2026 người giao việc đã nghiệm thu GĐ1 gồm thiết kế, ERD và máy trạng thái lịch. Các câu hỏi vận hành còn mở tiếp tục theo dõi riêng.
 
-- Bộ chọn ngôn ngữ luôn ghép quốc kỳ với nhãn chữ. Dùng cờ Việt Nam cho Tiếng Việt, cờ Vương quốc Anh cho English, cờ Trung Quốc cho 简体中文. Nút gọn vẫn có VI, EN hoặc 中文. Giữ tên đầy đủ trong danh sách, hỗ trợ bàn phím, tên truy cập và trạng thái đang chọn. Cờ là hình trang trí, không quyết định ngôn ngữ, quốc tịch hay cách tính giá.
+- Bộ chọn ngôn ngữ luôn ghép quốc kỳ với nhãn chữ. Dùng cờ Việt Nam cho Tiếng Việt, cờ Hoa Kỳ cho English (US), cờ Trung Quốc cho 简体中文. Nút gọn vẫn có VI, EN hoặc 中文. Giữ tên đầy đủ trong danh sách, hỗ trợ bàn phím, tên truy cập và trạng thái đang chọn. Cờ là hình trang trí, không quyết định ngôn ngữ, quốc tịch hay cách tính giá.
 - Có thể dùng Docker trên máy phát triển từ GĐ2 nếu hữu ích, chẳng hạn cho MySQL 8 và hộp thư giả. Không bắt buộc Docker, không đổi công nghệ hay tự phát hành dịch vụ ra Internet.
 
 ## Mục tiêu
@@ -25,6 +25,11 @@ Người giao việc **không rành code**. Trả lời bằng tiếng Việt, l
 2. Đọc `PROMPT_CODEX_NHA_KHOA.md` (đặc tả, nguồn chuẩn): lần đầu đọc hết; về sau đọc mục 0, mục 15 và các mục liên quan giai đoạn đang làm.
 3. Đọc `docs/THIET_KE.md` nếu đã có: kiểm tra liên kết Figma, concept và phiên bản đã duyệt.
 4. Nói kế hoạch tối đa 10 dòng, rồi làm.
+
+### Điều chỉnh ngày 20/12/2026 theo yêu cầu của người giao việc
+
+- Giữ đường dẫn /en và mã lưu en. Dùng English (US), en-US và quốc kỳ Hoa Kỳ. Tên hiển thị của bác sĩ trên trang tiếng Anh và Trung giản thể là Van Thanh Lam. Giữ Văn Thành Lâm trong tiếng Việt và dữ liệu gốc. Không sửa tên thương hiệu, tên khách hoặc lời nhắn của họ.
+- Chuyển từ GĐ7 sang GĐ8 ngay sau khi kiểm tra thay đổi, không đợi nghiệm thu riêng. Người giao việc nghiệm thu một lần khi toàn bộ dự án hoàn tất. Quyết định này thay các mốc chờ nghiệm thu từng giai đoạn còn lại. Không tự ghi đã nghiệm thu, duyệt bản dịch hay phát hành.
 
 ## Lệnh của người giao việc
 - `BẮT ĐẦU GĐn`: làm đúng giai đoạn n (mục 15 của đặc tả) sau khi giai đoạn trước được nghiệm thu; báo cáo, dừng.

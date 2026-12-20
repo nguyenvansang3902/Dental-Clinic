@@ -2,11 +2,13 @@
 
 ## Đối chiếu GĐ7
 
+20/12/2026 · Dùng cờ Hoa Kỳ từ [flag-icons](https://github.com/lipis/flag-icons/blob/main/flags/4x3/us.svg) theo [giấy phép MIT](LICENSE-flag-icons.txt), hiển thị English (US), giữ tên Van Thanh Lam liền dòng ở phần đầu. Mở rộng nút chọn giờ cho AM/PM. Ảnh dưới đã chụp lại từ cổng 3105. Giữ nguyên bản Figma lịch sử.
+
 Cập nhật theo phản hồi ngày 19/12/2026. Kiểm lại toàn bộ giao diện trang chủ trên máy phát triển bằng bộ câu tiếng Anh và Trung giản thể. Ở 360 px, chữ Call bị xuống dòng. Thu gọn Chat with us thành Chat trên thanh hẹp và giữ nguyên vùng bấm. Tiêu đề hiển thị hai dòng ở 360, 390, 640, 768, 1024 và 1280 px. Không đổi bố cục hoặc luồng đặt lịch.
 
 | Xem trước | 360 px | 768 px | 1280 px |
 |---|---|---|---|
-| English | [Điện thoại](gd7/home-en-360.png) | [Máy tính bảng](gd7/home-en-768.png) | [Máy tính](gd7/home-en-1280.png) |
+| English (US) | [Điện thoại](gd7/home-en-360.png) | [Máy tính bảng](gd7/home-en-768.png) | [Máy tính](gd7/home-en-1280.png) |
 | 简体中文 | [Điện thoại](gd7/home-zh-360.png) | [Máy tính bảng](gd7/home-zh-768.png) | [Máy tính](gd7/home-zh-1280.png) |
 
 Tiếp tục Concept B và Ocean Fresh Healthcare. Dùng lại kiểu chữ, quốc kỳ, điều hướng của [khung GĐ1](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524) và trang quản trị GĐ6. Màn hình duyệt được phát triển trong mã nguồn, không sửa Figma. Nền xanh băng đánh dấu bản gốc chỉ đọc, nền trắng dành cho ô dịch. Hai cột xếp dọc trên điện thoại. Thông báo cập nhật bản dịch dùng chữ nhỏ hơn nội dung chính, tự cân bằng dòng. Chữ Trung dùng Noto Sans SC và khoảng cách ký tự tự nhiên ở tiêu đề.
@@ -140,7 +142,7 @@ Trang [02 / Vươn Tầm Smile · B](https://www.figma.com/design/OXxbeZMTjqNlSx
 - Có 14 kiểu chữ. Dùng Be Vietnam Pro cho tiếng Việt và tiếng Anh, Noto Sans SC cho tiếng Trung giản thể. Nội dung 16/24, nút 17/24, nhãn cơ sở 14/20. Tiêu đề đầu trang mẫu lần lượt 35, 39 và 56 px. Cho phép xuống dòng và tăng chiều cao.
 - Lưới 8 px với bước phụ 4 px. Các khoảng là 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72 và 80 px. Bo 12 px cho điều khiển, 16 px cho khối. Biểu tượng nét 20–24 px. Mặc định không đổ bóng. Chuyển cảnh dự kiến 180 ms, về 0 khi giảm chuyển động.
 - Auto Layout và bốn nhóm biến thể gồm [nút chính, phụ với mặc định, focus và vô hiệu](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-375), [ô nhập với bốn trạng thái](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-384), [ba ngôn ngữ](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-412) và [đồng ý hoặc bỏ chọn](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=16-418). Các mẫu riêng gồm Đặt lịch, Chat tư vấn, nhận diện và sáu biểu tượng thao tác. Tổng cộng 25 thành phần gốc.
-- Cờ SVG 24 × 18 đi cùng tên ngôn ngữ. Dùng Việt Nam cho Tiếng Việt, Vương quốc Anh cho English và Trung Quốc cho 简体中文. Đây là quy ước giao diện, không suy ra quốc tịch của khách. Khi thu gọn dùng VI, EN, 中文 cạnh cờ. Trình đọc màn hình đọc tên ngôn ngữ và trạng thái, bỏ qua hình cờ trang trí. Bản dịch chưa duyệt mang nhãn DRAFT, nội dung thiếu dùng tiếng Việt.
+- Cờ SVG 24 × 18 đi cùng tên ngôn ngữ. Dùng Việt Nam cho Tiếng Việt, Hoa Kỳ cho English (US) và Trung Quốc cho 简体中文. Đây là quy ước giao diện, không suy ra quốc tịch của khách. Khi thu gọn dùng VI, EN, 中文 cạnh cờ. Trình đọc màn hình đọc tên ngôn ngữ và trạng thái, bỏ qua hình cờ trang trí. Bản dịch chưa duyệt mang nhãn DRAFT, nội dung thiếu dùng tiếng Việt.
 
 | Khung | Lề mỗi bên | Quy tắc trình bày |
 |---|---:|---|
