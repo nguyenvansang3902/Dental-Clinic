@@ -1,8 +1,8 @@
-# SmileHarbor
+# Phong Kham Nha Khoa
 
 **Nền tảng đặt lịch, tư vấn và quản lý phòng khám nha khoa Vươn Tầm Smile**
 
-SmileHarbor kết nối hành trình của khách với công việc trong phòng khám. Khách có thể hỏi trước qua chat, đặt giờ khám với bác sĩ Văn Thành Lâm và tra trạng thái bằng mã hẹn. Hai bác sĩ cùng xử lý hội thoại, lịch và yêu cầu gọi lại. Chủ phòng khám phụ trách quyền truy cập, giờ làm việc, giá, nội dung và duyệt bản dịch.
+Hệ thống kết nối hành trình của khách với công việc trong phòng khám. Khách có thể hỏi trước qua chat, đặt giờ khám với bác sĩ Văn Thành Lâm và tra trạng thái bằng mã hẹn. Hai bác sĩ cùng xử lý hội thoại, lịch và yêu cầu gọi lại. Chủ phòng khám phụ trách quyền truy cập, giờ làm việc, giá, nội dung và duyệt bản dịch.
 
 | Khu vực | Chức năng |
 | --- | --- |
@@ -114,7 +114,7 @@ Nếu cần thu hồi phiên, mở **Bảo mật** và chọn **Kết thúc phi�
 ## Cài lần đầu trên máy Windows khác
 
 1. Cài [Node.js 24 LTS cho Windows](https://nodejs.org/en/download) kèm npm và [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/). Hoàn tất thiết lập Windows theo trình cài, khởi động lại nếu được yêu cầu. Mở Docker Desktop ở chế độ Linux containers và đợi máy Docker sẵn sàng. Cần Internet để tải thư viện và ảnh container.
-2. Đăng nhập GitHub bằng tài khoản có quyền vào [SmileHarbor](https://github.com/nguyenvansang3902/SmileHarbor). Chọn **Code → Download ZIP**. Giải nén, đặt tên thư mục chứa `Start.cmd` là `NhaKhoa`. Không chép đè thư mục cũ. Không sao chép `.env`, khóa, mật khẩu hay dữ liệu từ máy khác.
+2. Đăng nhập GitHub bằng tài khoản có quyền vào [Phong Kham Nha Khoa](https://github.com/nguyenvansang3902/Phong-Kham-Nha-Khoa). Chọn **Code → Download ZIP**. Giải nén, đặt tên thư mục chứa `Start.cmd` là `NhaKhoa`. Không chép đè thư mục cũ. Không sao chép `.env`, khóa, mật khẩu hay dữ liệu từ máy khác.
 3. Nhấp đúp [CAI-DAT.cmd](CAI-DAT.cmd) một lần. Đợi đủ 7 bước và thông báo **ĐÃ SẴN SÀNG**. Tệp cài thư viện, tạo cấu hình riêng, chạy MySQL và Mailpit, tạo bảng, cấp quyền, nạp dữ liệu giả và bật xem trước ba ngôn ngữ. Không cần tự tạo database trong MySQL. Tài khoản bác sĩ không được tạo sẵn.
 4. Mở [trang chủ](http://127.0.0.1:3105/vi), đổi sang English (US), sau đó 简体中文. Thử [đặt lịch](http://127.0.0.1:3105/vi/dat-lich) rồi [cấp tài khoản quản trị](#mở-trang-quản-trị). Từ lần sau chỉ mở `Start.cmd`.
 

@@ -1,4 +1,6 @@
-# SmileHarbor · Vươn Tầm Smile · GĐ9
+# Phong Kham Nha Khoa · Vươn Tầm Smile · GĐ9
+
+Ngày 21/12/2026. Theo yêu cầu của chủ dự án, đổi tên [kho GitHub riêng tư](https://github.com/nguyenvansang3902/Phong-Kham-Nha-Khoa) thành `Phong-Kham-Nha-Khoa`. Giữ nguyên thương hiệu Vươn Tầm Smile và thư mục NhaKhoa.
 
 Ngày 20/12/2026. Đã hoàn tất phần bàn giao bản phát triển trên Windows. Người giao việc đã nghiệm thu GĐ1–6 và sẽ nghiệm thu chung các phần còn lại. Chưa gắn thẻ nghiệm thu GĐ7–9, chưa phát hành website. Các mốc trước dưới đây là lịch sử.
 
