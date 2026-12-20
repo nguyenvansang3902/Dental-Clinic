@@ -25,6 +25,7 @@ export function PriceMedia({
             src="/ngoc-bien.webp"
             sizes="(max-width:767px) 90vw, 370px"
             loading="eager"
+            fetchPriority="high"
           />
           <span className="poster-heading">
             <svg

@@ -335,6 +335,9 @@ test("BR-10 • giá, hoàn tác, phân quyền, ẩn ngay cả trong RSC và đ
     await write("price", value);
     const item = () => data.prices.find((p) => p.name === canary)!;
     expect((await post(staff.request, { action: "read" })).prices).toEqual([]);
+    const visibleMap = await guest.request.get("/sitemap.xml");
+    expect(visibleMap.status()).toBe(200);
+    expect(await visibleMap.text()).toContain(pageUrl + "</loc>");
     await guest.goto(pageUrl);
     await expect(guest.getByText(/987\.654\.321 VND/)).toBeVisible();
     await guest.getByRole("link", { name: "Đặt lịch", exact: true }).click();

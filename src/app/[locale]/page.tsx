@@ -1,6 +1,11 @@
-import { alternatives } from "@/i18n/locales";
+import { dentistSchema, pageMetadata } from "@/catalog/seo";
+import { headers } from "next/headers";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/locales";
 import Home from "@/ui/home";
-export const metadata = { alternates: alternatives() };
+export async function generateMetadata() {
+  return pageMetadata("");
+}
 import { directory } from "@/catalog/public";
 export default async function Start() {
   const { services, rates, hidden } = await directory();
@@ -12,5 +17,17 @@ export default async function Start() {
   const preview = hidden.includes("estimate")
     ? []
     : rates.filter((r) => r.amount).slice(0, 3);
-  return <Home hidden={hidden} featured={featured} preview={preview} />;
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const schema = dentistSchema(
+    (await getLocale()) as Locale,
+    (await getTranslations())("brand"),
+  );
+  return (
+    <>
+      <script type="application/ld+json" nonce={nonce}>
+        {schema}
+      </script>
+      <Home hidden={hidden} featured={featured} preview={preview} />
+    </>
+  );
 }

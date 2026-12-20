@@ -1,9 +1,9 @@
-import {displayDate} from "@/i18n/display";
+import { displayDate } from "@/i18n/display";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { BookOpen, Newspaper, MapPin, Stethoscope } from "lucide-react";
-import { alternatives } from "@/i18n/locales";
+import { pageMetadata } from "@/catalog/seo";
 import {
   postArea,
   detailKeys,
@@ -45,12 +45,11 @@ async function resolve(props: Params) {
 }
 export async function generateMetadata(props: Params) {
   const { area, title, article, service } = await resolve(props);
-  return {
+  return pageMetadata(
+    "/" + [area, article?.slug || service?.slug].filter(Boolean).join("/"),
     title,
-    alternates: alternatives(
-      "/" + [area, article?.slug || service?.slug].filter(Boolean).join("/"),
-    ),
-  };
+    article?.body || service?.details.audience,
+  );
 }
 export default async function Page(props: Params) {
   const { locale, area, data, service, article, posts, t, title } =
@@ -77,7 +76,7 @@ export default async function Page(props: Params) {
   const by = (name: string, date: string) => (
     <p className="byline">
       {t("author", { name })} ·{" "}
-      {t("review", { date: displayDate(date,locale) })}
+      {t("review", { date: displayDate(date, locale) })}
     </p>
   );
   return (

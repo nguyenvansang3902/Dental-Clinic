@@ -1,14 +1,11 @@
 import { notFound } from "next/navigation";
 import { catalog } from "@/booking/calendar";
-import { alternatives } from "@/i18n/locales";
+import { pageMetadata } from "@/catalog/seo";
 import { getTranslations } from "next-intl/server";
 import { directory } from "@/catalog/public";
 import Booking from "@/ui/booking";
 export async function generateMetadata() {
-  return {
-    title: (await getTranslations())("book"),
-    alternates: alternatives("/dat-lich"),
-  };
+  return pageMetadata("/dat-lich", (await getTranslations())("book"));
 }
 export default async function Page({
   searchParams,

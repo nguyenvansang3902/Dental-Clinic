@@ -103,6 +103,7 @@ export default function Home({
                   src="/ngoc-bien.webp"
                   fill
                   preload
+                  fetchPriority="high"
                   sizes="(max-width:639px) 88vw,(max-width:1200px) 45vw, 550px"
                 />
               </div>

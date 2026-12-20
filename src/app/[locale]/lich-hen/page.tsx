@@ -1,10 +1,7 @@
 import OwnAppointment from "@/ui/appointment";
-import { alternatives } from "@/i18n/locales";
+import { pageMetadata } from "@/catalog/seo";
 import { getTranslations } from "next-intl/server";
 export async function generateMetadata() {
-  return {
-    title: (await getTranslations())("mine"),
-    alternates: alternatives("/lich-hen"),
-  };
+  return pageMetadata("/lich-hen", (await getTranslations())("mine"));
 }
 export default OwnAppointment;
