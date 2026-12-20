@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { keyring } from "./archive.mjs";
 import { parseEnv as parse } from "node:util";
 
 const origin = "http://127.0.0.1:3105";
@@ -264,6 +265,18 @@ async function main() {
     if (stopping) {
       stopLocal();
       return;
+    }
+    try {
+      const settings = parse(readFileSync(".env", "utf8"));
+      // Never replace a lost/mismatched keyring for an existing archive.
+      const first =
+        !existsSync("backups") &&
+        !existsSync(join(process.env.LOCALAPPDATA!, "VuonTamSmile", "replica"));
+      keyring("demo", settings, first);
+    } catch {
+      throw Error(
+        "Không xác minh được khóa sao lưu với tài khoản Windows này. Giữ nguyên .env và xem docs/SU_CO.md.",
+      );
     }
     console.log("[1/3] Đang kiểm tra Docker…");
     await startServices();

@@ -94,11 +94,45 @@ function verify(base, id, key, partial = false) {
     },
   };
 }
+function checkPair(today) {
+  stage = "paired archives";
+  const latest = (base) =>
+    list(base).find((id) => id.startsWith(scope + "-v1-" + today + "-"));
+  const id = latest(root);
+  if (!id || latest(replica) !== id)
+    throw Error("Missing or different backup pair");
+  stage = "Windows keyring";
+  const env = parseEnv(readFileSync(".env", "utf8"));
+  assert.equal(env.VTS_ENV, "local");
+  const key = keyring(scope, env, false)[2];
+  stage = "verify both copies";
+  const primary = verify(root, id, key),
+    mirror = verify(replica, id, key);
+  assert.deepEqual(primary.files, mirror.files);
+  for (const file of primary.files) {
+    const first = fingerprint(primary.read(file));
+    if (first !== fingerprint(mirror.read(file)))
+      throw Error("Archive mismatch");
+  }
+  return id;
+}
+function health(ok) {
+  const dir = scope === "demo" ? "private" : "private/checks";
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, "backup-status.txt"),
+    localDate() + (ok ? " OK" : " ERROR " + stage),
+  );
+}
 function createBackup() {
   const env = parseEnv(readFileSync(".env", "utf8"));
   assert.equal(env.VTS_ENV, "local");
   stage = "Windows keyring";
-  const key = keyring(scope, env)[2];
+  const key = keyring(
+    scope,
+    env,
+    !list(root).length && !list(replica).length,
+  )[2];
   const id =
     scope + "-v1-" + localDate() + "-" + randomBytes(8).toString("hex");
   const staging = join(root, id + ".partial");
@@ -341,7 +375,8 @@ async function watch() {
   });
   if (!owner) return;
   try {
-    let last = "";
+    let last = "",
+      lastCheck = 0;
     while (true) {
       const response = await fetch("http://127.0.0.1:3105/vi", {
         signal: AbortSignal.timeout(20000),
@@ -354,7 +389,7 @@ async function watch() {
       }
       if (!(await response.text()).includes("Vươn Tầm Smile")) return;
       const today = localDate();
-      if (last !== today) {
+      if (last !== today || Date.now() - lastCheck >= 3600000) {
         try {
           if (
             !list(root).some(
@@ -364,10 +399,12 @@ async function watch() {
             )
           )
             createBackup();
+          checkPair(today);
           last = today;
-          writeFileSync("private/backup-status.txt", today + " OK");
+          lastCheck = Date.now();
+          health(true);
         } catch {
-          writeFileSync("private/backup-status.txt", today + " ERROR " + stage);
+          health(false);
         }
       }
       await delay(60000);
@@ -380,9 +417,14 @@ try {
   assert.ok(
     process.env.NODE_ENV !== "production" && process.platform === "win32",
   );
-  if (action === "backup" && args.every((a) => a === "--checks"))
-    createBackup();
-  else if (
+  if (
+    (action === "backup" || action === "verify") &&
+    args.every((a) => a === "--checks")
+  ) {
+    if (action === "backup") createBackup();
+    console.log(checkPair(localDate()), "verified pair and Windows keyring");
+    health(true);
+  } else if (
     action === "restore" &&
     args.every(
       (a) =>
@@ -394,6 +436,11 @@ try {
   else if (action === "watch" && !args.length) await watch();
   else throw Error();
 } catch {
+  if (
+    (action === "verify" || action === "backup") &&
+    stage !== "initialization"
+  )
+    health(false);
   console.error("VTS backup failed at", stage);
   process.exitCode = 1;
 }

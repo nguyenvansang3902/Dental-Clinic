@@ -7,7 +7,13 @@ import {
 import { gzipSync, gunzipSync } from "node:zlib";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  lstatSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import assert from "node:assert/strict";
 
 export const fingerprint = (bytes) =>
@@ -23,9 +29,13 @@ export function expired(id, now = Date.now()) {
   );
 }
 export function validateKeys(keys) {
-  assert.equal(keys.length, 3);
-  assert.equal(new Set(keys).size, 3);
-  for (const key of keys) assert.ok(/^[a-f0-9]{64}$/.test(key));
+  if (
+    !Array.isArray(keys) ||
+    keys.length !== 3 ||
+    new Set(keys).size !== 3 ||
+    keys.some((key) => typeof key !== "string" || !/^[a-f0-9]{64}$/.test(key))
+  )
+    throw Error("Invalid key configuration");
   return keys;
 }
 
@@ -69,23 +79,39 @@ function dpapi(input, save) {
   assert.equal(r.status, 0);
   return Buffer.from(r.stdout.toString(), "base64");
 }
-export function keyring(scope, env) {
+export function separateKeys(env) {
+  const demo = validateKeys([
+    env.DATA_KEY_V1,
+    env.HMAC_KEY_V1,
+    env.BACKUP_KEY_V1,
+  ]);
+  const checks = validateKeys([
+    env.CHECK_ENC_V1,
+    env.CHECK_MAC_V1,
+    env.CHECK_BACKUP_V1,
+  ]);
+  if (new Set([...demo, ...checks]).size !== 6)
+    throw Error("Separate keys required");
+  return { demo, checks };
+}
+export function keyring(scope, env, allowCreate = true) {
+  if (scope !== "checks" && scope !== "demo") throw Error("Invalid scope");
   const home = join(process.env.LOCALAPPDATA, "VTS-Keyring");
   const path = join(home, scope + "-v1.dpapi");
   if (env) {
-    const qa = scope === "checks";
-    const keys = validateKeys(
-      qa
-        ? [env.CHECK_ENC_V1, env.CHECK_MAC_V1, env.CHECK_BACKUP_V1]
-        : [env.DATA_KEY_V1, env.HMAC_KEY_V1, env.BACKUP_KEY_V1],
-    );
-    mkdirSync(home, { recursive: true });
-    if (!existsSync(path))
+    const keys = separateKeys(env)[scope];
+    if (allowCreate) mkdirSync(home, { recursive: true });
+    if (!lstatSync(home).isDirectory()) throw Error("Invalid keyring");
+    if (allowCreate && !existsSync(path))
       writeFileSync(path, dpapi(Buffer.from(JSON.stringify(keys)), true), {
         flag: "wx",
       });
-    assert.deepEqual(keyring(scope), keys);
+    const saved = keyring(scope);
+    if (keys.some((key, i) => saved[i] !== key))
+      throw Error("Keyring mismatch");
     return keys;
   }
+  if (!lstatSync(home).isDirectory() || !lstatSync(path).isFile())
+    throw Error("Invalid keyring");
   return validateKeys(JSON.parse(dpapi(readFileSync(path), false).toString()));
 }

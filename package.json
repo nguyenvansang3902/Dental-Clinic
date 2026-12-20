@@ -19,6 +19,7 @@
     "db:migrate": "prisma migrate deploy && prisma generate && node scripts/auth-db.mjs && tsx prisma/scenario.ts",
     "db:seed": "tsx prisma/seed.ts",
     "db:verify": "tsx prisma/verify.ts",
+    "db:verify-backup": "node scripts/backup.mjs verify",
     "db:backup": "node scripts/backup.mjs backup",
     "db:restore": "node scripts/backup.mjs restore",
     "create-owner": "tsx scripts/create-owner.ts",
