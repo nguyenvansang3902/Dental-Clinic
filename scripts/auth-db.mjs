@@ -44,6 +44,7 @@ const main = getKey("AUTH_PASSWORD"),
   qa = getKey("CHECK_PASSWORD");
 getKey("CHECK_ENC_V1");
 getKey("CHECK_MAC_V1");
+getKey("CHECK_BACKUP_V1");
 runSql(`CREATE DATABASE IF NOT EXISTS vts_checks CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 CREATE USER IF NOT EXISTS 'vts_checks_migrate'@'%' IDENTIFIED BY '${testPass}';
 GRANT ALL PRIVILEGES ON vts_checks.* TO 'vts_checks_migrate'@'%';`);

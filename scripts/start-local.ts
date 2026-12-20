@@ -269,6 +269,16 @@ async function main() {
     await startServices();
     console.log("[3/3] Đang kiểm tra website và kết nối dữ liệu…");
     await startSite();
+    // The watcher owns a single project lock and exits when the site stops.
+    const backup = spawn(process.execPath, ["scripts/backup.mjs", "watch"], {
+      windowsHide: true,
+      detached: true,
+      stdio: "ignore",
+    });
+    backup.once("error", () =>
+      console.error("Không mở được tiến trình sao lưu."),
+    );
+    backup.unref();
     console.log(
       "\n  ĐÃ SẴN SÀNG\n\n  Trang chủ    " +
         origin +
