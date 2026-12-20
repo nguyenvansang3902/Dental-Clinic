@@ -7,7 +7,8 @@ import { events, headers, localChat, spend } from "@/chat/http";
 import { guestSnapshot, inbox } from "@/chat/service";
 
 export const dynamic = "force-dynamic";
-let connections = 0;
+import { concurrent } from "@/auth/limits";
+const subscribe = concurrent(64, 5);
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ channel: string }> },
@@ -15,10 +16,12 @@ export async function GET(
   const { channel } = await params;
   if (!localChat(req) || (channel !== "office" && !isLocale(channel)))
     return new Response(null, { status: 404 });
-  if (connections >= 64 || !spend(read(req, "browser") + "stream", 30))
+  if (!spend(read(req, "browser") + "stream", 30))
     return new Response(null, { status: 429 });
   const raw = read(req, channel === "office" ? "session" : "chat");
   if (!raw) return new Response(null, { status: 403 });
+  const release = subscribe(raw);
+  if (!release) return new Response(null, { status: 429, headers });
   const encoder = new TextEncoder();
   let end = () => {};
   const stream = new ReadableStream<Uint8Array>({
@@ -29,11 +32,10 @@ export async function GET(
         again = false,
         last = "",
         serial = 0;
-      connections++;
       end = () => {
         if (!active) return;
         active = false;
-        connections--;
+        release();
         clearTimeout(timer);
         events.off("change", refresh);
         req.signal.removeEventListener("abort", end);
@@ -85,6 +87,7 @@ export async function GET(
           }
         }
       }
+      if (req.signal.aborted) return end();
       req.signal.addEventListener("abort", end, { once: true });
       events.on("change", refresh);
       refresh();

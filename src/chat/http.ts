@@ -1,3 +1,4 @@
+import { limiter } from "../auth/limits";
 import { NextRequest } from "next/server";
 import { valid, read } from "../auth/http";
 import { origin } from "../auth/db";
@@ -19,11 +20,4 @@ export function localChat(req: NextRequest) {
     !!read(req, "browser")
   );
 }
-const budgets = new Map<string, { end: number; count: number }>();
-export function spend(key: string, limit: number) {
-  const now = Date.now();
-  for (const [id, b] of budgets) if (now >= b.end) budgets.delete(id);
-  const entry = budgets.get(key) ?? { end: now + 60000, count: 0 };
-  budgets.set(key, entry);
-  return ++entry.count <= limit;
-}
+export const spend = limiter(4096);

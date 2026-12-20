@@ -43,6 +43,7 @@ test("Chat · quyền từng phiên, tin lặp, ghi chú nội bộ, ảnh riên
       notice: policyVersion,
       photo: { type: "image/jpeg", data: photo.toString("base64") },
     };
+    expect((await post(request, x, false)).status()).toBe(400);
     for (const bad of [
       { ...x, notice: undefined },
       { ...x, id: randomUUID() },

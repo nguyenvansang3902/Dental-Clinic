@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { randomInt } from "node:crypto";
 import { origin } from "@/auth/db";
-import { matches } from "@/auth/crypto";
+import { digest, matches } from "@/auth/crypto";
 import { body, bound, read, valid } from "@/auth/http";
 import { staffForCalendar } from "@/auth/service";
 import { booking } from "@/booking/service";
@@ -17,17 +17,19 @@ type Budget = {
   limit: number;
   creates: number;
   lookups: number;
+  privateReads: number;
   until: number;
   puzzle?: number;
 };
 const clients = new Map<string, Budget>();
 function budget(browser: string) {
   const now = Date.now();
-  for (const [k, v] of clients) if (v.until < now) clients.delete(k);
+  for (const [k, v] of clients) if (v.until <= now) clients.delete(k);
   const bucket: Budget = clients.get(browser) ?? {
     limit: 0,
     creates: 0,
     lookups: 0,
+    privateReads: 0,
     until: now + 60000,
   };
   clients.set(browser, bucket);
@@ -47,9 +49,9 @@ export async function POST(req: NextRequest) {
     !matches(req.headers.get("x-vts-csrf") ?? "", bound(req, browser))
   )
     return error("denied", 403);
-  const rate = budget(browser);
-  if (++rate.limit > 100 || ++budget("global").limit > 900)
-    return error("busy", 429);
+  if (++budget("global").limit > 900) return error("busy", 429);
+  const rate = budget(digest("calendar-rate", browser));
+  if (++rate.limit > 100) return error("busy", 429);
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json")
     return error("bad", 415);
   const parsed = command.safeParse(await body(req).catch(() => null));
@@ -58,6 +60,11 @@ export async function POST(req: NextRequest) {
   if (
     x.action === "lookup" &&
     (++rate.lookups > 10 || ++budget("global").lookups > 120)
+  )
+    return error("busy", 429);
+  if (
+    (x.action === "view" || x.action === "options") &&
+    (++rate.privateReads > 30 || ++budget("global").privateReads > 240)
   )
     return error("busy", 429);
   if (x.action === "create" && ++rate.creates > 4) {

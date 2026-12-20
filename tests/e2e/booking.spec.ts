@@ -605,7 +605,12 @@ test("GĐ4 • kéo sang ngày khác, chờ xác nhận, từ chối kèm giờ 
     const target = page
       .locator(".agenda-day")
       .nth((midnight(next.date) - midnight(first.date)) / day);
-    await row.dragTo(target);
+    // A week column can be taller than the screen as fixtures accumulate.
+    // Keep the source and the adjacent drop zone visible throughout the drag.
+    await row.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    await row.dragTo(target, { steps: 12, scroll: "none" });
     await expect(page.getByText(/Chọn giờ trên ngày/)).toBeVisible();
     await page.locator(".picks button").first().click();
     expect((await view()).start).toBe(start);

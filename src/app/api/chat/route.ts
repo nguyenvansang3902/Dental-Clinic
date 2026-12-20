@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
   );
   if (!parsed.success) return fail(upload ? "image" : "bad", 400);
   const x = parsed.data;
+  if (upload !== (x.action === "send" && !!x.photo)) return fail("image", 400);
   if (
     x.action === "send" &&
     (!spend(browser + "send", 24) || !spend("sends", 150))

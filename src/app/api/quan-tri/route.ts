@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { origin } from "@/auth/db";
 import { commands, life, challenge, type ErrorName } from "@/auth/policy";
 import { matches, token } from "@/auth/crypto";
+import { limiter, concurrent } from "@/auth/limits";
 import { execute } from "@/auth/service";
 import { read, write, valid, bound, body } from "@/auth/http";
 export const runtime = "nodejs";
@@ -24,16 +25,9 @@ export async function GET(req: NextRequest) {
   write(res, "browser", browser, 86400);
   return res;
 }
-const windowMs = 60_000;
-let windowStart = 0,
-  attempts = 0;
-function withinBudget() {
-  if (Date.now() - windowStart >= windowMs) {
-    windowStart = Date.now();
-    attempts = 0;
-  }
-  return ++attempts <= 120;
-}
+const authBudget = limiter(256);
+const revokeBudget = limiter(128);
+const work = concurrent(4, 2);
 export async function POST(req: NextRequest) {
   if (!valid(req)) return error("denied", 404);
   const browser = read(req, "browser");
@@ -47,8 +41,23 @@ export async function POST(req: NextRequest) {
     return error("badInput", 415);
   const input = commands.safeParse(await body(req).catch(() => null));
   if (!input.success) return error("badInput", 400);
-  if (input.data.action !== "logout" && !withinBudget())
+  const action = input.data.action;
+  // Keep revocation and sign-out available even under sign-in pressure.
+  const proof = action !== "logout" && action !== "revoke";
+  if (
+    proof &&
+    (!authBudget("all", 120) ||
+      !authBudget(browser, 30) ||
+      (action === "begin" && !authBudget("begin:" + browser, 12)))
+  )
     return error("limited", 429);
+  if (
+    action === "revoke" &&
+    (!revokeBudget("all", 120) || !revokeBudget(browser, 20))
+  )
+    return error("limited", 429);
+  const release = proof ? work(browser) : undefined;
+  if (release === null) return error("limited", 429);
   try {
     const out = await execute(
       input.data,
@@ -76,5 +85,7 @@ export async function POST(req: NextRequest) {
     return res;
   } catch {
     return error("unavailable", 503);
+  } finally {
+    release?.();
   }
 }
