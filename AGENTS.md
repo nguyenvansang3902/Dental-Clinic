@@ -26,6 +26,10 @@ Người giao việc **không rành code**. Trả lời bằng tiếng Việt, l
 3. Đọc `docs/THIET_KE.md` nếu đã có: kiểm tra liên kết Figma, concept và phiên bản đã duyệt.
 4. Nói kế hoạch tối đa 10 dòng, rồi làm.
 
+### Bàn giao GĐ9 ngày 20/12/2026
+
+Người giao việc đã chủ động bỏ Stop.cmd. Không tạo lại tệp này. Giữ Start.cmd để mở dự án, ghi rõ cách dừng bằng chính tệp đó và cách phân biệt cửa sổ khởi động với dịch vụ chạy nền. Hướng dẫn cài mới Windows tách khỏi việc mở hằng ngày, không cài lại trên dữ liệu hiện có. Người giao việc sẽ nghiệm thu chung khi dự án hoàn tất.
+
 ### Điều chỉnh ngày 20/12/2026 theo yêu cầu của người giao việc
 
 - Giữ đường dẫn /en và mã lưu en. Dùng English (US), en-US và quốc kỳ Hoa Kỳ. Tên hiển thị của bác sĩ trên trang tiếng Anh và Trung giản thể là Van Thanh Lam. Giữ Văn Thành Lâm trong tiếng Việt và dữ liệu gốc. Không sửa tên thương hiệu, tên khách hoặc lời nhắn của họ.

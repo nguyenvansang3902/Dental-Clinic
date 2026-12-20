@@ -10,7 +10,11 @@ if errorlevel 1 (
   echo Khong tim thay Node.js 24. Vui long kiem tra cai dat.
   goto :failed
 )
-node.exe "scripts\start-local.ts"
+if /i "%~1"=="--stop" (
+  node.exe "scripts\start-local.ts" --stop
+) else (
+  node.exe "scripts\start-local.ts"
+)
 if errorlevel 1 goto :failed
 exit /b 0
 

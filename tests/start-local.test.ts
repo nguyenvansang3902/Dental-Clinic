@@ -5,7 +5,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
-test("Stop.cmd · chỉ dừng đúng hai dịch vụ, kể cả khi bấm lại", () => {
+test("Start.cmd --stop · chỉ dừng đúng hai dịch vụ, kể cả khi bấm lại", () => {
   const run = vi
     .fn<(args: string[], timeout: number) => boolean>()
     .mockReturnValue(true);
@@ -31,7 +31,7 @@ test("Stop.cmd · chỉ dừng đúng hai dịch vụ, kể cả khi bấm lại
       .filter((args) => !args.includes("info")),
   ).toEqual([stop, stop]);
 });
-test("Stop.cmd · bỏ qua Docker đã tắt, báo lỗi nếu chưa xác minh hoặc dừng không thành công", () => {
+test("Start.cmd --stop · bỏ qua Docker đã tắt, báo lỗi nếu chưa xác minh hoặc dừng không thành công", () => {
   const run = vi.fn(() => false);
   expect(() => stopServices(run, () => true)).not.toThrow();
   expect(run).toHaveBeenCalledTimes(1);

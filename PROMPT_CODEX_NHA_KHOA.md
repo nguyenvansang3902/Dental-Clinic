@@ -14,6 +14,10 @@ Bạn là trưởng nhóm kỹ thuật kiêm thiết kế sản phẩm, có hi�
 8. GĐ1 dùng Design-first Development với Plugin Figma. Từ GĐ2 áp dụng Hybrid Development theo mục 10.1. Đặc tả là nguồn chuẩn về nghiệp vụ, bảo mật và phạm vi. Figma đã duyệt là nền tảng tham khảo cho giao diện.
 9. GĐ1 có thể tạm dừng giữa chừng để tôi chọn concept; chọn concept không đồng nghĩa với nghiệm thu toàn GĐ1. Chỉ bắt đầu GĐ2 khi tôi đã duyệt thiết kế hoàn chỉnh và nghiệm thu GĐ1. Nếu Figma không khả dụng, ghi blocker và đề xuất phương án thay thế; chỉ dùng phương án thay thế sau khi tôi đồng ý.
 
+### Bàn giao GĐ9 ngày 20/12/2026
+
+Người giao việc đã chủ động bỏ Stop.cmd. Không tạo lại tệp này. Giữ Start.cmd để mở dự án, ghi rõ cách dừng bằng chính tệp đó và cách phân biệt cửa sổ khởi động với dịch vụ chạy nền. Hướng dẫn cài mới Windows tách khỏi việc mở hằng ngày, không cài lại trên dữ liệu hiện có. Người giao việc sẽ nghiệm thu chung khi dự án hoàn tất.
+
 ### Điều chỉnh ngày 20/12/2026 theo yêu cầu của người giao việc
 
 - Giữ đường dẫn /en và mã lưu en. Dùng English (US), en-US và quốc kỳ Hoa Kỳ. Tên hiển thị của bác sĩ trên trang tiếng Anh và Trung giản thể là Van Thanh Lam. Giữ Văn Thành Lâm trong tiếng Việt và dữ liệu gốc. Không sửa tên thương hiệu, tên khách hoặc lời nhắn của họ.
