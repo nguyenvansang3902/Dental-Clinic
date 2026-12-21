@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
-title Vuon Tam Smile - Khoi dong
+title Dental Clinic - Khoi dong
 cd /d "%~dp0" || goto :failed
 if exist "%ProgramFiles%\Docker\Docker\resources\bin\docker.exe" set "PATH=%ProgramFiles%\Docker\Docker\resources\bin;%PATH%"
 if exist "%~dp0..\tools\node-v24.21.0-win-x64\node.exe" set "PATH=%~dp0..\tools\node-v24.21.0-win-x64;%PATH%"

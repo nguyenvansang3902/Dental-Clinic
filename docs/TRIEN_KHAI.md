@@ -1,4 +1,4 @@
-# Phong Kham Nha Khoa · Kế hoạch đưa website lên máy chủ
+# Dental Clinic · Kế hoạch đưa website lên máy chủ
 
 **Trạng thái ngày 20/12/2026** · Kho GitHub riêng tư lưu mã nguồn. Website được kiểm tra trên Windows với dữ liệu giả. Chưa có máy chủ, tên miền hay phê duyệt phát hành. Để mở trên máy, dùng [README](../README.md).
 

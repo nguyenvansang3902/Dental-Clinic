@@ -1,4 +1,4 @@
-# Phong Kham Nha Khoa · GĐ10A · 21/12/2026
+# Dental Clinic · GĐ10A · 21/12/2026
 
 Đã hoàn tất phạm vi tăng bảo mật cục bộ với chi phí dịch vụ bổ sung 0 đồng. Đã áp dụng quyền MySQL mới và khởi chạy lại tác vụ kiểm tra sao lưu trên máy Windows hiện tại. Không thay khóa, không mua dịch vụ, chưa triển khai lên Internet. Chủ dự án sẽ nghiệm thu chung sau.
 
@@ -6,13 +6,13 @@
 - [Sổ tay chủ phòng khám, trang 19](../output/pdf/Chu-phong-kham.pdf#page=19) và [hướng dẫn xử lý](SU_CO.md). [Thiết kế](THIET_KE.md) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524).
 - Tiếp tục dùng dữ liệu giả. Còn [giới hạn](HAN_CHE.md) về môi trường vận hành, sao lưu ngoài máy, thiết bị thật và kiểm định độc lập. Chờ làm việc với doanh nghiệp trước khi phát sinh chi phí.
 
-# Phong Kham Nha Khoa · Vươn Tầm Smile · GĐ9
+# Dental Clinic · Vươn Tầm Smile · GĐ9
 
-Ngày 21/12/2026. Theo yêu cầu của chủ dự án, đổi tên [kho GitHub riêng tư](https://github.com/nguyenvansang3902/Phong-Kham-Nha-Khoa) thành `Phong-Kham-Nha-Khoa`. Giữ nguyên thương hiệu Vươn Tầm Smile và thư mục NhaKhoa.
+Ngày 21/12/2026. Theo yêu cầu của chủ dự án, đổi tên [kho GitHub riêng tư](https://github.com/nguyenvansang3902/Dental-Clinic) thành `Dental-Clinic`. README giới thiệu Dental Clinic và lệnh chạy. Giữ nguyên thương hiệu Vươn Tầm Smile và thư mục dự án.
 
 Ngày 20/12/2026. Đã hoàn tất phần bàn giao bản phát triển trên Windows. Người giao việc đã nghiệm thu GĐ1–6 và sẽ nghiệm thu chung các phần còn lại. Chưa gắn thẻ nghiệm thu GĐ7–9, chưa phát hành website. Các mốc trước dưới đây là lịch sử.
 
-- [README](../README.md) gồm tổng quan, cài mới, mở hằng ngày, dừng bằng Start.cmd --stop và đăng nhập quản trị. Đã ghi nhận chủ dự án tự xóa tệp dừng riêng. Các thay đổi ở `868dc5e`, `55546f5` và [sổ tay 2 vai trò](../HUONG-DAN.html) tại `204fd75`.
+- [Hướng dẫn vận hành](../VAN-HANH.md) gồm tổng quan, cài mới, mở hằng ngày, dừng bằng Start.cmd --stop và đăng nhập quản trị. Đã ghi nhận chủ dự án tự xóa tệp dừng riêng. Các thay đổi ở `868dc5e`, `55546f5` và [sổ tay 2 vai trò](../HUONG-DAN.html) tại `204fd75`.
 - [Kiểm tra GĐ9](KIEM_TRA_GD9.md) gồm cài sạch, kiểm lại trên bản làm việc, ba ngôn ngữ và bản in. [Thiết kế](THIET_KE.md) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524). GĐ9 không đổi giao diện website.
 - [Kế hoạch triển khai](TRIEN_KHAI.md) và [ước tính chi phí](CHI_PHI.md) giả định một máy chủ và kho sao lưu ngoài máy. Chưa mua dịch vụ. Cần thử thiết bị thật, duyệt [các mục còn thiếu](CAN_DIEN.md), hoàn thiện cấu hình sản xuất, kiểm phục hồi độc lập và chốt quyền phát hành. [Giới hạn](HAN_CHE.md).
 
@@ -32,7 +32,7 @@ Người giao việc đã nghiệm thu GĐ1–6 và yêu cầu chuyển thẳng 
 
 ### Điều chỉnh sau phản hồi về chuyển ngôn ngữ · 19/12/2026
 
-- `d4daa50` đã tái hiện giao diện tiếng Việt trên cả /en và /zh khi chưa có nội dung được duyệt. Bật [xem trước cục bộ](../README.md#xem-trước-giao-diện-trên-máy) trên máy này cho bộ câu giao diện chưa biên tập. Không tự duyệt, không đưa bản nháp lưu tại quản trị ra ngoài. Bản đóng gói giữ quy tắc mục 8.
+- `d4daa50` đã tái hiện giao diện tiếng Việt trên cả /en và /zh khi chưa có nội dung được duyệt. Bật [xem trước cục bộ](../VAN-HANH.md#xem-trước-giao-diện-trên-máy) trên máy này cho bộ câu giao diện chưa biên tập. Không tự duyệt, không đưa bản nháp lưu tại quản trị ra ngoài. Bản đóng gói giữ quy tắc mục 8.
 - Đã kiểm chữ hiển thị trên trang chủ, tra lịch, chat, đặt lịch và bảng giá bằng cả hai ngôn ngữ. Điều chỉnh thanh nút tiếng Anh trên điện thoại. [Ảnh thực tế](THIET_KE.md#đối-chiếu-gđ7) · [Bằng chứng](KIEM_TRA_GD7.md). Đạt 48/48 Vitest, 41 bài Playwright trong lượt đầu và 4/4 bài chạy lại sau gián đoạn, kiểm mã và bản đóng gói đạt. GĐ7 vẫn chờ nghiệm thu.
 
 ### Lần bàn giao đầu
@@ -54,7 +54,7 @@ Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã h
 
 - `83a6f1f` và `e56b10d` nâng giới hạn lên 120 MB mỗi tệp, tăng chiều cao áp phích mặc định 12% ở cùng chiều rộng để ảnh dọc có thêm chỗ. Khi khách mở Bảng giá, video tự phát lặp lại, mặc định tắt tiếng. Quản trị viên bấm phát khi muốn xem trước. Đã thử MP4 đúng giới hạn trên kho riêng, tệp vượt 1 byte và cả hai định dạng video trên Chromium. Đã kiểm tra lại 9 chiều rộng, 44/44 Vitest và 44/44 Playwright, kiểm mã và bản đóng gói đều đạt. Xem [cách kiểm tra](KIEM_TRA_GD6.md#bằng-chứng-kiểm-tra) và [ảnh mới](THIET_KE.md#đối-chiếu-gđ6).
 
-- `fa407a4` và `50525a2` thay minh họa gương bằng một ô chữ nhật dọc. Chủ phòng khám có thể xem trước, đăng, thay hoặc ẩn ảnh và video trong **Dịch vụ và giá**, mục **Quảng cáo Bảng giá**. Tệp đặt tại kho riêng, không thay lược đồ dữ liệu. Xem [hướng dẫn](../README.md#ảnh-và-video-trên-bảng-giá) và [ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ6).
+- `fa407a4` và `50525a2` thay minh họa gương bằng một ô chữ nhật dọc. Chủ phòng khám có thể xem trước, đăng, thay hoặc ẩn ảnh và video trong **Dịch vụ và giá**, mục **Quảng cáo Bảng giá**. Tệp đặt tại kho riêng, không thay lược đồ dữ liệu. Xem [hướng dẫn](../VAN-HANH.md#ảnh-và-video-trên-bảng-giá) và [ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ6).
 - Ngày 17/12/2026 đã đạt 44/44 Vitest, 44/44 Playwright, lint, kiểm kiểu, audit, build và kiểm bản đóng gói. Đã kiểm tra ảnh và phát cả video MP4 lẫn WebM trên Chromium. Chưa dùng quảng cáo thật. Kho cục bộ không mở ở bản đóng gói. Chờ chủ phòng khám cung cấp tệp nếu muốn thay hình mặc định và chốt thời hạn lưu tệp cũ trước khi phát hành. GĐ6 chờ nghiệm thu.
 
 ## GĐ6 · Điều chỉnh theo phản hồi ngày 17/12/2026
@@ -108,7 +108,7 @@ Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ4 và yêu cầu bắ
 
 ## Mở và dừng dự án trên Windows
 
-Ngày 16/12/2026 đã bổ sung [Start.cmd](../Start.cmd) tại thư mục gốc NhaKhoa. Nhấp đúp rồi chờ “ĐÃ SẴN SÀNG”. Trình khởi động tự bật Docker Desktop khi cần, chờ MySQL và Mailpit, sau đó chạy máy chủ cục bộ ở nền. Không tự mở trình duyệt hoặc thay dữ liệu.
+Ngày 16/12/2026 đã bổ sung [Start.cmd](../Start.cmd) tại thư mục gốc dự án. Nhấp đúp rồi chờ “ĐÃ SẴN SÀNG”. Trình khởi động tự bật Docker Desktop khi cần, chờ MySQL và Mailpit, sau đó chạy máy chủ cục bộ ở nền. Không tự mở trình duyệt hoặc thay dữ liệu.
 
 Đã thử khi máy chủ và MySQL dừng, xác nhận sử dụng lại đúng container. Sau khi cửa sổ đóng, trang chủ, đặt lịch và đăng nhập đều phản hồi. Đã thử bấm lại khi máy chủ đang chạy. Mô phỏng Docker chưa bật bằng kiểm thử tự động, chưa thử khởi động lại toàn bộ Windows hoặc tắt hẳn Docker Desktop trong lần kiểm này. `npm.cmd run check` đạt 37/37 bài. GĐ4 vẫn chờ nghiệm thu.
 

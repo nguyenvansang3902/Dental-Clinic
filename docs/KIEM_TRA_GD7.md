@@ -4,7 +4,7 @@ Dùng dữ liệu giả trên máy phát triển. Không nhập thông tin cá n
 
 ## Kiểm tra thao tác đổi ngôn ngữ tại cổng 3105
 
-Từ [trang chủ](http://127.0.0.1:3105/vi), chọn English (US) hoặc 简体中文. Kiểm tiêu đề, menu, ô nhập chat, lịch hẹn và các bước chọn giờ. Máy phát triển đã bật [xem trước](../README.md#xem-trước-giao-diện-trên-máy) cho câu giao diện chưa qua biên tập. Tắt xem trước khi cần kiểm tra đúng quy tắc duyệt của bản phát hành.
+Từ [trang chủ](http://127.0.0.1:3105/vi), chọn English (US) hoặc 简体中文. Kiểm tiêu đề, menu, ô nhập chat, lịch hẹn và các bước chọn giờ. Máy phát triển đã bật [xem trước](../VAN-HANH.md#xem-trước-giao-diện-trên-máy) cho câu giao diện chưa qua biên tập. Tắt xem trước khi cần kiểm tra đúng quy tắc duyệt của bản phát hành.
 
 ## Bổ sung ngày 20/12/2026
 

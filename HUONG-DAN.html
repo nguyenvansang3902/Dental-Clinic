@@ -2,7 +2,7 @@
 <html lang="vi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phong Kham Nha Khoa · Sổ tay Vươn Tầm Smile</title>
+<title>Dental Clinic · Sổ tay Vươn Tầm Smile</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#122f3b;--sea:#006a7b;--ice:#e9f8fb;--line:#c6e5e9;--faded:#415d69}
@@ -175,7 +175,7 @@ nav.innerHTML="<p>Bấm ảnh để phóng to</p>";
 for(const [index,[,id,title,lead,caption,a,b,c,note]] of items.entries()){
  const n=String(index+1).padStart(2,"0"),src="docs/gd9/"+id+".png";
  nav.insertAdjacentHTML("beforeend",'<a href="#'+id+'"><small>'+n+'</small>'+title+'</a>');
- book.insertAdjacentHTML("beforeend",'<article tabindex="-1" id="'+id+'"><div class="row"><span>Phong Kham Nha Khoa</span><span>'+label+'</span></div><h1>'+title+'</h1><p class="lead">'+lead+'</p><figure><a href="'+src+'"><img alt="'+caption+'" src="'+src+'"></a><figcaption>'+caption+'</figcaption></figure><ol>'+[a,b==="OWNER"?first:b,c].map(s=>"<li><div>"+s+"</div></li>").join("")+"</ol><aside>"+note+"</aside><footer><span>Vươn Tầm Smile · Dữ liệu minh họa</span><span>"+n+" / "+items.length+"</span></footer></article>");
+ book.insertAdjacentHTML("beforeend",'<article tabindex="-1" id="'+id+'"><div class="row"><span>Dental Clinic</span><span>'+label+'</span></div><h1>'+title+'</h1><p class="lead">'+lead+'</p><figure><a href="'+src+'"><img alt="'+caption+'" src="'+src+'"></a><figcaption>'+caption+'</figcaption></figure><ol>'+[a,b==="OWNER"?first:b,c].map(s=>"<li><div>"+s+"</div></li>").join("")+"</ol><aside>"+note+"</aside><footer><span>Vươn Tầm Smile · Dữ liệu minh họa</span><span>"+n+" / "+items.length+"</span></footer></article>");
 }
 function current(){
  for(const link of nav.querySelectorAll("a")){

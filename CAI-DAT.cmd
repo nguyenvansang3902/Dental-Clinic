@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
-title Vuon Tam Smile - Cai lan dau
+title Dental Clinic - Cai lan dau
 cd /d "%~dp0" || goto :failed
 if exist "%ProgramFiles%\Docker\Docker\resources\bin\docker.exe" set "PATH=%ProgramFiles%\Docker\Docker\resources\bin;%PATH%"
 if exist "%~dp0..\tools\node-v24.21.0-win-x64\node.exe" set "PATH=%~dp0..\tools\node-v24.21.0-win-x64;%PATH%"
@@ -30,6 +30,6 @@ exit /b %errorlevel%
 
 :failed
 echo.
-echo Da dung. Ghi lai buoc bi loi va xem muc Cai lan dau trong README.md.
+echo Da dung. Ghi lai buoc bi loi va xem muc Cai lan dau trong VAN-HANH.md.
 pause >nul
 exit /b 1

@@ -1,4 +1,4 @@
-# Phong Kham Nha Khoa · Kiểm tra bàn giao GĐ9
+# Dental Clinic · Kiểm tra bàn giao GĐ9
 
 Ngày 20/12/2026 · Windows · Node 24.21.0 · npm 11.19.0 · MySQL 8.4.11. Kiểm trên dữ liệu giả. [Mở và cài mới](../README.md) · [Hướng dẫn có ảnh](../HUONG-DAN.html)
 
