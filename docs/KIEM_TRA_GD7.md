@@ -25,7 +25,7 @@ Từ [trang chủ](http://127.0.0.1:3105/vi), chọn English (US) hoặc 简体�
 - BR-10 kiểm riêng khối Điều khoản bằng tiếng Anh. Bản dịch đã duyệt xuất hiện. Sửa bản gốc làm tăng số phiên bản, chuyển bản dịch sang OUTDATED và dùng lại nguyên văn tiếng Việt. Hoàn tác văn bản gốc cũng không tự khôi phục trạng thái duyệt cũ.
 - Dữ liệu kiểm thử ở vts_checks, tách khỏi kho bấm thử vts_demo. Duyệt trong kiểm thử chỉ để xác minh luồng. Kho vận hành cần người biết tiếng và bác sĩ kiểm nội dung trước khi đưa vào sử dụng.
 
-## Kiểm lại sau phản hồi về nút đổi ngôn ngữ · d4daa50
+## Kiểm lại sau phản hồi về nút đổi ngôn ngữ · e3462f6
 
 Chạy bằng Chromium tại cổng 3105 sau khi bật xem trước. Kiểm chữ sau khi chọn ngôn ngữ, mở chat, tra cứu, bước đầu đặt lịch, chọn giờ và đổi lại tiếng Việt trên trang Bảng giá. Không gửi tin và không tạo lịch. Kiểm tra 6 độ rộng từ 360 đến 1280 px, axe không có lỗi serious hoặc critical tại 360, 768 và 1280 px. Bản đóng gói không dùng bộ câu xem trước. Bộ Playwright có 4 bài gián đoạn khi trình duyệt báo ERR_NETWORK_IO_SUSPENDED. Chạy lại đủ 4 bài đều đạt.
 
@@ -50,7 +50,7 @@ Trang chủ • 360px • localhost { lcp: 192, cls: 0, KB: 453, external: 0 }
 
 ## Kết quả chạy ngày 19/12/2026
 
-Đã sửa lỗi kiểm tra tiêu đề lúc chuyển trang bằng cách trả tiêu đề cùng HTML ban đầu. Bài kiểm thử đợi đúng tiêu đề trước khi chạy axe. Trích đầu ra sau khi sửa trên mã nguồn `25eb3f6`.
+Đã sửa lỗi kiểm tra tiêu đề lúc chuyển trang bằng cách trả tiêu đề cùng HTML ban đầu. Bài kiểm thử đợi đúng tiêu đề trước khi chạy axe. Trích đầu ra sau khi sửa trên mã nguồn `4b05386`.
 
 ```text
 npm run check

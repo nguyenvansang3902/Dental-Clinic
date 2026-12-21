@@ -21,3 +21,6 @@ next-env.d.ts
 backups/
 private/
 *.log
+
+/Start.cmd
+/CAI-DAT.cmd

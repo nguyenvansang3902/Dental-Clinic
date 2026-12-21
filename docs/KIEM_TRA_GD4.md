@@ -4,7 +4,7 @@
 
 ## Tra cứu bằng mã và hết hạn sau khám
 
-Mốc `a168728` và `f5fc239` · 16/12/2026 · BR-07. Bài kiểm tra đầu tiên trên mã nguồn cũ thất bại vì máy chủ chưa nhận thao tác tra cứu. Sau khi triển khai đã chạy lại toàn bộ trên máy thử.
+Mốc `1292013` và `bab10b9` · 16/12/2026 · BR-07. Bài kiểm tra đầu tiên trên mã nguồn cũ thất bại vì máy chủ chưa nhận thao tác tra cứu. Sau khi triển khai đã chạy lại toàn bộ trên máy thử.
 
 - `npm.cmd run check` đạt 40/40, kiểm kiểu và cú pháp đạt, npm audit không báo lỗ hổng. Mã cũ và mới đều qua chuẩn hóa. Mã không cấp quyền truy cập riêng, xem chi tiết, đổi hay hủy.
 - `npm.cmd run test:booking` đạt trên MySQL của kho kiểm thử. Dùng giao dịch hoàn tác để mô phỏng thời điểm hoàn tất độc lập với giờ hẹn và sự kiện nhắc sau đó. Một mili giây trước mốc 14 ngày vẫn có kết quả. Đúng mốc và sau mốc, cả mã mới và mã cũ bị chặn. Liên kết quản lý không thể vượt mốc, lịch nội bộ vẫn còn. Nếu thiếu sự kiện hoàn thành, máy chủ từ chối. Trong 20 yêu cầu cùng giờ, chỉ một yêu cầu giữ được chỗ.
@@ -14,7 +14,7 @@ Mốc `a168728` và `f5fc239` · 16/12/2026 · BR-07. Bài kiểm tra đầu ti�
 
 ## Kiểm lại bước nhập thông tin và đồng ý
 
-Mốc `2fc17e6`, ngày 16/12/2026. Đã tái hiện lỗi cũ bằng Playwright. Sau khi sửa, ô trống và khoảng trắng được nhắc nhập số. Kiểm riêng số sai, số quốc tế, ô đồng ý mặc định trống, khóa và mở nút gửi, sửa thông tin, đổi ghi chú từ chat, xem chính sách. Máy chủ từ chối thiếu đồng ý, không đồng ý và gửi kèm đăng ký nhận tin. Lịch mới có một sự kiện PROCESS theo GD4-local-2. Kiểm rút từng lựa chọn cũ bằng dữ liệu giả trong kho kiểm thử.
+Mốc `6d200b5`, ngày 16/12/2026. Đã tái hiện lỗi cũ bằng Playwright. Sau khi sửa, ô trống và khoảng trắng được nhắc nhập số. Kiểm riêng số sai, số quốc tế, ô đồng ý mặc định trống, khóa và mở nút gửi, sửa thông tin, đổi ghi chú từ chat, xem chính sách. Máy chủ từ chối thiếu đồng ý, không đồng ý và gửi kèm đăng ký nhận tin. Lịch mới có một sự kiện PROCESS theo GD4-local-2. Kiểm rút từng lựa chọn cũ bằng dữ liệu giả trong kho kiểm thử.
 
 - `npm.cmd run check` đạt 39/39, không có cảnh báo từ npm audit.
 - `npm.cmd run test:booking` đạt, 20 yêu cầu đồng thời cùng giờ chỉ một yêu cầu giữ được chỗ.
@@ -23,7 +23,7 @@ Mốc `2fc17e6`, ngày 16/12/2026. Đã tái hiện lỗi cũ bằng Playwright.
 
 ## Kiểm lại cụm tư vấn và đặt lịch
 
-Mốc `66b9eb0` ngày 16/12/2026. Tái hiện trên Chromium ở 1280 và 360 px. Trang cũ hiển thị năm nút đặt lịch, bốn nút chat và một nút hỏi chi phí cũng mở khung chat. Bài kiểm tra mới thất bại trên bản cũ ngay khi đếm nút Chat tư vấn.
+Mốc `12a9025` ngày 16/12/2026. Tái hiện trên Chromium ở 1280 và 360 px. Trang cũ hiển thị năm nút đặt lịch, bốn nút chat và một nút hỏi chi phí cũng mở khung chat. Bài kiểm tra mới thất bại trên bản cũ ngay khi đếm nút Chat tư vấn.
 
 - Ba bài mới ở 360, 768 và 1280 px kiểm tra chỉ có một cụm khi cuộn lần lượt qua phần mở đầu, cẩm nang, bác sĩ, bảng giá và liên hệ. Kiểm tra chọn nhu cầu, sửa câu gợi ý, đóng rồi mở lại, bấm đặt lịch riêng không làm ghi chú tự đính kèm. Thử thêm trở về đầu trang hai lần bằng logo.
 - Kiểm tra thủ công trên Chromium ở các độ rộng trung gian và phóng chữ 200%. Đã thay phương án nút nổi góc dưới vì có thể che câu hỏi thường gặp. Kiểm tra lại ở 1707 px với chủ đề Răng ê buốt và mở đủ 36 ảnh trong bộ xem. Chưa thử trên điện thoại vật lý.

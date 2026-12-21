@@ -8,11 +8,11 @@
 
 # Dental Clinic · Vươn Tầm Smile · GĐ9
 
-Ngày 21/12/2026. Theo yêu cầu của chủ dự án, đổi tên [kho GitHub riêng tư](https://github.com/nguyenvansang3902/Dental-Clinic) thành `Dental-Clinic`. README giới thiệu Dental Clinic và lệnh chạy. Giữ nguyên thương hiệu Vươn Tầm Smile và thư mục dự án.
+Ngày 21/12/2026. Theo yêu cầu của chủ dự án, đổi tên [kho GitHub](https://github.com/nguyenvansang3902/Dental-Clinic) thành `Dental-Clinic`. README giới thiệu Dental Clinic và hướng dẫn chạy bằng npm. Start.cmd và CAI-DAT.cmd chỉ giữ trên máy phát triển. Đã viết lại lịch sử Git để bỏ đường dẫn cá nhân và cập nhật các mã commit tham chiếu. Giữ nguyên thương hiệu Vươn Tầm Smile và thư mục dự án.
 
 Ngày 20/12/2026. Đã hoàn tất phần bàn giao bản phát triển trên Windows. Người giao việc đã nghiệm thu GĐ1–6 và sẽ nghiệm thu chung các phần còn lại. Chưa gắn thẻ nghiệm thu GĐ7–9, chưa phát hành website. Các mốc trước dưới đây là lịch sử.
 
-- [Hướng dẫn vận hành](../VAN-HANH.md) gồm tổng quan, cài mới, mở hằng ngày, dừng bằng Start.cmd --stop và đăng nhập quản trị. Đã ghi nhận chủ dự án tự xóa tệp dừng riêng. Các thay đổi ở `868dc5e`, `55546f5` và [sổ tay 2 vai trò](../HUONG-DAN.html) tại `204fd75`.
+- [Hướng dẫn vận hành](../VAN-HANH.md) gồm tổng quan, cài mới, mở hằng ngày, dừng bằng Start.cmd --stop và đăng nhập quản trị. Đã ghi nhận chủ dự án tự xóa tệp dừng riêng. Các thay đổi ở `d3f5d10`, `2e86ac7` và [sổ tay 2 vai trò](../HUONG-DAN.html) tại `a86fa3e`.
 - [Kiểm tra GĐ9](KIEM_TRA_GD9.md) gồm cài sạch, kiểm lại trên bản làm việc, ba ngôn ngữ và bản in. [Thiết kế](THIET_KE.md) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524). GĐ9 không đổi giao diện website.
 - [Kế hoạch triển khai](TRIEN_KHAI.md) và [ước tính chi phí](CHI_PHI.md) giả định một máy chủ và kho sao lưu ngoài máy. Chưa mua dịch vụ. Cần thử thiết bị thật, duyệt [các mục còn thiếu](CAN_DIEN.md), hoàn thiện cấu hình sản xuất, kiểm phục hồi độc lập và chốt quyền phát hành. [Giới hạn](HAN_CHE.md).
 
@@ -22,8 +22,8 @@ Ngày 20/12/2026. Đã hoàn tất phần bàn giao bản phát triển trên Wi
 
 Người giao việc đã nghiệm thu GĐ1–6 và yêu cầu chuyển thẳng sang GĐ8 sau khi sửa GĐ7. Nghiệm thu các phần còn lại khi toàn bộ dự án hoàn tất. Các mốc chờ nghiệm thu riêng dưới đây là lịch sử. Chưa tự duyệt bản dịch, chưa gắn thẻ nghiệm thu GĐ7 hoặc GĐ8, chưa triển khai công khai.
 
-- `76c8d39` và `6ab37c0` chuyển tiếng Anh sang English (US), cờ Mỹ, giờ 12 tiếng và ngày kiểu Mỹ. Giao diện Anh và Trung dùng Van Thanh Lam. Bản Việt, dữ liệu gốc và thương hiệu giữ nguyên. [Kiểm tra GĐ7](KIEM_TRA_GD7.md) · [Ảnh và thiết kế](THIET_KE.md#đối-chiếu-gđ7) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524).
-- `25a3ea4` và `9c79818` bổ sung sao lưu mã hóa và khôi phục có đối chiếu trong MySQL cô lập. `2a610fd` và `2c688db` bổ sung bảo vệ HTTP, sửa nonce, bản dịch 404, tối ưu phông, ảnh và metadata, kiểm sitemap khi ẩn nội dung.
+- `431b5cc` và `ac98042` chuyển tiếng Anh sang English (US), cờ Mỹ, giờ 12 tiếng và ngày kiểu Mỹ. Giao diện Anh và Trung dùng Van Thanh Lam. Bản Việt, dữ liệu gốc và thương hiệu giữ nguyên. [Kiểm tra GĐ7](KIEM_TRA_GD7.md) · [Ảnh và thiết kế](THIET_KE.md#đối-chiếu-gđ7) · [Figma đã duyệt](https://www.figma.com/design/OXxbeZMTjqNlSxsVceDUnT?node-id=11-524).
+- `8480196` và `b1a8776` bổ sung sao lưu mã hóa và khôi phục có đối chiếu trong MySQL cô lập. `c247093` và `ffc712a` bổ sung bảo vệ HTTP, sửa nonce, bản dịch 404, tối ưu phông, ảnh và metadata, kiểm sitemap khi ẩn nội dung.
 - [Bằng chứng GĐ8](KIEM_TRA_GD8.md) gồm 51/51 bài Vitest, 48/48 bài Playwright, kiểm mã, bản đóng gói, đổi ngôn ngữ trên cổng 3105 và khôi phục bản sao thứ hai. Lighthouse di động đạt 90–91 điểm hiệu năng và 100 điểm tiếp cận. SEO 69 do chặn lập chỉ mục trên máy thử.
 - Còn thiếu nơi lưu ngoài máy và khóa độc lập, phê duyệt dọn sau 30 ngày, đo khi phát hành, xác minh nội dung và thử thiết bị thật. [Giới hạn](HAN_CHE.md) · [Việc cần chốt](CAN_DIEN.md). Tệp Stop.cmd vắng trong thư mục làm việc từ trước lượt này. Chưa thay đổi trạng thái tệp đó.
 - GĐ9 tiếp theo gồm hướng dẫn hai vai trò, tài liệu triển khai, dự toán tháng và kiểm cài từ đầu. Chưa thực hiện GĐ9.
@@ -32,35 +32,35 @@ Người giao việc đã nghiệm thu GĐ1–6 và yêu cầu chuyển thẳng 
 
 ### Điều chỉnh sau phản hồi về chuyển ngôn ngữ · 19/12/2026
 
-- `d4daa50` đã tái hiện giao diện tiếng Việt trên cả /en và /zh khi chưa có nội dung được duyệt. Bật [xem trước cục bộ](../VAN-HANH.md#xem-trước-giao-diện-trên-máy) trên máy này cho bộ câu giao diện chưa biên tập. Không tự duyệt, không đưa bản nháp lưu tại quản trị ra ngoài. Bản đóng gói giữ quy tắc mục 8.
+- `e3462f6` đã tái hiện giao diện tiếng Việt trên cả /en và /zh khi chưa có nội dung được duyệt. Bật [xem trước cục bộ](../VAN-HANH.md#xem-trước-giao-diện-trên-máy) trên máy này cho bộ câu giao diện chưa biên tập. Không tự duyệt, không đưa bản nháp lưu tại quản trị ra ngoài. Bản đóng gói giữ quy tắc mục 8.
 - Đã kiểm chữ hiển thị trên trang chủ, tra lịch, chat, đặt lịch và bảng giá bằng cả hai ngôn ngữ. Điều chỉnh thanh nút tiếng Anh trên điện thoại. [Ảnh thực tế](THIET_KE.md#đối-chiếu-gđ7) · [Bằng chứng](KIEM_TRA_GD7.md). Đạt 48/48 Vitest, 41 bài Playwright trong lượt đầu và 4/4 bài chạy lại sau gián đoạn, kiểm mã và bản đóng gói đạt. GĐ7 vẫn chờ nghiệm thu.
 
 ### Lần bàn giao đầu
 
 Ngày 19/12/2026 · Đã nghiệm thu 6/9 giai đoạn. Đã hoàn thành phần phát triển và kiểm thử GĐ7 trên máy. Chờ người giao việc nghiệm thu trước khi bắt đầu GĐ8. Chưa triển khai công khai.
 
-- `966189e` và `5a32a44` bổ sung bản nháp tiếng Anh và Trung giản thể cho 437 chuỗi giao diện mỗi ngôn ngữ, quản lý phiên bản, so sánh, duyệt từng mục, lưu người duyệt và xuất CSV. Tạm giới hạn quyền duyệt và xuất cho chủ phòng khám.
-- `25eb3f6` giữ trang khi đổi ngôn ngữ. Khách chỉ thấy bản dịch đã duyệt đúng phiên bản. Nội dung còn thiếu hoặc đã thay đổi dùng tiếng Việt kèm thông báo. Chưa duyệt thay phòng khám bất kỳ bản dịch nào trong kho bấm thử.
+- `acb5b62` và `d04bb80` bổ sung bản nháp tiếng Anh và Trung giản thể cho 437 chuỗi giao diện mỗi ngôn ngữ, quản lý phiên bản, so sánh, duyệt từng mục, lưu người duyệt và xuất CSV. Tạm giới hạn quyền duyệt và xuất cho chủ phòng khám.
+- `4b05386` giữ trang khi đổi ngôn ngữ. Khách chỉ thấy bản dịch đã duyệt đúng phiên bản. Nội dung còn thiếu hoặc đã thay đổi dùng tiếng Việt kèm thông báo. Chưa duyệt thay phòng khám bất kỳ bản dịch nào trong kho bấm thử.
 - Đạt 47/47 Vitest, 45/45 Playwright, kiểm mã, đóng gói và kiểm bản đóng gói. Vẫn cần người biết tiếng và bác sĩ kiểm nội dung trước khi dùng thực tế. Chưa thử điện thoại vật lý.
 - [Cách bấm thử](KIEM_TRA_GD7.md) · [Ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ7) · [Thuật ngữ](THUAT_NGU.md) · [Hạn chế](HAN_CHE.md)
 
 ## Nghiệm thu GĐ6
 
-Ngày 19/12/2026, người giao việc xác nhận nghiệm thu GĐ6 và yêu cầu bắt đầu GĐ7. Đã kiểm tra lại BR-10 trên `a71fc5b`, đạt 1/1 trong 1,6 phút. Gắn mốc `gd6-xong`. Các ghi chú chờ nghiệm thu bên dưới là lịch sử. GĐ7 tập trung vào tiếng Anh, tiếng Trung giản thể và duyệt bản dịch theo mục 8. Chưa duyệt dữ liệu vận hành, chưa mở công khai.
+Ngày 19/12/2026, người giao việc xác nhận nghiệm thu GĐ6 và yêu cầu bắt đầu GĐ7. Đã kiểm tra lại BR-10 trên `af297b4`, đạt 1/1 trong 1,6 phút. Gắn mốc `gd6-xong`. Các ghi chú chờ nghiệm thu bên dưới là lịch sử. GĐ7 tập trung vào tiếng Anh, tiếng Trung giản thể và duyệt bản dịch theo mục 8. Chưa duyệt dữ liệu vận hành, chưa mở công khai.
 
-Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã hoàn thành GĐ5. Đã chạy lại 3/3 bài kiểm thử chat trên mốc `c92d060`, đạt tiêu chí mục 15. Gắn `gd5-xong` theo điều kiện chuyển giai đoạn này. Chưa có xác nhận duyệt nội dung vận hành thật.
+Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã hoàn thành GĐ5. Đã chạy lại 3/3 bài kiểm thử chat trên mốc `feaf17e`, đạt tiêu chí mục 15. Gắn `gd5-xong` theo điều kiện chuyển giai đoạn này. Chưa có xác nhận duyệt nội dung vận hành thật.
 
 ## GĐ6 · Quảng cáo dọc trên Bảng giá
 
-- `83a6f1f` và `e56b10d` nâng giới hạn lên 120 MB mỗi tệp, tăng chiều cao áp phích mặc định 12% ở cùng chiều rộng để ảnh dọc có thêm chỗ. Khi khách mở Bảng giá, video tự phát lặp lại, mặc định tắt tiếng. Quản trị viên bấm phát khi muốn xem trước. Đã thử MP4 đúng giới hạn trên kho riêng, tệp vượt 1 byte và cả hai định dạng video trên Chromium. Đã kiểm tra lại 9 chiều rộng, 44/44 Vitest và 44/44 Playwright, kiểm mã và bản đóng gói đều đạt. Xem [cách kiểm tra](KIEM_TRA_GD6.md#bằng-chứng-kiểm-tra) và [ảnh mới](THIET_KE.md#đối-chiếu-gđ6).
+- `3cd637f` và `d39c88d` nâng giới hạn lên 120 MB mỗi tệp, tăng chiều cao áp phích mặc định 12% ở cùng chiều rộng để ảnh dọc có thêm chỗ. Khi khách mở Bảng giá, video tự phát lặp lại, mặc định tắt tiếng. Quản trị viên bấm phát khi muốn xem trước. Đã thử MP4 đúng giới hạn trên kho riêng, tệp vượt 1 byte và cả hai định dạng video trên Chromium. Đã kiểm tra lại 9 chiều rộng, 44/44 Vitest và 44/44 Playwright, kiểm mã và bản đóng gói đều đạt. Xem [cách kiểm tra](KIEM_TRA_GD6.md#bằng-chứng-kiểm-tra) và [ảnh mới](THIET_KE.md#đối-chiếu-gđ6).
 
-- `fa407a4` và `50525a2` thay minh họa gương bằng một ô chữ nhật dọc. Chủ phòng khám có thể xem trước, đăng, thay hoặc ẩn ảnh và video trong **Dịch vụ và giá**, mục **Quảng cáo Bảng giá**. Tệp đặt tại kho riêng, không thay lược đồ dữ liệu. Xem [hướng dẫn](../VAN-HANH.md#ảnh-và-video-trên-bảng-giá) và [ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ6).
+- `b177aa2` và `e647ce7` thay minh họa gương bằng một ô chữ nhật dọc. Chủ phòng khám có thể xem trước, đăng, thay hoặc ẩn ảnh và video trong **Dịch vụ và giá**, mục **Quảng cáo Bảng giá**. Tệp đặt tại kho riêng, không thay lược đồ dữ liệu. Xem [hướng dẫn](../VAN-HANH.md#ảnh-và-video-trên-bảng-giá) và [ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ6).
 - Ngày 17/12/2026 đã đạt 44/44 Vitest, 44/44 Playwright, lint, kiểm kiểu, audit, build và kiểm bản đóng gói. Đã kiểm tra ảnh và phát cả video MP4 lẫn WebM trên Chromium. Chưa dùng quảng cáo thật. Kho cục bộ không mở ở bản đóng gói. Chờ chủ phòng khám cung cấp tệp nếu muốn thay hình mặc định và chốt thời hạn lưu tệp cũ trước khi phát hành. GĐ6 chờ nghiệm thu.
 
 ## GĐ6 · Điều chỉnh theo phản hồi ngày 17/12/2026
 
-- `81c34ba` bỏ gợi ý lời nhắn trong chat, cẩm nang, đặt lịch và trang dịch vụ. Khách tự viết, nháp có hiệu lực trên cùng trang. Giữ lịch sử và thao tác chủ động chuyển ghi chú. Tên gói gắn riêng vào yêu cầu báo giá. Bảng giá khi chưa có giá công khai dùng minh họa gương nha khoa.
-- `4816e8d` đưa [Giới thiệu](http://127.0.0.1:3105/vi/gioi-thieu) lên đầu menu. Hồ sơ bác sĩ vẫn có đường dẫn riêng. [Tin tức](http://127.0.0.1:3105/vi/tin-tuc) gồm Tin y tế và Ưu đãi, dùng quy trình soạn nháp và duyệt của Bài viết. Bài cũ thuộc Kiến thức. Chờ nội dung chính thức từ phòng khám.
+- `8c1b768` bỏ gợi ý lời nhắn trong chat, cẩm nang, đặt lịch và trang dịch vụ. Khách tự viết, nháp có hiệu lực trên cùng trang. Giữ lịch sử và thao tác chủ động chuyển ghi chú. Tên gói gắn riêng vào yêu cầu báo giá. Bảng giá khi chưa có giá công khai dùng minh họa gương nha khoa.
+- `f54c57d` đưa [Giới thiệu](http://127.0.0.1:3105/vi/gioi-thieu) lên đầu menu. Hồ sơ bác sĩ vẫn có đường dẫn riêng. [Tin tức](http://127.0.0.1:3105/vi/tin-tuc) gồm Tin y tế và Ưu đãi, dùng quy trình soạn nháp và duyệt của Bài viết. Bài cũ thuộc Kiến thức. Chờ nội dung chính thức từ phòng khám.
 - Đạt 44/44 Vitest và 44/44 Playwright. Sau khi chỉnh ảnh trên điện thoại và mở rộng kiểm thử duyệt đăng qua giao diện, chạy lại 2/2 bài danh mục, kiểm mã, build và kiểm tra bản đóng gói đều đạt. [Ảnh đối chiếu](THIET_KE.md#đối-chiếu-gđ6). GĐ6 chờ nghiệm thu, chưa chuyển GĐ7.
 
 ## Sửa lỗi mở trang đặt lịch ngày 17/12/2026
@@ -70,19 +70,19 @@ Ngày 17/12/2026, người giao việc yêu cầu tiến hành GĐ6 nếu đã h
 
 ## GĐ6 · Dịch vụ, giá, hiển thị và nội dung
 
-- `fe77e93` bổ sung cấu trúc dữ liệu và quyền riêng cho nội dung, lọc ở máy chủ, trang khách và lựa chọn dịch vụ khi đặt lịch. `3344b26` thêm giao diện của chủ phòng khám và soạn nháp cho bác sĩ phụ. `9bbc662` chặn đường dẫn đã ẩn từ đầu yêu cầu và kiểm BR-10. Phần tự điền của `ea10318` đã được gỡ trong `81c34ba`. `8091156` và `86d752b` sửa nhãn cũ và thời điểm bật nút đăng xuất.
+- `7ec8a46` bổ sung cấu trúc dữ liệu và quyền riêng cho nội dung, lọc ở máy chủ, trang khách và lựa chọn dịch vụ khi đặt lịch. `14cf3d8` thêm giao diện của chủ phòng khám và soạn nháp cho bác sĩ phụ. `e01689b` chặn đường dẫn đã ẩn từ đầu yêu cầu và kiểm BR-10. Phần tự điền của `5d295f7` đã được gỡ trong `8c1b768`. `fd6bfa9` và `d7c99f9` sửa nhãn cũ và thời điểm bật nút đăng xuất.
 - Đạt BR-10, 43/43 bài Vitest và 43/43 bài Playwright, kiểm tranh chấp lịch, kiểm mã và bản đóng gói. [Báo cáo và cách bấm thử](KIEM_TRA_GD6.md) · [Ảnh đối chiếu giao diện](THIET_KE.md#đối-chiếu-gđ6) · [Dịch vụ](http://127.0.0.1:3105/vi/dich-vu) · [Bảng giá](http://127.0.0.1:3105/vi/bang-gia) · [Quản trị](http://127.0.0.1:3105/quan-tri).
 - Trên máy phát triển giữ 15 dịch vụ chưa duyệt ở trạng thái ẩn. Chưa có giá thật. Chờ xác nhận danh mục, thời lượng, giá, hồ sơ và nội dung theo [danh sách cần điền](CAN_DIEN.md). Dữ liệu thử các bài tự động ở kho riêng. Chưa phát hành.
 - Chờ người giao việc nghiệm thu GĐ6. Chưa gắn mốc hoàn tất GĐ6, chưa bắt đầu GĐ7 về dịch và duyệt bản dịch.
 
 ## Mốc GĐ5
 
-Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ4 và yêu cầu bắt đầu GĐ5. Mốc `gd4-xong` tại `c9dcf2a` có [kết quả kiểm tra](KIEM_TRA_GD4.md). GĐ3 đã nghiệm thu tại `9a8c9ae`. Giữ nguyên các mốc trước. GĐ5 chỉ dùng dữ liệu giả trên máy, chưa phát hành.
+Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ4 và yêu cầu bắt đầu GĐ5. Mốc `gd4-xong` tại `4ee88d5` có [kết quả kiểm tra](KIEM_TRA_GD4.md). GĐ3 đã nghiệm thu tại `66fb96f`. Giữ nguyên các mốc trước. GĐ5 chỉ dùng dữ liệu giả trên máy, chưa phát hành.
 
 ## Chat tư vấn GĐ5
 
-- Mốc `cfaa90c` lưu tin, ảnh, ghi chú nội bộ và phân quyền. Mốc `41edc51` làm chat khách, nhờ gọi và nối lại. Mốc `c2216f9` kết nối hộp chat của hai bác sĩ, duyệt mẫu, gắn nhãn và tạo lịch từ hội thoại.
-- Mốc `96c8e36` theo góp ý ngày 16/12/2026. Bỏ ô tick trong chat và lời nhắc dùng dữ liệu giả trên website. Khách chủ động bấm gửi, có dòng ngắn giải thích việc lưu tin. Bước cuối của đặt lịch vẫn có một ô xác nhận. Hướng dẫn thử nằm trong README.
+- Mốc `d8e2265` lưu tin, ảnh, ghi chú nội bộ và phân quyền. Mốc `dd12026` làm chat khách, nhờ gọi và nối lại. Mốc `227a7b1` kết nối hộp chat của hai bác sĩ, duyệt mẫu, gắn nhãn và tạo lịch từ hội thoại.
+- Mốc `b0c8177` theo góp ý ngày 16/12/2026. Bỏ ô tick trong chat và lời nhắc dùng dữ liệu giả trên website. Khách chủ động bấm gửi, có dòng ngắn giải thích việc lưu tin. Bước cuối của đặt lịch vẫn có một ô xác nhận. Hướng dẫn thử nằm trong README.
 - Đạt 40 bài Vitest, 42 bài Playwright, kiểm tra tranh chấp lịch, build và kiểm tra bản đóng gói. [Báo cáo](KIEM_TRA_GD5.md) · [Ảnh và đối chiếu Figma](THIET_KE.md#đối-chiếu-gđ5) · [Trang khách](http://127.0.0.1:3105/vi) · [Hộp chat trong quản trị](http://127.0.0.1:3105/quan-tri).
 - Tạm giới hạn phiên khách 7 ngày, ca trực chung 1 giờ. Chờ chủ phòng khám chốt thời gian phản hồi, lưu dữ liệu, thông tin liên hệ, câu trả lời và bản dịch. Chưa nhận thông tin bệnh nhân thật. Đã đạt tiêu chí chuyển GĐ6.
 
@@ -90,25 +90,25 @@ Ngày 16/12/2026 người giao việc đã nghiệm thu GĐ4 và yêu cầu bắ
 
 ## Bản nâng cấp theo góp ý ngày 16/12/2026
 
-- Mốc `a168728` và `f5fc239` cập nhật BR-07. Nhận và sao chép mã ngắn sau khi gửi. **Lịch hẹn của tôi** nhận mã mới hoặc VTS cũ còn hạn để tra cứu trạng thái, giờ và bác sĩ. Mã tự hết hạn đúng 14 ngày từ lúc phòng khám ghi nhận hoàn thành. Giữ lịch sử nội bộ và liên kết riêng để đổi hoặc hủy. Với các trạng thái khác tạm giới hạn tra mã tới 7 ngày sau giờ hẹn. [Xem ảnh và thay đổi](THIET_KE.md#tra-cứu-bằng-mã).
+- Mốc `1292013` và `bab10b9` cập nhật BR-07. Nhận và sao chép mã ngắn sau khi gửi. **Lịch hẹn của tôi** nhận mã mới hoặc VTS cũ còn hạn để tra cứu trạng thái, giờ và bác sĩ. Mã tự hết hạn đúng 14 ngày từ lúc phòng khám ghi nhận hoàn thành. Giữ lịch sử nội bộ và liên kết riêng để đổi hoặc hủy. Với các trạng thái khác tạm giới hạn tra mã tới 7 ngày sau giờ hẹn. [Xem ảnh và thay đổi](THIET_KE.md#tra-cứu-bằng-mã).
 
-- Mốc `2fc17e6` phân biệt lỗi để trống và nhập sai số điện thoại. Xem lại có một ô đồng ý dùng thông tin cho lịch khám. Nút gửi bị khóa tới khi chọn, không đăng ký tin nhắc tự động hay quảng cáo. Nhân viên trực tiếp nhắc lịch. Khách vẫn rút được từng đăng ký cũ qua liên kết riêng. Bỏ câu ưu tiên bản tiếng Việt khỏi giao diện. [Ảnh hai bước](THIET_KE.md#thông-tin-liên-hệ-và-xác-nhận). Tiếp tục chờ duyệt chính sách, thời hạn lưu và các bản dịch trước khi phát hành.
+- Mốc `6d200b5` phân biệt lỗi để trống và nhập sai số điện thoại. Xem lại có một ô đồng ý dùng thông tin cho lịch khám. Nút gửi bị khóa tới khi chọn, không đăng ký tin nhắc tự động hay quảng cáo. Nhân viên trực tiếp nhắc lịch. Khách vẫn rút được từng đăng ký cũ qua liên kết riêng. Bỏ câu ưu tiên bản tiếng Việt khỏi giao diện. [Ảnh hai bước](THIET_KE.md#thông-tin-liên-hệ-và-xác-nhận). Tiếp tục chờ duyệt chính sách, thời hạn lưu và các bản dịch trước khi phát hành.
 
-- Mốc `66b9eb0` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Từ GĐ6 khách tự viết lời nhắn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
-- Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `58ec0a8`, `c3dec67`, `699faff`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Đã kết nối hộp chat cho cả hai bác sĩ ở GĐ5.
-- Chỉ nhận lịch khách theo giờ bác sĩ Văn Thành Lâm, kể cả khi khách cố gửi mã người khác. Giữ lịch cũ, quyền phân công nội bộ và điều kiện ca cần phụ tá. Mốc `b0521e7` chờ tải đúng khoảng ngày trước khi cho kéo lịch.
+- Mốc `12a9025` giảm năm cụm Chat tư vấn và Đặt lịch xuống một cụm dùng chung. Trên máy tính, khi cuộn qua phần mở đầu, hai nút thu gọn lên thanh trên. Điện thoại dùng thanh dưới. Từ GĐ6 khách tự viết lời nhắn. Đóng rồi mở lại cùng chủ đề trên trang chủ vẫn giữ câu đang viết. Tải lại sẽ xóa nháp.
+- Được phép thay đổi lớn bố cục trang chủ và đặt lịch trong GĐ4. Mốc `37ff496`, `6e00594`, `7080eef`. Giữ nhận diện Concept B, làm mới minh họa và hai lối chính. Tám chủ đề mở ngay trên trang. Câu hỏi chỉ chuyển vào ghi chú khi khách chọn. Nội dung chăm sóc cần bác sĩ duyệt. Đã kết nối hộp chat cho cả hai bác sĩ ở GĐ5.
+- Chỉ nhận lịch khách theo giờ bác sĩ Văn Thành Lâm, kể cả khi khách cố gửi mã người khác. Giữ lịch cũ, quyền phân công nội bộ và điều kiện ca cần phụ tá. Mốc `68f42e3` chờ tải đúng khoảng ngày trước khi cho kéo lịch.
 - Đạt 40 bài kiểm tra mã, 39 bài trình duyệt, 20 yêu cầu đặt đồng thời, kiểm hạn 14 ngày, đóng gói và thử bản đóng gói. [Ảnh và khác biệt](THIET_KE.md#bản-nâng-cấp-gđ4). Đã nghiệm thu.
 
 ## Tiến độ GĐ4
 
-1. **Lịch và MySQL.** Mốc `b3bba34`, `0f71dea`. Kho thử riêng, tài khoản dữ liệu riêng, giữ và nhả chỗ 15 phút, khóa bác sĩ chính, phụ và ghế. Gửi lặp, chuyển trạng thái, mã hóa, liên kết có hạn, kiểm đồng thời. Vẫn giữ đủ 15 dịch vụ ẩn.
-2. **Khách.** Mốc `97a8439`. Bốn bước, chọn giờ trong hai tuần, xem tiếp theo tuần. Có quản lý bằng liên kết, tệp .ics, đổi, hủy và cập nhật lựa chọn. Hộp thư Mailpit nội bộ. Không gọi hoặc gửi tin ra ngoài.
-3. **Bác sĩ.** Mốc `55823b0`. Hôm nay, lịch ngày và tuần, thêm lịch, liên hệ khách, đổi bằng kéo hoặc bàn phím, nhắc tái khám. Chủ chỉnh ca, ghế và khóa giờ. Có âm báo, thông báo khi mở trang và mã tích hợp Web Push. Dịch vụ đẩy bên ngoài đang tắt.
-4. **Kiểm thử và sửa.** Mốc `9dd6b38`, `dfd5891`. Vitest 34/34, Playwright 33/33, bài 20 yêu cầu đúng 1 giữ chỗ. Build, kiểm bản build, quyền và dữ liệu đạt. Mở lại cổng 3105 thành công trong 5 phiên Chromium mới.
+1. **Lịch và MySQL.** Mốc `bdafbe9`, `d4ece04`. Kho thử riêng, tài khoản dữ liệu riêng, giữ và nhả chỗ 15 phút, khóa bác sĩ chính, phụ và ghế. Gửi lặp, chuyển trạng thái, mã hóa, liên kết có hạn, kiểm đồng thời. Vẫn giữ đủ 15 dịch vụ ẩn.
+2. **Khách.** Mốc `a987db8`. Bốn bước, chọn giờ trong hai tuần, xem tiếp theo tuần. Có quản lý bằng liên kết, tệp .ics, đổi, hủy và cập nhật lựa chọn. Hộp thư Mailpit nội bộ. Không gọi hoặc gửi tin ra ngoài.
+3. **Bác sĩ.** Mốc `e9ced3e`. Hôm nay, lịch ngày và tuần, thêm lịch, liên hệ khách, đổi bằng kéo hoặc bàn phím, nhắc tái khám. Chủ chỉnh ca, ghế và khóa giờ. Có âm báo, thông báo khi mở trang và mã tích hợp Web Push. Dịch vụ đẩy bên ngoài đang tắt.
+4. **Kiểm thử và sửa.** Mốc `40e73b5`, `2f6fe84`. Vitest 34/34, Playwright 33/33, bài 20 yêu cầu đúng 1 giữ chỗ. Build, kiểm bản build, quyền và dữ liệu đạt. Mở lại cổng 3105 thành công trong 5 phiên Chromium mới.
 
 ## Mở và dừng dự án trên Windows
 
-Ngày 16/12/2026 đã bổ sung [Start.cmd](../Start.cmd) tại thư mục gốc dự án. Nhấp đúp rồi chờ “ĐÃ SẴN SÀNG”. Trình khởi động tự bật Docker Desktop khi cần, chờ MySQL và Mailpit, sau đó chạy máy chủ cục bộ ở nền. Không tự mở trình duyệt hoặc thay dữ liệu.
+Ngày 16/12/2026 đã bổ sung `Start.cmd` tại thư mục gốc dự án. Nhấp đúp rồi chờ “ĐÃ SẴN SÀNG”. Trình khởi động tự bật Docker Desktop khi cần, chờ MySQL và Mailpit, sau đó chạy máy chủ cục bộ ở nền. Không tự mở trình duyệt hoặc thay dữ liệu.
 
 Đã thử khi máy chủ và MySQL dừng, xác nhận sử dụng lại đúng container. Sau khi cửa sổ đóng, trang chủ, đặt lịch và đăng nhập đều phản hồi. Đã thử bấm lại khi máy chủ đang chạy. Mô phỏng Docker chưa bật bằng kiểm thử tự động, chưa thử khởi động lại toàn bộ Windows hoặc tắt hẳn Docker Desktop trong lần kiểm này. `npm.cmd run check` đạt 37/37 bài. GĐ4 vẫn chờ nghiệm thu.
 
@@ -126,7 +126,7 @@ Ngày 16/12/2026 đã bổ sung `Stop.cmd` (đã bỏ theo quyết định của
 
 # Vươn Tầm Smile · Đã nghiệm thu GĐ3
 
-**15/12/2026 · Người giao việc đã nghiệm thu GĐ2 và yêu cầu bắt đầu GĐ3.** Mốc `gd2-xong` tại `4fc5bc6`. Phần triển khai và tự kiểm GĐ3 đã xong trên máy phát triển. Ngày 16/12/2026 người giao việc xác nhận nghiệm thu GĐ3 và yêu cầu tiếp tục GĐ4. Mốc `gd3-xong` lưu bản đã duyệt.
+**15/12/2026 · Người giao việc đã nghiệm thu GĐ2 và yêu cầu bắt đầu GĐ3.** Mốc `gd2-xong` tại `d887e3e`. Phần triển khai và tự kiểm GĐ3 đã xong trên máy phát triển. Ngày 16/12/2026 người giao việc xác nhận nghiệm thu GĐ3 và yêu cầu tiếp tục GĐ4. Mốc `gd3-xong` lưu bản đã duyệt.
 
 [Xem 12 ảnh GĐ3](../XEM-GD3.html) · [Đăng nhập](http://127.0.0.1:3105/quan-tri/dang-nhap) · [Hướng dẫn Windows](../README.md) · [Đối chiếu giao diện](THIET_KE.md#đối-chiếu-gđ3) · [Kết quả thực chạy](KIEM_TRA_GD3.md)
 

@@ -4,12 +4,12 @@
 
 ## Chủ phòng khám kiểm tra bằng cách nào?
 
-Mở Start.cmd, đăng nhập và chọn **Tài khoản của tôi → [Bảo mật](http://127.0.0.1:3105/quan-tri/bao-mat)**. Xem lần kiểm tra sao lưu gần nhất và các sự kiện tài khoản. Trang đang hiển thị tự cập nhật sau mỗi 45 giây, không kéo dài thời gian đăng nhập. Bác sĩ phụ chỉ thấy sự kiện của mình và không nhận thông tin sao lưu. [Sổ tay trang 19](../output/pdf/Chu-phong-kham.pdf#page=19) · [Xử lý sự cố](SU_CO.md) · [Ảnh đối chiếu](THIET_KE.md).
+Chạy `npm run dev`, đăng nhập và chọn **Tài khoản của tôi → [Bảo mật](http://127.0.0.1:3105/quan-tri/bao-mat)**. Xem lần kiểm tra sao lưu gần nhất và các sự kiện tài khoản. Trang đang hiển thị tự cập nhật sau mỗi 45 giây, không kéo dài thời gian đăng nhập. Bác sĩ phụ chỉ thấy sự kiện của mình và không nhận thông tin sao lưu. [Sổ tay trang 19](../output/pdf/Chu-phong-kham.pdf#page=19) · [Xử lý sự cố](SU_CO.md) · [Ảnh đối chiếu](THIET_KE.md).
 
 - Cảnh báo khi có ít nhất 5 lần xác thực sai hoặc khóa trong 10 phút, tính trên phạm vi được xem. Riêng từng tài khoản vẫn bị khóa 15 phút khi đạt 5 lần sai theo bộ đếm đăng nhập. Hai cơ chế này độc lập.
 - Mỗi tiến trình giới hạn yêu cầu xác thực ở 120 lần/phút, 30 lần/trình duyệt, tối đa 4 lượt xử lý đồng thời và 2 lượt/trình duyệt. Bắt đầu đăng nhập tối đa 12 lần/phút/trình duyệt. Đăng xuất và thu hồi phiên không dùng chung hạn mức đăng nhập.
 - Chat giới hạn 64 kết nối nhận sự kiện đồng thời và 5 kết nối/phiên. Khai báo có ảnh phải khớp với tệp gửi. API lịch giới hạn tổng 900 lượt/phút, trong đó tra mã tối đa 10 lượt/trình duyệt và 120 lượt tổng, đọc riêng tối đa 30 lượt/trình duyệt và 240 lượt tổng. Bộ đếm theo tiến trình, chưa chia sẻ qua nhiều máy.
-- Đã bỏ quyền đọc nhật ký của tài khoản lịch trên máy này. Trên máy nâng cấp từ GĐ9, chạy `node scripts/booking-grants.mjs` một lần sau khi mở Start.cmd. Bản cài mới áp dụng lúc tạo quyền. Trình kiểm so sánh quyền thật theo kho, bảng và cột cho từng tài khoản.
+- Đã bỏ quyền đọc nhật ký của tài khoản lịch trên máy này. Trên máy nâng cấp từ GĐ9, chạy `node scripts/booking-grants.mjs` một lần sau khi khởi động MySQL. Bản cài mới áp dụng lúc tạo quyền. Trình kiểm so sánh quyền thật theo kho, bảng và cột cho từng tài khoản.
 - Khóa mã hóa dữ liệu, tra cứu và sao lưu của hai kho phải khác nhau. Kiểm bản phục hồi khóa Windows khi mở dự án. Tác vụ kiểm tra sao lưu đọc hai bản cùng ngày khi khởi chạy và mỗi giờ, xác thực danh mục và từng tệp, đối chiếu nội dung sau giải mã. Không ghi đè khóa. Báo cũ nếu thiếu kết quả hôm nay hoặc đã quá 90 phút.
 
 ## Bằng chứng kiểm tra

@@ -60,7 +60,7 @@ const role=document.querySelector("#role"),nav=document.querySelector("nav"),boo
 role.value=location.search==="?staff"?"staff":"owner";
 const chapters=[
 ["*","dang-nhap","Đăng nhập lần đầu","Mỗi người dùng một tài khoản để phòng khám biết ai đã trả lời hoặc sửa lịch.","Hai ô đầu tiên dành cho tên tài khoản và mật khẩu.",
-"Chạy <b>Start.cmd</b>. Khi thấy Đã sẵn sàng, mở <b>127.0.0.1:3105/quan-tri</b> trên chính máy đó.",
+"Khi website đã chạy, mở <b>127.0.0.1:3105/quan-tri</b> trên chính máy đó.",
 "OWNER",
 "Đặt mật khẩu riêng từ 12 ký tự. Quét mã QR bằng ứng dụng xác thực trên điện thoại, nhập mã 6 số. Cất 8 mã khôi phục riêng, ngoài điện thoại.",
 "Lần sau dùng mật khẩu đã đặt và mã 6 số mới. Tên có tiền tố qa- trong ảnh là tài khoản thử. Không chia sẻ mật khẩu, ảnh QR hay mã khôi phục."],
@@ -158,7 +158,7 @@ const chapters=[
 ["o","canh-bao","Đọc cảnh báo bảo mật","Mở Tài khoản của tôi rồi chọn Bảo mật. Khi trang đang hiện, các thông báo được cập nhật mỗi 45 giây.","Ảnh minh họa một cảnh báo đăng nhập và kết quả kiểm tra hai bản sao trên máy.",
 "Khung vàng báo có ít nhất 5 lần xác thực sai trong 10 phút. Có thể nhiều người nhập sai. Kiểm tra <b>Nhật ký</b> để xác định tài khoản và thời điểm.",
 "Kiểm tra thiết bị mới và các phiên đang mở. Nếu thấy lạ, kết thúc phiên của bạn trên thiết bị đó, đổi mật khẩu. Nếu nghi tài khoản phụ bị lộ, tạm khóa và xác minh trực tiếp.",
-"Dấu khiên xanh cho biết hai bản sao đã qua kiểm tra. Nếu kết quả đã cũ, mở lại <b>Start.cmd</b>. Nếu báo lỗi, giữ nguyên tệp và liên hệ người phụ trách kỹ thuật.",
+"Dấu khiên xanh cho biết hai bản sao đã qua kiểm tra. Nếu kết quả đã cũ, kiểm tra tác vụ sao lưu. Nếu báo lỗi, giữ nguyên tệp và liên hệ người phụ trách kỹ thuật.",
 "Hai bản sao cùng trên một máy. Không gửi tệp cấu hình hoặc khóa cho người khác. Xem hướng dẫn ứng phó trong docs/SU_CO.md."],
 
 ["*","bao-mat","Kết thúc ca an toàn","Bàn giao hội thoại và các lịch cần xử lý trước khi đăng xuất.","Bảo mật hiển thị các phiên đang mở và thông báo gần đây.",

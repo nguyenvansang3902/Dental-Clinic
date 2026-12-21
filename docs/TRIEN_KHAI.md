@@ -1,6 +1,6 @@
 # Dental Clinic · Kế hoạch đưa website lên máy chủ
 
-**Trạng thái ngày 20/12/2026** · Kho GitHub riêng tư lưu mã nguồn. Website được kiểm tra trên Windows với dữ liệu giả. Chưa có máy chủ, tên miền hay phê duyệt phát hành. Để mở trên máy, dùng [README](../README.md).
+**Trạng thái ngày 20/12/2026** · Kho GitHub lưu mã nguồn. Website được kiểm tra trên Windows với dữ liệu giả. Chưa có máy chủ, tên miền hay phê duyệt phát hành. Để mở trên máy, dùng [README](../README.md).
 
 ## 1. Chốt điều kiện trước khi nhận dữ liệu
 

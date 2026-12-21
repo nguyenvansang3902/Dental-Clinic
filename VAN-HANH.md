@@ -2,33 +2,21 @@
 
 [Hướng dẫn chủ phòng khám · PDF](output/pdf/Chu-phong-kham.pdf) · [Bác sĩ phụ · PDF](output/pdf/Bac-si-phu.pdf) · [Kiểm tra bảo mật](docs/KIEM_TRA_GD10A.md) · [Bàn giao GĐ9](docs/KIEM_TRA_GD9.md) · [Kế hoạch triển khai](docs/TRIEN_KHAI.md) · [Chi phí](docs/CHI_PHI.md)
 
-## Mở và dừng dự án trên Windows
+## Chạy trên Windows
 
-**Máy mới** cần [cài lần đầu](#cài-lần-đầu-trên-máy-windows-khác). Nếu đã cài, mỗi ngày chỉ cần làm như sau.
-
-1. Mở thư mục dự án và nhấp đúp [Start.cmd](Start.cmd). Tệp tự bật Docker Desktop, chờ MySQL và Mailpit rồi mở website ở nền. Chờ thông báo **ĐÃ SẴN SÀNG**. Cửa sổ sẽ tự đóng.
-2. Mở [trang chủ](http://127.0.0.1:3105/vi) hoặc [đăng nhập Admin](http://127.0.0.1:3105/quan-tri/dang-nhap). Khi chưa có tài khoản, xem [cách cấp lần đầu](#mở-trang-quản-trị). Nhấp đúp [HUONG-DAN.html](HUONG-DAN.html) trong thư mục sau khi giải nén để xem sổ tay theo vai trò và phóng to ảnh ngoại tuyến.
-3. Khi muốn dừng, mở đúng thư mục dự án trong File Explorer, gõ `powershell` vào thanh địa chỉ, nhấn Enter và chạy lệnh sau.
-
-```powershell
-.\Start.cmd --stop
-```
-
-Chờ **ĐÃ DỪNG DỰ ÁN**. Việc đóng cửa sổ khởi động sau khi sẵn sàng vẫn để dịch vụ chạy nền. Lệnh trên dừng website, MySQL và Mailpit của dự án. Docker Desktop và các dự án khác vẫn chạy. Lịch và hội thoại vẫn lưu trong MySQL, thư thử có thể mất.
-
-![Hộp chat quản trị với dữ liệu minh họa](docs/gd9/chat.png)
+Xem [hướng dẫn cài đặt](README.md#cài-đặt) và [lệnh chạy lại](README.md#chạy-lại).
 
 ## Kiểm tra bảo mật trên máy
 
 Sau khi đăng nhập, chọn **Tài khoản của tôi → [Bảo mật](http://127.0.0.1:3105/quan-tri/bao-mat)**. Trang cập nhật mỗi 45 giây khi đang hiển thị. Chủ phòng khám thấy cảnh báo của cả nhóm và kết quả kiểm tra hai bản sao. Bác sĩ phụ chỉ thấy cảnh báo tài khoản của mình. Xem [cách xử lý](docs/SU_CO.md) và [kết quả GĐ10A](docs/KIEM_TRA_GD10A.md).
 
-- Máy cài mới đã được phân quyền trong bước khởi tạo. Nếu nâng cấp từ GĐ9, sau khi mở Start.cmd hãy chạy một lần `node scripts/booking-grants.mjs` để bỏ quyền đọc nhật ký của tài khoản lịch. Máy phát triển hiện tại đã thực hiện bước này.
+- Máy cài mới đã được phân quyền trong bước khởi tạo. Nếu nâng cấp từ GĐ9, sau khi khởi động MySQL hãy chạy một lần `node scripts/booking-grants.mjs` để bỏ quyền đọc nhật ký của tài khoản lịch. Máy phát triển hiện tại đã thực hiện bước này.
 - Chạy `npm.cmd run db:identity` để kiểm quyền của bốn tài khoản MySQL. Nếu sai, giữ nguyên dữ liệu, kiểm tra cấu hình trước khi sử dụng tiếp.
-- Chạy `npm.cmd run db:verify-backup` để kiểm lại hai bản sao mới nhất trong ngày và khóa Windows. Lệnh chỉ cập nhật kết quả kiểm tra, không khôi phục đè dữ liệu. Start.cmd tự kiểm tra lúc khởi động tác vụ và mỗi giờ khi tác vụ hoạt động.
+- Sau khi đã tạo bản sao đầu tiên, chạy `npm.cmd run db:verify-backup` để kiểm lại hai bản sao mới nhất trong ngày và khóa Windows. Lệnh chỉ cập nhật kết quả kiểm tra, không khôi phục đè dữ liệu. Tác vụ theo dõi bên dưới kiểm tra mỗi giờ.
 
 ## Sao lưu và khôi phục trên Windows
 
-Start.cmd khởi chạy tác vụ sao lưu mỗi ngày theo giờ Việt Nam khi website hoạt động. Xem ngày và kết quả trong `private/backup-status.txt`. Máy tắt hoặc website ngừng thì tác vụ không chạy. Khởi động lại bằng Start.cmd để kiểm tra ngày hiện tại. Chỉ dùng dữ liệu giả.
+Để tự động sao lưu khi đang chạy `npm run dev`, mở thêm một cửa sổ PowerShell và chạy `node scripts/backup.mjs watch`. Tác vụ sao lưu mỗi ngày theo giờ Việt Nam khi website hoạt động. Xem ngày và kết quả trong `private/backup-status.txt`. Máy tắt hoặc website ngừng thì tác vụ không chạy. Chạy lại tác vụ để kiểm tra ngày hiện tại. Chỉ dùng dữ liệu giả.
 
 - `npm run db:backup` tạo bản sao ngay. Hai nơi lưu là `backups` và `%LOCALAPPDATA%\VuonTamSmile\replica` trên cùng máy.
 - `npm run db:restore -- --replica` thử đọc lại bản gần nhất ở thư mục thứ hai trong MySQL tạm. Thêm mã thư mục sau tùy chọn để chọn một bản cụ thể. Không thay thế cơ sở dữ liệu đang dùng.
@@ -36,7 +24,7 @@ Start.cmd khởi chạy tác vụ sao lưu mỗi ngày theo giờ Việt Nam khi
 
 ## Xem trước giao diện trên máy
 
-Trên máy này, khi chạy bằng Start.cmd, chọn [English (US)](http://127.0.0.1:3105/en) hoặc [简体中文](http://127.0.0.1:3105/zh) để xem cả giao diện, gồm menu, chat và đặt lịch. Tên bác sĩ hiển thị là **Van Thanh Lam** trong cả hai bản, vẫn là **Văn Thành Lâm** ở bản Việt. Tiếng Anh dùng cờ Hoa Kỳ và giờ AM/PM. Múi giờ luôn theo phòng khám. Có thể kiểm tra bằng `node scripts/preview-languages.mjs`.
+Trên máy này, sau khi bật chế độ xem trước, chọn [English (US)](http://127.0.0.1:3105/en) hoặc [简体中文](http://127.0.0.1:3105/zh) để xem cả giao diện, gồm menu, chat và đặt lịch. Tên bác sĩ hiển thị là **Van Thanh Lam** trong cả hai bản, vẫn là **Văn Thành Lâm** ở bản Việt. Tiếng Anh dùng cờ Hoa Kỳ và giờ AM/PM. Múi giờ luôn theo phòng khám. Có thể kiểm tra bằng `node scripts/preview-languages.mjs`.
 
 Tùy chọn `VTS_UI_PREVIEW=1` trong `.env.development.local` chỉ dành cho máy phát triển trên cổng 3105. Đặt thành `0` rồi chạy lại để đối chiếu chế độ chỉ dùng bản đã duyệt. Trình cài Windows bật sẵn chế độ này. Nếu cài thủ công mà không đặt biến trên thì mặc định tắt. Chỉ xem trước các câu giao diện đóng gói cùng bản gốc v9 chưa có bản ghi biên tập cho ngôn ngữ đó. Khi đã biên tập, chỉ bản được duyệt đúng phiên bản mới được dùng. Không hiển thị nháp lưu trong quản trị, không đổi trạng thái duyệt, không tự dịch tin tức hoặc hội thoại.
 
@@ -105,32 +93,6 @@ Nếu cần thu hồi phiên, mở **Bảo mật** và chọn **Kết thúc phi�
 2. [Đặt lịch GĐ2](http://127.0.0.1:3105/vi/dat-lich?mau=gd2) — chọn “Tôi chưa rõ, cần khám”, bấm “Chọn giờ”, rồi “Giờ trống sớm nhất”. Nhập tên và số giả rồi bấm “Xem lại”. Nút gửi chỉ sáng sau khi đánh dấu ô xác nhận đặt lịch. Biên nhận minh họa có mã VTS-M01 và dòng “Phòng khám sẽ xác nhận”. Muốn thử lịch trống, ở bước 2 chọn ngày 23.
 3. [Hôm nay GĐ2](http://127.0.0.1:3105/quan-tri?mau=gd2) — đăng nhập rồi bấm “Xác nhận” rồi “Đã báo khách”. Thử đổi trạng thái trực hoặc [xem ngày chưa có lịch](http://127.0.0.1:3105/quan-tri?mau=trong). Dữ liệu bác sĩ và khách là hai ví dụ độc lập. Tải lại trang để trở về mẫu ban đầu.
 
-
-## Cài lần đầu trên máy Windows khác
-
-1. Cài [Node.js 24 LTS cho Windows](https://nodejs.org/en/download) kèm npm và [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/). Hoàn tất thiết lập Windows theo trình cài, khởi động lại nếu được yêu cầu. Mở Docker Desktop ở chế độ Linux containers và đợi máy Docker sẵn sàng. Cần Internet để tải thư viện và ảnh container.
-2. Đăng nhập GitHub bằng tài khoản có quyền vào [Dental Clinic](https://github.com/nguyenvansang3902/Dental-Clinic). Chọn **Code → Download ZIP**. Giải nén vào một thư mục mới. Không chép đè thư mục cũ. Không sao chép `.env`, khóa, mật khẩu hay dữ liệu từ máy khác.
-3. Nhấp đúp [CAI-DAT.cmd](CAI-DAT.cmd) một lần. Đợi đủ 7 bước và thông báo **ĐÃ SẴN SÀNG**. Tệp cài thư viện, tạo cấu hình riêng, chạy MySQL và Mailpit, tạo bảng, cấp quyền, nạp dữ liệu giả và bật xem trước ba ngôn ngữ. Không cần tự tạo database trong MySQL. Tài khoản bác sĩ không được tạo sẵn.
-4. Mở [trang chủ](http://127.0.0.1:3105/vi), đổi sang English (US), sau đó 简体中文. Thử [đặt lịch](http://127.0.0.1:3105/vi/dat-lich) rồi [cấp tài khoản quản trị](#mở-trang-quản-trị). Từ lần sau chỉ mở `Start.cmd`.
-
-### Nếu cài bị ngắt
-
-- Ở bước 1, kiểm tra Node 24, Docker Desktop, các cổng 3105, 3108, 3109, 33169 và đường dẫn. Khi phát hiện dữ liệu, khóa hoặc container cũ, trình cài sẽ dừng. Nếu đã cài thành công, dùng Start.cmd. Không xóa volume, khóa hay cấu hình để vượt kiểm tra.
-- Nếu bị ngắt giữa các bước trên **bản cài mới chưa sử dụng**, giữ nguyên thư mục và ghi lại bước lỗi. Khắc phục nguyên nhân rồi mở PowerShell trong thư mục. Chạy từ lệnh tương ứng đến cuối, từng dòng, dừng ngay khi gặp lỗi. Nếu đã có dữ liệu cần giữ, liên hệ người phụ trách trước khi chạy tiếp. Không nạp lại dữ liệu giả lên kho đang sử dụng.
-
-```powershell
-$env:DOCKER_CONTEXT="desktop-linux"
-npm.cmd ci                         # 2
-npm.cmd run db:setup               # 3
-npm.cmd run db:migrate             # 4
-npm.cmd run db:seed                # 5
-npm.cmd run db:verify              # 6
-npm.cmd run db:identity
-node scripts/first-install.mjs --preview  # 7, chỉ nếu chưa có .env.development.local
-.\Start.cmd
-```
-
-Kho `vts_demo` chạy ở cổng 33169. Kiểm thử tự động dùng riêng `vts_checks`. Tài khoản MySQL cho lịch, chat, nội dung và xác thực có quyền riêng. Mailpit dùng [giao diện cổng 3108](http://127.0.0.1:3108) và SMTP 3109. Giữ nguyên khóa công khai MySQL do bước thiết lập lấy từ container. Không đưa tệp cấu hình hoặc bản sao dữ liệu lên Git.
 
 ## Kiểm tra lại
 

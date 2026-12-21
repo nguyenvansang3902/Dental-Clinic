@@ -52,11 +52,11 @@ async function check() {
     ].some((p) => existsSync(p))
   )
     throw Error(
-      "Thư mục đã có cấu hình hoặc dữ liệu. Giữ nguyên các tệp. Dùng Start.cmd nếu đã cài xong. Nếu cài dở, xem VAN-HANH.md.",
+      "Thư mục đã có cấu hình hoặc dữ liệu. Giữ nguyên các tệp. Nếu đã cài, xem mục chạy lại trong README.md.",
     );
   if (existsSync("node_modules"))
     throw Error(
-      "Đã có thư viện trong thư mục này. Kiểm tra bước cài dở trong VAN-HANH.md.",
+      "Đã có thư viện trong thư mục này. Kiểm tra bước cài dở trong README.md.",
     );
   if (
     process.env.NODE_ENV === "production" ||

@@ -6,7 +6,7 @@
 
 1. **Nhiều lần xác thực sai.** Có ít nhất 5 sự kiện sai hoặc khóa trong 10 phút. Với chủ phòng khám, con số có thể đến từ nhiều tài khoản. Xem Nhật ký để đối chiếu thời điểm và người trực. Cảnh báo này chưa đủ để kết luận tài khoản bị chiếm.
 2. **Thiết bị hoặc thao tác lạ.** Xem 5 thông báo gần nhất trong 24 giờ, kiểm tra các phiên đang mở. Kết thúc phiên lạ của mình và đổi mật khẩu trên thiết bị tin cậy. Báo trực tiếp cho chủ phòng khám nếu tài khoản phụ có vấn đề để tạm khóa và xác minh. Không gửi mã xác thực.
-3. **Kết quả sao lưu đã cũ.** Nếu thiếu kết quả hôm nay theo giờ Việt Nam, kết quả quá 90 phút hoặc đồng hồ sai, kiểm tra giờ máy, mở lại Start.cmd và kiểm tra lại sau khi tác vụ chạy. Có thể chạy `npm.cmd run db:verify-backup` để xác minh ngay.
+3. **Kết quả sao lưu đã cũ.** Nếu thiếu kết quả hôm nay theo giờ Việt Nam, kết quả quá 90 phút hoặc đồng hồ sai, kiểm tra giờ máy, kiểm tra tác vụ `node scripts/backup.mjs watch` và kiểm tra lại sau khi tác vụ chạy. Có thể chạy `npm.cmd run db:verify-backup` để xác minh ngay.
 4. **Kiểm tra sao lưu thất bại.** Giữ nguyên cả hai thư mục, tệp `.env` và kho khóa Windows. Không tạo khóa thay thế hoặc xóa bản cũ để hết cảnh báo. Kiểm tra dung lượng, quyền đọc và tài khoản Windows. Nếu khóa không khớp, dừng và báo kỹ thuật. Chỉ thử phục hồi trong môi trường cô lập.
 
 Khiên xanh cho biết hai bản cùng ngày đã qua kiểm tra tệp ở thời điểm hiển thị. Đó không phải thời điểm sao lưu mới hoặc bằng chứng đã phục hồi thành công. Cần diễn tập riêng như dưới đây.
